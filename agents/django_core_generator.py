@@ -37,10 +37,30 @@ Format:
 
 {{
 "manage.py":"python code",
-"requirements.txt":"text",
+"requirements.txt":"pip requirements list only"
 "config/settings.py":"python code",
 "config/urls.py":"python code"
 }}
+
+
+requirements.txt must contain only valid pip packages.
+
+Example:
+
+Django
+djangorestframework
+django-cors-headers
+Pillow
+
+Rules:
+
+- requirements.txt must include:
+  Django
+  djangorestframework
+  django-cors-headers
+
+- Never return an empty requirements.txt.
+- Return valid JSON only.
 
 """
 

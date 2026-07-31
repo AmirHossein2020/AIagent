@@ -1,7 +1,8 @@
 import json
-import re
+
 from core.json_parser import clean_json
 from core.ai_client import AIClient
+
 
 
 class FrontendGeneratorAgent:
@@ -16,91 +17,250 @@ class FrontendGeneratorAgent:
     def generate(
         self,
         project_description,
-        page_name
+        file_path
     ):
 
 
-        prompt = f"""
+        system_prompt = """
 
-You are a React expert.
+You are a senior React developer.
 
-Create a React frontend file.
+You generate React project files.
+
+Return ONLY valid JSON.
+
+No markdown.
+No code fences.
+No explanations.
+
+
+JSON FORMAT:
+
+{
+    "path": "file path",
+    "content": "file content"
+}
+
+
+STRICT RULES:
+
+- Escape all quotes inside content.
+- Escape new lines as \\n.
+- Never use raw new lines inside JSON strings.
+- Never use backticks.
+- Never return arrays.
+- Never return objects inside content.
+- Content must be a string.
+- The file must be runnable React code.
+
+
+"""
+
+
+        user_prompt = f"""
 
 Project:
 
 {project_description}
 
 
-File:
+Generate this file:
 
-{page_name}
-
-
-Return only JSON.
-
-IMPORTANT:
-All code must be escaped JSON string.
-Use \n for new lines.
-Never put real new lines inside strings.
-Format:
-
-{{
-"path":"file path",
-"content":"javascript code"
-}}
+{file_path}
 
 
-No markdown.
-No explanation.
+Return JSON only.
 
 """
 
 
+
         response = self.ai.chat(
-            system_prompt="Return only JSON.",
-            user_prompt=prompt
+            system_prompt=system_prompt,
+            user_prompt=user_prompt
         )
 
 
-        print("\n========== FRONTEND RAW ==========\n")
+        print(
+            "\n========== FRONTEND RAW ==========\n"
+        )
+
         print(response)
-        print("\n==================================\n")
 
-
-
-        response = response.replace(
-            "```json",
-            ""
-        )
-
-        response = response.replace(
-            "```",
-            ""
+        print(
+            "\n==================================\n"
         )
 
 
-        match = re.search(
-            r"\{[\s\S]*\}",
+        return self.parse_response(
+            response,
+            file_path
+        )
+
+
+
+    def parse_response(
+        self,
+        response,
+        fallback_path
+    ):
+
+
+        if not response:
+
+            return {
+                "path": fallback_path,
+                "content": ""
+            }
+
+
+
+        response = (
             response
+            .replace("```json", "")
+            .replace("```", "")
+            .strip()
         )
 
 
-        if match:
+        # Extract JSON object
+
+        start = response.find("{")
+        end = response.rfind("}")
+
+
+        if start == -1 or end == -1:
+
+            return {
+                "path": fallback_path,
+                "content": ""
+            }
+
+
+
+        json_text = response[start:end+1]
+
+
+
+        try:
+
+            data = json.loads(json_text)
+
+
+
+        except json.JSONDecodeError as e:
+
+
+            print(
+                "JSON ERROR:",
+                e
+            )
+
 
             try:
 
+                repaired = clean_json(
+                    json_text
+                )
 
-                return clean_json(response)
+                data = json.loads(
+                    repaired
+                )
+
 
             except Exception as e:
 
+
                 print(
-                    "JSON ERROR:",
+                    "Repair failed:",
                     e
                 )
 
 
+                return {
+
+                    "path": fallback_path,
+
+                    "content": ""
+
+                }
+
+
+
+
+        if not isinstance(
+            data,
+            dict
+        ):
+
+            return {
+
+                "path": fallback_path,
+
+                "content": ""
+
+            }
+
+
+
+        # Force path
+
+        data["path"] = fallback_path
+
+
+
+        content = data.get(
+            "content",
+            ""
+        )
+
+
+
+        # Convert wrong AI outputs
+
+        if isinstance(
+            content,
+            dict
+        ):
+
+            content = "\n".join(
+                content.keys()
+            )
+
+
+        elif isinstance(
+            content,
+            list
+        ):
+
+            content = "\n".join(
+                content
+            )
+
+
+
+        if not isinstance(
+            content,
+            str
+        ):
+
+            content = str(content)
+
+
+
+        if not content.strip():
+
+            print(
+                "Empty frontend file:",
+                fallback_path
+            )
+
+
+
         return {
-            "path": page_name,
-            "content": ""
+
+            "path": fallback_path,
+
+            "content": content
+
         }
