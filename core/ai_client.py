@@ -1,8 +1,9 @@
 import os
 import json
 import re
+import time
 
-from groq import Groq
+from groq import Groq, RateLimitError, APITimeoutError, APIConnectionError
 from dotenv import load_dotenv
 
 
@@ -15,11 +16,13 @@ class AIClient:
     def __init__(self):
 
         self.client = Groq(
-            api_key=os.getenv("GROQ_API_KEY")
+            api_key=os.getenv("GROQ_API_KEY"),
+            timeout=120.0
         )
 
 
-        self.model = "llama-3.3-70b-versatile"
+        # Fast model
+        self.model = "llama-3.1-8b-instant"
 
 
 
@@ -30,65 +33,161 @@ class AIClient:
     ):
 
 
-        response = self.client.chat.completions.create(
+        max_retries = 3
 
-            model=self.model,
 
-            messages=[
+        for attempt in range(max_retries):
 
-                {
-                    "role": "system",
-                    "content": system_prompt
-                },
+            try:
 
-                {
-                    "role": "user",
-                    "content": user_prompt
-                }
 
-            ],
+                response = self.client.chat.completions.create(
 
-            temperature=0.2
+                    model=self.model,
 
+
+                    messages=[
+
+                        {
+                            "role": "system",
+                            "content": system_prompt
+                        },
+
+                        {
+                            "role": "user",
+                            "content": user_prompt
+                        }
+
+                    ],
+
+
+                    temperature=0.1,
+
+
+                    max_tokens=4000,
+
+
+                    timeout=120
+
+                )
+
+
+                return response.choices[0].message.content
+
+
+
+            except RateLimitError:
+
+
+                wait = 60
+
+
+                print(
+                    f"Groq rate limit. Waiting {wait}s..."
+                )
+
+
+                time.sleep(wait)
+
+
+
+            except (
+                APITimeoutError,
+                APIConnectionError
+            ) as e:
+
+
+                print(
+                    f"Groq connection error {attempt+1}/{max_retries}:",
+                    e
+                )
+
+
+                time.sleep(5)
+
+
+
+            except Exception as e:
+
+
+                print(
+                    "AI Error:",
+                    e
+                )
+
+
+                time.sleep(5)
+
+
+
+
+        print(
+            "AI request failed after retries"
         )
 
 
-        return response.choices[0].message.content
+        return ""
 
 
 
 
-    def parse_json(self, response):
+    def parse_json(
+        self,
+        response
+    ):
 
 
-        # Remove markdown
-        response = response.replace(
-            "```json",
-            ""
-        )
+        if not response:
 
-        response = response.replace(
-            "```",
-            ""
-        )
+            return {}
 
 
-        # Extract JSON object
 
-        match = re.search(
-            r"\{[\s\S]*\}",
+        response = (
             response
+            .replace("```json", "")
+            .replace("```", "")
+            .strip()
         )
 
 
-        if not match:
+
+        # Find JSON object or array
+
+        start_object = response.find("{")
+        start_array = response.find("[")
+
+
+
+        if start_object == -1 and start_array == -1:
 
             raise Exception(
                 "No JSON found"
             )
 
 
-        json_text = match.group()
+
+        if (
+            start_array != -1 and
+            (
+                start_object == -1
+                or
+                start_array < start_object
+            )
+        ):
+
+            start = start_array
+            end = response.rfind("]")
+
+
+        else:
+
+            start = start_object
+            end = response.rfind("}")
+
+
+
+        json_text = response[start:end+1]
 
 
 
@@ -99,15 +198,32 @@ class AIClient:
             )
 
 
-        except json.JSONDecodeError:
+
+        except json.JSONDecodeError as e:
 
 
             print(
-                "Trying advanced JSON repair..."
+                "JSON error:",
+                e
             )
 
 
-            # Fix new lines inside strings
+            print(
+                "Trying JSON repair..."
+            )
+
+
+            # Fix invalid control characters
+
+            json_text = re.sub(
+                r'[\x00-\x08\x0b\x0c\x0e-\x1f]',
+                '',
+                json_text
+            )
+
+
+
+            # Fix unescaped new lines
 
             json_text = re.sub(
                 r'(?<!\\)\n',
@@ -116,14 +232,20 @@ class AIClient:
             )
 
 
-            # Fix tabs
+            try:
 
-            json_text = json_text.replace(
-                "\t",
-                "\\t"
-            )
+                return json.loads(
+                    json_text
+                )
 
 
-            return json.loads(
-                json_text
-            )
+            except Exception as e:
+
+
+                print(
+                    "JSON repair failed:",
+                    e
+                )
+
+
+                return {}

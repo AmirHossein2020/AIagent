@@ -10,7 +10,8 @@ from agents.validator import ProjectValidatorAgent
 from core.memory import ProjectMemory
 from core.project_workspace import ProjectWorkspace
 from core.task_queue import TaskQueue
-
+from agents.fixer import FixerAgent
+from agents.executor import ExecutionAgent
 
 class Orchestrator:
 
@@ -35,6 +36,10 @@ class Orchestrator:
         self.writer = FileWriterAgent()
 
         self.memory = ProjectMemory()
+
+        self.fixer = FixerAgent()
+
+        self.executor = ExecutionAgent()
 
 
 
@@ -133,18 +138,12 @@ class Orchestrator:
             )
 
 
-            for filename, content in files.items():
-
-
-                path = (
-                    f"backend/apps/{app}/{filename}"
-                )
-
+            if files:
 
                 self.writer.write(
                     workspace,
-                    path,
-                    content
+                    "backend/apps/" + app + "/" + files["path"],
+                    files["content"]
                 )
 
 
@@ -317,7 +316,7 @@ class Orchestrator:
 
 
         valid = self.validator.validate(
-            workspace
+            workspace.root
         )
 
 
@@ -327,12 +326,124 @@ class Orchestrator:
                 "Project has errors. Starting repair..."
             )
 
-            # TODO:
-            # add Fixer Agent here
+
+            error = self.validator.last_error
+
+
+            print(
+                "\nError sent to Fixer:\n"
+            )
+
+            print(error)
+
+
+            fix = self.fixer.fix(
+                error,
+                project_description
+            )
+
+
+            if fix:
+
+
+                # Code fix
+                if "path" in fix and "content" in fix:
+
+
+                    self.writer.write(
+                        workspace,
+                        fix["path"],
+                        fix["content"]
+                    )
+
+
+                    print(
+                        "Code fix applied."
+                    )
+
+
+                # Dependency fix
+                elif "action" in fix and fix["action"] == "install":
+
+
+                    import subprocess
+                    import sys
+
+
+                    print(
+                        f"Installing {fix['package']}..."
+                    )
+
+
+                    subprocess.run(
+                        [
+                            sys.executable,
+                            "-m",
+                            "pip",
+                            "install",
+                            fix["package"]
+                        ]
+                    )
+
+
+                else:
+
+                    print(
+                        "Unknown fixer response."
+                    )
+
+
+                print(
+                    "Validating again..."
+                )
+
+
+                valid = self.validator.validate(
+                    workspace.root
+                )
+
+
+                if valid:
+
+                    print(
+                        "Repair successful ✅"
+                    )
+
+                else:
+
+                    print(
+                        "Repair failed ❌"
+                    )
+
+
+            else:
+
+                print(
+                    "Fixer failed."
+                )
 
 
         else:
 
             print(
-                "Project validation successful."
+                "Project validation successful ✅"
             )
+
+            print(
+            "\nExecuting project tests...\n"
+            )
+
+
+            django_result = self.executor.run_django(
+                workspace.root
+            )
+
+
+            react_result = self.executor.run_react(
+                workspace.root
+            )
+
+
+            print("\nExecution Result:")
+            print(django_result)
+            print(react_result)
