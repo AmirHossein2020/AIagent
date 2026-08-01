@@ -1,9 +1,10 @@
+from core.context_manager import ContextManager
 from agents.manager import ManagerAgent
 from agents.planner import PlannerAgent
 from agents.file_writer import FileWriterAgent
 from agents.architecture import ArchitectureAgent
 from agents.backend_generator import BackendGeneratorAgent
-from agents.django_core_generator import DjangoCoreGeneratorAgent
+from agents.template_generator import TemplateGeneratorAgent
 from agents.frontend_generator import FrontendGeneratorAgent
 from agents.api_generator import APIGeneratorAgent
 from agents.validator import ProjectValidatorAgent
@@ -12,6 +13,7 @@ from core.project_workspace import ProjectWorkspace
 from core.task_queue import TaskQueue
 from agents.fixer import FixerAgent
 from agents.executor import ExecutionAgent
+from agents.reviewer import ReviewerAgent
 
 class Orchestrator:
 
@@ -20,34 +22,21 @@ class Orchestrator:
 
         self.validator = ProjectValidatorAgent()
         self.manager = ManagerAgent()
-
         self.planner = PlannerAgent()
-
         self.architecture = ArchitectureAgent()
-
-        self.django_core = DjangoCoreGeneratorAgent()
-
+        self.template_generator = TemplateGeneratorAgent()
         self.backend_generator = BackendGeneratorAgent()
-
         self.frontend_generator = FrontendGeneratorAgent()
-
         self.api_generator = APIGeneratorAgent()
-
         self.writer = FileWriterAgent()
-
         self.memory = ProjectMemory()
-
         self.fixer = FixerAgent()
-
         self.executor = ExecutionAgent()
-
-
+        self.reviewer = ReviewerAgent()
 
     def build_project(self, project_description):
 
-
         print("\nPlanning project...\n")
-
 
         # ==========================
         # 1. Project Planning
@@ -56,7 +45,6 @@ class Orchestrator:
         plan = self.manager.plan_project(
             project_description
         )
-
 
         # ==========================
         # 2. Architecture Design
@@ -80,79 +68,25 @@ class Orchestrator:
             architecture["project_name"]
         )
 
+        context = ContextManager(workspace)
 
         self.memory.set_project(
             plan
         )
 
-
-
         # ==========================
         # 4. Django Core Generation
         # ==========================
 
-        print("\nGenerating Django Core...\n")
+        print("\nCopying Django template...\n")
 
-
-        core_files = self.django_core.generate(
-            project_description
+        self.template_generator.generate(
+            workspace
         )
-
-
-        for filename, content in core_files.items():
-
-            path = (
-                "backend/" + filename
-            )
-
-
-            self.writer.write(
-                workspace,
-                path,
-                content
-            )
-
-
-
-        # ==========================
-        # 5. Backend Apps Generation
-        # ==========================
-
-        backend_apps = architecture.get(
-            "backend_apps",
-            []
-        )
-
-
-        for app in backend_apps:
-
-
-            print(
-                f"\nGenerating backend app: {app}"
-            )
-
-
-            files = self.backend_generator.generate(
-                project_description,
-                app
-            )
-
-
-            if files:
-
-                self.writer.write(
-                    workspace,
-                    "backend/apps/" + app + "/" + files["path"],
-                    files["content"]
-                )
-
-
 
         print(
             "\nBackend generation completed."
         )
-
-
 
         # ==========================
         # 6. Planner Tasks
@@ -176,8 +110,6 @@ class Orchestrator:
             f"\nTotal Tasks: {len(tasks)}\n"
         )
 
-
-
         # ==========================
         # 7. Process Tasks
         # ==========================
@@ -192,39 +124,62 @@ class Orchestrator:
 
 
             # FRONTEND TASKS
-            if task.agent == "frontend":
+            generators = {
+                "backend": self.backend_generator,
+                "frontend": self.frontend_generator,
+                "api": self.api_generator,
+            }
 
-                print(
-                    f"\nGenerating frontend: {task.file_path}"
+
+            generator = generators.get(task.agent)
+
+            if generator is None:
+                print(f"Unknown agent: {task.agent}")
+                continue
+
+            project_context = context.get_context(
+                task.file_path
+            )
+
+            result = generator.generate(
+                project_description,
+                task.file_path
+            )
+
+            if result:
+                review = self.reviewer.review(
+                project_description,
+                result["path"],
+                result["content"],
+                project_context
+            )
+
+            if review["approved"]:
+
+                self.writer.write(
+                    workspace,
+                    result["path"],
+                    result["content"]
                 )
-
-                result = self.frontend_generator.generate(
-                    project_description,
-                    task.file_path
-                )
-
-
-            # BACKEND TASKS
-            elif task.agent == "backend":
-
-                print(
-                    f"\nGenerating backend: {task.file_path}"
-                )
-
-                result = self.backend_generator.generate(
-                    project_description,
-                    task.file_path
-                )
-
 
             else:
 
-                print(
-                    "Unknown agent:",
-                    task.agent
+                print("Reviewer rejected file")
+
+                print(review["reason"])
+
+                fix = self.fixer.fix(
+                    review["reason"],
+                    project_description
                 )
 
-                continue
+                if fix:
+
+                    self.writer.write(
+                        workspace,
+                        fix["path"],
+                        fix["content"]
+                    )
 
 
 
@@ -243,36 +198,6 @@ class Orchestrator:
                 )
 
                 continue
-
-
-
-            # If AI returns path/content format
-
-            if "path" in result and "content" in result:
-
-
-                self.writer.write(
-                    workspace,
-                    result["path"],
-                    result["content"]
-                )
-
-
-            # If AI returns multiple files JSON
-
-            else:
-
-
-                for filename, content in result.items():
-
-                    self.writer.write(
-                        workspace,
-                        filename,
-                        content
-                    )
-
-
-
         # ==========================
         # 8. API Integration
         # ==========================
@@ -300,55 +225,47 @@ class Orchestrator:
                 )
 
 
-
         print(
             "\nProject generation completed."
         )
-
-
         # ==========================
-        # 9. Validation
+        # 9. Validation + Auto Repair
         # ==========================
 
-        print(
-            "\nValidating project...\n"
-        )
+        print("\nValidating project...\n")
 
+        MAX_REPAIR = 5
 
-        valid = self.validator.validate(
-            workspace.root
-        )
+        for attempt in range(MAX_REPAIR):
 
+            valid = self.validator.validate(workspace.root)
 
-        if not valid:
+            if valid:
+                print("\nProject validation successful ✅")
+                break
 
-            print(
-                "Project has errors. Starting repair..."
-            )
-
+            print(f"\nRepair attempt {attempt + 1}")
 
             error = self.validator.last_error
 
-
-            print(
-                "\nError sent to Fixer:\n"
-            )
-
             print(error)
 
-
-            fix = self.fixer.fix(
+            fixes = self.fixer.fix(
                 error,
                 project_description
             )
 
+            if not fixes:
+                print("Fixer returned nothing.")
+                break
 
-            if fix:
+            # parser returns list
+            if isinstance(fixes, dict):
+                fixes = [fixes]
 
+            for fix in fixes:
 
-                # Code fix
                 if "path" in fix and "content" in fix:
-
 
                     self.writer.write(
                         workspace,
@@ -356,24 +273,12 @@ class Orchestrator:
                         fix["content"]
                     )
 
+                    print(f"Updated {fix['path']}")
 
-                    print(
-                        "Code fix applied."
-                    )
-
-
-                # Dependency fix
-                elif "action" in fix and fix["action"] == "install":
-
+                elif fix.get("action") == "install":
 
                     import subprocess
                     import sys
-
-
-                    print(
-                        f"Installing {fix['package']}..."
-                    )
-
 
                     subprocess.run(
                         [
@@ -385,65 +290,24 @@ class Orchestrator:
                         ]
                     )
 
-
-                else:
-
-                    print(
-                        "Unknown fixer response."
-                    )
-
-
-                print(
-                    "Validating again..."
-                )
-
-
-                valid = self.validator.validate(
-                    workspace.root
-                )
-
-
-                if valid:
-
-                    print(
-                        "Repair successful ✅"
-                    )
-
-                else:
-
-                    print(
-                        "Repair failed ❌"
-                    )
-
-
-            else:
-
-                print(
-                    "Fixer failed."
-                )
-
-
         else:
 
-            print(
-                "Project validation successful ✅"
-            )
+            print("\nMaximum repair attempts reached.")
+            return False
 
-            print(
-            "\nExecuting project tests...\n"
-            )
-
+        if valid:
+            print("\nExecuting project...\n")
 
             django_result = self.executor.run_django(
                 workspace.root
             )
 
-
             react_result = self.executor.run_react(
                 workspace.root
             )
 
-
-            print("\nExecution Result:")
             print(django_result)
             print(react_result)
+        else:
+            print("Project could not be repaired.")
+            return False

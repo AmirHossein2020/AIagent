@@ -1,31 +1,77 @@
-from agents.base_agent import BaseAgent
+import json
+
+from core.ai_client import AIClient
 
 
-class ReviewerAgent(BaseAgent):
+class ReviewerAgent:
 
-    def review(self, file_path, code):
+    def __init__(self):
+        self.ai = AIClient()
 
-        prompt = f"""
-You are a Senior Code Reviewer.
+    def review(
+        self,
+        project_description,
+        file_path,
+        code,
+        context=""
+    ):
 
-Review this file.
+        system_prompt = """
+You are a senior software architect.
 
-File:
+Review ONE source file.
+
+Return ONLY JSON.
+
+{
+    "approved": true,
+    "reason": "",
+    "suggestions": []
+}
+
+or
+
+{
+    "approved": false,
+    "reason": "imports are wrong",
+    "suggestions": [
+        "import Product",
+        "remove unused serializer"
+    ]
+}
+
+No markdown.
+No explanation.
+"""
+
+        user_prompt = f"""
+Project:
+
+{project_description}
+
+Target file:
 
 {file_path}
 
-Code:
+Existing project:
+
+{context}
+
+Generated code:
 
 {code}
-
-If the code is correct reply exactly:
-
-APPROVED
-
-Otherwise return ONLY the corrected code.
 """
 
-        return self.ai.chat(
-            system_prompt="Review code.",
-            user_prompt=prompt
+        response = self.ai.chat(
+            system_prompt,
+            user_prompt
         )
+
+        try:
+            return json.loads(response)
+        except:
+            return {
+                "approved": False,
+                "reason": "Reviewer JSON failed",
+                "suggestions": []
+            }
