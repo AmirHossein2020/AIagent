@@ -4,7 +4,7 @@ from core.ai_client import AIClient
 
 class BackendGeneratorAgent:
 
-
+    name = "backend"
     def __init__(self):
 
         self.ai = AIClient()
@@ -14,7 +14,9 @@ class BackendGeneratorAgent:
     def generate(
         self,
         project_description,
-        target_file
+        target_file,
+        memory=None,
+        project_context=""
     ):
 
 
@@ -91,25 +93,33 @@ python manage.py migrate
 
 
         user_prompt = f"""
-
 Project:
 
 {project_description}
 
+Current Project Memory:
 
-Generate:
+{memory}
+
+Previously Generated Files:
+
+{project_context}
+
+Generate ONLY:
 
 {target_file}
 
+If this file imports or depends on existing files,
+use the context above.
 
-Return ONLY JSON.
-
+Return ONLY valid JSON.
 """
 
 
         response = self.ai.chat(
             system_prompt=system_prompt,
-            user_prompt=user_prompt
+            user_prompt=user_prompt,
+            agent="backend"
         )
 
 

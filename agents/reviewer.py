@@ -5,6 +5,7 @@ from core.ai_client import AIClient
 
 class ReviewerAgent:
 
+    name = "reviewer"
     def __init__(self):
         self.ai = AIClient()
 
@@ -64,7 +65,8 @@ Generated code:
 
         response = self.ai.chat(
             system_prompt,
-            user_prompt
+            user_prompt,
+            agent="reviewer"
         )
 
         try:

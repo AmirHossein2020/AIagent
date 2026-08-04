@@ -1,3 +1,4 @@
+from core import context_manager
 from core.context_manager import ContextManager
 from agents.manager import ManagerAgent
 from agents.planner import PlannerAgent
@@ -14,6 +15,7 @@ from core.task_queue import TaskQueue
 from agents.fixer import FixerAgent
 from agents.executor import ExecutionAgent
 from agents.reviewer import ReviewerAgent
+
 
 class Orchestrator:
 
@@ -68,7 +70,8 @@ class Orchestrator:
             architecture["project_name"]
         )
 
-        context = ContextManager(workspace)
+        context_manager = ContextManager(workspace)
+        context_manager.load_workspace()
 
         self.memory.set_project(
             plan
@@ -114,22 +117,17 @@ class Orchestrator:
         # 7. Process Tasks
         # ==========================
 
+        generators = {
+            "backend": self.backend_generator,
+            "frontend": self.frontend_generator,
+            "api": self.api_generator,
+        }
+
         while not queue.empty():
 
             task = queue.next()
 
-            print(
-                f"[{task.agent.upper()}] {task.file_path}"
-            )
-
-
-            # FRONTEND TASKS
-            generators = {
-                "backend": self.backend_generator,
-                "frontend": self.frontend_generator,
-                "api": self.api_generator,
-            }
-
+            print(f"\n[{task.agent.upper()}] {task.file_path}")
 
             generator = generators.get(task.agent)
 
@@ -137,24 +135,46 @@ class Orchestrator:
                 print(f"Unknown agent: {task.agent}")
                 continue
 
-            project_context = context.get_context(
-                task.file_path
-            )
 
-            result = generator.generate(
-                project_description,
-                task.file_path
-            )
+            project_context = context_manager.get_context(task.file_path)
+            try:
+                
+                result = generator.generate(
+                    project_description,
+                    task.file_path,
+                    self.memory,
+                    project_context
+                )
 
-            if result:
-                review = self.reviewer.review(
+            except TypeError:
+                # Older generators that don't support context yet
+                result = generator.generate(
+                    project_description,
+                    task.file_path,
+                    self.memory
+                )
+
+            if not result:
+                print("Generator returned nothing.")
+                continue
+
+            if not isinstance(result, dict):
+                print("Generator returned invalid data.")
+                continue
+
+            if "path" not in result or "content" not in result:
+                print("Missing path/content.")
+                print(result)
+                continue
+
+            review = self.reviewer.review(
                 project_description,
                 result["path"],
                 result["content"],
                 project_context
             )
 
-            if review["approved"]:
+            if review.get("approved"):
 
                 self.writer.write(
                     workspace,
@@ -162,18 +182,37 @@ class Orchestrator:
                     result["content"]
                 )
 
-            else:
-
-                print("Reviewer rejected file")
-
-                print(review["reason"])
-
-                fix = self.fixer.fix(
-                    review["reason"],
-                    project_description
+                context_manager.update(
+                    result["path"],
+                    result["content"]
                 )
 
-                if fix:
+                print("✓ Written")
+
+                continue
+
+            print("Reviewer rejected:")
+            print(review.get("reason"))
+
+            fixes = self.fixer.fix(
+                review.get("reason"),
+                project_description
+            )
+
+            if isinstance(fixes, dict):
+                fixes = [fixes]
+
+            if not fixes:
+                print("Fixer failed.")
+                continue
+
+            for fix in fixes:
+
+                if (
+                    isinstance(fix, dict)
+                    and "path" in fix
+                    and "content" in fix
+                ):
 
                     self.writer.write(
                         workspace,
@@ -181,23 +220,12 @@ class Orchestrator:
                         fix["content"]
                     )
 
+                    context_manager.update(
+                        fix["path"],
+                        fix["content"]
+                    )
 
-
-            # ==============================
-            # SAFE RESULT HANDLING
-            # ==============================
-
-            print("\nGenerated result:")
-            print(result)
-
-
-            if not isinstance(result, dict):
-
-                print(
-                    "Agent did not return dictionary"
-                )
-
-                continue
+                    print(f"✓ Fixed {fix['path']}")
         # ==========================
         # 8. API Integration
         # ==========================
