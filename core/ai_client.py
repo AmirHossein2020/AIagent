@@ -1,13 +1,6 @@
-import os
+from core.providers.router import AIRouter
 import json
 import re
-import time
-
-from groq import Groq, RateLimitError, APITimeoutError, APIConnectionError
-from dotenv import load_dotenv
-
-
-load_dotenv()
 
 
 class AIClient:
@@ -15,119 +8,22 @@ class AIClient:
 
     def __init__(self):
 
-        self.client = Groq(
-            api_key=os.getenv("GROQ_API_KEY"),
-            timeout=120.0
-        )
-
-
-        # Fast model
-        self.model = "llama-3.1-8b-instant"
+        self.router = AIRouter()
 
 
 
     def chat(
         self,
         system_prompt,
-        user_prompt
+        user_prompt,
+        agent
     ):
 
-
-        max_retries = 3
-
-
-        for attempt in range(max_retries):
-
-            try:
-
-
-                response = self.client.chat.completions.create(
-
-                    model=self.model,
-
-
-                    messages=[
-
-                        {
-                            "role": "system",
-                            "content": system_prompt
-                        },
-
-                        {
-                            "role": "user",
-                            "content": user_prompt
-                        }
-
-                    ],
-
-
-                    temperature=0.1,
-
-
-                    max_tokens=4000,
-
-
-                    timeout=120
-
-                )
-
-
-                return response.choices[0].message.content
-
-
-
-            except RateLimitError:
-
-
-                wait = 60
-
-
-                print(
-                    f"Groq rate limit. Waiting {wait}s..."
-                )
-
-
-                time.sleep(wait)
-
-
-
-            except (
-                APITimeoutError,
-                APIConnectionError
-            ) as e:
-
-
-                print(
-                    f"Groq connection error {attempt+1}/{max_retries}:",
-                    e
-                )
-
-
-                time.sleep(5)
-
-
-
-            except Exception as e:
-
-
-                print(
-                    "AI Error:",
-                    e
-                )
-
-
-                time.sleep(5)
-
-
-
-
-        print(
-            "AI request failed after retries"
+        return self.router.chat(
+            agent,
+            system_prompt,
+            user_prompt
         )
-
-
-        return ""
-
 
 
 
@@ -152,27 +48,27 @@ class AIClient:
 
 
 
-        # Find JSON object or array
-
         start_object = response.find("{")
         start_array = response.find("[")
 
 
 
-        if start_object == -1 and start_array == -1:
+        if (
+            start_object == -1
+            and start_array == -1
+        ):
 
             raise Exception(
-                "No JSON found"
+                "No JSON found in response"
             )
 
 
 
         if (
-            start_array != -1 and
-            (
+            start_array != -1
+            and (
                 start_object == -1
-                or
-                start_array < start_object
+                or start_array < start_object
             )
         ):
 
@@ -198,7 +94,6 @@ class AIClient:
             )
 
 
-
         except json.JSONDecodeError as e:
 
 
@@ -209,11 +104,11 @@ class AIClient:
 
 
             print(
-                "Trying JSON repair..."
+                "Trying repair..."
             )
 
 
-            # Fix invalid control characters
+            # remove invalid control characters
 
             json_text = re.sub(
                 r'[\x00-\x08\x0b\x0c\x0e-\x1f]',
@@ -222,8 +117,7 @@ class AIClient:
             )
 
 
-
-            # Fix unescaped new lines
+            # fix new lines inside strings
 
             json_text = re.sub(
                 r'(?<!\\)\n',
@@ -239,13 +133,11 @@ class AIClient:
                 )
 
 
-            except Exception as e:
-
+            except Exception as error:
 
                 print(
                     "JSON repair failed:",
-                    e
+                    error
                 )
-
 
                 return {}

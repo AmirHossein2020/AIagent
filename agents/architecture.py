@@ -6,66 +6,75 @@ from core.ai_client import AIClient
 
 class ArchitectureAgent:
 
+
     def __init__(self):
+
         self.ai = AIClient()
 
 
-    def design(self, project_description):
+
+    def design(
+        self,
+        project_description
+    ):
+
 
         system_prompt = """
-You are a JSON API.
+You are an architecture designer.
 
-Your ONLY job is to output valid JSON.
+Your ONLY output must be valid JSON.
 
-Rules:
-- No explanation
-- No markdown
-- No ``` blocks
-- Only JSON
+No explanation.
+No markdown.
+No code fences.
 
-Return exactly:
+Return:
 
 {
     "project_name": "ProjectName",
-    "backend_apps": [
-        "users",
-        "products",
-        "orders"
-    ],
-    "frontend_pages": [
-        "Home",
-        "Products"
-    ]
+    "backend_apps": [],
+    "frontend_pages": []
 }
+
+Design a clean full-stack architecture.
 """
 
 
         response = self.ai.chat(
             system_prompt=system_prompt,
-            user_prompt=project_description
+            user_prompt=project_description,
+            agent="architect"
         )
 
 
-        print("\n========== ARCHITECTURE RAW RESPONSE ==========\n")
+
+        print(
+            "\n========== ARCHITECTURE RAW RESPONSE ==========\n"
+        )
+
         print(response)
-        print("\n===============================================\n")
 
-
-        # Clean response
-        response = response.replace(
-            "```json",
-            ""
+        print(
+            "\n===============================================\n"
         )
 
-        response = response.replace(
-            "```",
-            ""
+
+
+        if not response:
+
+            return self.default_architecture()
+
+
+
+        response = (
+            response
+            .replace("```json", "")
+            .replace("```", "")
+            .strip()
         )
 
-        response = response.strip()
 
 
-        # Extract JSON
         match = re.search(
             r"\{[\s\S]*\}",
             response
@@ -74,66 +83,84 @@ Return exactly:
 
         if match:
 
-            json_text = match.group()
 
             try:
 
+
                 architecture = json.loads(
-                    json_text
+                    match.group()
                 )
 
 
-                # Validate required keys
-
-                if "project_name" not in architecture:
-
-                        architecture["project_name"] = architecture.get(
-                            "name",
-                            "GeneratedProject"
-                        )
-
-
-                if "backend_apps" not in architecture:
-
-                        architecture["backend_apps"] = [
-                            "users",
-                            "products",
-                            "orders",
-                            "cart"
-                        ]
-
-
-                if "frontend_pages" not in architecture:
-
-                        architecture["frontend_pages"] = [
-                            "Home",
-                            "Products",
-                            "Cart",
-                            "Checkout",
-                            "Login",
-                            "Register"
-                        ]
-
-
-                return architecture
-
+                return self.validate(
+                    architecture
+                )
 
 
             except json.JSONDecodeError as e:
 
+
                 print(
-                    "JSON Error:",
+                    "Architecture JSON error:",
                     e
                 )
 
 
-        # Fallback
+
         print(
             "Using default architecture..."
         )
 
 
+        return self.default_architecture()
+
+
+
+    def validate(
+        self,
+        architecture
+    ):
+
+
+        architecture.setdefault(
+            "project_name",
+            "GeneratedProject"
+        )
+
+
+        architecture.setdefault(
+            "backend_apps",
+            [
+                "users",
+                "products",
+                "orders",
+                "cart"
+            ]
+        )
+
+
+        architecture.setdefault(
+            "frontend_pages",
+            [
+                "Home",
+                "Products",
+                "Cart",
+                "Checkout",
+                "Login",
+                "Register"
+            ]
+        )
+
+
+        return architecture
+
+
+
+    def default_architecture(self):
+
+
         return {
+
             "project_name": "GeneratedProject",
 
             "backend_apps": [
@@ -151,4 +178,5 @@ Return exactly:
                 "Login",
                 "Register"
             ]
+
         }

@@ -8,6 +8,7 @@ ai = AIClient()
 
 class ManagerAgent:
 
+    name = "planner"
     def plan_project(self, project_description: str):
 
         system_prompt = """
@@ -42,7 +43,8 @@ Return exactly this format:
 
         response = ai.chat(
             system_prompt=system_prompt,
-            user_prompt=project_description
+            user_prompt=project_description,
+            agent="planner"
         )
 
         print("\n========== AI RAW RESPONSE ==========")

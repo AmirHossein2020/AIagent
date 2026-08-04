@@ -6,6 +6,7 @@ from core.ai_client import AIClient
 
 class FixerAgent:
 
+    name = "fixer"
 
     def __init__(self):
 
@@ -63,7 +64,8 @@ Rules:
 
             system_prompt="Return only valid JSON object.",
 
-            user_prompt=prompt
+            user_prompt=prompt,
+            agent="fixer"
 
         )
 

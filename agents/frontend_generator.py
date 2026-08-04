@@ -7,6 +7,7 @@ from core.ai_client import AIClient
 
 class FrontendGeneratorAgent:
 
+    name = "frontend"
 
     def __init__(self):
 
@@ -17,7 +18,9 @@ class FrontendGeneratorAgent:
     def generate(
         self,
         project_description,
-        file_path
+        file_path,
+        memory=None,
+        project_context=""
     ):
 
 
@@ -77,7 +80,8 @@ Return JSON only.
 
         response = self.ai.chat(
             system_prompt=system_prompt,
-            user_prompt=user_prompt
+            user_prompt=user_prompt,
+            agent="frontend"
         )
 
 
