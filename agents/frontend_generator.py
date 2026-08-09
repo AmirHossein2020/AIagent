@@ -1,270 +1,55 @@
-import json
-
-from core.json_parser import clean_json
 from core.ai_client import AIClient
-
+import re
 
 
 class FrontendGeneratorAgent:
-
     name = "frontend"
 
     def __init__(self):
-
         self.ai = AIClient()
 
-
-
-    def generate(
-        self,
-        project_description,
-        file_path,
-        memory=None,
-        project_context=""
-    ):
-
-
+    def generate(self, project_description, file_path, memory=None, project_context=""):
         system_prompt = """
-
-You are a senior React developer.
-
-You generate React project files.
-
-Return ONLY valid JSON.
-
-No markdown.
-No code fences.
-No explanations.
-
-
-JSON FORMAT:
-
-{
-    "path": "file path",
-    "content": "file content"
-}
-
-
-STRICT RULES:
-
-- Escape all quotes inside content.
-- Escape new lines as \\n.
-- Never use raw new lines inside JSON strings.
-- Never use backticks.
-- Never return arrays.
-- Never return objects inside content.
-- Content must be a string.
-- The file must be runnable React code.
-
-
+You are a senior React developer. Generate one requested project file.
+Return only complete plain file content: no JSON, Markdown fences, path, or
+explanation. The caller sets the path, so do not JSON-escape source code.
+The result must be runnable React/Vite code and use existing files as context.
 """
-
-
         user_prompt = f"""
+Project: {project_description}
 
-Project:
+Target file: {file_path}
 
-{project_description}
+Existing generated files:
+{project_context}
 
-
-Generate this file:
-
-{file_path}
-
-
-Return JSON only.
-
+Return only the complete content of {file_path}.
 """
-
-
-
-        response = self.ai.chat(
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            agent="frontend"
-        )
-
-
-        print(
-            "\n========== FRONTEND RAW ==========\n"
-        )
-
+        response = self.ai.chat(system_prompt=system_prompt, user_prompt=user_prompt, agent="frontend")
+        print("\n========== FRONTEND RAW ==========\n")
         print(response)
+        print("\n==================================\n")
+        return self.parse_response(response, file_path)
 
-        print(
-            "\n==================================\n"
-        )
-
-
-        return self.parse_response(
-            response,
-            file_path
-        )
-
-
-
-    def parse_response(
-        self,
-        response,
-        fallback_path
-    ):
-
-
+    def parse_response(self, response, fallback_path):
         if not response:
-
-            return {
-                "path": fallback_path,
-                "content": ""
-            }
-
-
-
-        response = (
-            response
-            .replace("```json", "")
-            .replace("```", "")
-            .strip()
-        )
-
-
-        # Extract JSON object
-
-        start = response.find("{")
-        end = response.rfind("}")
-
-
-        if start == -1 or end == -1:
-
-            return {
-                "path": fallback_path,
-                "content": ""
-            }
-
-
-
-        json_text = response[start:end+1]
-
-
-
-        try:
-
-            data = json.loads(json_text)
-
-
-
-        except json.JSONDecodeError as e:
-
-
-            print(
-                "JSON ERROR:",
-                e
-            )
-
-
-            try:
-
-                repaired = clean_json(
-                    json_text
-                )
-
-                data = json.loads(
-                    repaired
-                )
-
-
-            except Exception as e:
-
-
-                print(
-                    "Repair failed:",
-                    e
-                )
-
-
-                return {
-
-                    "path": fallback_path,
-
-                    "content": ""
-
-                }
-
-
-
-
-        if not isinstance(
-            data,
-            dict
-        ):
-
-            return {
-
-                "path": fallback_path,
-
-                "content": ""
-
-            }
-
-
-
-        # Force path
-
-        data["path"] = fallback_path
-
-
-
-        content = data.get(
-            "content",
-            ""
-        )
-
-
-
-        # Convert wrong AI outputs
-
-        if isinstance(
-            content,
-            dict
-        ):
-
-            content = "\n".join(
-                content.keys()
-            )
-
-
-        elif isinstance(
-            content,
-            list
-        ):
-
-            content = "\n".join(
-                content
-            )
-
-
-
-        if not isinstance(
-            content,
-            str
-        ):
-
-            content = str(content)
-
-
-
+            return {}
+        response = str(response).replace("```jsx", "").replace("```javascript", "").replace("```json", "").replace("```", "").strip()
+        data = self.ai.parse_json(response) if response.startswith("{") else {}
+        content = data.get("content") if isinstance(data, dict) else None
+        if content is None and response.startswith("{"):
+            match = re.search(r'"content"\s*:\s*"', response)
+            if match:
+                content = response[match.end():]
+                if content.endswith('"}'):
+                    content = content[:-2]
+                elif content.endswith('"'):
+                    content = content[:-1]
+        if content is None:
+            content = response
+        if isinstance(content, (list, dict)):
+            return {}
+        content = str(content)
         if not content.strip():
-
-            print(
-                "Empty frontend file:",
-                fallback_path
-            )
-
-
-
-        return {
-
-            "path": fallback_path,
-
-            "content": content
-
-        }
+            return {}
+        return {"path": fallback_path, "content": content}
