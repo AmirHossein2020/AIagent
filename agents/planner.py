@@ -37,5 +37,6 @@ class PlannerAgent:
                 "frontend/src/components/TodoItem.jsx",
             ]
             blueprint.frontend_files = frontend_files
-            tasks.extend(Task("frontend", path, f"Generate {path}", "frontend_ui") for path in frontend_files)
+            component_files = [path for path in frontend_files if "/components/" in path]
+            tasks.extend(Task("frontend", path, f"Generate {path}", "frontend_ui") for path in component_files)
         return blueprint, tasks

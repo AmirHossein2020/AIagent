@@ -8,6 +8,15 @@ class FrontendGeneratorAgent:
     def __init__(self):
         self.ai = AIClient()
 
+    @staticmethod
+    def _file_contract(file_path):
+        contracts = {
+            "frontend/src/components/TodoForm.jsx": "Import only React hooks. Export TodoForm accepting onAdd; submit title/description to onAdd. Do not use axios, router, or fetch.",
+            "frontend/src/components/TodoList.jsx": "Import only React. Export TodoList accepting todos and onDelete. Do not import axios, router, or other packages.",
+            "frontend/src/components/TodoItem.jsx": "Import only React. Export TodoItem accepting todo and onDelete. Do not import packages other than React.",
+        }
+        return contracts.get(file_path, "Use only dependencies already in package.json.")
+
     def generate(self, project_description, file_path, memory=None, project_context=""):
         system_prompt = """
 You are a senior React developer. Generate one requested project file.
@@ -19,6 +28,8 @@ The result must be runnable React/Vite code and use existing files as context.
 Project: {project_description}
 
 Target file: {file_path}
+
+File contract: {self._file_contract(file_path)}
 
 Existing generated files:
 {project_context}

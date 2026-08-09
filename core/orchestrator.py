@@ -80,6 +80,9 @@ class Orchestrator:
         if blueprint.backend_files:
             self.template_generator.generate(workspace)
             context.load_workspace()
+        if blueprint.frontend_files:
+            self.template_generator.generate_react(workspace)
+            context.load_workspace()
 
         generators = {"backend": self.backend_generator, "frontend": self.frontend_generator}
         stages = {}
