@@ -1,5 +1,4 @@
 from core.json_parser import clean_json
-import json
 import re
 
 from core.ai_client import AIClient
@@ -37,13 +36,19 @@ Return ONLY JSON:
 }}
 
 
-No markdown.
-No explanation.
+Rules:
+
+- Valid JSON only
+- No markdown
+- No explanation
+- All values must be strings
+- Escape quotes and new lines correctly
 
 """
 
 
         response = self.ai.chat(
+            agent="frontend",
             system_prompt="Return valid JSON only.",
             user_prompt=prompt
         )
@@ -54,35 +59,17 @@ No explanation.
         print("\n=============================\n")
 
 
-        response = response.replace(
-            "```json",
-            ""
-        )
+        try:
 
-        response = response.replace(
-            "```",
-            ""
-        )
+            return clean_json(response)
 
 
-        match = re.search(
-            r"\{[\s\S]*\}",
-            response
-        )
+        except Exception as e:
+
+            print(
+                "JSON ERROR:",
+                e
+            )
 
 
-        if match:
-
-            try:
-
-                return clean_json(response)
-
-            except Exception as e:
-
-                print(
-                    "JSON ERROR:",
-                    e
-                )
-
-
-        return {}
+            return {}

@@ -1,27 +1,24 @@
-from core import context_manager
-from core.context_manager import ContextManager
-from agents.manager import ManagerAgent
-from agents.planner import PlannerAgent
-from agents.file_writer import FileWriterAgent
+"""Small-step generation workflow: generate a stage, validate it, then repair."""
+
 from agents.architecture import ArchitectureAgent
 from agents.backend_generator import BackendGeneratorAgent
-from agents.template_generator import TemplateGeneratorAgent
+from agents.file_writer import FileWriterAgent
+from agents.fixer import FixerAgent
 from agents.frontend_generator import FrontendGeneratorAgent
-from agents.api_generator import APIGeneratorAgent
+from agents.manager import ManagerAgent
+from agents.planner import PlannerAgent
+from agents.template_generator import TemplateGeneratorAgent
 from agents.validator import ProjectValidatorAgent
+from core.context_manager import ContextManager
 from core.memory import ProjectMemory
 from core.project_workspace import ProjectWorkspace
-from core.task_queue import TaskQueue
-from agents.fixer import FixerAgent
-from agents.executor import ExecutionAgent
-from agents.reviewer import ReviewerAgent
+from core.requirements import normalize_requirements
 
 
 class Orchestrator:
-
+    MAX_REPAIRS_PER_STAGE = 3
 
     def __init__(self):
-
         self.validator = ProjectValidatorAgent()
         self.manager = ManagerAgent()
         self.planner = PlannerAgent()
@@ -29,313 +26,78 @@ class Orchestrator:
         self.template_generator = TemplateGeneratorAgent()
         self.backend_generator = BackendGeneratorAgent()
         self.frontend_generator = FrontendGeneratorAgent()
-        self.api_generator = APIGeneratorAgent()
         self.writer = FileWriterAgent()
         self.memory = ProjectMemory()
         self.fixer = FixerAgent()
-        self.executor = ExecutionAgent()
-        self.reviewer = ReviewerAgent()
+
+    @staticmethod
+    def _validation_target(error):
+        if error.startswith("[") and "]" in error:
+            target = error[1:error.index("]")]
+            if target.endswith("requirements.txt"):
+                return target
+            if target.endswith((".py", ".js", ".jsx", ".json")):
+                return target
+        return None
+
+    def _repair_stage(self, workspace, context, project_description, targets):
+        seen_errors = {}
+        for _ in range(self.MAX_REPAIRS_PER_STAGE):
+            if self.validator.validate(workspace.root, targets):
+                return True
+            error = self.validator.last_error or "Unknown validation failure"
+            seen_errors[error] = seen_errors.get(error, 0) + 1
+            if seen_errors[error] >= 2:
+                print("The same validation error occurred twice; stopping this repair strategy.")
+                return False
+            target_path = self._validation_target(error)
+            if target_path and target_path.endswith("requirements.txt"):
+                path = workspace.root / target_path
+                try:
+                    content = normalize_requirements(path.read_text(encoding="utf-8"))
+                except (OSError, ValueError) as repair_error:
+                    print(f"Deterministic requirements repair failed: {repair_error}")
+                    return False
+                if not self.writer.write(workspace, target_path, content):
+                    return False
+                context.update(target_path, content)
+                continue
+            fix = self.fixer.fix(error, project_description, context.get_context(target_path or ""), target_path=target_path)
+            if not fix or not self.writer.write(workspace, fix["path"], fix["content"]):
+                print("Fixer could not produce a safe repair.")
+                return False
+            context.update(fix["path"], fix["content"])
+        return self.validator.validate(workspace.root, targets)
 
     def build_project(self, project_description):
+        plan = self.manager.plan_project(project_description)
+        architecture = self.architecture.design(project_description)
+        workspace = ProjectWorkspace(plan.get("project_name") or architecture["project_name"])
+        context = ContextManager(workspace)
+        context.load_workspace()
+        self.memory.set_project(plan)
+        blueprint, tasks = self.planner.create_blueprint(plan)
+        if blueprint.backend_files:
+            self.template_generator.generate(workspace)
+            context.load_workspace()
 
-        print("\nPlanning project...\n")
-
-        # ==========================
-        # 1. Project Planning
-        # ==========================
-
-        plan = self.manager.plan_project(
-            project_description
-        )
-
-        # ==========================
-        # 2. Architecture Design
-        # ==========================
-
-        architecture = self.architecture.design(
-            project_description
-        )
-
-
-        print("\nArchitecture:\n")
-        print(architecture)
-
-
-
-        # ==========================
-        # 3. Create Workspace
-        # ==========================
-
-        workspace = ProjectWorkspace(
-            architecture["project_name"]
-        )
-
-        context_manager = ContextManager(workspace)
-        context_manager.load_workspace()
-
-        self.memory.set_project(
-            plan
-        )
-
-        # ==========================
-        # 4. Django Core Generation
-        # ==========================
-
-        print("\nCopying Django template...\n")
-
-        self.template_generator.generate(
-            workspace
-        )
-
-        print(
-            "\nBackend generation completed."
-        )
-
-        # ==========================
-        # 6. Planner Tasks
-        # ==========================
-
-        blueprint, tasks = self.planner.create_blueprint(
-            plan
-        )
-
-
-        queue = TaskQueue()
-
-
+        generators = {"backend": self.backend_generator, "frontend": self.frontend_generator}
+        stages = {}
         for task in tasks:
-
-            queue.add(task)
-
-
-
-        print(
-            f"\nTotal Tasks: {len(tasks)}\n"
-        )
-
-        # ==========================
-        # 7. Process Tasks
-        # ==========================
-
-        generators = {
-            "backend": self.backend_generator,
-            "frontend": self.frontend_generator,
-            "api": self.api_generator,
-        }
-
-        while not queue.empty():
-
-            task = queue.next()
-
-            print(f"\n[{task.agent.upper()}] {task.file_path}")
-
-            generator = generators.get(task.agent)
-
-            if generator is None:
-                print(f"Unknown agent: {task.agent}")
-                continue
-
-
-            project_context = context_manager.get_context(task.file_path)
-            try:
-                
-                result = generator.generate(
-                    project_description,
-                    task.file_path,
-                    self.memory,
-                    project_context
-                )
-
-            except TypeError:
-                # Older generators that don't support context yet
-                result = generator.generate(
-                    project_description,
-                    task.file_path,
-                    self.memory
-                )
-
-            if not result:
-                print("Generator returned nothing.")
-                continue
-
-            if not isinstance(result, dict):
-                print("Generator returned invalid data.")
-                continue
-
-            if "path" not in result or "content" not in result:
-                print("Missing path/content.")
-                print(result)
-                continue
-
-            review = self.reviewer.review(
-                project_description,
-                result["path"],
-                result["content"],
-                project_context
-            )
-
-            if review.get("approved"):
-
-                self.writer.write(
-                    workspace,
-                    result["path"],
-                    result["content"]
-                )
-
-                context_manager.update(
-                    result["path"],
-                    result["content"]
-                )
-
-                print("✓ Written")
-
-                continue
-
-            print("Reviewer rejected:")
-            print(review.get("reason"))
-
-            fixes = self.fixer.fix(
-                review.get("reason"),
-                project_description
-            )
-
-            if isinstance(fixes, dict):
-                fixes = [fixes]
-
-            if not fixes:
-                print("Fixer failed.")
-                continue
-
-            for fix in fixes:
-
-                if (
-                    isinstance(fix, dict)
-                    and "path" in fix
-                    and "content" in fix
-                ):
-
-                    self.writer.write(
-                        workspace,
-                        fix["path"],
-                        fix["content"]
-                    )
-
-                    context_manager.update(
-                        fix["path"],
-                        fix["content"]
-                    )
-
-                    print(f"✓ Fixed {fix['path']}")
-        # ==========================
-        # 8. API Integration
-        # ==========================
-
-        print(
-            "\nGenerating API integration...\n"
-        )
-
-
-        api_files = self.api_generator.generate(
-            project_description
-        )
-
-
-        if api_files:
-
-
-            for filename, content in api_files.items():
-
-
-                self.writer.write(
-                    workspace,
-                    "frontend/" + filename,
-                    content
-                )
-
-
-        print(
-            "\nProject generation completed."
-        )
-        # ==========================
-        # 9. Validation + Auto Repair
-        # ==========================
-
-        print("\nValidating project...\n")
-
-        MAX_REPAIR = 5
-
-        for attempt in range(MAX_REPAIR):
-
-            valid = self.validator.validate(workspace.root)
-
-            if valid:
-                print("\nProject validation successful ✅")
-                break
-
-            print(f"\nRepair attempt {attempt + 1}")
-
-            error = self.validator.last_error
-
-            print(error)
-
-            fixes = self.fixer.fix(
-                error,
-                project_description
-            )
-
-            if not fixes:
-                print("Fixer returned nothing.")
-                break
-
-            # parser returns list
-            if isinstance(fixes, dict):
-                fixes = [fixes]
-
-            for fix in fixes:
-
-                if "path" in fix and "content" in fix:
-
-                    self.writer.write(
-                        workspace,
-                        fix["path"],
-                        fix["content"]
-                    )
-
-                    print(f"Updated {fix['path']}")
-
-                elif fix.get("action") == "install":
-
-                    import subprocess
-                    import sys
-
-                    subprocess.run(
-                        [
-                            sys.executable,
-                            "-m",
-                            "pip",
-                            "install",
-                            fix["package"]
-                        ]
-                    )
-
-        else:
-
-            print("\nMaximum repair attempts reached.")
-            return False
-
-        if valid:
-            print("\nExecuting project...\n")
-
-            django_result = self.executor.run_django(
-                workspace.root
-            )
-
-            react_result = self.executor.run_react(
-                workspace.root
-            )
-
-            print(django_result)
-            print(react_result)
-        else:
-            print("Project could not be repaired.")
-            return False
+            stages.setdefault(task.stage, []).append(task)
+        for stage, stage_tasks in stages.items():
+            print(f"\nGenerating stage: {stage}")
+            for task in stage_tasks:
+                result = generators[task.agent].generate(project_description, task.file_path, self.memory, context.get_context(task.file_path))
+                if not result or not self.writer.write(workspace, result.get("path", ""), result.get("content", "")):
+                    print(f"Generation failed safely for {task.file_path}")
+                    return False
+                context.update(result["path"], result["content"])
+                self.memory.save_file(result["path"], result["content"])
+            targets = ("backend",) if stage.startswith("backend") else ("frontend",)
+            if not self._repair_stage(workspace, context, project_description, targets):
+                print(f"Stage failed validation: {stage}: {self.validator.last_error}")
+                return False
+
+        final_targets = tuple(target for target in ("backend", "frontend") if getattr(blueprint, f"{target}_files"))
+        return self.validator.validate(workspace.root, final_targets)

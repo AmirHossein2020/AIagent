@@ -1,8 +1,18 @@
 from pathlib import Path
 import json
+from core.requirements import normalize_requirements
 
 
 class FileWriterAgent:
+
+
+    BLOCKED_PATHS = [
+        "backend/backend",
+        "backend/api",
+        "backend/apps.py",
+        "frontend/src/index.js"
+    ]
+
 
 
     def write(
@@ -12,7 +22,9 @@ class FileWriterAgent:
         content
     ):
 
+
         content = self._normalize_content(content)
+
 
         if not content.strip():
 
@@ -21,6 +33,7 @@ class FileWriterAgent:
             )
 
             return False
+
 
 
         return self.write_file(
@@ -36,14 +49,14 @@ class FileWriterAgent:
         content
     ):
 
-        # String content
+
         if isinstance(content, str):
 
             return content
 
 
-        # JSON objects (package.json etc.)
-        if isinstance(content, (dict, list)):
+
+        if isinstance(content, (dict,list)):
 
             return json.dumps(
                 content,
@@ -52,12 +65,59 @@ class FileWriterAgent:
             )
 
 
+
         if content is None:
 
             return ""
 
 
+
         return str(content)
+
+
+
+    def _validate_path(
+        self,
+        path
+    ):
+        path = str(path).replace("\\", "/").strip()
+
+        if not path or path.startswith("/") or ":" in path:
+            print(f"Blocked invalid path: {path}")
+            return False
+
+        parts = path.split("/")
+        if any(part in {"", ".", ".."} for part in parts):
+            print(f"Blocked invalid path: {path}")
+            return False
+
+        if parts[0] not in {"backend", "frontend"}:
+            print(f"Blocked invalid path: {path}")
+            return False
+
+
+        for blocked in self.BLOCKED_PATHS:
+
+            if blocked in path:
+
+                print(
+                    f"Blocked invalid path: {path}"
+                )
+
+                return False
+
+
+        return True
+
+
+
+    def _fix_requirements(
+        self,
+        content
+    ):
+
+
+        return normalize_requirements(content)
 
 
 
@@ -87,7 +147,9 @@ class FileWriterAgent:
             blueprint.frontend_folders
         ):
 
+
             folder_path = root / folder
+
 
             folder_path.mkdir(
                 parents=True,
@@ -100,7 +162,9 @@ class FileWriterAgent:
             )
 
 
+
         return root
+
 
 
 
@@ -112,37 +176,50 @@ class FileWriterAgent:
     ):
 
 
-        content = self._normalize_content(
-            content
-        )
-
-
-        if not content.strip():
-
-            print(
-                f"Blocked empty file: {relative_path}"
-            )
+        if not self._validate_path(relative_path):
 
             return False
 
 
 
-        # Support ProjectWorkspace object
+        content = self._normalize_content(
+            content
+        )
 
-        if hasattr(project_root, "root"):
+
+
+        if relative_path.endswith(
+            "requirements.txt"
+        ):
+            try:
+                content = self._fix_requirements(content)
+            except ValueError as error:
+                print(f"Blocked invalid requirements.txt: {error}")
+                return False
+
+
+
+        if hasattr(project_root,"root"):
 
             project_root = project_root.root
 
 
 
-        project_root = Path(project_root)
-
-
-
-        path = (
-            project_root /
-            relative_path
+        project_root = Path(
+            project_root
         )
+
+
+
+        project_root = project_root.resolve()
+        path = (project_root / relative_path).resolve()
+
+        try:
+            path.relative_to(project_root)
+        except ValueError:
+            print(f"Blocked path outside workspace: {relative_path}")
+            return False
+
 
 
         path.parent.mkdir(
@@ -152,9 +229,8 @@ class FileWriterAgent:
 
 
 
-        # Validate JSON files
-
         if path.suffix == ".json":
+
 
             try:
 
@@ -163,13 +239,25 @@ class FileWriterAgent:
 
             except json.JSONDecodeError as e:
 
+
                 print(
                     f"Invalid JSON blocked: {relative_path}"
                 )
 
+
                 print(e)
 
+
                 return False
+
+
+
+
+        if path.exists():
+
+            print(
+                f"Updating existing file: {path}"
+            )
 
 
 
