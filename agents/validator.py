@@ -1,6 +1,7 @@
 """Deterministic validation for generated projects."""
 
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -15,6 +16,18 @@ class ProjectValidatorAgent:
     def _fail(self, scope, message):
         self.last_error = f"[{scope}] {message.strip()}"
         return False
+
+    @staticmethod
+    def _source_scope(backend: Path, output: str, default: str):
+        """Point repairs at the last generated source file in a traceback."""
+        for filename in reversed(re.findall(r'File "([^"]+)"', output or "")):
+            try:
+                relative = Path(filename).resolve().relative_to(backend.parent.resolve())
+            except (OSError, ValueError):
+                continue
+            if relative.suffix in {".py", ".js", ".jsx", ".json"}:
+                return relative.as_posix()
+        return default
 
     @staticmethod
     def _command(command, cwd):
@@ -49,7 +62,8 @@ class ProjectValidatorAgent:
             return self._fail("backend/dependencies", install.stderr or install.stdout)
         check = self._command([sys.executable, "manage.py", "check"], backend)
         if check.returncode:
-            return self._fail("backend/manage.py", check.stderr or check.stdout)
+            output = check.stderr or check.stdout
+            return self._fail(self._source_scope(backend, output, "backend/manage.py"), output)
         return True
 
     def validate_frontend(self, project_root):

@@ -2,6 +2,9 @@ from pathlib import Path
 
 
 class ContextManager:
+    # Keep requests comfortably below provider context / TPM limits. The most
+    # recently generated files are the ones a follow-up file normally needs.
+    MAX_CONTEXT_CHARS = 4_000
     def __init__(self, workspace):
         self.workspace = workspace
         self.files = {}
@@ -18,13 +21,14 @@ class ContextManager:
         """
         context = []
 
-        for path, content in self.files.items():
+        for path, content in reversed(list(self.files.items())):
             if path != current_file:
-                context.append(
-                    f"### FILE: {path}\n{content}"
-                )
+                entry = f"### FILE: {path}\n{content}"
+                if sum(len(item) for item in context) + len(entry) > self.MAX_CONTEXT_CHARS:
+                    break
+                context.append(entry)
 
-        return "\n\n".join(context)
+        return "\n\n".join(reversed(context))
 
     def load_workspace(self):
         """

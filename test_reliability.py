@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+import json
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -7,6 +8,7 @@ from unittest.mock import patch
 from agents.file_writer import FileWriterAgent
 from agents.backend_generator import BackendGeneratorAgent
 from agents.frontend_generator import FrontendGeneratorAgent
+from agents.fixer import FixerAgent
 from agents.planner import PlannerAgent
 from agents.validator import ProjectValidatorAgent
 from core.requirements import normalize_requirements
@@ -41,6 +43,15 @@ class WorkflowTests(unittest.TestCase):
         component = "export default function TodoItem() { return <li>Todo</li>; }"
         self.assertEqual(frontend_parser.parse_response(component, "frontend/src/components/TodoItem.jsx")["content"], component)
 
+    def test_fixer_accepts_plain_source_and_validator_targets_traceback_file(self):
+        fixer = object.__new__(FixerAgent)
+        fixer.ai = SimpleNamespace(parse_json=lambda _: {})
+        source = "from django.urls import path\nurlpatterns = []"
+        self.assertEqual(fixer.parse_response(source, "backend/config/urls.py")["content"], source)
+        backend = Path("C:/tmp/project/backend")
+        trace = 'File "C:/tmp/project/backend/manage.py", line 1\nFile "C:/tmp/project/backend/config/urls.py", line 3'
+        self.assertEqual(ProjectValidatorAgent._source_scope(backend, trace, "backend/manage.py"), "backend/config/urls.py")
+
     def test_planner_uses_small_todo_tasks_not_ecommerce_scaffold(self):
         _, tasks = PlannerAgent().create_blueprint({"project_name": "Todo", "description": "Django REST API and React Todo UI"})
         paths = {task.file_path for task in tasks}
@@ -52,6 +63,11 @@ class WorkflowTests(unittest.TestCase):
         blueprint, _ = PlannerAgent().create_blueprint({"project_name": "Todo", "description": "Create a small React Todo UI with 3 components."})
         self.assertFalse(blueprint.backend_files)
         self.assertEqual(len([path for path in blueprint.frontend_files if "/components/" in path]), 3)
+
+    def test_frontend_scaffold_uses_only_real_runtime_dependencies(self):
+        package = json.loads(Path("templates/react/package.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(package["dependencies"]), {"react", "react-dom"})
+        self.assertIn("build", package["scripts"])
 
     def test_frontend_validator_runs_build(self):
         with tempfile.TemporaryDirectory() as directory:

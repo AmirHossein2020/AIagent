@@ -8,6 +8,19 @@ class BackendGeneratorAgent:
     def __init__(self):
         self.ai = AIClient()
 
+    @staticmethod
+    def _file_contract(target_file):
+        contracts = {
+            "backend/config/settings.py": "Include 'apps.todos' and 'rest_framework' in INSTALLED_APPS. Do not add JWT, CORS, User, or any third-party dependency beyond Django REST Framework.",
+            "backend/config/urls.py": "Import include and expose path('api/todos/', include('apps.todos.urls')). Do not import config.views, JWT, or rest_framework_simplejwt.",
+            "backend/apps/todos/apps.py": "Define TodosConfig(AppConfig) with name = 'apps.todos'. Do not register models here.",
+            "backend/apps/todos/models.py": "Define only a Todo Django model (title, description, completed, created_at). Do not define or import a custom User model.",
+            "backend/apps/todos/serializers.py": "Import Todo from .models and define TodoSerializer. Do not import User or serializers from other apps.",
+            "backend/apps/todos/views.py": "Use Todo and TodoSerializer only. Implement list/create and optional detail CRUD with DRF APIView. Do not use authentication packages or User.",
+            "backend/apps/todos/urls.py": "Route Todo API views only. Do not add an api/v1 prefix because config.urls supplies the API prefix.",
+        }
+        return contracts.get(target_file, "Generate only the requested file and do not add dependencies.")
+
     def generate(self, project_description, target_file, memory=None, project_context=None):
         system_prompt = """
 You are a senior Django REST Framework engineer. Generate only one requested
@@ -22,6 +35,8 @@ existing project structure and only import files that exist in the context.
 Project: {project_description}
 
 Target file: {target_file}
+
+File contract: {self._file_contract(target_file)}
 
 Existing files:
 {project_context or ''}

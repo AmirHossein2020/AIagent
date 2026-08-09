@@ -6,23 +6,16 @@ class TemplateGeneratorAgent:
     def __init__(self):
         self.template_root = Path("templates")
 
-    def generate(self, workspace):
-        """
-        Copy Django template into the new project.
-        """
-
-        source = self.template_root / "django"
-        destination = workspace.root / "backend"
-
+    def _copy(self, template_name, destination):
+        source = self.template_root / template_name
         if not source.exists():
-            raise FileNotFoundError(
-                f"Template folder not found: {source}"
-            )
+            raise FileNotFoundError(f"Template folder not found: {source}")
+        shutil.copytree(source, destination, dirs_exist_ok=True)
 
-        shutil.copytree(
-            source,
-            destination,
-            dirs_exist_ok=True
-        )
+    def generate(self, workspace):
+        self._copy("django", workspace.root / "backend")
+        print("Django template copied.")
 
-        print("✅ Django template copied.")
+    def generate_react(self, workspace):
+        self._copy("react", workspace.root / "frontend")
+        print("React template copied.")

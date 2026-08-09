@@ -1,3 +1,5 @@
+import re
+
 from core.ai_client import AIClient
 
 
@@ -8,65 +10,46 @@ class FixerAgent:
         self.ai = AIClient()
 
     def fix(self, error, project_description, project_context, target_path=None):
-        if target_path and target_path.endswith("requirements.txt"):
-            # Dependency repairs are deliberately not delegated to an LLM.
+        if not target_path or target_path.endswith("requirements.txt"):
+            # Dependencies are only repaired by the deterministic requirement
+            # normalizer, never by a model.
             return {}
-        target_rule = (
-            f"- Repair ONLY this exact file: {target_path}\n- The path MUST be exactly: {target_path}\n"
-            if target_path
-            else "- Create only the file identified by the validation error.\n"
-        )
         prompt = f"""
-You are a senior software engineer repairing a generated Django + React project.
+You are repairing exactly one generated project file.
 
-PROJECT:
-{project_description}
-
-PROJECT STRUCTURE:
-{project_context}
-
-ERROR:
+Target: {target_path}
+Project: {project_description}
+Validation error:
 {error}
 
-Rules:
-{target_rule}- Return exactly one JSON object and nothing else.
-- Its only keys are "path" and "content".
-- The path must start with backend/ or frontend/.
-- Escape newlines in content as \\n and quotes as \\".
-- Do not wrap the file content in triple quotes.
-- Do not use Markdown fences or explanations.
-- Never modify requirements.txt. Dependency files are repaired deterministically.
+Existing relevant files:
+{project_context}
 
-Format:
-{{"path": "backend/or/frontend/file.ext", "content": "complete file content"}}
+Return only the complete plain content of {target_path}; no JSON, path,
+Markdown, or explanation. Do not change requirements or introduce imports for
+packages not already present in requirements.txt.
 """
-        response = self.ai.chat(
-            system_prompt="Return only one valid JSON object.",
-            user_prompt=prompt,
-            agent="fixer",
-        )
+        response = self.ai.chat("Return plain source code only.", prompt, agent="fixer")
         print("\n========== FIXER RESPONSE ==========\n")
         print(response)
         return self.parse_response(response, target_path)
 
     def parse_response(self, response, target_path=None):
-        data = self.ai.parse_json(response)
-        if not isinstance(data, dict):
-            print("Fixer response is not an object")
+        if not response or not target_path:
             return {}
-
-        path = data.get("path")
-        content = data.get("content")
-        if not isinstance(path, str) or not path.strip() or content is None:
-            print("Invalid fixer response")
+        response = str(response).replace("```python", "").replace("```jsx", "").replace("```json", "").replace("```", "").strip()
+        data = self.ai.parse_json(response) if response.startswith("{") else {}
+        content = data.get("content") if isinstance(data, dict) else None
+        if content is None and response.startswith("{"):
+            match = re.search(r'"content"\s*:\s*"', response)
+            if match:
+                content = response[match.end():]
+                if content.endswith('"}'):
+                    content = content[:-2]
+                elif content.endswith('"'):
+                    content = content[:-1]
+        if content is None:
+            content = response
+        if isinstance(content, (dict, list)) or not str(content).strip():
             return {}
-
-        path = path.replace("\\", "/").lstrip("/")
-        if not path.startswith(("backend/", "frontend/")):
-            print(f"Fixer returned invalid path: {path}")
-            return {}
-        if target_path and path != target_path:
-            print(f"Fixer changed the target path: {path}")
-            return {}
-
-        return {"path": path, "content": str(content)}
+        return {"path": target_path, "content": str(content)}
