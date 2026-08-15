@@ -1,6 +1,7 @@
 """Deterministic validation for generated projects."""
 
 from pathlib import Path
+import json
 import re
 import shutil
 import subprocess
@@ -16,6 +17,23 @@ class ProjectValidatorAgent:
     def _fail(self, scope, message):
         self.last_error = f"[{scope}] {message.strip()}"
         return False
+
+    @staticmethod
+    def classify_error(message):
+        text = (message or "").lower()
+        if "requirements" in text or "no matching distribution" in text or "modulenotfounderror" in text:
+            return "DEPENDENCY_ERROR"
+        if "syntax error" in text or "transform failed" in text:
+            return "SYNTAX_ERROR"
+        if "package.json" in text or "npm error" in text:
+            return "PACKAGE_JSON_ERROR"
+        if "npm run build" in text or "vite" in text or "build failed" in text:
+            return "NPM_BUILD_ERROR"
+        if "no such file" in text or "missing" in text:
+            return "MISSING_FILE"
+        if "django" in text or "manage.py" in text:
+            return "DJANGO_CHECK_ERROR"
+        return "VALIDATION_ERROR"
 
     @staticmethod
     def _source_scope(backend: Path, output: str, default: str):
@@ -73,6 +91,13 @@ class ProjectValidatorAgent:
             return self._fail("frontend", "frontend folder missing")
         if not package_json.exists():
             return self._fail("frontend/package.json", "package.json missing")
+        try:
+            manifest = json.loads(package_json.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            return self._fail("frontend/package.json", f"invalid package.json: {error}")
+        scripts = manifest.get("scripts")
+        if not isinstance(scripts, dict) or not isinstance(scripts.get("build"), str):
+            return self._fail("frontend/package.json", "package.json must define a build script")
         npm = shutil.which("npm")
         if not npm:
             return self._fail("frontend", "npm is not available; cannot run frontend build")

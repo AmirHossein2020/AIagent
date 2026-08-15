@@ -46,6 +46,8 @@ class Orchestrator:
             if self.validator.validate(workspace.root, targets):
                 return True
             error = self.validator.last_error or "Unknown validation failure"
+            error_class = self.validator.classify_error(error)
+            print(f"Validation failure [{error_class}]: {error}")
             seen_errors[error] = seen_errors.get(error, 0) + 1
             if seen_errors[error] >= 2:
                 print("The same validation error occurred twice; stopping this repair strategy.")
@@ -62,6 +64,11 @@ class Orchestrator:
                     return False
                 context.update(target_path, content)
                 continue
+            # Infrastructure and dependency errors are deterministic; an LLM
+            # cannot safely invent package names or toolchain fixes.
+            if error_class in {"DEPENDENCY_ERROR", "PACKAGE_JSON_ERROR"}:
+                print(f"No safe model repair for {error_class}.")
+                return False
             fix = self.fixer.fix(error, project_description, context.get_context(target_path or ""), target_path=target_path)
             if not fix or not self.writer.write(workspace, fix["path"], fix["content"]):
                 print("Fixer could not produce a safe repair.")
@@ -71,8 +78,9 @@ class Orchestrator:
 
     def build_project(self, project_description):
         plan = self.manager.plan_project(project_description)
-        architecture = self.architecture.design(project_description)
-        workspace = ProjectWorkspace(plan.get("project_name") or architecture["project_name"])
+        architecture = self.architecture.design(plan)
+        # Architecture validation guarantees this equality before any writes.
+        workspace = ProjectWorkspace(plan["project_name"])
         context = ContextManager(workspace)
         context.load_workspace()
         self.memory.set_project(plan)
@@ -80,9 +88,18 @@ class Orchestrator:
         if blueprint.backend_files:
             self.template_generator.generate(workspace)
             context.load_workspace()
+            # Validate the deterministic backend before any model-generated UI.
+            if not self._repair_stage(workspace, context, project_description, ("backend",)):
+                print(f"Backend template failed validation: {self.validator.last_error}")
+                return False
         if blueprint.frontend_files:
             self.template_generator.generate_react(workspace)
             context.load_workspace()
+            # The small React Todo scaffold is deterministic; build it before
+            # attempting any optional model-driven extension tasks.
+            if not self._repair_stage(workspace, context, project_description, ("frontend",)):
+                print(f"Frontend template failed validation: {self.validator.last_error}")
+                return False
 
         generators = {"backend": self.backend_generator, "frontend": self.frontend_generator}
         stages = {}
