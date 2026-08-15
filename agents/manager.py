@@ -2,6 +2,7 @@ import json
 import re
 
 from core.ai_client import AIClient
+from core.project_contract import validate_plan
 
 ai = AIClient()
 
@@ -51,23 +52,5 @@ Return exactly this format:
         print(response)
         print("=====================================\n")
 
-        # Try to parse directly
-        try:
-            return json.loads(response)
-        except json.JSONDecodeError:
-            pass
-
-        # If AI returned markdown or extra text, extract JSON
-        match = re.search(r"\{.*\}", response, re.DOTALL)
-
-        if match:
-            try:
-                return json.loads(match.group())
-            except json.JSONDecodeError as e:
-                raise ValueError(
-                    f"AI returned invalid JSON:\n\n{match.group()}"
-                ) from e
-
-        raise ValueError(
-            f"Could not find JSON in AI response:\n\n{response}"
-        )
+        data = ai.parse_json(response)
+        return validate_plan(data, project_description)

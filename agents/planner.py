@@ -27,7 +27,6 @@ class PlannerAgent:
                 "backend/apps/todos/views.py", "backend/apps/todos/urls.py",
             ]
             blueprint.backend_files = backend_files
-            tasks.extend(Task("backend", path, f"Generate {path}", "backend_api") for path in backend_files)
         if wants_frontend:
             blueprint.frontend_folders = ["frontend/src/components"]
             frontend_files = [
@@ -37,6 +36,4 @@ class PlannerAgent:
                 "frontend/src/components/TodoItem.jsx",
             ]
             blueprint.frontend_files = frontend_files
-            component_files = [path for path in frontend_files if "/components/" in path]
-            tasks.extend(Task("frontend", path, f"Generate {path}", "frontend_ui") for path in component_files)
         return blueprint, tasks
