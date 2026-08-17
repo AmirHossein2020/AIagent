@@ -7,7 +7,7 @@ import re
 # installable distribution names.  Keep this table intentionally small: it is
 # a correction table, not a package-name guessing service.
 PACKAGE_ALIASES = {
-    "django": "django",
+    "django": "Django",
     "django rest framework": "djangorestframework",
     "django-rest-framework": "djangorestframework",
     "django_rest_framework": "djangorestframework",
@@ -67,7 +67,7 @@ def normalize_requirements(content: str) -> str:
         # URLs, extras, environment markers, and editable options are not
         # accepted in generated requirements.  The compact grammar above is
         # deliberate: it leaves no room for a prose package label.
-        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*(?:\s*(?:(?:===|==|!=|<=|>=|~=|<|>)\s*[A-Za-z0-9.*+!_,<>=~.-]+))?", candidate):
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*(?:\s*(?:(?:===|==|!=|<=|>=|~=|<|>)\s*[A-Za-z0-9.*+!_,<>=~.-]+))?", candidate):
             errors.append(line)
             continue
         normalized.append(candidate.replace(" ", ""))

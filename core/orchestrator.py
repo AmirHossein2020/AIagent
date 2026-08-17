@@ -84,9 +84,10 @@ class Orchestrator:
         context = ContextManager(workspace)
         context.load_workspace()
         self.memory.set_project(plan)
+        self.memory.remember("architecture", architecture)
         blueprint, tasks = self.planner.create_blueprint(plan)
         if blueprint.backend_files:
-            self.template_generator.generate(workspace)
+            self.template_generator.generate(workspace, plan["resource"])
             context.load_workspace()
             # Validate the deterministic backend before any model-generated UI.
             if not self._repair_stage(workspace, context, project_description, ("backend",)):

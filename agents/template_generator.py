@@ -12,10 +12,12 @@ class TemplateGeneratorAgent:
             raise FileNotFoundError(f"Template folder not found: {source}")
         shutil.copytree(source, destination, dirs_exist_ok=True)
 
-    def generate(self, workspace):
-        """Create a known-good, small Django REST Todo backend."""
+    def generate(self, workspace, resource="todo"):
+        """Create a known-good, small Django REST resource backend."""
         destination = workspace.root / "backend"
         self._copy("django", destination)
+        resource = "".join(character for character in resource.lower() if character.isalnum() or character == "_") or "item"
+        class_name = "".join(part.capitalize() for part in resource.split("_"))
         files = {
             "config/settings.py": '''from pathlib import Path
 
@@ -26,7 +28,7 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
-    "rest_framework", "apps.todos",
+    "rest_framework", "apps.{resource}",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",
@@ -51,60 +53,62 @@ from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("api/todos/", include("apps.todos.urls")),
+    path("api/{resource}/", include("apps.{resource}.urls")),
 ]
 ''',
             "apps/__init__.py": "",
-            "apps/todos/__init__.py": "",
-            "apps/todos/apps.py": '''from django.apps import AppConfig
+            f"apps/{resource}/__init__.py": "",
+            f"apps/{resource}/apps.py": f'''from django.apps import AppConfig
 
 
-class TodosConfig(AppConfig):
+class {class_name}Config(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
-    name = "apps.todos"
+    name = "apps.{resource}"
 ''',
-            "apps/todos/models.py": '''from django.db import models
+            f"apps/{resource}/models.py": f'''from django.db import models
 
 
-class Todo(models.Model):
+class {class_name}(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     completed = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 ''',
-            "apps/todos/serializers.py": '''from rest_framework import serializers
-from .models import Todo
+            f"apps/{resource}/serializers.py": f'''from rest_framework import serializers
+from .models import {class_name}
 
 
-class TodoSerializer(serializers.ModelSerializer):
+class {class_name}Serializer(serializers.ModelSerializer):
     class Meta:
-        model = Todo
+        model = {class_name}
         fields = ["id", "title", "description", "completed", "created_at"]
         read_only_fields = ["id", "created_at"]
 ''',
-            "apps/todos/views.py": '''from rest_framework import viewsets
-from .models import Todo
-from .serializers import TodoSerializer
+            f"apps/{resource}/views.py": f'''from rest_framework import viewsets
+from .models import {class_name}
+from .serializers import {class_name}Serializer
 
 
-class TodoViewSet(viewsets.ModelViewSet):
-    queryset = Todo.objects.order_by("-created_at")
-    serializer_class = TodoSerializer
+class {class_name}ViewSet(viewsets.ModelViewSet):
+    queryset = {class_name}.objects.order_by("-created_at")
+    serializer_class = {class_name}Serializer
 ''',
-            "apps/todos/urls.py": '''from rest_framework.routers import DefaultRouter
-from .views import TodoViewSet
+            f"apps/{resource}/urls.py": f'''from rest_framework.routers import DefaultRouter
+from .views import {class_name}ViewSet
 
 router = DefaultRouter()
-router.register("", TodoViewSet, basename="todo")
+router.register("", {class_name}ViewSet, basename="{resource}")
 
 urlpatterns = router.urls
 ''',
         }
+        files["config/settings.py"] = files["config/settings.py"].replace("{resource}", resource)
+        files["config/urls.py"] = files["config/urls.py"].replace("{resource}", resource)
         for relative_path, content in files.items():
             path = destination / relative_path
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
-        print("Django Todo template copied.")
+        print(f"Django {resource} template copied.")
 
     def generate_react(self, workspace):
         destination = workspace.root / "frontend"
