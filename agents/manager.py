@@ -30,6 +30,7 @@ Return exactly this format:
 
 {
     "project_name": "",
+    "project_type": "api_only | frontend_only | full_stack",
     "description": "",
     "backend_tasks": [
         "Task 1",
@@ -40,6 +41,9 @@ Return exactly this format:
         "Task 2"
     ]
 }
+
+API documentation, Swagger, OpenAPI, and Postman are backend/tooling work,
+never frontend work. Do not add features that were not requested.
 """
 
         response = ai.chat(

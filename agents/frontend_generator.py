@@ -34,6 +34,9 @@ File contract: {self._file_contract(file_path)}
 Existing generated files:
 {project_context}
 
+Architecture metadata:
+{memory.recall("architecture") if memory else {}}
+
 Return only the complete content of {file_path}.
 """
         response = self.ai.chat(system_prompt=system_prompt, user_prompt=user_prompt, agent="frontend")

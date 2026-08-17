@@ -10,17 +10,18 @@ from agents.backend_generator import BackendGeneratorAgent
 from agents.frontend_generator import FrontendGeneratorAgent
 from agents.fixer import FixerAgent
 from agents.template_generator import TemplateGeneratorAgent
+from agents.architecture import ArchitectureAgent
 from core.project_workspace import ProjectWorkspace
 from agents.planner import PlannerAgent
 from agents.validator import ProjectValidatorAgent
 from core.requirements import normalize_requirements
-from core.project_contract import validate_architecture, validate_plan
+from core.project_contract import ArchitectureContractError, validate_architecture, validate_plan
 
 
 class RequirementsTests(unittest.TestCase):
     def test_normalizes_known_human_labels_without_guessing(self):
         result = normalize_requirements("Django REST Framework\nDjango\ndjango;Django REST Framework\n")
-        self.assertEqual(result, "djangorestframework\ndjango\n")
+        self.assertEqual(result, "djangorestframework\nDjango\n")
 
     def test_rejects_prose_and_writer_does_not_overwrite(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -36,10 +37,50 @@ class WorkflowTests(unittest.TestCase):
     def test_planner_name_and_user_scope_are_immutable(self):
         plan = validate_plan({"project_name": "Todo Application", "description": "expanded", "backend_tasks": [], "frontend_tasks": []}, "Create a Todo application using Django REST Framework and React.")
         self.assertEqual(plan["description"], "Create a Todo application using Django REST Framework and React.")
-        architecture = validate_architecture({"project_name": "TaskFlow", "backend_apps": ["accounts"], "frontend_pages": ["Login"]}, plan)
-        self.assertEqual(architecture["project_name"], "Todo Application")
-        self.assertEqual(architecture["backend_apps"], ["todos"])
-        self.assertEqual(architecture["frontend_pages"], ["Todo"])
+        with self.assertRaises(ArchitectureContractError):
+            validate_architecture({"project_name": "TaskFlow", "backend_apps": ["accounts"], "frontend_pages": ["Login"]}, plan)
+
+    def test_api_only_contract_has_no_frontend_or_fake_pages(self):
+        plan = validate_plan({"project_name": "Notes API", "backend_tasks": ["CRUD"], "frontend_tasks": ["Swagger page"]}, "Create a simple Notes REST API using Django REST Framework.")
+        self.assertEqual(plan["project_type"], "api_only")
+        self.assertEqual(plan["frontend_tasks"], [])
+        with self.assertRaises(ArchitectureContractError):
+            validate_architecture({"project_name": "Notes API", "backend_apps": ["notes"], "frontend_pages": ["swagger"]}, plan)
+
+    def test_frontend_only_requires_a_minimal_frontend_architecture(self):
+        plan = validate_plan({"project_name": "React Todo Interface", "backend_tasks": [], "frontend_tasks": ["Render hardcoded todos"]}, "Create a simple React Todo interface with hardcoded todo data.")
+        with self.assertRaises(ArchitectureContractError):
+            validate_architecture({"project_name": "React Todo Interface", "backend_apps": [], "frontend_pages": []}, plan)
+
+    def test_api_only_requires_a_backend_architecture(self):
+        plan = validate_plan({"project_name": "Notes API", "backend_tasks": ["CRUD API"], "frontend_tasks": []}, "Create a simple Notes REST API using Django REST Framework.")
+        with self.assertRaises(ArchitectureContractError):
+            validate_architecture({"project_name": "Notes API", "backend_apps": [], "frontend_pages": []}, plan)
+
+    def test_architecture_schema_rejects_dicts_and_source_code(self):
+        plan = validate_plan({"project_name": "React Todo", "backend_tasks": [], "frontend_tasks": ["UI"]}, "Create a simple React Todo interface with hardcoded todo data.")
+        with self.assertRaisesRegex(ArchitectureContractError, "frontend_pages must be a list"):
+            validate_architecture({"project_name": "React Todo", "backend_apps": [], "frontend_pages": {"TodoPage": "import React"}}, plan)
+        with self.assertRaisesRegex(ArchitectureContractError, "backend_apps must be a list"):
+            validate_architecture({"project_name": "React Todo", "backend_apps": {"api": "code"}, "frontend_pages": ["TodoPage"]}, plan)
+        with self.assertRaisesRegex(ArchitectureContractError, "not source code"):
+            validate_architecture({"project_name": "React Todo", "backend_apps": [], "frontend_pages": ["import React from 'react'"], "frontend_components": []}, plan)
+
+    def test_valid_full_stack_architecture_passes(self):
+        plan = validate_plan({"project_name": "Todo Stack", "backend_tasks": ["API"], "frontend_tasks": ["UI"]}, "Create a Django and React Todo application.")
+        architecture = validate_architecture({"project_name": "Todo Stack", "backend_apps": ["todo"], "frontend_pages": ["TodoPage"], "frontend_components": ["TodoList", "TodoItem"]}, plan)
+        self.assertEqual(architecture["frontend_pages"], ["TodoPage"])
+
+    def test_architect_retries_a_malformed_structure_once(self):
+        plan = validate_plan({"project_name": "React Todo", "backend_tasks": [], "frontend_tasks": ["UI"]}, "Create a simple React Todo interface with hardcoded todo data.")
+        agent = object.__new__(ArchitectureAgent)
+        responses = [
+            {"project_name": "React Todo", "backend_apps": [], "frontend_pages": {"TodoPage": "import React"}},
+            {"project_name": "React Todo", "backend_apps": [], "frontend_pages": ["TodoPage"], "frontend_components": ["TodoList", "TodoItem"]},
+        ]
+        agent.ai = SimpleNamespace(chat=lambda *args, **kwargs: "response", parse_json=lambda _: responses.pop(0))
+        architecture = agent.design(plan)
+        self.assertEqual(architecture["frontend_pages"], ["TodoPage"])
 
     def test_generators_accept_plain_source_without_json_escaping(self):
         parser = object.__new__(BackendGeneratorAgent)
@@ -65,7 +106,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_planner_uses_small_todo_tasks_not_ecommerce_scaffold(self):
         blueprint, tasks = PlannerAgent().create_blueprint({"project_name": "Todo", "description": "Django REST API and React Todo UI"})
-        self.assertIn("backend/apps/todos/models.py", blueprint.backend_files)
+        self.assertIn("backend/apps/todo/models.py", blueprint.backend_files)
         self.assertIn("frontend/src/components/TodoItem.jsx", blueprint.frontend_files)
         self.assertNotIn("backend/apps/products/models.py", blueprint.backend_files)
         self.assertFalse(tasks, "The baseline Todo project must come from validated templates.")
