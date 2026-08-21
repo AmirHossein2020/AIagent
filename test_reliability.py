@@ -11,6 +11,8 @@ from agents.frontend_generator import FrontendGeneratorAgent
 from agents.fixer import FixerAgent
 from agents.template_generator import TemplateGeneratorAgent
 from agents.architecture import ArchitectureAgent
+from core.orchestrator import Orchestrator
+from core.memory import ProjectMemory
 from core.project_workspace import ProjectWorkspace
 from agents.planner import PlannerAgent
 from agents.validator import ProjectValidatorAgent
@@ -112,9 +114,40 @@ class WorkflowTests(unittest.TestCase):
         self.assertFalse(tasks, "The baseline Todo project must come from validated templates.")
 
     def test_frontend_only_request_does_not_create_backend_tasks(self):
-        blueprint, _ = PlannerAgent().create_blueprint({"project_name": "Todo", "description": "Create a small React Todo UI with 3 components."})
+        blueprint, tasks = PlannerAgent().create_blueprint({"project_name": "Todo", "project_type": "frontend_only", "description": "Create a small React Todo UI with 3 components.", "frontend_tasks": ["Build UI"]})
         self.assertFalse(blueprint.backend_files)
         self.assertEqual(len([path for path in blueprint.frontend_files if "/components/" in path]), 3)
+        self.assertEqual([task.file_path for task in tasks], ["frontend/src/App.jsx"])
+
+    def test_frontend_only_reaches_generator_after_template_copy(self):
+        plan = validate_plan({"project_name": "React Todo", "backend_tasks": [], "frontend_tasks": ["Render hardcoded todos"]}, "Create a simple React Todo interface with hardcoded todo data.")
+        architecture = {"project_name": "React Todo", "backend_apps": [], "frontend_pages": ["TodoPage"], "frontend_components": ["TodoList", "TodoItem"]}
+        events = []
+        class Template:
+            def generate_react(self, workspace): events.append("template")
+        class Validator:
+            last_error = None
+            def validate(self, root, targets): return True
+        class Generator:
+            def generate(self, *args):
+                events.append("generator")
+                return {"path": "frontend/src/App.jsx", "content": "export default function App() { return null; }"}
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = SimpleNamespace(root=Path(directory))
+            orchestrator = object.__new__(Orchestrator)
+            orchestrator.manager = SimpleNamespace(plan_project=lambda _: plan)
+            orchestrator.architecture = SimpleNamespace(design=lambda _: architecture)
+            orchestrator.planner = PlannerAgent()
+            orchestrator.template_generator = Template()
+            orchestrator.validator = Validator()
+            orchestrator.memory = ProjectMemory()
+            orchestrator.writer = SimpleNamespace(write=lambda *args: True)
+            orchestrator.frontend_generator = Generator()
+            orchestrator.backend_generator = SimpleNamespace()
+            orchestrator.fixer = SimpleNamespace()
+            with patch("core.orchestrator.ProjectWorkspace", return_value=workspace):
+                self.assertTrue(orchestrator.build_project(plan["description"]))
+        self.assertEqual(events, ["template", "generator"])
 
     def test_frontend_scaffold_uses_only_real_runtime_dependencies(self):
         package = json.loads(Path("templates/react/package.json").read_text(encoding="utf-8"))

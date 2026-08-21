@@ -4,12 +4,12 @@ import re
 from core.ai_client import AIClient
 from core.project_contract import validate_plan
 
-ai = AIClient()
-
-
 class ManagerAgent:
 
     name = "planner"
+    def __init__(self):
+        self.ai = AIClient()
+
     def plan_project(self, project_description: str):
 
         system_prompt = """
@@ -46,7 +46,7 @@ API documentation, Swagger, OpenAPI, and Postman are backend/tooling work,
 never frontend work. Do not add features that were not requested.
 """
 
-        response = ai.chat(
+        response = self.ai.chat(
             system_prompt=system_prompt,
             user_prompt=project_description,
             agent="planner"
@@ -56,5 +56,5 @@ never frontend work. Do not add features that were not requested.
         print(response)
         print("=====================================\n")
 
-        data = ai.parse_json(response)
+        data = self.ai.parse_json(response)
         return validate_plan(data, project_description)
