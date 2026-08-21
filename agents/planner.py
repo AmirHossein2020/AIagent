@@ -35,4 +35,8 @@ class PlannerAgent:
                 "frontend/src/components/TodoItem.jsx",
             ]
             blueprint.frontend_files = frontend_files
+            # Infrastructure and shared components come from the stable
+            # template. Generate only the requested application composition.
+            if plan.get("frontend_tasks"):
+                tasks.append(Task("frontend", "frontend/src/App.jsx", "Implement the planned frontend interface", "frontend_app"))
         return blueprint, tasks

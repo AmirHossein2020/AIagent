@@ -96,6 +96,7 @@ class Orchestrator:
         if blueprint.frontend_files:
             self.template_generator.generate_react(workspace)
             context.load_workspace()
+            print("Starting frontend validation...")
             # The small React Todo scaffold is deterministic; build it before
             # attempting any optional model-driven extension tasks.
             if not self._repair_stage(workspace, context, project_description, ("frontend",)):
@@ -106,16 +107,20 @@ class Orchestrator:
         stages = {}
         for task in tasks:
             stages.setdefault(task.stage, []).append(task)
+        print(f"Planned generation tasks: {len(tasks)}")
         for stage, stage_tasks in stages.items():
-            print(f"\nGenerating stage: {stage}")
+            print(f"\nStarting generation stage: {stage} ({len(stage_tasks)} task(s))")
             for task in stage_tasks:
+                print(f"Calling {task.agent} generator for {task.file_path}...")
                 result = generators[task.agent].generate(project_description, task.file_path, self.memory, context.get_context(task.file_path))
+                print(f"{task.agent} generator returned {'a result' if result else 'no result'}.")
                 if not result or not self.writer.write(workspace, result.get("path", ""), result.get("content", "")):
                     print(f"Generation failed safely for {task.file_path}")
                     return False
                 context.update(result["path"], result["content"])
                 self.memory.save_file(result["path"], result["content"])
             targets = ("backend",) if stage.startswith("backend") else ("frontend",)
+            print(f"Starting {targets[0]} validation after {stage}...")
             if not self._repair_stage(workspace, context, project_description, targets):
                 print(f"Stage failed validation: {stage}: {self.validator.last_error}")
                 return False

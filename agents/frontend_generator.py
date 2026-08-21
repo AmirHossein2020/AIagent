@@ -11,6 +11,7 @@ class FrontendGeneratorAgent:
     @staticmethod
     def _file_contract(file_path):
         contracts = {
+            "frontend/src/App.jsx": "Compose the existing TodoForm and TodoList components. Use hardcoded local todo data when requested. Use only React and existing local components; do not add packages, API calls, routing, or backend code.",
             "frontend/src/components/TodoForm.jsx": "Import only React hooks. Export TodoForm accepting onAdd; submit title/description to onAdd. Do not use axios, router, or fetch.",
             "frontend/src/components/TodoList.jsx": "Import only React. Export TodoList accepting todos and onDelete. Do not import axios, router, or other packages.",
             "frontend/src/components/TodoItem.jsx": "Import only React. Export TodoItem accepting todo and onDelete. Do not import packages other than React.",
