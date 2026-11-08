@@ -12,10 +12,24 @@ class ArchitectureContractError(ValueError):
     """A useful schema error that callers can retry without a TypeError."""
 
 
+# Whole words only: a substring test would read "build" or "quick" as "ui"
+# and wrongly route an API-only request through the frontend generator.
+FRONTEND_WORDS = (
+    "react", "reactjs", "frontend", "front-end", "vite", "vue", "vuejs",
+    "svelte", "angular", "ui", "webpage", "web", "website", "spa",
+)
+BACKEND_WORDS = ("django", "drf", "api", "backend", "back-end", "fastapi", "flask")
+FRONTEND_PHRASES = ("rest api client", "web app", "web page", "single page")
+
+
+def _matches(text: str, words, phrases=()) -> bool:
+    return any(re.search(rf"\b{re.escape(word)}\b", text) for word in words) or any(phrase in text for phrase in phrases)
+
+
 def classify_project_type(request: str) -> str:
     text = request.lower()
-    frontend = any(word in text for word in ("react", "frontend", "vite", "dashboard", "ui"))
-    backend = any(word in text for word in ("django", "rest api", "api", "backend"))
+    frontend = _matches(text, FRONTEND_WORDS, FRONTEND_PHRASES)
+    backend = _matches(text, BACKEND_WORDS)
     if backend and frontend:
         return "full_stack"
     if backend:
@@ -27,11 +41,55 @@ def classify_project_type(request: str) -> str:
 
 def infer_resource(request: str) -> str:
     words = re.findall(r"[a-zA-Z]+", request.lower())
-    ignored = {"create", "simple", "a", "an", "application", "using", "django", "rest", "api", "react", "and", "frontend", "backend", "interface", "with", "hardcoded", "data"}
+    ignored = {
+        "create", "simple", "a", "an", "application", "app", "using", "django",
+        "rest", "api", "react", "and", "frontend", "backend", "interface", "with",
+        "hardcoded", "data", "the", "users", "user", "can", "should", "must", "list",
+        "keep", "project", "minimal", "not", "do", "add", "update", "complete",
+        "delete", "edit", "basic", "small", "new",
+    }
     for word in words:
         if word not in ignored:
             return re.sub(r"[^a-z0-9_]", "", word).rstrip("s") or "item"
     return "item"
+
+
+CRUD_RESOURCES = {
+    "todo", "task", "item", "note", "bookmark", "contact", "record", "entry",
+    "post", "recipe", "event", "expense", "movie", "book", "habit",
+}
+
+
+def wants_crud_scaffold(project_type: str, resource: str, request: str) -> bool:
+    """Decide whether the generated frontend is a CRUD surface or a static page."""
+    if project_type == "full_stack":
+        return True
+    words = set(re.findall(r"[a-z]+", (request or "").lower()))
+    return resource in CRUD_RESOURCES or bool(CRUD_RESOURCES.intersection(words))
+
+
+def class_name(resource: str) -> str:
+    return "".join(part.capitalize() for part in str(resource).split("_") if part) or "Item"
+
+
+def plural_name(resource: str) -> str:
+    word = str(resource)
+    if word.endswith("s"):
+        return word
+    if word.endswith("y"):
+        return word[:-1] + "ies"
+    return word + "s"
+
+
+def api_names(resource: str):
+    """Single source of truth for frontend API helper names and paths."""
+    name = class_name(resource)
+    return {
+        "list": f"list{plural_name(name).capitalize()}",
+        "create": f"create{name}",
+        "update": f"update{name}",
+        "delete": f"delete{name}",
+    }
 
 
 def validate_plan(plan, user_request):
@@ -44,7 +102,16 @@ def validate_plan(plan, user_request):
         if not isinstance(plan.get(key, []), list) or not all(isinstance(item, str) for item in plan.get(key, [])):
             raise ValueError(f"Planner field {key} must be a list of strings")
     project_type = classify_project_type(user_request)
-    return {"project_name": name, "description": user_request.strip(), "project_type": project_type, "resource": infer_resource(user_request), "backend_tasks": plan.get("backend_tasks", []), "frontend_tasks": [] if project_type == "api_only" else plan.get("frontend_tasks", [])}
+    resource = infer_resource(user_request)
+    return {
+        "project_name": name,
+        "description": user_request.strip(),
+        "project_type": project_type,
+        "resource": resource,
+        "scaffold": "crud" if wants_crud_scaffold(project_type, resource, user_request) else "minimal",
+        "backend_tasks": plan.get("backend_tasks", []),
+        "frontend_tasks": [] if project_type == "api_only" else plan.get("frontend_tasks", []),
+    }
 
 
 def minimal_architecture(plan):

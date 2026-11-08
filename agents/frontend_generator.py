@@ -1,4 +1,5 @@
 from core.ai_client import AIClient
+from core.project_contract import api_names
 import re
 
 
@@ -9,16 +10,33 @@ class FrontendGeneratorAgent:
         self.ai = AIClient()
 
     @staticmethod
-    def _file_contract(file_path):
-        contracts = {
-            "frontend/src/App.jsx": "Compose the existing TodoForm and TodoList components. Use hardcoded local todo data when requested. Use only React and existing local components; do not add packages, API calls, routing, or backend code.",
-            "frontend/src/components/TodoForm.jsx": "Import only React hooks. Export TodoForm accepting onAdd; submit title/description to onAdd. Do not use axios, router, or fetch.",
-            "frontend/src/components/TodoList.jsx": "Import only React. Export TodoList accepting todos and onDelete. Do not import axios, router, or other packages.",
-            "frontend/src/components/TodoItem.jsx": "Import only React. Export TodoItem accepting todo and onDelete. Do not import packages other than React.",
-        }
-        return contracts.get(file_path, "Use only dependencies already in package.json.")
+    def _file_contract(file_path, resource="todo"):
+        functions = api_names(resource)
+        name = "".join(part.capitalize() for part in str(resource).split("_") if part) or "Item"
+        if file_path.endswith("App.jsx"):
+            return (
+                "Implement only the requested interface. Reuse the existing components with their exact prop names: "
+                f"<{name}Form onCreate={{handleCreate}} /> and <{name}List items={{items}} onToggle={{handleToggle}} "
+                f"onUpdate={{handleUpdate}} onDelete={{handleDelete}} />. Reuse the shared API client by "
+                f"importing from './api.js' ({functions['list']}, {functions['create']}, {functions['update']}, "
+                f"{functions['delete']}). Records have the fields id, title, description, completed, created_at. "
+                "Keep the add, edit, complete and delete actions wired to those helpers. Keep the "
+                "import \"./App.css\" stylesheet import, render the page heading as <h1>, and show request "
+                "failures in a role=\"alert\" element. "
+                "Do not add packages, routing, authentication, a second API client, or backend code."
+            )
+        if file_path.endswith("Form.jsx"):
+            return "Import only React hooks. Export the form component accepting onCreate; await onCreate({ title, description }) and show errors. Do not use axios, router, or fetch."
+        if file_path.endswith("List.jsx"):
+            return "Import only React and the sibling item component. Export the list component accepting items plus onToggle, onUpdate and onDelete handlers. Do not import packages."
+        if file_path.endswith("Item.jsx"):
+            return "Import only React hooks. Export the item component accepting item, onToggle, onUpdate and onDelete. Provide edit, complete and delete controls. Do not import packages."
+        return "Use only dependencies already in package.json."
 
-    def generate(self, project_description, file_path, memory=None, project_context=""):
+    def generate(self, project_description, file_path, memory=None, project_context="", resource=None):
+        if resource is None:
+            project = getattr(memory, "project", None) or {}
+            resource = project.get("resource", "item")
         system_prompt = """
 You are a senior React developer. Generate one requested project file.
 Return only complete plain file content: no JSON, Markdown fences, path, or
@@ -30,7 +48,7 @@ Project: {project_description}
 
 Target file: {file_path}
 
-File contract: {self._file_contract(file_path)}
+File contract: {self._file_contract(file_path, resource)}
 
 Existing generated files:
 {project_context}

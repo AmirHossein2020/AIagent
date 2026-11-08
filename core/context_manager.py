@@ -30,6 +30,11 @@ class ContextManager:
 
         return "\n\n".join(reversed(context))
 
+    def refresh(self):
+        """Re-read the workspace after a rollback or external write."""
+        self.files.clear()
+        self.load_workspace()
+
     def load_workspace(self):
         """
         Load existing workspace files.

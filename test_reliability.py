@@ -13,6 +13,7 @@ from agents.template_generator import TemplateGeneratorAgent
 from agents.architecture import ArchitectureAgent
 from core.orchestrator import Orchestrator
 from core.memory import ProjectMemory
+from core.providers.errors import is_permanent_model_error
 from core.project_workspace import ProjectWorkspace
 from agents.planner import PlannerAgent
 from agents.validator import ProjectValidatorAgent
@@ -21,9 +22,18 @@ from core.project_contract import ArchitectureContractError, validate_architectu
 
 
 class RequirementsTests(unittest.TestCase):
+    def test_permanent_model_not_found_is_not_retryable(self):
+        error = type("ModelError", (), {"status_code": 404, "__str__": lambda self: "model_not_found"})()
+        self.assertTrue(is_permanent_model_error(error))
+        self.assertFalse(is_permanent_model_error(Exception("temporary timeout")))
     def test_normalizes_known_human_labels_without_guessing(self):
-        result = normalize_requirements("Django REST Framework\nDjango\ndjango;Django REST Framework\n")
+        result = normalize_requirements("Django REST Framework\nDjango\nDRF\ndjango;Django REST Framework\n")
         self.assertEqual(result, "djangorestframework\nDjango\n")
+
+    def test_requirement_normalization_is_idempotent(self):
+        normalized = normalize_requirements("Django\nDjango REST Framework\nDRF\ndjango-cors-headers\n")
+        self.assertEqual(normalize_requirements(normalized), normalized)
+        self.assertEqual(normalized, "Django\ndjangorestframework\ndjango-cors-headers\n")
 
     def test_rejects_prose_and_writer_does_not_overwrite(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -119,15 +129,24 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(len([path for path in blueprint.frontend_files if "/components/" in path]), 3)
         self.assertEqual([task.file_path for task in tasks], ["frontend/src/App.jsx"])
 
+    def test_scope_control_hello_world_is_frontend_only(self):
+        plan = validate_plan({"project_name": "Hello", "backend_tasks": [], "frontend_tasks": ["Render greeting"]}, 'Create a minimal React page that displays "Hello World".')
+        blueprint, _ = PlannerAgent().create_blueprint(plan)
+        self.assertEqual(plan["project_type"], "frontend_only")
+        self.assertFalse(blueprint.backend_files)
+        self.assertTrue(blueprint.frontend_files)
+
     def test_frontend_only_reaches_generator_after_template_copy(self):
         plan = validate_plan({"project_name": "React Todo", "backend_tasks": [], "frontend_tasks": ["Render hardcoded todos"]}, "Create a simple React Todo interface with hardcoded todo data.")
         architecture = {"project_name": "React Todo", "backend_apps": [], "frontend_pages": ["TodoPage"], "frontend_components": ["TodoList", "TodoItem"]}
         events = []
         class Template:
             def generate_react(self, workspace): events.append("template")
+            def generate_react_app(self, *args, **kwargs): pass
+            def generate_docs(self, *args, **kwargs): pass
         class Validator:
             last_error = None
-            def validate(self, root, targets): return True
+            def validate(self, root, targets, resource=None): return True
         class Generator:
             def generate(self, *args):
                 events.append("generator")
@@ -149,27 +168,55 @@ class WorkflowTests(unittest.TestCase):
                 self.assertTrue(orchestrator.build_project(plan["description"]))
         self.assertEqual(events, ["template", "generator"])
 
+    def test_orchestrator_does_not_succeed_when_final_frontend_validation_fails(self):
+        plan = validate_plan({"project_name": "React Todo", "backend_tasks": [], "frontend_tasks": ["Render todos"]}, "Create a simple React Todo interface with hardcoded todo data.")
+        architecture = {"project_name": "React Todo", "backend_apps": [], "frontend_pages": ["TodoPage"], "frontend_components": []}
+        class Template:
+            def generate_react(self, workspace): pass
+            def generate_react_app(self, *args, **kwargs): pass
+            def generate_docs(self, *args, **kwargs): pass
+        class Validator:
+            last_error = "[frontend/build] failed"
+            def __init__(self): self.calls = 0
+            def validate(self, root, targets, resource=None):
+                self.calls += 1
+                return self.calls < 3
+        with tempfile.TemporaryDirectory() as directory:
+            orchestrator = object.__new__(Orchestrator)
+            orchestrator.manager = SimpleNamespace(plan_project=lambda _: plan)
+            orchestrator.architecture = SimpleNamespace(design=lambda _: architecture)
+            orchestrator.planner = PlannerAgent()
+            orchestrator.template_generator = Template()
+            orchestrator.validator = Validator()
+            orchestrator.memory = ProjectMemory()
+            orchestrator.writer = SimpleNamespace(write=lambda *args: True)
+            orchestrator.frontend_generator = SimpleNamespace(generate=lambda *args: {"path": "frontend/src/App.jsx", "content": "export default function App() { return null; }"})
+            orchestrator.backend_generator = SimpleNamespace()
+            orchestrator.fixer = SimpleNamespace()
+            workspace = SimpleNamespace(root=Path(directory))
+            with patch("core.orchestrator.ProjectWorkspace", return_value=workspace):
+                self.assertFalse(orchestrator.build_project(plan["description"]))
+
     def test_frontend_scaffold_uses_only_real_runtime_dependencies(self):
         package = json.loads(Path("templates/react/package.json").read_text(encoding="utf-8"))
         self.assertEqual(set(package["dependencies"]), {"react", "react-dom"})
         self.assertIn("build", package["scripts"])
 
-    def test_react_template_contains_three_compatible_components(self):
+    def test_react_template_is_generic_and_has_no_application_components(self):
         with tempfile.TemporaryDirectory() as directory:
             workspace = SimpleNamespace(root=Path(directory))
             TemplateGeneratorAgent().generate_react(workspace)
             app = (workspace.root / "frontend/src/App.jsx").read_text(encoding="utf-8")
-            form = (workspace.root / "frontend/src/components/TodoForm.jsx").read_text(encoding="utf-8")
-            todo_list = (workspace.root / "frontend/src/components/TodoList.jsx").read_text(encoding="utf-8")
-            self.assertIn("onAdd={addTodo}", app)
-            self.assertIn("onAdd", form)
-            self.assertIn("onDelete", todo_list)
+            self.assertIn("Generated React App", app)
+            self.assertFalse(any((workspace.root / "frontend/src/components").glob("*.jsx")))
 
     def test_frontend_validator_runs_build(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             frontend = root / "frontend"
             (frontend / "node_modules").mkdir(parents=True)
+            (frontend / "src").mkdir()
+            (frontend / "src" / "App.jsx").write_text("export default function App() { return null; }", encoding="utf-8")
             (frontend / "package.json").write_text('{"scripts": {"build": "vite build"}}', encoding="utf-8")
             validator = ProjectValidatorAgent()
             calls = []
@@ -177,6 +224,21 @@ class WorkflowTests(unittest.TestCase):
             with patch("agents.validator.shutil.which", return_value="npm"):
                 self.assertTrue(validator.validate_frontend(root))
             self.assertEqual(calls, [["npm", "run", "build"]])
+
+    def test_frontend_build_failure_returns_false_with_command_details(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            frontend = root / "frontend"
+            (frontend / "node_modules").mkdir(parents=True)
+            (frontend / "src").mkdir()
+            (frontend / "src" / "App.jsx").write_text("export default function App() { return null; }", encoding="utf-8")
+            (frontend / "package.json").write_text('{"scripts": {"build": "vite build"}}', encoding="utf-8")
+            validator = ProjectValidatorAgent()
+            validator._command = lambda command, cwd: SimpleNamespace(returncode=2, stdout="build output", stderr="")
+            with patch("agents.validator.shutil.which", return_value="npm"):
+                self.assertFalse(validator.validate_frontend(root))
+            self.assertIn("Command: npm run build", validator.last_error)
+            self.assertIn("Exit code: 2", validator.last_error)
 
     def test_validator_rejects_invalid_manifest_and_classifies_errors(self):
         with tempfile.TemporaryDirectory() as directory:
