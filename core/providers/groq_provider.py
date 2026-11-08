@@ -12,6 +12,7 @@ from groq import (
 )
 
 from .base import BaseProvider
+from .errors import is_permanent_model_error
 
 
 class GroqProvider(BaseProvider):
@@ -22,7 +23,7 @@ class GroqProvider(BaseProvider):
 
     def __init__(
         self,
-        model = "llama-3.3-70b-versatile"
+        model = None
     ):
 
         self.client = Groq(
@@ -30,8 +31,9 @@ class GroqProvider(BaseProvider):
             timeout=120
         )
 
-
-        self.model = model
+        # llama-3.1-8b-instant was retired by Groq; the default must be a model
+        # the account can actually serve, and GROQ_MODEL overrides it.
+        self.model = model or os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
 
 
@@ -98,6 +100,13 @@ class GroqProvider(BaseProvider):
 
 
             except Exception as e:
+
+                # A missing/retired model is permanent for this generation;
+                # retrying it only burns time and API quota. Returning empty
+                # lets AIRouter move to its configured fallback provider.
+                if is_permanent_model_error(e):
+                    print(f"Groq model unavailable ({self.model}); using fallback provider.")
+                    return ""
 
                 print(
                     "Groq error:",

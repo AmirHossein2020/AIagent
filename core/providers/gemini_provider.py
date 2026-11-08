@@ -10,14 +10,19 @@ load_dotenv()
 
 class GeminiProvider(BaseProvider):
 
-    def __init__(self):
+    name = "Gemini"
+
+    def __init__(
+        self,
+        model=None
+    ):
 
         self.client = genai.Client(
             api_key=os.getenv("GEMINI_API_KEY")
         )
 
-        # Great balance of quality, speed, and free usage
-        self.model = "gemma-4-26b-a4b-it"
+        # Configurable so a retired model never becomes a silent outage.
+        self.model = model or os.getenv("GEMINI_MODEL", "gemma-4-26b-a4b-it")
 
     def chat(
         self,

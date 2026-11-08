@@ -9,6 +9,11 @@ import sys
 
 from core.requirements import normalize_requirements
 
+REQUIRED_FIELDS = ("id", "title", "description", "completed", "created_at")
+IMPORT_RE = re.compile(
+    r"""(?:^|\n)\s*import\s+(?:[\w{},*\s]+?\s+from\s+)?["'](\.{1,2}/[^"']+)["']"""
+)
+
 
 class ProjectValidatorAgent:
     def __init__(self):
@@ -23,15 +28,19 @@ class ProjectValidatorAgent:
         text = (message or "").lower()
         if "requirements" in text or "no matching distribution" in text or "modulenotfounderror" in text:
             return "DEPENDENCY_ERROR"
+        if "migrat" in text:
+            return "MIGRATION_ERROR"
         if "syntax error" in text or "transform failed" in text:
             return "SYNTAX_ERROR"
         if "package.json" in text or "npm error" in text:
             return "PACKAGE_JSON_ERROR"
-        if "npm run build" in text or "vite" in text or "build failed" in text:
+        if "npm run build" in text or "vite" in text or "build failed" in text or "[build]" in text:
             return "NPM_BUILD_ERROR"
         if "no such file" in text or "missing" in text:
             return "MISSING_FILE"
-        if "django" in text or "manage.py" in text:
+        if "[contract]" in text or "contract" in text:
+            return "CONTRACT_ERROR"
+        if "django" in text or "manage.py" in text or "test" in text:
             return "DJANGO_CHECK_ERROR"
         return "VALIDATION_ERROR"
 
@@ -48,11 +57,33 @@ class ProjectValidatorAgent:
         return default
 
     @staticmethod
+    def frontend_source_from_error(output: str):
+        """Map a Vite/esbuild error to the frontend file that should be repaired."""
+        candidates = re.findall(r"(?:^|[\s(])((?:frontend/)?(?:src|components)/[\w./-]+\.(?:jsx?|css))", output or "")
+        for candidate in reversed(candidates):
+            return candidate if candidate.startswith("frontend/") else f"frontend/{candidate}"
+        return None
+
+    @staticmethod
     def _command(command, cwd):
         try:
-            return subprocess.run(command, cwd=cwd, capture_output=True, text=True)
+            return subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=180)
+        except subprocess.TimeoutExpired as error:
+            return type("Result", (), {"returncode": 124, "stdout": error.stdout or "", "stderr": f"Command timed out after 180 seconds: {' '.join(command)}"})()
         except OSError as error:
             return type("Result", (), {"returncode": 1, "stdout": "", "stderr": str(error)})()
+
+    @staticmethod
+    def _failure_details(command, result):
+        output = (result.stderr or result.stdout or "no command output").strip()
+        return f"Command: {' '.join(command)}\nExit code: {result.returncode}\n{output}"
+
+    def _django(self, backend: Path, args):
+        return self._command([sys.executable] + list(args), backend)
+
+    def _django_failure(self, backend: Path, args, result):
+        output = result.stderr or result.stdout
+        return self._fail(self._source_scope(backend, output, "backend/manage.py"), output)
 
     def check_requirements(self, requirements_file: Path):
         if not requirements_file.exists():
@@ -78,10 +109,29 @@ class ProjectValidatorAgent:
         )
         if install.returncode:
             return self._fail("backend/dependencies", install.stderr or install.stdout)
-        check = self._command([sys.executable, "manage.py", "check"], backend)
+
+        check = self._django(backend, ["manage.py", "check"])
         if check.returncode:
-            output = check.stderr or check.stdout
-            return self._fail(self._source_scope(backend, output, "backend/manage.py"), output)
+            return self._django_failure(backend, ["manage.py", "check"], check)
+
+        # The generated migration must exactly describe the models. Django's
+        # own detection is stricter than any static comparison we could write.
+        pending = self._django(backend, ["manage.py", "makemigrations", "--check", "--dry-run"])
+        if pending.returncode:
+            output = (pending.stdout or "") + (pending.stderr or "")
+            return self._fail("backend/migrations", "models and migrations disagree\n" + output)
+
+        migrate = self._django(backend, ["manage.py", "migrate", "--noinput"])
+        if migrate.returncode:
+            return self._fail("backend/migrations", (migrate.stdout or "") + (migrate.stderr or ""))
+
+        migrate_check = self._django(backend, ["manage.py", "migrate", "--check"])
+        if migrate_check.returncode:
+            return self._fail("backend/migrations", (migrate_check.stdout or "") + (migrate_check.stderr or ""))
+
+        tests = self._django(backend, ["manage.py", "test"])
+        if tests.returncode:
+            return self._fail(self._source_scope(backend, (tests.stderr or "") + (tests.stdout or ""), "backend/apps"), (tests.stderr or "") + (tests.stdout or ""))
         return True
 
     def validate_frontend(self, project_root):
@@ -98,24 +148,179 @@ class ProjectValidatorAgent:
         scripts = manifest.get("scripts")
         if not isinstance(scripts, dict) or not isinstance(scripts.get("build"), str):
             return self._fail("frontend/package.json", "package.json must define a build script")
+        if not self.check_frontend_imports(frontend):
+            return False
         npm = shutil.which("npm")
         if not npm:
             return self._fail("frontend", "npm is not available; cannot run frontend build")
+        print(f"Frontend directory: {frontend}")
         # Install only when dependencies are absent; then always run the real build.
         if not (frontend / "node_modules").exists():
+            print("Checking frontend dependencies: npm install")
             install = self._command([npm, "install"], frontend)
             if install.returncode:
-                return self._fail("frontend/dependencies", install.stderr or install.stdout)
+                return self._fail("frontend/dependencies", self._failure_details([npm, "install"], install))
+            print("Frontend dependency installation passed.")
+        else:
+            print("Frontend dependencies already available.")
+        print("Running frontend build: npm run build")
         build = self._command([npm, "run", "build"], frontend)
+        print(f"Frontend build exit code: {build.returncode}")
         if build.returncode:
-            return self._fail("frontend/build", build.stderr or build.stdout)
+            return self._fail("frontend/build", self._failure_details([npm, "run", "build"], build))
+        print("Frontend validation passed.")
         return True
 
-    def validate(self, project_root, targets=("backend", "frontend")):
+    def check_frontend_imports(self, frontend: Path):
+        """Every relative import must resolve, so a broken import fails fast."""
+        source_root = frontend / "src"
+        if not source_root.exists():
+            return self._fail("frontend/src", "src folder missing")
+        for source in source_root.rglob("*"):
+            if source.suffix not in {".js", ".jsx"}:
+                continue
+            # Always report workspace-relative paths so a repair writes the
+            # file the writer expects instead of a path it must reject.
+            relative = f"frontend/{source.relative_to(frontend).as_posix()}"
+            try:
+                content = source.read_text(encoding="utf-8")
+            except OSError as error:
+                return self._fail(relative, f"cannot read file: {error}")
+            for target in IMPORT_RE.findall(content):
+                if not self._resolve_import(source, target):
+                    return self._fail(relative, f"import resolves to a missing file: {target}")
+        return True
+
+    @staticmethod
+    def _resolve_import(source: Path, target: str):
+        base = (source.parent / target).resolve()
+        candidates = [base, base.with_suffix(".js"), base.with_suffix(".jsx"), base / "index.js", base / "index.jsx"]
+        return any(candidate.is_file() for candidate in candidates)
+
+    @staticmethod
+    def _backend_resource(backend: Path):
+        apps = backend / "apps"
+        if not apps.is_dir():
+            return None
+        names = [
+            entry.name
+            for entry in apps.iterdir()
+            if entry.is_dir() and entry.name != "__pycache__" and (entry / "models.py").exists()
+        ]
+        return names[0] if len(names) == 1 else None
+
+    @staticmethod
+    def _component_contract(resource):
+        """Component prop API shared by the scaffold and any model rewrite."""
+        name = "".join(part.capitalize() for part in str(resource).split("_") if part) or "Item"
+        return {
+            f"{name}Form": ("App.jsx", ("onCreate",)),
+            f"{name}List": ("App.jsx", ("items", "onToggle", "onUpdate", "onDelete")),
+            f"{name}Item": (f"components/{name}List.jsx", ("item", "onToggle", "onUpdate", "onDelete")),
+        }
+
+    def check_app_shell(self, project_root, require_error_surface=True):
+        """Styling and error handling are part of the accepted interface."""
+        src = Path(project_root) / "frontend" / "src"
+        if not (src / "App.css").exists() or not (src / "App.jsx").exists():
+            return True
+        app_source = (src / "App.jsx").read_text(encoding="utf-8")
+        if "./App.css" not in app_source:
+            return self._fail("contract", "frontend/src/App.jsx must import ./App.css so the interface is styled")
+        if "<h1" not in app_source:
+            return self._fail("contract", "frontend/src/App.jsx must render a page heading (<h1>) for the interface")
+        if require_error_surface and 'role="alert"' not in app_source:
+            return self._fail("contract", "frontend/src/App.jsx must surface request errors in a role=\"alert\" element")
+        return True
+
+    def check_component_props(self, project_root, resource):
+        """A JSX build cannot catch a component used with the wrong props."""
+        src = Path(project_root) / "frontend" / "src"
+        for component, (host, props) in self._component_contract(resource).items():
+            if not (src / "components" / f"{component}.jsx").exists():
+                continue
+            host_file = src / host
+            if not host_file.exists():
+                return self._fail("contract", f"{host} is missing, so {component} is never used")
+            source = host_file.read_text(encoding="utf-8")
+            match = re.search(rf"<{component}\b([^>]*)>", source)
+            if not match:
+                continue
+            attributes = set(re.findall(r"([A-Za-z_][\w]*)\s*=", match.group(1)))
+            missing = [prop for prop in props if prop not in attributes]
+            if missing:
+                return self._fail(
+                    "contract",
+                    f"frontend/src/{host} renders <{component}> without the required prop(s): {', '.join(missing)}",
+                )
+        return True
+
+    def validate_contract(self, project_root, resource=None):
+        """The frontend and backend must agree on paths and field names."""
+        root = Path(project_root)
+        backend = root / "backend"
+        frontend = root / "frontend"
+        detected = self._backend_resource(backend)
+        if not detected:
+            return self._fail("contract", "could not identify exactly one backend resource app")
+        if resource and resource != detected:
+            return self._fail("contract", f"planned resource '{resource}' does not match backend app '{detected}'")
+        resource = detected
+        config_urls = (backend / "config" / "urls.py").read_text(encoding="utf-8") if (backend / "config" / "urls.py").exists() else ""
+        api_paths = re.findall(r"api/([A-Za-z0-9_]+)/", config_urls)
+        if api_paths != [resource]:
+            return self._fail("contract", f"config/urls.py must expose exactly /api/{resource}/ (found {api_paths or 'nothing'})")
+        app_urls_file = backend / "apps" / resource / "urls.py"
+        app_urls = app_urls_file.read_text(encoding="utf-8") if app_urls_file.exists() else ""
+        if 'router.register("",' not in app_urls:
+            return self._fail("contract", "apps/{}/urls.py must register the viewset at the API root".format(resource))
+        serializers_file = backend / "apps" / resource / "serializers.py"
+        serializers = serializers_file.read_text(encoding="utf-8") if serializers_file.exists() else ""
+        missing = [field for field in REQUIRED_FIELDS if f'"{field}"' not in serializers]
+        if missing:
+            return self._fail("contract", f"serializer is missing fields: {', '.join(missing)}")
+
+        api_file = frontend / "src" / "api.js"
+        if not api_file.exists():
+            return self._fail("contract", "frontend/src/api.js is missing, so the frontend cannot call the API")
+        api_source = api_file.read_text(encoding="utf-8")
+        if f"/{resource}/" not in api_source:
+            return self._fail("contract", f"frontend/src/api.js must call /api/{resource}/")
+        if "API_BASE" not in api_source:
+            return self._fail("contract", "frontend/src/api.js must use the API_BASE configuration")
+        if not re.search(r"method:\s*[\"'](POST|PATCH|PUT)[\"']", api_source):
+            return self._fail("contract", "frontend/src/api.js must create or update records with POST/PATCH")
+        if "DELETE" not in api_source:
+            return self._fail("contract", "frontend/src/api.js must delete records with DELETE")
+        frontend_source = "\n".join(
+            source.read_text(encoding="utf-8", errors="ignore")
+            for source in (frontend / "src").rglob("*")
+            if source.suffix in {".js", ".jsx"}
+        )
+        for field in ("title", "description", "completed"):
+            if field not in frontend_source:
+                return self._fail("contract", f"frontend payload must use the backend field '{field}'")
+
+        app_file = frontend / "src" / "App.jsx"
+        app_source = app_file.read_text(encoding="utf-8") if app_file.exists() else ""
+        if './api.js' not in app_source and '"./api.js"' not in app_source and "'./api.js'" not in app_source:
+            return self._fail("contract", "frontend/src/App.jsx must use the shared API client (./api.js)")
+        if not self.check_app_shell(project_root):
+            return False
+        return self.check_component_props(project_root, resource)
+
+    def validate(self, project_root, targets=("backend", "frontend"), resource=None):
         self.last_error = None
         targets = set(targets)
         if "backend" in targets and not self.validate_backend(project_root):
             return False
         if "frontend" in targets and not self.validate_frontend(project_root):
+            return False
+        if "frontend" in targets and "backend" not in targets:
+            if not self.check_app_shell(project_root, require_error_surface=False):
+                return False
+            if resource and not self.check_component_props(project_root, resource):
+                return False
+        if {"backend", "frontend"}.issubset(targets) and not self.validate_contract(project_root, resource):
             return False
         return True

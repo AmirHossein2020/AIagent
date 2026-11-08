@@ -9,6 +9,7 @@ import re
 PACKAGE_ALIASES = {
     "django": "Django",
     "django rest framework": "djangorestframework",
+    "drf": "djangorestframework",
     "django-rest-framework": "djangorestframework",
     "django_rest_framework": "djangorestframework",
     "djangorestframework": "djangorestframework",

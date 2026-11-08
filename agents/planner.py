@@ -1,7 +1,7 @@
 """Turn a plan into small, dependency-ordered generation tasks."""
 
 from core.blueprint import Blueprint
-from core.project_contract import classify_project_type, infer_resource
+from core.project_contract import class_name, classify_project_type, infer_resource, wants_crud_scaffold
 from core.task import Task
 
 
@@ -14,29 +14,54 @@ class PlannerAgent:
         wants_backend = project_type in {"api_only", "full_stack"}
         wants_frontend = project_type in {"frontend_only", "full_stack"}
         resource = plan.get("resource") or infer_resource(description)
+        name = class_name(resource)
+        crud = wants_crud_scaffold(project_type, resource, description)
 
         blueprint = Blueprint(project_name=plan["project_name"])
         tasks: list[Task] = []
         if wants_backend:
             blueprint.backend_folders = [f"backend/apps/{resource}"]
-            backend_files = [
-                "backend/config/settings.py", "backend/config/urls.py",
-                f"backend/apps/{resource}/__init__.py", f"backend/apps/{resource}/apps.py",
-                f"backend/apps/{resource}/models.py", f"backend/apps/{resource}/serializers.py",
-                f"backend/apps/{resource}/views.py", f"backend/apps/{resource}/urls.py",
+            blueprint.backend_files = [
+                "backend/manage.py",
+                "backend/requirements.txt",
+                "backend/config/settings.py",
+                "backend/config/urls.py",
+                "backend/config/wsgi.py",
+                "backend/config/asgi.py",
+                f"backend/apps/{resource}/__init__.py",
+                f"backend/apps/{resource}/apps.py",
+                f"backend/apps/{resource}/models.py",
+                f"backend/apps/{resource}/serializers.py",
+                f"backend/apps/{resource}/views.py",
+                f"backend/apps/{resource}/urls.py",
+                f"backend/apps/{resource}/tests.py",
+                f"backend/apps/{resource}/migrations/__init__.py",
+                f"backend/apps/{resource}/migrations/0001_initial.py",
             ]
-            blueprint.backend_files = backend_files
         if wants_frontend:
             blueprint.frontend_folders = ["frontend/src/components"]
             frontend_files = [
-                "frontend/package.json", "frontend/vite.config.js", "frontend/index.html",
-                "frontend/src/main.jsx", "frontend/src/App.jsx",
-                "frontend/src/components/TodoForm.jsx", "frontend/src/components/TodoList.jsx",
-                "frontend/src/components/TodoItem.jsx",
+                "frontend/package.json",
+                "frontend/vite.config.js",
+                "frontend/index.html",
+                "frontend/src/main.jsx",
+                "frontend/src/App.jsx",
+                "frontend/src/App.css",
             ]
+            if crud:
+                frontend_files += [
+                    f"frontend/src/components/{name}Form.jsx",
+                    f"frontend/src/components/{name}List.jsx",
+                    f"frontend/src/components/{name}Item.jsx",
+                ]
+                if wants_backend:
+                    # The API client is the shared contract with the backend.
+                    frontend_files.append("frontend/src/api.js")
             blueprint.frontend_files = frontend_files
             # Infrastructure and shared components come from the stable
-            # template. Generate only the requested application composition.
+            # deterministic scaffold. The model only implements the composition.
             if plan.get("frontend_tasks"):
-                tasks.append(Task("frontend", "frontend/src/App.jsx", "Implement the planned frontend interface", "frontend_app"))
+                tasks.append(
+                    Task("frontend", "frontend/src/App.jsx", "Implement the planned frontend interface", "frontend_app")
+                )
         return blueprint, tasks
