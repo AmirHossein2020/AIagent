@@ -1,0 +1,217 @@
+{
+  "scenario": "expense",
+  "request": "Create an expense management application with a Django REST API and a React frontend where expenses record an amount, the date they were spent, a category and the payment method used.",
+  "planner_output": {
+    "project_name": "Remediation Expense Management",
+    "description": "Create an expense management application with a Django REST API and a React frontend where expenses record an amount, the date they were spent, a category and the payment method used.",
+    "project_type": "full_stack",
+    "resource": "category",
+    "domain_planned": true,
+    "resources": [
+      {
+        "name": "category",
+        "api_path": "categories",
+        "page": "CategoryPage",
+        "components": [
+          "CategoryForm",
+          "CategoryList",
+          "CategoryItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "payment_method",
+        "api_path": "payment_methods",
+        "page": "PaymentMethodPage",
+        "components": [
+          "PaymentMethodForm",
+          "PaymentMethodList",
+          "PaymentMethodItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "details",
+            "type": "text",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "expense",
+        "api_path": "expenses",
+        "page": "ExpensePage",
+        "components": [
+          "ExpenseForm",
+          "ExpenseList",
+          "ExpenseItem"
+        ],
+        "fields": [
+          {
+            "name": "description",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "amount",
+            "type": "decimal",
+            "required": true
+          },
+          {
+            "name": "spent_on",
+            "type": "date",
+            "required": true
+          },
+          {
+            "name": "category",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "category",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "payment_method",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "payment_method",
+            "on_delete": "CASCADE"
+          }
+        ]
+      }
+    ],
+    "dropped_scope": [],
+    "scaffold": "crud",
+    "backend_tasks": [
+      "Implement the REST API"
+    ],
+    "frontend_tasks": [
+      "Implement the interface"
+    ]
+  },
+  "architecture": {
+    "project_name": "Remediation Expense Management",
+    "backend_apps": [
+      "category",
+      "payment_method",
+      "expense"
+    ],
+    "frontend_pages": [
+      "CategoryPage",
+      "PaymentMethodPage",
+      "ExpensePage"
+    ],
+    "frontend_components": [
+      "CategoryForm",
+      "CategoryList",
+      "CategoryItem",
+      "PaymentMethodForm",
+      "PaymentMethodList",
+      "PaymentMethodItem",
+      "ExpenseForm",
+      "ExpenseList",
+      "ExpenseItem"
+    ]
+  },
+  "contract": {
+    "resources": [
+      {
+        "name": "category",
+        "model": "Category",
+        "api_path": "categories",
+        "page": "CategoryPage",
+        "components": [
+          "CategoryForm",
+          "CategoryList",
+          "CategoryItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "payment_method",
+        "model": "PaymentMethod",
+        "api_path": "payment_methods",
+        "page": "PaymentMethodPage",
+        "components": [
+          "PaymentMethodForm",
+          "PaymentMethodList",
+          "PaymentMethodItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "details",
+            "type": "text",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "expense",
+        "model": "Expense",
+        "api_path": "expenses",
+        "page": "ExpensePage",
+        "components": [
+          "ExpenseForm",
+          "ExpenseList",
+          "ExpenseItem"
+        ],
+        "fields": [
+          {
+            "name": "description",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "amount",
+            "type": "decimal",
+            "required": true
+          },
+          {
+            "name": "spent_on",
+            "type": "date",
+            "required": true
+          },
+          {
+            "name": "category",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "category",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "payment_method",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "payment_method",
+            "on_delete": "CASCADE"
+          }
+        ]
+      }
+    ]
+  },
+  "pipeline_success": true
+}

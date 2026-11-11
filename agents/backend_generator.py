@@ -27,7 +27,7 @@ class BackendGeneratorAgent:
             return "Route this app's API views only. Do not add an api/v1 prefix because config.urls supplies the API prefix."
         return "Generate only the requested file and do not add dependencies."
 
-    def generate(self, project_description, target_file, memory=None, project_context=None):
+    def generate(self, project_description, target_file, memory=None, project_context=None, resource=None, domain=None):
         system_prompt = """
 You are a senior Django REST Framework engineer. Generate only one requested
 file. Return its complete plain source code only: no JSON, Markdown fences,

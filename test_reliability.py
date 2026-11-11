@@ -146,7 +146,7 @@ class WorkflowTests(unittest.TestCase):
             def generate_docs(self, *args, **kwargs): pass
         class Validator:
             last_error = None
-            def validate(self, root, targets, resource=None): return True
+            def validate(self, root, targets, resource=None, contract=None): return True
         class Generator:
             def generate(self, *args):
                 events.append("generator")
@@ -178,7 +178,7 @@ class WorkflowTests(unittest.TestCase):
         class Validator:
             last_error = "[frontend/build] failed"
             def __init__(self): self.calls = 0
-            def validate(self, root, targets, resource=None):
+            def validate(self, root, targets, resource=None, contract=None):
                 self.calls += 1
                 return self.calls < 3
         with tempfile.TemporaryDirectory() as directory:

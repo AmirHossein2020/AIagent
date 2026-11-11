@@ -1,0 +1,313 @@
+{
+  "scenario": "library",
+  "request": "Create a library management application with a Django REST API and a React frontend where books have authors, members borrow books through loans, and every loan records its due date and return date.",
+  "planner_output": {
+    "project_name": "Remediation Library Management",
+    "description": "Create a library management application with a Django REST API and a React frontend where books have authors, members borrow books through loans, and every loan records its due date and return date.",
+    "project_type": "full_stack",
+    "resource": "author",
+    "domain_planned": true,
+    "resources": [
+      {
+        "name": "author",
+        "api_path": "authors",
+        "page": "AuthorPage",
+        "components": [
+          "AuthorForm",
+          "AuthorList",
+          "AuthorItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "bio",
+            "type": "text",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "book",
+        "api_path": "books",
+        "page": "BookPage",
+        "components": [
+          "BookForm",
+          "BookList",
+          "BookItem"
+        ],
+        "fields": [
+          {
+            "name": "title",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "isbn",
+            "type": "str",
+            "required": false
+          },
+          {
+            "name": "published_year",
+            "type": "int",
+            "required": false
+          },
+          {
+            "name": "authors",
+            "type": "int",
+            "required": false,
+            "relation": "m2m",
+            "related_to": "author",
+            "on_delete": "CASCADE"
+          }
+        ]
+      },
+      {
+        "name": "member",
+        "api_path": "members",
+        "page": "MemberPage",
+        "components": [
+          "MemberForm",
+          "MemberList",
+          "MemberItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": false
+          },
+          {
+            "name": "joined_on",
+            "type": "date",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "loan",
+        "api_path": "loans",
+        "page": "LoanPage",
+        "components": [
+          "LoanForm",
+          "LoanList",
+          "LoanItem"
+        ],
+        "fields": [
+          {
+            "name": "book",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "book",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "member",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "member",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "borrowed_at",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "name": "due_at",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "name": "returned_at",
+            "type": "datetime",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "dropped_scope": [],
+    "scaffold": "crud",
+    "backend_tasks": [
+      "Implement the REST API"
+    ],
+    "frontend_tasks": [
+      "Implement the interface"
+    ]
+  },
+  "architecture": {
+    "project_name": "Remediation Library Management",
+    "backend_apps": [
+      "author",
+      "book",
+      "member",
+      "loan"
+    ],
+    "frontend_pages": [
+      "AuthorPage",
+      "BookPage",
+      "MemberPage",
+      "LoanPage"
+    ],
+    "frontend_components": [
+      "AuthorForm",
+      "AuthorList",
+      "AuthorItem",
+      "BookForm",
+      "BookList",
+      "BookItem",
+      "MemberForm",
+      "MemberList",
+      "MemberItem",
+      "LoanForm",
+      "LoanList",
+      "LoanItem"
+    ]
+  },
+  "contract": {
+    "resources": [
+      {
+        "name": "author",
+        "model": "Author",
+        "api_path": "authors",
+        "page": "AuthorPage",
+        "components": [
+          "AuthorForm",
+          "AuthorList",
+          "AuthorItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "bio",
+            "type": "text",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "book",
+        "model": "Book",
+        "api_path": "books",
+        "page": "BookPage",
+        "components": [
+          "BookForm",
+          "BookList",
+          "BookItem"
+        ],
+        "fields": [
+          {
+            "name": "title",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "isbn",
+            "type": "str",
+            "required": false
+          },
+          {
+            "name": "published_year",
+            "type": "int",
+            "required": false
+          },
+          {
+            "name": "authors",
+            "type": "int",
+            "required": false,
+            "relation": "m2m",
+            "related_to": "author",
+            "on_delete": "CASCADE"
+          }
+        ]
+      },
+      {
+        "name": "member",
+        "model": "Member",
+        "api_path": "members",
+        "page": "MemberPage",
+        "components": [
+          "MemberForm",
+          "MemberList",
+          "MemberItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": false
+          },
+          {
+            "name": "joined_on",
+            "type": "date",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "loan",
+        "model": "Loan",
+        "api_path": "loans",
+        "page": "LoanPage",
+        "components": [
+          "LoanForm",
+          "LoanList",
+          "LoanItem"
+        ],
+        "fields": [
+          {
+            "name": "book",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "book",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "member",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "member",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "borrowed_at",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "name": "due_at",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "name": "returned_at",
+            "type": "datetime",
+            "required": false
+          }
+        ]
+      }
+    ]
+  },
+  "pipeline_success": true
+}

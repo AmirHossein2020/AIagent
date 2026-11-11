@@ -1,0 +1,8 @@
+=== real LLM: expense
+expense: exit=0 success=True domain=9/11 102.1s
+=== real LLM: library
+library: exit=1 success=None domain=0/0 40.1s
+=== real LLM: restaurant
+restaurant: exit=1 success=False domain=15/26 68.8s
+=== real LLM: appointment
+appointment: exit=0 success=True domain=27/27 121.5s

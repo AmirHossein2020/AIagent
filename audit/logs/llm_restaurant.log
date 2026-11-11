@@ -1,0 +1,365 @@
+planner using Groq (openai/gpt-oss-20b)
+Groq success
+
+========== AI RAW RESPONSE ==========
+{
+    "project_name": "Restaurant Ordering System",
+    "project_type": "full_stack",
+    "description": "A Django REST API and React frontend for managing restaurant orders, menu items, categories, customers, and order items with status.",
+    "resources": [
+        {
+            "name": "category",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "description",
+                    "type": "text",
+                    "required": false,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "menu_item",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "description",
+                    "type": "text",
+                    "required": false,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "price",
+                    "type": "decimal",
+                    "required": true,
+                    "default": "0.00",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "category",
+                    "type": "fk",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "category"
+                }
+            ]
+        },
+        {
+            "name": "customer",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "email",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "order",
+            "fields": [
+                {
+                    "name": "customer",
+                    "type": "fk",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "customer"
+                },
+                {
+                    "name": "status",
+                    "type": "str",
+                    "required": true,
+                    "default": "pending",
+                    "choices": ["pending", "preparing", "ready", "served", "cancelled"],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "order_item",
+            "fields": [
+                {
+                    "name": "order",
+                    "type": "fk",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "order"
+                },
+                {
+                    "name": "menu_item",
+                    "type": "fk",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "menu_item"
+                },
+                {
+                    "name": "quantity",
+                    "type": "int",
+                    "required": true,
+                    "default": "1",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "unit_price",
+                    "type": "decimal",
+                    "required": true,
+                    "default": "0.00",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        }
+    ],
+    "backend_tasks": [
+        "Define Category model with name and description fields",
+        "Define MenuItem model with name, description, price, and foreign key to Category",
+        "Define Customer model with name and email fields",
+        "Define Order model with foreign key to Customer and status field with choices",
+        "Define OrderItem model with foreign keys to Order and MenuItem, quantity, and unit_price fields",
+        "Create serializers for Category, MenuItem, Customer, Order, and OrderItem",
+        "Create viewsets for Category, MenuItem, Customer, Order, and OrderItem",
+        "Configure URL router to expose API endpoints for all resources",
+        "Implement validation to ensure unit_price matches MenuItem price on OrderItem creation",
+        "Write unit tests for models, serializers, and API endpoints"
+    ],
+    "frontend_tasks": [
+        "Set up React application with create-react-app",
+        "Create CategoryList component to display categories from API",
+        "Create MenuItemList component to display menu items grouped by category
+=====================================
+
+No JSON found in response
+Planner output rejected: Planner returned an invalid project_name
+planner using Groq (openai/gpt-oss-20b)
+Groq success
+
+========== AI RAW RESPONSE ==========
+{
+    "project_name": "restaurant_ordering_app",
+    "project_type": "full_stack",
+    "description": "A restaurant ordering system where menu items belong to categories, customers place orders, and each order contains items with a quantity and a unit price, along with an order status.",
+    "resources": [
+        {
+            "name": "category",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "menu_item",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "description",
+                    "type": "text",
+                    "required": false,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "price",
+                    "type": "decimal",
+                    "required": true,
+                    "default": "0.00",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "category",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "category"
+                }
+            ]
+        },
+        {
+            "name": "customer",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "email",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "order",
+            "fields": [
+                {
+                    "name": "customer",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "customer"
+                },
+                {
+                    "name": "status",
+                    "type": "str",
+                    "required": true,
+                    "default": "pending",
+                    "choices": ["pending", "preparing", "ready", "completed", "cancelled"],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "order_item",
+            "fields": [
+                {
+                    "name": "order",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "order"
+                },
+                {
+                    "name": "menu_item",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "menu_item"
+                },
+                {
+                    "name": "quantity",
+                    "type": "int",
+                    "required": true,
+                    "default": "1",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "unit_price",
+                    "type": "decimal",
+                    "required": true,
+                    "default": "0.00",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        }
+    ],
+    "backend_tasks": [
+        "Create Django project and app",
+        "Define models for category, menu_item, customer, order, order_item",
+        "Generate and run migrations",
+        "Create serializers for each model",
+        "Implement viewsets and routers for CRUD operations",
+        "Add validation for order status choices",
+        "Write unit tests for models and API endpoints",
+        "Configure Django REST framework settings"
+    ],
+    "frontend_tasks": [
+        "Set up React project with create-react-app",
+        "Create components for category list, menu item list, order form, order item list, and order status display",
+        "Implement API service layer using fetch or axios",
+        "Manage state with React Context or Redux for orders and menu data",
+        "Build forms for adding items to an order with quantity and unit price",
+        "Display order status and allow status updates",
+        "Style components with CSS or a UI library",
+        "Write unit tests for React components"
+    ]
+}
+=====================================
+
+architect using Groq (openai/gpt-oss-20b)
+Groq success
+Project type: full_stack (resources: category, menu_item, customer, order, order_item)
+Out-of-scope planner work dropped: Implement API service layer using fetch or axios; Manage state with React Context or Redux for orders and menu data
+Django domain scaffold written: category, menu_item, customer, order, order_item (5 app(s))
+Validation failure [VALIDATION_ERROR]: [conformance] models.py contains the unrequested field 'completed'
+Fixer could not produce a safe repair.
+Backend template failed validation: [conformance] models.py contains the unrequested field 'completed'
+AUDIT LLM RESULT: restaurant=False

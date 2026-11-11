@@ -1,5 +1,6 @@
 from core.ai_client import AIClient
 from core.project_contract import api_names
+from core.domain import contract_from_plan, plural_name
 import re
 
 
@@ -8,6 +9,56 @@ class FrontendGeneratorAgent:
 
     def __init__(self):
         self.ai = AIClient()
+
+    @staticmethod
+    def _domain_contract(file_path, domain):
+        """Describe the real generated domain instead of a fixed schema."""
+        resources = domain.resources
+        if file_path.endswith("App.jsx"):
+            pages = ", ".join(page.page_name for page in resources)
+            described = []
+            imported = []
+            for item in resources:
+                field_names = ", ".join(field.name for field in item.fields)
+                described.append(f"{item.name} (/api/{item.api_path}/, fields {field_names})")
+                names = api_names(item.name)
+                imported.extend(
+                    names[key] for key in ("list", "create", "update", "delete")
+                )
+            return (
+                "Compose the application shell only: render the existing pages ("
+                + pages
+                + "). Each page already owns its form, list and item components and receives "
+                "items, onCreate, onUpdate, onDelete and onToggle props from App. "
+                "src/api.js has NO default export; import its named functions exactly: "
+                "import { "
+                + ", ".join(imported)
+                + " } from './api.js'; never write `import api from './api.js'`. "
+                "Resources and their fields: "
+                + "; ".join(described)
+                + ". Keep the import of './App.css', render a page heading as <h1>, and show "
+                "request failures in a role=\"alert\" element. Do not add packages, routing "
+                "libraries, authentication, a second API client, or backend code."
+            )
+        resource = next(
+            (
+                item
+                for item in resources
+                if any(component in file_path for component in item.component_names)
+            ),
+            resources[0],
+        )
+        return (
+            f"Reuse the generated components for '{resource.name}' with their exact prop names. "
+            "Use the shared API helpers from './api.js': "
+            + ", ".join(
+                f"{prefix}{resource.model if prefix != 'list' else plural_name(resource.model).capitalize()}"
+                for prefix in ("list", "create", "update", "delete")
+            )
+            + f". Records use the fields {', '.join(field.name for field in resource.fields)}, "
+            "id and created_at. Use only dependencies already in package.json. "
+            "Do not import axios, router or a second API client."
+        )
 
     @staticmethod
     def _file_contract(file_path, resource="todo"):
@@ -33,10 +84,15 @@ class FrontendGeneratorAgent:
             return "Import only React hooks. Export the item component accepting item, onToggle, onUpdate and onDelete. Provide edit, complete and delete controls. Do not import packages."
         return "Use only dependencies already in package.json."
 
-    def generate(self, project_description, file_path, memory=None, project_context="", resource=None):
+    def generate(self, project_description, file_path, memory=None, project_context="", resource=None, domain=None):
         if resource is None:
             project = getattr(memory, "project", None) or {}
             resource = project.get("resource", "item")
+        if domain is None and getattr(memory, "project", None):
+            try:
+                domain = contract_from_plan(memory.project)
+            except ValueError:
+                domain = None
         system_prompt = """
 You are a senior React developer. Generate one requested project file.
 Return only complete plain file content: no JSON, Markdown fences, path, or
@@ -48,7 +104,7 @@ Project: {project_description}
 
 Target file: {file_path}
 
-File contract: {self._file_contract(file_path, resource)}
+File contract: {self._domain_contract(file_path, domain) if domain is not None else self._file_contract(file_path, resource)}
 
 Existing generated files:
 {project_context}
@@ -85,4 +141,15 @@ Return only the complete content of {file_path}.
         content = str(content)
         if not content.strip():
             return {}
+        if fallback_path.endswith(".jsx") and not self._complete_component(content):
+            print("The model returned an incomplete component; keeping the scaffold.")
+            return {}
         return {"path": fallback_path, "content": content}
+
+    @staticmethod
+    def _complete_component(content):
+        """Reject a truncated response before it costs a full npm build."""
+        text = content.strip()
+        if text.count("{") != text.count("}") or text.count("(") != text.count(")"):
+            return False
+        return text.endswith("}") or text.endswith("};")

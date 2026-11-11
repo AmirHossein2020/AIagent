@@ -1,8 +1,21 @@
-"""Turn a plan into small, dependency-ordered generation tasks."""
+"""Turn a validated plan into small, dependency-ordered generation tasks."""
 
 from core.blueprint import Blueprint
-from core.project_contract import class_name, classify_project_type, infer_resource, wants_crud_scaffold
+from core.domain import contract_from_plan
+from core.project_contract import classify_project_type, infer_resource, wants_crud_scaffold
 from core.task import Task
+
+BACKEND_APP_FILES = (
+    "__init__.py",
+    "apps.py",
+    "models.py",
+    "serializers.py",
+    "views.py",
+    "urls.py",
+    "tests.py",
+    "migrations/__init__.py",
+    "migrations/0001_initial.py",
+)
 
 
 class PlannerAgent:
@@ -14,13 +27,13 @@ class PlannerAgent:
         wants_backend = project_type in {"api_only", "full_stack"}
         wants_frontend = project_type in {"frontend_only", "full_stack"}
         resource = plan.get("resource") or infer_resource(description)
-        name = class_name(resource)
+        contract = contract_from_plan({**plan, "project_type": project_type, "resource": resource})
         crud = wants_crud_scaffold(project_type, resource, description)
 
         blueprint = Blueprint(project_name=plan["project_name"])
         tasks: list[Task] = []
         if wants_backend:
-            blueprint.backend_folders = [f"backend/apps/{resource}"]
+            blueprint.backend_folders = [f"backend/apps/{item.name}" for item in contract.resources]
             blueprint.backend_files = [
                 "backend/manage.py",
                 "backend/requirements.txt",
@@ -28,18 +41,14 @@ class PlannerAgent:
                 "backend/config/urls.py",
                 "backend/config/wsgi.py",
                 "backend/config/asgi.py",
-                f"backend/apps/{resource}/__init__.py",
-                f"backend/apps/{resource}/apps.py",
-                f"backend/apps/{resource}/models.py",
-                f"backend/apps/{resource}/serializers.py",
-                f"backend/apps/{resource}/views.py",
-                f"backend/apps/{resource}/urls.py",
-                f"backend/apps/{resource}/tests.py",
-                f"backend/apps/{resource}/migrations/__init__.py",
-                f"backend/apps/{resource}/migrations/0001_initial.py",
+                "backend/apps/__init__.py",
             ]
+            for item in contract.resources:
+                blueprint.backend_files += [
+                    f"backend/apps/{item.name}/{name}" for name in BACKEND_APP_FILES
+                ]
         if wants_frontend:
-            blueprint.frontend_folders = ["frontend/src/components"]
+            blueprint.frontend_folders = ["frontend/src/components", "frontend/src/pages"]
             frontend_files = [
                 "frontend/package.json",
                 "frontend/vite.config.js",
@@ -49,11 +58,14 @@ class PlannerAgent:
                 "frontend/src/App.css",
             ]
             if crud:
-                frontend_files += [
-                    f"frontend/src/components/{name}Form.jsx",
-                    f"frontend/src/components/{name}List.jsx",
-                    f"frontend/src/components/{name}Item.jsx",
-                ]
+                for item in contract.resources:
+                    form, listing, item_component = item.component_names
+                    frontend_files += [
+                        f"frontend/src/components/{form}.jsx",
+                        f"frontend/src/components/{listing}.jsx",
+                        f"frontend/src/components/{item_component}.jsx",
+                        f"frontend/src/pages/{item.page_name}.jsx",
+                    ]
                 if wants_backend:
                     # The API client is the shared contract with the backend.
                     frontend_files.append("frontend/src/api.js")

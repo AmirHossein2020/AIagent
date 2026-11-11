@@ -1,0 +1,302 @@
+planner using Groq (openai/gpt-oss-20b)
+Groq success
+
+========== AI RAW RESPONSE ==========
+{
+    "project_name": "Restaurant Order Management",
+    "project_type": "full_stack",
+    "description": "A Django REST API and React frontend for managing restaurant menu items, categories, and customer orders with order items and status tracking.",
+    "resources": [
+        {
+            "name": "category",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "menu_item",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "description",
+                    "type": "text",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "price",
+                    "type": "decimal",
+                    "required": true,
+                    "default": "0.00",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "category",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "category"
+                }
+            ]
+        },
+        {
+            "name": "order",
+            "fields": [
+                {
+                    "name": "status",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": ["pending", "preparing", "ready", "completed", "cancelled"],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "order_item",
+            "fields": [
+                {
+                    "name": "order",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "order"
+                },
+                {
+                    "name": "menu_item",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "menu_item"
+                },
+                {
+                    "name": "quantity",
+                    "type": "int",
+                    "required": true,
+                    "default": "1",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "unit_price",
+                    "type": "decimal",
+                    "required": true,
+                    "default": "0.00",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        }
+    ],
+    "backend_tasks": [
+        "Define Django models for Category, MenuItem, Order, and OrderItem",
+        "Create serializers for each model",
+        "Implement viewsets and routers for CRUD operations",
+        "Configure URL routing for the API",
+        "Run migrations to create database tables",
+        "Write unit tests for models, serializers, and views"
+    ],
+    "frontend_tasks": [
+        "Set up React project with routing",
+        "Create components to display categories and menu items",
+        "Build an order form to select items and quantities",
+        "Implement API calls to fetch menu data and submit orders",
+        "Display order status updates in the UI",
+        "Add basic styling and error handling"
+    ]
+}
+=====================================
+
+Planner output rejected: Planner plan does not cover entities named in the request: customer; planned resources: category, menu_item, order, order_item
+planner using Groq (openai/gpt-oss-20b)
+Groq success
+
+========== AI RAW RESPONSE ==========
+{
+    "project_name": "Restaurant Order Management API and Frontend",
+    "project_type": "full_stack",
+    "description": "A Django REST API and React frontend for managing restaurant menu items, categories, customer orders, and order items with status tracking.",
+    "resources": [
+        {
+            "name": "customer",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "email",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "phone",
+                    "type": "str",
+                    "required": false,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "category",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "description",
+                    "type": "text",
+                    "required": false,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "menu_item",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "description",
+                    "type": "text",
+                    "required": false,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "price",
+                    "type": "decimal",
+                    "required": true,
+                    "default": "0.00",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "category",
+                    "type": "fk",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "category"
+                }
+            ]
+        },
+        {
+            "name": "order",
+            "fields": [
+                {
+                    "name": "customer",
+                    "type": "fk",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "customer"
+                },
+                {
+                    "name": "status",
+                    "type": "str",
+                    "required": true,
+                    "default": "pending",
+                    "choices": ["pending", "preparing", "ready", "completed", "cancelled"],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "order_item",
+            "fields": [
+                {
+                    "name": "order",
+                    "type": "fk",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "order"
+                },
+                {
+                    "name": "menu_item",
+                    "type": "fk",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "menu_item"
+                },
+                {
+                    "name": "quantity",
+                    "type": "int",
+                    "required": true,
+                    "default": "1",
+                    "choices":
+=====================================
+
+No JSON found in response
+Generation failed at stage 'planner' [ValueError]: Planner returned an invalid project_name
+Project generation did NOT complete successfully.
+REMEDIATION LLM RESULT: restaurant=False
+exit=1

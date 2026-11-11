@@ -1,0 +1,271 @@
+----------------------------------------------------------------------
+Ran 82 tests in 141.840s
+
+OK
+Django product template copied.
+React template copied.
+React product application scaffold written.
+Django domain scaffold written: task (1 app(s))
+React domain scaffold written: TaskPage
+Django domain scaffold written: category, product, cart_item, order, order_item (5 app(s))
+React domain scaffold written: CategoryPage, ProductPage, CartItemPage, OrderPage, OrderItemPage
+Django domain scaffold written: note (1 app(s))
+React domain scaffold written: NotePage
+Django domain scaffold written: product, stock_movement (2 app(s))
+React domain scaffold written: ProductPage, StockMovementPage
+Django domain scaffold written: product, stock_movement (2 app(s))
+React domain scaffold written: ProductPage, StockMovementPage
+Django domain scaffold written: note (1 app(s))
+Django domain scaffold written: category, product, cart_item, order, order_item (5 app(s))
+React domain scaffold written: CategoryPage, ProductPage, CartItemPage, OrderPage, OrderItemPage
+Django domain scaffold written: note (1 app(s))
+React domain scaffold written: NotePage
+Django domain scaffold written: product, stock_movement (2 app(s))
+React domain scaffold written: ProductPage, StockMovementPage
+Django domain scaffold written: product, stock_movement (2 app(s))
+Django domain scaffold written: task (1 app(s))
+Django domain scaffold written: category, product, cart_item, order, order_item (5 app(s))
+Django domain scaffold written: note (1 app(s))
+Django domain scaffold written: product, stock_movement (2 app(s))
+Django domain scaffold written: task (1 app(s))
+Django domain scaffold written: task (1 app(s))
+Django domain scaffold written: category, product, cart_item, order, order_item (5 app(s))
+Django domain scaffold written: note (1 app(s))
+Django domain scaffold written: product, stock_movement (2 app(s))
+Django domain scaffold written: category, product, cart_item, order, order_item (5 app(s))
+Django domain scaffold written: product, stock_movement (2 app(s))
+Django domain scaffold written: product, stock_movement (2 app(s))
+
+========== AI RAW RESPONSE ==========
+{"project_name": "Notes", "resources": [{"name": "note", "fields": [{"name": "title", "type": "json"}]}], "backend_tasks": [], "frontend_tasks": []}
+=====================================
+
+Planner output rejected: Planner returned an invalid domain contract: resource 'note' field 'title' has unsupported type 'json'
+
+========== AI RAW RESPONSE ==========
+{"project_name": "Notes Application", "project_type": "full_stack", "description": "", "resources": [{"name": "note", "fields": [{"name": "title", "type": "str", "required": true}, {"name": "content", "type": "text"}]}], "backend_tasks": ["Implement the REST API"], "frontend_tasks": ["Implement the interface"]}
+=====================================
+
+Blocked invalid requirements.txt: Invalid requirement line(s): A package for Django
+Frontend directory: D:\Temp\tmpbmy6_o3t\frontend
+Frontend dependencies already available.
+Running frontend build: npm run build
+Frontend build exit code: 2
+Project type: frontend_only (resources: todo)
+Starting frontend validation...
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned a result.
+Starting validation after frontend_app: frontend...
+Starting final project validation...
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [skipped] backend runtime: frontend_only project has no backend
+  [skipped] frontend runtime: generated project has no frontend directory
+  [skipped] integration: nothing to integrate
+Integration result: SKIPPED
+Skipped checks: backend runtime (frontend_only project has no backend); frontend runtime (generated project has no frontend directory); integration (nothing to integrate)
+Project generation completed PARTIAL: the planner returned no domain contract,
+so the domain was inferred from the request (1 resource(s), 3 field(s)).
+Plan conformance: PARTIAL (cannot be proven against an unplanned domain)
+Project type: frontend_only
+Domain contract: todo
+Static validation: backend skipped, frontend passed
+Runtime integration: SKIPPED
+Output: D:\Temp\tmpf0kxk43h
+Frontend directory: D:\Temp\tmp7wrubcnm\frontend
+Frontend dependencies already available.
+Running frontend build: npm run build
+Frontend build exit code: 0
+Frontend validation passed.
+Project type: frontend_only (resources: todo)
+Starting frontend validation...
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned a result.
+Starting validation after frontend_app: frontend...
+Starting final project validation...
+Project generation failed final validation: [frontend/build] failed
+React template copied.
+Django todo template copied.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+React template copied.
+React todo application scaffold written.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+React template copied.
+Minimal frontend template kept.
+Project type: frontend_only (resources: todo)
+Starting frontend validation...
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned a result.
+Updating existing file: D:\Temp\tmpazrznmyo\frontend\src\App.jsx
+Written: D:\Temp\tmpazrznmyo\frontend\src\App.jsx
+Starting validation after frontend_app: frontend...
+Validation failure [VALIDATION_ERROR]: broken frontend
+Fixer could not produce a safe repair.
+Stage failed validation: frontend_app: broken frontend
+Falling back to the validated deterministic scaffold for this stage.
+Restored the validated deterministic scaffold.
+Starting final project validation...
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [skipped] backend runtime: frontend_only project has no backend
+  [skipped] frontend startup: frontend dependencies are not installed
+Integration result: SKIPPED
+Skipped checks: backend runtime (frontend_only project has no backend); frontend startup (frontend dependencies are not installed)
+Project generation completed PARTIAL: the planner returned no domain contract,
+so the domain was inferred from the request (1 resource(s), 3 field(s)).
+Plan conformance: PARTIAL (cannot be proven against an unplanned domain)
+Project type: frontend_only
+Domain contract: todo
+Static validation: backend skipped, frontend passed
+Runtime integration: SKIPPED
+Output: D:\Temp\tmpazrznmyo
+Django note template copied.
+Django todo template copied.
+Project type: frontend_only (resources: todo)
+Starting frontend validation...
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned a result.
+Updating existing file: D:\Temp\tmpc8zstvww\frontend\src\App.jsx
+Written: D:\Temp\tmpc8zstvww\frontend\src\App.jsx
+Starting validation after frontend_app: frontend...
+Starting final project validation...
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [failed] api create: POST -> 500
+Integration result: FAILED
+Runtime integration failed: [smoke] api create: POST -> 500
+Attempting runtime repair 1/1 for frontend/src/App.jsx...
+Updating existing file: D:\Temp\tmpc8zstvww\frontend\src\App.jsx
+Written: D:\Temp\tmpc8zstvww\frontend\src\App.jsx
+Runtime integration checks:
+  [failed] api create: POST -> 500
+Integration result: FAILED
+Project generation did NOT complete successfully.
+Project type: frontend_only (resources: todo)
+Starting frontend validation...
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned a result.
+Updating existing file: D:\Temp\tmppx3lt_87\frontend\src\App.jsx
+Written: D:\Temp\tmppx3lt_87\frontend\src\App.jsx
+Starting validation after frontend_app: frontend...
+Starting final project validation...
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [failed] api create: POST -> 500
+Integration result: FAILED
+Runtime integration failed: [smoke] api create: POST -> 500
+Attempting runtime repair 1/1 for frontend/src/App.jsx...
+Updating existing file: D:\Temp\tmppx3lt_87\frontend\src\App.jsx
+Written: D:\Temp\tmppx3lt_87\frontend\src\App.jsx
+Runtime integration checks:
+  [passed] api create
+Integration result: PASSED (1 checks)
+Project generation completed PARTIAL: the planner returned no domain contract,
+so the domain was inferred from the request (1 resource(s), 3 field(s)).
+Plan conformance: PARTIAL (cannot be proven against an unplanned domain)
+Project type: frontend_only
+Domain contract: todo
+Static validation: backend skipped, frontend passed
+Runtime integration: PASSED (1 checks)
+Output: D:\Temp\tmppx3lt_87
+Project type: frontend_only (resources: todo)
+Starting frontend validation...
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned a result.
+Updating existing file: D:\Temp\tmpt98u0quw\frontend\src\App.jsx
+Written: D:\Temp\tmpt98u0quw\frontend\src\App.jsx
+Starting validation after frontend_app: frontend...
+Starting final project validation...
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [failed] api create: POST -> 500
+Integration result: FAILED
+Runtime integration failed: [smoke] api create: POST -> 500
+Attempting runtime repair 1/1 for frontend/src/App.jsx...
+Runtime repair did not produce a safe file.
+Project generation did NOT complete successfully.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+
+Runtime integration checks:
+  [skipped] frontend runtime: api_only project has no frontend
+  [passed] backend migrate (isolated db): temporary sqlite database
+  [passed] backend startup: http://127.0.0.1:40291
+  [passed] api list: 0 record(s)
+  [passed] api create: id=1, fields=id, title, description, completed, created_at
+  [passed] api retrieve: id=1
+  [passed] api partial update: title updated
+  [passed] api replace update: id=1
+  [passed] api delete: id=1 deleted
+  [passed] api delete verification: deleted record returns 404
+  [passed] api invalid input: missing required fields rejected with 400
+  [passed] api missing resource: unknown id returns 404
+Integration result: PASSED (11 checks)
+Skipped checks: frontend runtime (api_only project has no frontend)
+
+Runtime integration checks:
+  [passed] backend migrate (isolated db): temporary sqlite database
+  [passed] backend startup: http://127.0.0.1:40305
+  [passed] api list: 0 record(s)
+  [passed] api create: id=1, fields=id, title, description, completed, created_at
+  [passed] api retrieve: id=1
+  [passed] api partial update: title updated
+  [passed] api replace update: id=1
+  [passed] api delete: id=1 deleted
+  [passed] api delete verification: deleted record returns 404
+  [passed] api invalid input: missing required fields rejected with 400
+  [passed] api missing resource: unknown id returns 404
+  [passed] frontend startup: http://127.0.0.1:40317
+  [passed] frontend page: index.html served
+  [passed] api proxy list: 0 record(s) through the dev proxy
+  [passed] api proxy create: id=2
+  [passed] api proxy delete: id=2 deleted
+Integration result: PASSED (16 checks)
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+Django todo template copied.
+Django todo template copied.
+Smoke: port 41001 is busy, retrying with another port.
+Smoke: port 41002 is busy, retrying with another port.
+Django todo template copied.

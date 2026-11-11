@@ -2,14 +2,23 @@
 
 import re
 
+from core.domain import (
+    ArchitectureContractError,
+    DomainContractError,
+    default_resources,
+    dropped_scope,
+    snake as snake_name,
+    validate_resources,
+)
+
 
 SIMPLE_TODO_WORDS = {"todo", "task", "tasks"}
 FORBIDDEN_SIMPLE_FEATURES = {"accounts", "account", "categories", "category", "authentication", "login", "register", "profile", "profiles", "settings", "payments", "notifications", "dashboard", "search"}
 SOURCE_MARKERS = ("import ", "from ", "function ", "class ", "=>", "<", ";", "{", "}")
 
 
-class ArchitectureContractError(ValueError):
-    """A useful schema error that callers can retry without a TypeError."""
+# ArchitectureContractError is imported from core.domain (one class, one
+# identity) so `except ArchitectureContractError` behaves the same everywhere.
 
 
 # Whole words only: a substring test would read "build" or "quick" as "ui"
@@ -81,11 +90,16 @@ def plural_name(resource: str) -> str:
     return word + "s"
 
 
+def pascal(text: str) -> str:
+    """cart_items -> CartItems, so multi-word resources keep valid JS names."""
+    return "".join(part.capitalize() for part in str(text).split("_") if part) or "Item"
+
+
 def api_names(resource: str):
     """Single source of truth for frontend API helper names and paths."""
     name = class_name(resource)
     return {
-        "list": f"list{plural_name(name).capitalize()}",
+        "list": f"list{pascal(plural_name(resource))}",
         "create": f"create{name}",
         "update": f"update{name}",
         "delete": f"delete{name}",
@@ -103,15 +117,107 @@ def validate_plan(plan, user_request):
             raise ValueError(f"Planner field {key} must be a list of strings")
     project_type = classify_project_type(user_request)
     resource = infer_resource(user_request)
+    try:
+        if plan.get("resources"):
+            resources = validate_resources(plan["resources"], user_request)
+            missing = uncovered_request_entities(user_request, resources)
+            if missing:
+                raise ValueError(
+                    "Planner plan does not cover entities named in the request: "
+                    + ", ".join(missing)
+                    + f"; planned resources: {', '.join(item.name for item in resources)}"
+                )
+        else:
+            resources = default_resources(user_request, resource)
+    except DomainContractError as error:
+        raise ValueError(f"Planner returned an invalid domain contract: {error}") from error
+    backend_tasks, dropped_backend = dropped_scope(plan.get("backend_tasks", []), user_request)
+    frontend_tasks, dropped_frontend = dropped_scope(plan.get("frontend_tasks", []), user_request)
+    if project_type == "api_only":
+        frontend_tasks = []
     return {
         "project_name": name,
         "description": user_request.strip(),
         "project_type": project_type,
-        "resource": resource,
+        "resource": resources[0].name,
+        # False means the domain was inferred from the request because the
+        # planner returned no resource contract; success is then only partial.
+        "domain_planned": bool(plan.get("resources")),
+        "resources": [item.to_dict() for item in resources],
+        "dropped_scope": dropped_backend + dropped_frontend,
         "scaffold": "crud" if wants_crud_scaffold(project_type, resource, user_request) else "minimal",
-        "backend_tasks": plan.get("backend_tasks", []),
-        "frontend_tasks": [] if project_type == "api_only" else plan.get("frontend_tasks", []),
+        "backend_tasks": backend_tasks,
+        "frontend_tasks": frontend_tasks,
     }
+
+
+# Plural nouns that are never domain entities in a request: pipeline words,
+# generic container words, and verbs written in the third person.
+NON_ENTITY_PLURALS = {
+    "applications", "systems", "tools", "features", "records", "fields",
+    "types", "values", "options", "details", "dates", "times", "status",
+    "statuses", "states", "settings", "users", "resources", "tests", "errors", "changes",
+    "updates", "entries", "results", "lists", "tracks", "manages", "contains",
+    "stores", "allows", "includes", "provides", "needs", "works", "looks",
+    "places", "receive", "enrol", "borrows", "belongs", "todo", "todos",
+}
+
+
+def _singular(word):
+    if word.endswith("ies") and len(word) > 4:
+        return word[:-3] + "y"
+    if not word.endswith("s") or word.endswith("ss"):
+        return word
+    if word.endswith("uses") or word.endswith(("sses", "xes", "zes", "ches", "shes")):
+        return word[:-2]
+    return word[:-1]
+
+
+def requested_entities(request):
+    """Plural nouns the request names, e.g. "books have authors" -> [book, author].
+
+    Only plurals count: singular nouns are too often adjectives ("payment
+    method") to be reliable evidence of a missing resource.
+    """
+    found = []
+    for token in re.findall(r"[a-z][a-z0-9]*", (request or "").lower()):
+        if len(token) < 4 or token in NON_ENTITY_PLURALS:
+            continue
+        singular = _singular(token)
+        if singular == token or singular in NON_ENTITY_PLURALS:
+            continue
+        if singular not in found:
+            found.append(singular)
+    return found
+
+
+def _covered_tokens(resources):
+    tokens = set()
+    for resource in resources:
+        words = f"{resource.name} {resource.model} {resource.api_path}"
+        tokens.update(re.findall(r"[a-z]+|(?<=[a-z])[A-Z][a-z]*", words.replace("_", " ")))
+        tokens.update(word.lower() for word in re.findall(r"[A-Za-z][a-z]*", resource.model))
+        for spec in resource.fields:
+            tokens.update(part for part in spec.name.lower().split("_") if part)
+            if spec.related_to:
+                tokens.update(part for part in spec.related_to.lower().split("_") if part)
+    return {token.lower() for token in tokens}
+
+
+def uncovered_request_entities(request, resources):
+    """Entities the request names that no planned resource or field covers.
+
+    This is a lexical check, not semantic understanding: a planner that uses a
+    synonym ("employees" for `staff_member`) would be reported. That is the
+    documented limitation of request-to-plan conformance.
+    """
+    covered = _covered_tokens(resources)
+    missing = []
+    for entity in requested_entities(request):
+        if entity in covered or (entity + "s") in covered:
+            continue
+        missing.append(entity)
+    return missing
 
 
 def minimal_architecture(plan):
@@ -141,6 +247,15 @@ def validate_architecture(architecture, plan):
     pages = _validate_string_list(architecture, "frontend_pages")
     _validate_string_list(architecture, "frontend_components")
     project_type = plan["project_type"]
+    planned = [snake_name(item["name"]) for item in plan.get("resources", [])]
+    if planned and project_type in {"api_only", "full_stack"}:
+        provided = {snake_name(app) for app in apps}
+        missing = [name for name in planned if name not in provided and name + "s" not in provided]
+        if missing:
+            raise ArchitectureContractError(
+                "Architecture validation failed: backend_apps must cover the planned resources "
+                f"({', '.join(planned)}); missing {', '.join(missing)}."
+            )
     if project_type == "api_only" and pages:
         raise ArchitectureContractError("Architecture validation failed: api_only projects cannot contain frontend_pages.")
     if project_type == "frontend_only" and apps:

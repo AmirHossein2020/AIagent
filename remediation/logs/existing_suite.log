@@ -1,0 +1,355 @@
+test_architecture_cannot_add_frontend_surface (test_domain.ArchitectureBindingTests.test_architecture_cannot_add_frontend_surface) ... ok
+test_architecture_cannot_add_resources (test_domain.ArchitectureBindingTests.test_architecture_cannot_add_resources) ... ok
+test_architecture_names_are_bound_to_each_resource (test_domain.ArchitectureBindingTests.test_architecture_names_are_bound_to_each_resource) ... ok
+test_missing_resources_are_rejected (test_domain.ArchitectureBindingTests.test_missing_resources_are_rejected) ... ok
+test_a_todo_scaffold_fails_a_non_todo_domain (test_domain.DeterministicGenerationTests.test_a_todo_scaffold_fails_a_non_todo_domain) ... ok
+test_every_domain_generates_its_own_backend_and_frontend (test_domain.DeterministicGenerationTests.test_every_domain_generates_its_own_backend_and_frontend) ... ok
+test_frontend_must_use_the_backend_contract (test_domain.DeterministicGenerationTests.test_frontend_must_use_the_backend_contract) ... ok
+test_missing_field_blocks_conformance (test_domain.DeterministicGenerationTests.test_missing_field_blocks_conformance) ... ok
+test_non_task_domains_contain_no_todo_fields (test_domain.DeterministicGenerationTests.test_non_task_domains_contain_no_todo_fields) ... ok
+test_relationships_are_generated_in_models_and_serializers (test_domain.DeterministicGenerationTests.test_relationships_are_generated_in_models_and_serializers) ... ok
+test_every_domain_migrates_and_passes_generated_api_tests (test_domain.DjangoDomainTests.test_every_domain_migrates_and_passes_generated_api_tests) ... ok
+test_planner_style_required_fields_generate_passing_tests (test_domain.DjangoDomainTests.test_planner_style_required_fields_generate_passing_tests) ... ok
+test_static_validator_accepts_every_domain (test_domain.DjangoDomainTests.test_static_validator_accepts_every_domain) ... ok
+test_api_paths_are_derived_from_resource_names (test_domain.DomainContractTests.test_api_paths_are_derived_from_resource_names) ... ok
+test_each_domain_keeps_its_own_resources_and_fields (test_domain.DomainContractTests.test_each_domain_keeps_its_own_resources_and_fields) ... ok
+test_foreign_key_cycles_are_rejected (test_domain.DomainContractTests.test_foreign_key_cycles_are_rejected) ... ok
+test_inferred_domain_never_invents_todo_fields (test_domain.DomainContractTests.test_inferred_domain_never_invents_todo_fields) ... ok
+test_invalid_contracts_are_rejected (test_domain.DomainContractTests.test_invalid_contracts_are_rejected) ... ok
+test_only_the_task_domain_declares_todo_fields (test_domain.DomainContractTests.test_only_the_task_domain_declares_todo_fields) ... ok
+test_out_of_scope_planner_work_is_dropped (test_domain.DomainContractTests.test_out_of_scope_planner_work_is_dropped) ... ok
+test_relationship_may_be_written_as_the_field_type (test_domain.DomainContractTests.test_relationship_may_be_written_as_the_field_type) ... ok
+test_relationships_are_typed_and_resolved (test_domain.DomainContractTests.test_relationships_are_typed_and_resolved) ... ok
+test_required_fields_never_keep_a_contradictory_default (test_domain.DomainContractTests.test_required_fields_never_keep_a_contradictory_default) ... ok
+test_validated_plan_carries_the_domain_and_reports_provenance (test_domain.DomainContractTests.test_validated_plan_carries_the_domain_and_reports_provenance) ... ok
+test_multi_resource_smoke_tests_every_resource_and_relationship (test_domain.DomainSmokeTests.test_multi_resource_smoke_tests_every_resource_and_relationship) ... ok
+test_smoke_contract_matches_the_plan (test_domain.DomainSmokeTests.test_smoke_contract_matches_the_plan) ... ok
+test_manager_retries_when_the_domain_contract_is_invalid (test_domain.ManagerRetryTests.test_manager_retries_when_the_domain_contract_is_invalid) ... ok
+test_blueprint_covers_every_planned_resource (test_domain.PlannerBlueprintTests.test_blueprint_covers_every_planned_resource) ... ok
+test_normalizes_known_human_labels_without_guessing (test_reliability.RequirementsTests.test_normalizes_known_human_labels_without_guessing) ... ok
+test_permanent_model_not_found_is_not_retryable (test_reliability.RequirementsTests.test_permanent_model_not_found_is_not_retryable) ... ok
+test_rejects_prose_and_writer_does_not_overwrite (test_reliability.RequirementsTests.test_rejects_prose_and_writer_does_not_overwrite) ... ok
+test_requirement_normalization_is_idempotent (test_reliability.RequirementsTests.test_requirement_normalization_is_idempotent) ... ok
+test_api_only_contract_has_no_frontend_or_fake_pages (test_reliability.WorkflowTests.test_api_only_contract_has_no_frontend_or_fake_pages) ... ok
+test_api_only_requires_a_backend_architecture (test_reliability.WorkflowTests.test_api_only_requires_a_backend_architecture) ... ok
+test_architect_retries_a_malformed_structure_once (test_reliability.WorkflowTests.test_architect_retries_a_malformed_structure_once) ... ok
+test_architecture_schema_rejects_dicts_and_source_code (test_reliability.WorkflowTests.test_architecture_schema_rejects_dicts_and_source_code) ... ok
+test_fixer_accepts_plain_source_and_validator_targets_traceback_file (test_reliability.WorkflowTests.test_fixer_accepts_plain_source_and_validator_targets_traceback_file) ... ok
+test_frontend_build_failure_returns_false_with_command_details (test_reliability.WorkflowTests.test_frontend_build_failure_returns_false_with_command_details) ... ok
+test_frontend_only_reaches_generator_after_template_copy (test_reliability.WorkflowTests.test_frontend_only_reaches_generator_after_template_copy) ... ok
+test_frontend_only_request_does_not_create_backend_tasks (test_reliability.WorkflowTests.test_frontend_only_request_does_not_create_backend_tasks) ... ok
+test_frontend_only_requires_a_minimal_frontend_architecture (test_reliability.WorkflowTests.test_frontend_only_requires_a_minimal_frontend_architecture) ... ok
+test_frontend_scaffold_uses_only_real_runtime_dependencies (test_reliability.WorkflowTests.test_frontend_scaffold_uses_only_real_runtime_dependencies) ... ok
+test_frontend_validator_runs_build (test_reliability.WorkflowTests.test_frontend_validator_runs_build) ... ok
+test_generators_accept_plain_source_without_json_escaping (test_reliability.WorkflowTests.test_generators_accept_plain_source_without_json_escaping) ... ok
+test_orchestrator_does_not_succeed_when_final_frontend_validation_fails (test_reliability.WorkflowTests.test_orchestrator_does_not_succeed_when_final_frontend_validation_fails) ... ok
+test_planner_name_and_user_scope_are_immutable (test_reliability.WorkflowTests.test_planner_name_and_user_scope_are_immutable) ... ok
+test_planner_uses_small_todo_tasks_not_ecommerce_scaffold (test_reliability.WorkflowTests.test_planner_uses_small_todo_tasks_not_ecommerce_scaffold) ... ok
+test_react_template_is_generic_and_has_no_application_components (test_reliability.WorkflowTests.test_react_template_is_generic_and_has_no_application_components) ... ok
+test_scope_control_hello_world_is_frontend_only (test_reliability.WorkflowTests.test_scope_control_hello_world_is_frontend_only) ... ok
+test_valid_full_stack_architecture_passes (test_reliability.WorkflowTests.test_valid_full_stack_architecture_passes) ... ok
+test_validator_rejects_invalid_manifest_and_classifies_errors (test_reliability.WorkflowTests.test_validator_rejects_invalid_manifest_and_classifies_errors) ... ok
+test_api_only_blueprint_has_no_frontend_files (test_scaffold.ScaffoldContractTests.test_api_only_blueprint_has_no_frontend_files) ... ok
+test_backend_scaffold_ships_migrations_and_api_tests (test_scaffold.ScaffoldContractTests.test_backend_scaffold_ships_migrations_and_api_tests) ... ok
+test_component_prop_contract_catches_a_broken_jsx_wiring (test_scaffold.ScaffoldContractTests.test_component_prop_contract_catches_a_broken_jsx_wiring) ... ok
+test_contract_rejects_a_frontend_that_skips_the_api_client (test_scaffold.ScaffoldContractTests.test_contract_rejects_a_frontend_that_skips_the_api_client) ... ok
+test_contract_rejects_a_mismatched_api_path (test_scaffold.ScaffoldContractTests.test_contract_rejects_a_mismatched_api_path) ... ok
+test_frontend_build_errors_map_back_to_the_source_file (test_scaffold.ScaffoldContractTests.test_frontend_build_errors_map_back_to_the_source_file) ... ok
+test_frontend_import_check_catches_a_missing_component (test_scaffold.ScaffoldContractTests.test_frontend_import_check_catches_a_missing_component) ... ok
+test_frontend_only_crud_scaffold_has_no_api_dependency (test_scaffold.ScaffoldContractTests.test_frontend_only_crud_scaffold_has_no_api_dependency) ... ok
+test_full_stack_scaffold_matches_the_backend_contract (test_scaffold.ScaffoldContractTests.test_full_stack_scaffold_matches_the_backend_contract) ... ok
+test_generated_docs_document_how_to_run_the_project (test_scaffold.ScaffoldContractTests.test_generated_docs_document_how_to_run_the_project) ... ok
+test_minimal_frontend_request_keeps_the_generic_page (test_scaffold.ScaffoldContractTests.test_minimal_frontend_request_keeps_the_generic_page) ... ok
+test_orchestrator_restores_the_scaffold_when_model_output_breaks_the_build (test_scaffold.ScaffoldContractTests.test_orchestrator_restores_the_scaffold_when_model_output_breaks_the_build) ... ok
+test_planner_component_names_follow_the_resource (test_scaffold.ScaffoldContractTests.test_planner_component_names_follow_the_resource) ... ok
+test_project_type_matching_uses_whole_words (test_scaffold.ScaffoldContractTests.test_project_type_matching_uses_whole_words) ... ok
+test_contract_follows_a_different_resource (test_smoke.ContractTests.test_contract_follows_a_different_resource) ... ok
+test_contract_is_derived_from_the_generated_backend (test_smoke.ContractTests.test_contract_is_derived_from_the_generated_backend) ... ok
+test_contract_rejects_a_backend_without_an_api_path (test_smoke.ContractTests.test_contract_rejects_a_backend_without_an_api_path) ... ok
+test_many_to_many_payload_uses_a_list_of_ids (test_smoke.ContractTests.test_many_to_many_payload_uses_a_list_of_ids) ... ok
+test_identical_smoke_failure_is_not_retried_forever (test_smoke.OrchestratorSmokeTests.test_identical_smoke_failure_is_not_retried_forever) ... ok
+test_one_repair_is_attempted_then_success_is_reported (test_smoke.OrchestratorSmokeTests.test_one_repair_is_attempted_then_success_is_reported) ... ok
+test_smoke_failure_prevents_success (test_smoke.OrchestratorSmokeTests.test_smoke_failure_prevents_success) ... ok
+test_backend_runtime_crud_on_an_isolated_database (test_smoke.SmokeIntegrationTests.test_backend_runtime_crud_on_an_isolated_database) ... ok
+test_frontend_proxy_reaches_the_real_backend (test_smoke.SmokeIntegrationTests.test_frontend_proxy_reaches_the_real_backend) ... ok
+test_processes_and_ports_are_released (test_smoke.SmokeIntegrationTests.test_processes_and_ports_are_released) ... ok
+test_api_only_skips_all_frontend_checks (test_smoke.SmokeUnitTests.test_api_only_skips_all_frontend_checks) ... ok
+test_broken_api_contract_never_starts_a_server (test_smoke.SmokeUnitTests.test_broken_api_contract_never_starts_a_server) ... ok
+test_frontend_only_skips_backend_and_proxy_checks (test_smoke.SmokeUnitTests.test_frontend_only_skips_backend_and_proxy_checks) ... ok
+test_managed_server_stops_only_its_own_process (test_smoke.SmokeUnitTests.test_managed_server_stops_only_its_own_process) ... ok
+test_migrate_failure_never_starts_a_server (test_smoke.SmokeUnitTests.test_migrate_failure_never_starts_a_server) ... ok
+test_port_conflict_retries_another_port_and_reports_it (test_smoke.SmokeUnitTests.test_port_conflict_retries_another_port_and_reports_it) ... ok
+test_startup_timeout_fails_and_stops_the_process (test_smoke.SmokeUnitTests.test_startup_timeout_fails_and_stops_the_process) ... ok
+
+----------------------------------------------------------------------
+Ran 82 tests in 292.870s
+
+OK
+Django product template copied.
+React template copied.
+React product application scaffold written.
+Django domain scaffold written: task (1 app(s))
+React domain scaffold written: TaskPage
+Django domain scaffold written: category, product, cart_item, order, order_item (5 app(s))
+React domain scaffold written: CategoryPage, ProductPage, CartItemPage, OrderPage, OrderItemPage
+Django domain scaffold written: note (1 app(s))
+React domain scaffold written: NotePage
+Django domain scaffold written: product, stock_movement (2 app(s))
+React domain scaffold written: ProductPage, StockMovementPage
+Django domain scaffold written: product, stock_movement (2 app(s))
+React domain scaffold written: ProductPage, StockMovementPage
+Django domain scaffold written: note (1 app(s))
+Django domain scaffold written: category, product, cart_item, order, order_item (5 app(s))
+React domain scaffold written: CategoryPage, ProductPage, CartItemPage, OrderPage, OrderItemPage
+Django domain scaffold written: note (1 app(s))
+React domain scaffold written: NotePage
+Django domain scaffold written: product, stock_movement (2 app(s))
+React domain scaffold written: ProductPage, StockMovementPage
+Django domain scaffold written: product, stock_movement (2 app(s))
+Django domain scaffold written: task (1 app(s))
+Django domain scaffold written: category, product, cart_item, order, order_item (5 app(s))
+Django domain scaffold written: note (1 app(s))
+Django domain scaffold written: product, stock_movement (2 app(s))
+Django domain scaffold written: task (1 app(s))
+Django domain scaffold written: task (1 app(s))
+Django domain scaffold written: category, product, cart_item, order, order_item (5 app(s))
+Django domain scaffold written: note (1 app(s))
+Django domain scaffold written: product, stock_movement (2 app(s))
+Django domain scaffold written: category, product, cart_item, order, order_item (5 app(s))
+Django domain scaffold written: product, stock_movement (2 app(s))
+Django domain scaffold written: product, stock_movement (2 app(s))
+
+========== AI RAW RESPONSE ==========
+{"project_name": "Notes", "resources": [{"name": "note", "fields": [{"name": "title", "type": "json"}]}], "backend_tasks": [], "frontend_tasks": []}
+=====================================
+
+Planner output rejected: Planner returned an invalid domain contract: resource 'note' field 'title' has unsupported type 'json'
+
+========== AI RAW RESPONSE ==========
+{"project_name": "Notes Application", "project_type": "full_stack", "description": "", "resources": [{"name": "note", "fields": [{"name": "title", "type": "str", "required": true}, {"name": "content", "type": "text"}]}], "backend_tasks": ["Implement the REST API"], "frontend_tasks": ["Implement the interface"]}
+=====================================
+
+Blocked invalid requirements.txt: Invalid requirement line(s): A package for Django
+Frontend directory: D:\Temp\tmp6q570q61\frontend
+Frontend dependencies already available.
+Running frontend build: npm run build
+Frontend build exit code: 2
+Project type: frontend_only (resources: todo)
+Starting frontend validation...
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned a result.
+Starting validation after frontend_app: frontend...
+Starting final project validation...
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [skipped] backend runtime: frontend_only project has no backend
+  [skipped] frontend runtime: generated project has no frontend directory
+  [skipped] integration: nothing to integrate
+Integration result: SKIPPED
+Skipped checks: backend runtime (frontend_only project has no backend); frontend runtime (generated project has no frontend directory); integration (nothing to integrate)
+Project generation completed PARTIAL: the planner returned no domain contract,
+so the domain was inferred from the request (1 resource(s), 3 field(s)).
+Plan conformance: PARTIAL (cannot be proven against an unplanned domain)
+Project type: frontend_only
+Domain contract: todo
+Static validation: backend skipped, frontend passed
+Runtime integration: SKIPPED
+Output: D:\Temp\tmp2tdp4_ku
+Frontend directory: D:\Temp\tmpl5sgxw00\frontend
+Frontend dependencies already available.
+Running frontend build: npm run build
+Frontend build exit code: 0
+Frontend validation passed.
+Project type: frontend_only (resources: todo)
+Starting frontend validation...
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned a result.
+Starting validation after frontend_app: frontend...
+Starting final project validation...
+Project generation failed final validation: [frontend/build] failed
+React template copied.
+Django todo template copied.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+React template copied.
+React todo application scaffold written.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+React template copied.
+Minimal frontend template kept.
+Project type: frontend_only (resources: todo)
+Starting frontend validation...
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned a result.
+Updating existing file: D:\Temp\tmpb1ymy3a_\frontend\src\App.jsx
+Written: D:\Temp\tmpb1ymy3a_\frontend\src\App.jsx
+Starting validation after frontend_app: frontend...
+Validation failure [VALIDATION_ERROR]: broken frontend
+Fixer could not produce a safe repair.
+Stage failed validation: frontend_app: broken frontend
+Falling back to the validated deterministic scaffold for this stage.
+Restored the validated deterministic scaffold.
+Starting final project validation...
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [skipped] backend runtime: frontend_only project has no backend
+  [skipped] frontend startup: frontend dependencies are not installed
+Integration result: SKIPPED
+Skipped checks: backend runtime (frontend_only project has no backend); frontend startup (frontend dependencies are not installed)
+Project generation completed PARTIAL: the planner returned no domain contract,
+so the domain was inferred from the request (1 resource(s), 3 field(s)).
+Plan conformance: PARTIAL (cannot be proven against an unplanned domain)
+Project type: frontend_only
+Domain contract: todo
+Static validation: backend skipped, frontend passed
+Runtime integration: SKIPPED
+Output: D:\Temp\tmpb1ymy3a_
+Django note template copied.
+Django todo template copied.
+Project type: frontend_only (resources: todo)
+Starting frontend validation...
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned a result.
+Updating existing file: D:\Temp\tmp116ld6e5\frontend\src\App.jsx
+Written: D:\Temp\tmp116ld6e5\frontend\src\App.jsx
+Starting validation after frontend_app: frontend...
+Starting final project validation...
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [failed] api create: POST -> 500
+Integration result: FAILED
+Runtime integration failed: [smoke] api create: POST -> 500
+Attempting runtime repair 1/1 for frontend/src/App.jsx...
+Updating existing file: D:\Temp\tmp116ld6e5\frontend\src\App.jsx
+Written: D:\Temp\tmp116ld6e5\frontend\src\App.jsx
+Runtime integration checks:
+  [failed] api create: POST -> 500
+Integration result: FAILED
+Project generation did NOT complete successfully.
+Project type: frontend_only (resources: todo)
+Starting frontend validation...
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned a result.
+Updating existing file: D:\Temp\tmpv4ottodk\frontend\src\App.jsx
+Written: D:\Temp\tmpv4ottodk\frontend\src\App.jsx
+Starting validation after frontend_app: frontend...
+Starting final project validation...
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [failed] api create: POST -> 500
+Integration result: FAILED
+Runtime integration failed: [smoke] api create: POST -> 500
+Attempting runtime repair 1/1 for frontend/src/App.jsx...
+Updating existing file: D:\Temp\tmpv4ottodk\frontend\src\App.jsx
+Written: D:\Temp\tmpv4ottodk\frontend\src\App.jsx
+Runtime integration checks:
+  [passed] api create
+Integration result: PASSED (1 checks)
+Project generation completed PARTIAL: the planner returned no domain contract,
+so the domain was inferred from the request (1 resource(s), 3 field(s)).
+Plan conformance: PARTIAL (cannot be proven against an unplanned domain)
+Project type: frontend_only
+Domain contract: todo
+Static validation: backend skipped, frontend passed
+Runtime integration: PASSED (1 checks)
+Output: D:\Temp\tmpv4ottodk
+Project type: frontend_only (resources: todo)
+Starting frontend validation...
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned a result.
+Updating existing file: D:\Temp\tmp9pegzark\frontend\src\App.jsx
+Written: D:\Temp\tmp9pegzark\frontend\src\App.jsx
+Starting validation after frontend_app: frontend...
+Starting final project validation...
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [failed] api create: POST -> 500
+Integration result: FAILED
+Runtime integration failed: [smoke] api create: POST -> 500
+Attempting runtime repair 1/1 for frontend/src/App.jsx...
+Runtime repair did not produce a safe file.
+Project generation did NOT complete successfully.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+
+Runtime integration checks:
+  [skipped] frontend runtime: api_only project has no frontend
+  [passed] backend migrate (isolated db): temporary sqlite database
+  [passed] backend startup: http://127.0.0.1:50288
+  [passed] api list: 0 record(s)
+  [passed] api create: id=1, fields=id, title, description, completed, created_at
+  [passed] api retrieve: id=1
+  [passed] api partial update: title updated
+  [passed] api replace update: id=1
+  [passed] api delete: id=1 deleted
+  [passed] api delete verification: deleted record returns 404
+  [passed] api invalid input: missing required fields rejected with 400
+  [passed] api missing resource: unknown id returns 404
+Integration result: PASSED (11 checks)
+Skipped checks: frontend runtime (api_only project has no frontend)
+
+Runtime integration checks:
+  [passed] backend migrate (isolated db): temporary sqlite database
+  [passed] backend startup: http://127.0.0.1:50305
+  [passed] api list: 0 record(s)
+  [passed] api create: id=1, fields=id, title, description, completed, created_at
+  [passed] api retrieve: id=1
+  [passed] api partial update: title updated
+  [passed] api replace update: id=1
+  [passed] api delete: id=1 deleted
+  [passed] api delete verification: deleted record returns 404
+  [passed] api invalid input: missing required fields rejected with 400
+  [passed] api missing resource: unknown id returns 404
+  [passed] frontend startup: http://127.0.0.1:50317
+  [passed] frontend page: index.html served
+  [passed] api proxy list: 0 record(s) through the dev proxy
+  [passed] api proxy create: id=2
+  [passed] api proxy delete: id=2 deleted
+Integration result: PASSED (16 checks)
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+Django todo template copied.
+React template copied.
+React todo application scaffold written.
+Django todo template copied.
+Django todo template copied.
+Smoke: port 41001 is busy, retrying with another port.
+Smoke: port 41002 is busy, retrying with another port.
+Django todo template copied.
+exit=0

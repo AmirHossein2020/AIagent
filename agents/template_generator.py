@@ -13,8 +13,10 @@ class TemplateGeneratorAgent:
     here so a weak model cannot silently break the deliverable.
     """
 
-    def __init__(self):
-        self.template_root = Path("templates")
+    def __init__(self, template_root=None):
+        # Resolved from the package, not the working directory: generation must
+        # not depend on where the CLI happens to be started from.
+        self.template_root = Path(template_root or Path(__file__).resolve().parents[1] / "templates")
 
     def _copy(self, name, destination):
         source = self.template_root / name
@@ -852,6 +854,14 @@ export default defineConfig({
     # -------------------------------------------------------------------- Docs
     def generate_docs(self, workspace, plan):
         """Write the README and a .gitignore that keep the output self-sufficient."""
+        if plan.get("resources"):
+            from agents.domain_generator import DomainTemplateGeneratorAgent
+            from core.domain import contract_from_plan
+
+            DomainTemplateGeneratorAgent(self.template_root).generate_docs(
+                workspace, contract_from_plan(plan)
+            )
+            return
         resource = plan.get("resource", "item")
         name = class_name(resource)
         project_type = plan.get("project_type")

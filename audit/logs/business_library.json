@@ -1,0 +1,24 @@
+{
+  "scenario": "library",
+  "project": "audit/generated_outputs/library/output/Audit Library Management/",
+  "rules": [
+    {
+      "rule": "returned_loan_state",
+      "classification": "reasonably implied",
+      "status": "PASS",
+      "detail": "state is represented by the returned timestamp only (no contradictory flag)"
+    },
+    {
+      "rule": "m2m_create",
+      "classification": "required",
+      "status": "PASS",
+      "detail": "authors=[3]"
+    },
+    {
+      "rule": "m2m_update",
+      "classification": "required",
+      "status": "PASS",
+      "detail": "PATCH -> 200: [4, 3]"
+    }
+  ]
+}

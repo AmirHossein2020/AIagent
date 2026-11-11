@@ -1,0 +1,112 @@
+AUDIT SHIM ACTIVE: completed-as-enum-value workaround (see failure_catalog)
+Project type: full_stack (resources: category, menu_item, customer, order, order_item)
+Django domain scaffold written: category, menu_item, customer, order, order_item (5 app(s))
+React template copied.
+React domain scaffold written: CategoryPage, MenuItemPage, CustomerPage, OrderPage, OrderItemPage
+Starting frontend validation...
+Frontend directory: output\Audit Restaurant Ordering\frontend
+Checking frontend dependencies: npm install
+Frontend dependency installation passed.
+Running frontend build: npm run build
+Frontend build exit code: 0
+Frontend validation passed.
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned no result.
+Generation failed safely for frontend/src/App.jsx; keeping the deterministic scaffold.
+Restored the validated deterministic scaffold.
+Starting validation after frontend_app: backend, frontend...
+Frontend directory: output\Audit Restaurant Ordering\frontend
+Frontend dependencies already available.
+Running frontend build: npm run build
+Frontend build exit code: 0
+Frontend validation passed.
+Starting final project validation...
+Frontend directory: output\Audit Restaurant Ordering\frontend
+Frontend dependencies already available.
+Running frontend build: npm run build
+Frontend build exit code: 0
+Frontend validation passed.
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [passed] contract (category): 1 field(s) match the approved plan
+  [passed] contract (menu_item): 4 field(s) match the approved plan
+  [passed] contract (customer): 2 field(s) match the approved plan
+  [passed] contract (order): 3 field(s) match the approved plan
+  [passed] contract (order_item): 4 field(s) match the approved plan
+  [passed] backend migrate (isolated db): temporary sqlite database
+  [passed] backend startup: http://127.0.0.1:17136
+  [passed] api list (category): 0 record(s)
+  [passed] api create (category): id=1, fields=id, name, created_at, menu_items
+  [passed] api retrieve (category): id=1
+  [passed] api partial update (category): name updated
+  [passed] api replace update (category): id=1
+  [passed] api delete (category): id=1 deleted
+  [passed] api delete verification (category): deleted record returns 404
+  [passed] api invalid input (category): missing required fields rejected with 400
+  [passed] api missing resource (category): unknown id returns 404
+  [passed] api list (menu_item): 0 record(s)
+  [passed] api create (menu_item): id=1, fields=id, name, price, category, available, created_at, order_items
+  [passed] api retrieve (menu_item): id=1
+  [passed] api partial update (menu_item): name updated
+  [passed] api replace update (menu_item): id=1
+  [passed] api delete (menu_item): id=1 deleted
+  [passed] api delete verification (menu_item): deleted record returns 404
+  [passed] api invalid input (menu_item): missing required fields rejected with 400
+  [passed] api missing resource (menu_item): unknown id returns 404
+  [passed] relationship menu_item.category: valid category reference accepted
+  [passed] relationship menu_item.category invalid reference: invalid reference rejected with 400
+  [passed] api list (customer): 0 record(s)
+  [passed] api create (customer): id=1, fields=id, name, phone, created_at, orders
+  [passed] api retrieve (customer): id=1
+  [passed] api partial update (customer): name updated
+  [passed] api replace update (customer): id=1
+  [passed] api delete (customer): id=1 deleted
+  [passed] api delete verification (customer): deleted record returns 404
+  [passed] api invalid input (customer): missing required fields rejected with 400
+  [passed] api missing resource (customer): unknown id returns 404
+  [passed] api list (order): 0 record(s)
+  [passed] api create (order): id=1, fields=id, customer, status, placed_at, created_at, order_items
+  [passed] api retrieve (order): id=1
+  [passed] api partial update (order): status updated
+  [passed] api replace update (order): id=1
+  [passed] api delete (order): id=1 deleted
+  [passed] api delete verification (order): deleted record returns 404
+  [passed] api invalid input (order): missing required fields rejected with 400
+  [passed] api missing resource (order): unknown id returns 404
+  [passed] relationship order.customer: valid customer reference accepted
+  [passed] relationship order.customer invalid reference: invalid reference rejected with 400
+  [passed] api list (order_item): 0 record(s)
+  [passed] api create (order_item): id=1, fields=id, order, menu_item, quantity, unit_price, created_at
+  [passed] api retrieve (order_item): id=1
+  [passed] api partial update (order_item): quantity updated
+  [passed] api replace update (order_item): id=1
+  [passed] api delete (order_item): id=1 deleted
+  [passed] api delete verification (order_item): deleted record returns 404
+  [passed] api invalid input (order_item): missing required fields rejected with 400
+  [passed] api missing resource (order_item): unknown id returns 404
+  [passed] relationship order_item.order: valid order reference accepted
+  [passed] relationship order_item.order invalid reference: invalid reference rejected with 400
+  [passed] relationship order_item.menu_item: valid menu_item reference accepted
+  [passed] relationship order_item.menu_item invalid reference: invalid reference rejected with 400
+  [passed] frontend startup: http://127.0.0.1:17200
+  [passed] frontend page: index.html served
+  [passed] api proxy list (category): 1 record(s) through the dev proxy
+  [passed] api proxy list (menu_item): 1 record(s) through the dev proxy
+  [passed] api proxy list (customer): 1 record(s) through the dev proxy
+  [passed] api proxy list (order): 1 record(s) through the dev proxy
+  [passed] api proxy list (order_item): 0 record(s) through the dev proxy
+  [passed] api proxy create (category): id=3
+  [passed] api proxy delete (category): id=3 deleted
+Integration result: PASSED (69 checks)
+Project generation completed successfully (READY).
+Plan conformance: passed (5 resource(s), 14 field(s))
+Project type: full_stack
+Domain contract: category, menu_item, customer, order, order_item
+Static validation: backend passed, frontend passed
+Runtime integration: PASSED (69 checks)
+Output: C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\audit\generated_outputs\restaurant\output\Audit Restaurant Ordering
+AUDIT SCENARIO RESULT: restaurant=True

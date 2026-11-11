@@ -1,0 +1,71 @@
+{
+  "scenario": "project",
+  "project": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\audit\\generated_outputs\\project\\output\\Audit Project and Team Management",
+  "checks": [
+    {
+      "name": "resources discovered",
+      "status": "PASS",
+      "detail": "project, task, task_assignment, team_member"
+    },
+    {
+      "name": "npm install",
+      "status": "PASS",
+      "detail": "exit=0 "
+    },
+    {
+      "name": "npm run build",
+      "status": "PASS",
+      "detail": "exit=0 dist/index.html=yes "
+    },
+    {
+      "name": "page set (project)",
+      "status": "PASS",
+      "detail": "all four files"
+    },
+    {
+      "name": "page set (task)",
+      "status": "PASS",
+      "detail": "all four files"
+    },
+    {
+      "name": "page set (task_assignment)",
+      "status": "PASS",
+      "detail": "all four files"
+    },
+    {
+      "name": "page set (team_member)",
+      "status": "PASS",
+      "detail": "all four files"
+    },
+    {
+      "name": "imports/exports resolve",
+      "status": "PASS",
+      "detail": "19 modules; "
+    },
+    {
+      "name": "api.js matches backend routes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "forms cover backend fields",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all pages wired in App.jsx",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no hardcoded Todo assumptions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "component roles match names",
+      "status": "FAIL",
+      "detail": "ProjectList.jsx is used as a list but consumes 'item' (item, onToggle, onUpdate, onDelete); ProjectItem.jsx is used as a item but consumes 'items' (items, onToggle, onUpdate, onDelete); TaskList.jsx is used as a list but consumes 'item' (item, onToggle, onUpdate, onDelete); TaskItem.jsx is used as a item but consumes 'items' (items, onToggle, onUpdate, onDelete); TaskAssignmentList.jsx is used as a list but consumes 'item' (item, onToggle, onUpdate, onDelete); TaskAssignmentItem.jsx is used as a item but consumes 'items' (items, onToggle, onUpdate, onDelete)"
+    }
+  ]
+}

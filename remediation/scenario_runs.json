@@ -1,0 +1,456 @@
+[
+  {
+    "scenario": "project",
+    "title": "Project and Team Management",
+    "request": "Create a project and team management application with a Django REST API and a React frontend where projects contain tasks, team members receive task assignments, tasks have a priority and a due date, and projects have a status.",
+    "exit_code": 0,
+    "seconds": 167.6,
+    "output": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\remediation\\generated_outputs\\project\\output\\Remediation Project and Team Management",
+    "domain_checks": [
+      {
+        "check": "backend present",
+        "status": "PASS",
+        "detail": "4 app(s): project, task, task_assignment, team_member"
+      },
+      {
+        "check": "resource project",
+        "status": "PASS",
+        "detail": "matched app 'project'"
+      },
+      {
+        "check": "resource team_member",
+        "status": "PASS",
+        "detail": "matched app 'team_member'"
+      },
+      {
+        "check": "resource task",
+        "status": "PASS",
+        "detail": "matched app 'task'"
+      },
+      {
+        "check": "task.priority",
+        "status": "PASS",
+        "detail": "field 'priority' (CharField)"
+      },
+      {
+        "check": "task.due_date",
+        "status": "PASS",
+        "detail": "field 'due_date' (DateField)"
+      },
+      {
+        "check": "task.status",
+        "status": "PASS",
+        "detail": "field 'status' (CharField)"
+      },
+      {
+        "check": "task.project",
+        "status": "PASS",
+        "detail": "field 'project' (ForeignKey)"
+      },
+      {
+        "check": "task -> project",
+        "status": "PASS",
+        "detail": "project -> ForeignKey"
+      },
+      {
+        "check": "resource task_assignment",
+        "status": "PASS",
+        "detail": "matched app 'task_assignment'"
+      },
+      {
+        "check": "task_assignment -> task",
+        "status": "PASS",
+        "detail": "task -> ForeignKey"
+      },
+      {
+        "check": "task_assignment -> team_member",
+        "status": "PASS",
+        "detail": "team_member -> ForeignKey"
+      },
+      {
+        "check": "no todo 'completed' field",
+        "status": "PASS",
+        "detail": "none (enum values ignored)"
+      },
+      {
+        "check": "no unrequested auth resources",
+        "status": "PASS",
+        "detail": "none"
+      },
+      {
+        "check": "page for project",
+        "status": "PASS",
+        "detail": "ProjectPage.jsx"
+      },
+      {
+        "check": "project page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "project API path",
+        "status": "PASS",
+        "detail": "/projects/"
+      },
+      {
+        "check": "page for team_member",
+        "status": "PASS",
+        "detail": "TeamMemberPage.jsx"
+      },
+      {
+        "check": "team_member page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "team_member API path",
+        "status": "PASS",
+        "detail": "/team_members/"
+      },
+      {
+        "check": "page for task",
+        "status": "PASS",
+        "detail": "TaskAssignmentPage.jsx"
+      },
+      {
+        "check": "task page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "task API path",
+        "status": "PASS",
+        "detail": "/tasks/"
+      },
+      {
+        "check": "page for task_assignment",
+        "status": "PASS",
+        "detail": "TaskAssignmentPage.jsx"
+      },
+      {
+        "check": "task_assignment page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "task_assignment API path",
+        "status": "PASS",
+        "detail": "/task_assignments/"
+      },
+      {
+        "check": "App.jsx uses the shared client",
+        "status": "PASS",
+        "detail": "./api.js"
+      },
+      {
+        "check": "App.jsx imports only real exports",
+        "status": "PASS",
+        "detail": "imports resolve"
+      }
+    ],
+    "domain_passed": 28,
+    "domain_total": 28,
+    "log": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\remediation\\logs\\scenario_project.log"
+  },
+  {
+    "scenario": "learning",
+    "title": "Learning Management",
+    "request": "Create a learning management application with a Django REST API and a React frontend where courses contain lessons, students enrol in courses, and each enrolment has a status.",
+    "exit_code": 0,
+    "seconds": 116.2,
+    "output": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\remediation\\generated_outputs\\learning\\output\\Remediation Learning Management",
+    "domain_checks": [
+      {
+        "check": "backend present",
+        "status": "PASS",
+        "detail": "4 app(s): course, enrollment, lesson, student"
+      },
+      {
+        "check": "resource course",
+        "status": "PASS",
+        "detail": "matched app 'course'"
+      },
+      {
+        "check": "resource lesson",
+        "status": "PASS",
+        "detail": "matched app 'lesson'"
+      },
+      {
+        "check": "resource student",
+        "status": "PASS",
+        "detail": "matched app 'student'"
+      },
+      {
+        "check": "resource enrollment",
+        "status": "PASS",
+        "detail": "matched app 'enrollment'"
+      },
+      {
+        "check": "enrollment.status",
+        "status": "PASS",
+        "detail": "field 'status' (CharField)"
+      },
+      {
+        "check": "enrollment -> course",
+        "status": "PASS",
+        "detail": "course -> ForeignKey"
+      },
+      {
+        "check": "enrollment -> student",
+        "status": "PASS",
+        "detail": "student -> ForeignKey"
+      },
+      {
+        "check": "no todo 'completed' field",
+        "status": "PASS",
+        "detail": "none (enum values ignored)"
+      },
+      {
+        "check": "no unrequested auth resources",
+        "status": "PASS",
+        "detail": "none"
+      },
+      {
+        "check": "page for course",
+        "status": "PASS",
+        "detail": "CoursePage.jsx"
+      },
+      {
+        "check": "course page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "course API path",
+        "status": "PASS",
+        "detail": "/courses/"
+      },
+      {
+        "check": "page for lesson",
+        "status": "PASS",
+        "detail": "LessonPage.jsx"
+      },
+      {
+        "check": "lesson page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "lesson API path",
+        "status": "PASS",
+        "detail": "/lessons/"
+      },
+      {
+        "check": "page for student",
+        "status": "PASS",
+        "detail": "StudentPage.jsx"
+      },
+      {
+        "check": "student page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "student API path",
+        "status": "PASS",
+        "detail": "/students/"
+      },
+      {
+        "check": "page for enrollment",
+        "status": "PASS",
+        "detail": "EnrollmentPage.jsx"
+      },
+      {
+        "check": "enrollment page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "enrollment API path",
+        "status": "PASS",
+        "detail": "/enrollments/"
+      },
+      {
+        "check": "App.jsx uses the shared client",
+        "status": "PASS",
+        "detail": "./api.js"
+      },
+      {
+        "check": "App.jsx imports only real exports",
+        "status": "PASS",
+        "detail": "imports resolve"
+      }
+    ],
+    "domain_passed": 24,
+    "domain_total": 24,
+    "log": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\remediation\\logs\\scenario_learning.log"
+  },
+  {
+    "scenario": "restaurant",
+    "title": "Restaurant Ordering",
+    "request": "Create a restaurant ordering application with a Django REST API and a React frontend where menu items belong to categories, customers place orders, and each order contains items with a quantity and a unit price, with an order status.",
+    "exit_code": 0,
+    "seconds": 119.9,
+    "output": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\remediation\\generated_outputs\\restaurant\\output\\Remediation Restaurant Ordering",
+    "domain_checks": [
+      {
+        "check": "backend present",
+        "status": "PASS",
+        "detail": "5 app(s): category, customer, menu_item, order, order_item"
+      },
+      {
+        "check": "resource category",
+        "status": "PASS",
+        "detail": "matched app 'category'"
+      },
+      {
+        "check": "resource menu_item",
+        "status": "PASS",
+        "detail": "matched app 'menu_item'"
+      },
+      {
+        "check": "resource customer",
+        "status": "PASS",
+        "detail": "matched app 'customer'"
+      },
+      {
+        "check": "resource order",
+        "status": "PASS",
+        "detail": "matched app 'order'"
+      },
+      {
+        "check": "order.status",
+        "status": "PASS",
+        "detail": "field 'status' (CharField)"
+      },
+      {
+        "check": "order -> customer",
+        "status": "PASS",
+        "detail": "customer -> ForeignKey"
+      },
+      {
+        "check": "resource order_item",
+        "status": "PASS",
+        "detail": "matched app 'order_item'"
+      },
+      {
+        "check": "order_item.quantity",
+        "status": "PASS",
+        "detail": "field 'quantity' (IntegerField)"
+      },
+      {
+        "check": "order_item.unit_price",
+        "status": "PASS",
+        "detail": "field 'unit_price' (DecimalField)"
+      },
+      {
+        "check": "order_item -> order",
+        "status": "PASS",
+        "detail": "order -> ForeignKey"
+      },
+      {
+        "check": "order_item -> menu_item",
+        "status": "PASS",
+        "detail": "menu_item -> ForeignKey"
+      },
+      {
+        "check": "no todo 'completed' field",
+        "status": "PASS",
+        "detail": "none (enum values ignored)"
+      },
+      {
+        "check": "no unrequested auth resources",
+        "status": "PASS",
+        "detail": "none"
+      },
+      {
+        "check": "page for category",
+        "status": "PASS",
+        "detail": "CategoryPage.jsx"
+      },
+      {
+        "check": "category page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "category API path",
+        "status": "PASS",
+        "detail": "/categories/"
+      },
+      {
+        "check": "page for menu_item",
+        "status": "PASS",
+        "detail": "MenuItemPage.jsx"
+      },
+      {
+        "check": "menu_item page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "menu_item API path",
+        "status": "PASS",
+        "detail": "/menu_items/"
+      },
+      {
+        "check": "page for customer",
+        "status": "PASS",
+        "detail": "CustomerPage.jsx"
+      },
+      {
+        "check": "customer page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "customer API path",
+        "status": "PASS",
+        "detail": "/customers/"
+      },
+      {
+        "check": "page for order",
+        "status": "PASS",
+        "detail": "OrderItemPage.jsx"
+      },
+      {
+        "check": "order page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "order API path",
+        "status": "PASS",
+        "detail": "/orders/"
+      },
+      {
+        "check": "page for order_item",
+        "status": "PASS",
+        "detail": "OrderItemPage.jsx"
+      },
+      {
+        "check": "order_item page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "order_item API path",
+        "status": "PASS",
+        "detail": "/order_items/"
+      },
+      {
+        "check": "App.jsx uses the shared client",
+        "status": "PASS",
+        "detail": "./api.js"
+      },
+      {
+        "check": "App.jsx imports only real exports",
+        "status": "PASS",
+        "detail": "imports resolve"
+      }
+    ],
+    "domain_passed": 31,
+    "domain_total": 31,
+    "log": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\remediation\\logs\\scenario_restaurant.log"
+  }
+]

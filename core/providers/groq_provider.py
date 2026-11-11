@@ -68,7 +68,9 @@ class GroqProvider(BaseProvider):
 
                     temperature=0.1,
 
-                    max_tokens=2000
+                    # A five-resource plan with explicit field metadata exceeds
+                    # 2000 tokens and used to be cut off mid-JSON.
+                    max_tokens=4096
 
                 )
 
