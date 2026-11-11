@@ -1,0 +1,337 @@
+{
+  "scenario": "appointment",
+  "request": "Create an appointment booking application with a Django REST API and a React frontend where customers book services with staff members at a specific start and end time, and every appointment has a status.",
+  "planner_output": {
+    "project_name": "Remediation Appointment Booking",
+    "description": "Create an appointment booking application with a Django REST API and a React frontend where customers book services with staff members at a specific start and end time, and every appointment has a status.",
+    "project_type": "full_stack",
+    "resource": "customer",
+    "domain_planned": true,
+    "resources": [
+      {
+        "name": "customer",
+        "api_path": "customers",
+        "page": "CustomerPage",
+        "components": [
+          "CustomerForm",
+          "CustomerList",
+          "CustomerItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": false
+          },
+          {
+            "name": "phone",
+            "type": "str",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "service",
+        "api_path": "services",
+        "page": "ServicePage",
+        "components": [
+          "ServiceForm",
+          "ServiceList",
+          "ServiceItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "duration_minutes",
+            "type": "int",
+            "required": false,
+            "default": 30
+          },
+          {
+            "name": "price",
+            "type": "decimal",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "staff_member",
+        "api_path": "staff_members",
+        "page": "StaffMemberPage",
+        "components": [
+          "StaffMemberForm",
+          "StaffMemberList",
+          "StaffMemberItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "appointment",
+        "api_path": "appointments",
+        "page": "AppointmentPage",
+        "components": [
+          "AppointmentForm",
+          "AppointmentList",
+          "AppointmentItem"
+        ],
+        "fields": [
+          {
+            "name": "customer",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "customer",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "service",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "service",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "staff_member",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "staff_member",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "starts_at",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "name": "ends_at",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "str",
+            "required": false,
+            "default": "scheduled",
+            "choices": [
+              "scheduled",
+              "completed",
+              "cancelled"
+            ]
+          },
+          {
+            "name": "notes",
+            "type": "text",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "dropped_scope": [],
+    "scaffold": "crud",
+    "backend_tasks": [
+      "Implement the REST API"
+    ],
+    "frontend_tasks": [
+      "Implement the interface"
+    ]
+  },
+  "architecture": {
+    "project_name": "Remediation Appointment Booking",
+    "backend_apps": [
+      "customer",
+      "service",
+      "staff_member",
+      "appointment"
+    ],
+    "frontend_pages": [
+      "CustomerPage",
+      "ServicePage",
+      "StaffMemberPage",
+      "AppointmentPage"
+    ],
+    "frontend_components": [
+      "CustomerForm",
+      "CustomerList",
+      "CustomerItem",
+      "ServiceForm",
+      "ServiceList",
+      "ServiceItem",
+      "StaffMemberForm",
+      "StaffMemberList",
+      "StaffMemberItem",
+      "AppointmentForm",
+      "AppointmentList",
+      "AppointmentItem"
+    ]
+  },
+  "contract": {
+    "resources": [
+      {
+        "name": "customer",
+        "model": "Customer",
+        "api_path": "customers",
+        "page": "CustomerPage",
+        "components": [
+          "CustomerForm",
+          "CustomerList",
+          "CustomerItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": false
+          },
+          {
+            "name": "phone",
+            "type": "str",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "service",
+        "model": "Service",
+        "api_path": "services",
+        "page": "ServicePage",
+        "components": [
+          "ServiceForm",
+          "ServiceList",
+          "ServiceItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "duration_minutes",
+            "type": "int",
+            "required": false,
+            "default": 30
+          },
+          {
+            "name": "price",
+            "type": "decimal",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "staff_member",
+        "model": "StaffMember",
+        "api_path": "staff_members",
+        "page": "StaffMemberPage",
+        "components": [
+          "StaffMemberForm",
+          "StaffMemberList",
+          "StaffMemberItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "appointment",
+        "model": "Appointment",
+        "api_path": "appointments",
+        "page": "AppointmentPage",
+        "components": [
+          "AppointmentForm",
+          "AppointmentList",
+          "AppointmentItem"
+        ],
+        "fields": [
+          {
+            "name": "customer",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "customer",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "service",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "service",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "staff_member",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "staff_member",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "starts_at",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "name": "ends_at",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "str",
+            "required": false,
+            "default": "scheduled",
+            "choices": [
+              "scheduled",
+              "completed",
+              "cancelled"
+            ]
+          },
+          {
+            "name": "notes",
+            "type": "text",
+            "required": false
+          }
+        ]
+      }
+    ]
+  },
+  "pipeline_success": true
+}

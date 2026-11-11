@@ -1,0 +1,136 @@
+{
+  "commit": "2accd815d6ae906713e469bc755586aef8848d8d",
+  "existing_suite": {
+    "suite": "existing repository suite",
+    "classification": "existing unit/static/runtime",
+    "log": "audit\\logs\\baseline_suite.log",
+    "tests_run": 82,
+    "result": "PASS",
+    "findings": [],
+    "raw_result_line": "OK"
+  },
+  "audit_suites": {
+    "tests": 79,
+    "passed": 71,
+    "findings": [
+      "test_typo_in_a_field_key_must_not_silently_change_semantics",
+      "test_optional_decimal_field_is_optional_in_the_model",
+      "test_plan_that_misses_required_resources_is_not_detected",
+      "test_python_keywords_must_not_reach_the_generator",
+      "test_frontend_field_that_backend_lacks_is_reported",
+      "test_orchestrator_does_not_crash_when_the_architect_provider_fails",
+      "test_architecture_error_is_a_single_class",
+      "test_valid_generated_path_is_written_inside_the_workspace"
+    ]
+  },
+  "deterministic_scenarios": [
+    {
+      "scenario": "appointment",
+      "exit_code": 0,
+      "runtime_checks": "56",
+      "domain": "27/27",
+      "seconds": 81.0
+    },
+    {
+      "scenario": "expense",
+      "exit_code": 1,
+      "runtime_checks": "",
+      "domain": "23/23",
+      "seconds": 216.3
+    },
+    {
+      "scenario": "library",
+      "exit_code": 0,
+      "runtime_checks": "55",
+      "domain": "26/26",
+      "seconds": 144.1
+    },
+    {
+      "scenario": "project",
+      "exit_code": 0,
+      "runtime_checks": "55",
+      "domain": "28/28",
+      "seconds": 233.0
+    },
+    {
+      "scenario": "learning",
+      "exit_code": 0,
+      "runtime_checks": "56",
+      "domain": "24/24",
+      "seconds": 118.7
+    },
+    {
+      "scenario": "restaurant",
+      "exit_code": 0,
+      "runtime_checks": "69",
+      "domain": "31/31",
+      "seconds": 285.1
+    }
+  ],
+  "real_llm_runs": [
+    {
+      "scenario": "expense",
+      "prompt": "paraphrase",
+      "success": true,
+      "exit_code": 0,
+      "domain": "23/23",
+      "seconds": 102.1
+    },
+    {
+      "scenario": "library",
+      "prompt": "paraphrase",
+      "success": null,
+      "exit_code": 1,
+      "domain": "0/0",
+      "seconds": 40.1
+    },
+    {
+      "scenario": "restaurant",
+      "prompt": "canonical",
+      "success": false,
+      "exit_code": 1,
+      "domain": "15/26",
+      "seconds": 68.8
+    },
+    {
+      "scenario": "appointment",
+      "prompt": "canonical",
+      "success": true,
+      "exit_code": 0,
+      "domain": "27/27",
+      "seconds": 121.5
+    }
+  ],
+  "business_rules": {
+    "PASS": 12,
+    "FAIL": 1,
+    "BLOCKED": 0,
+    "NOT_APPLICABLE": 1
+  },
+  "backend_projects_passing": 6,
+  "frontend_checks": {
+    "passed": 71,
+    "failed": 7,
+    "failures": {
+      "appointment": [
+        "component roles match names"
+      ],
+      "expense": [
+        "component roles match names"
+      ],
+      "library": [
+        "component roles match names"
+      ],
+      "project": [
+        "component roles match names"
+      ],
+      "learning": [
+        "component roles match names"
+      ],
+      "restaurant": [
+        "page set (order_item)",
+        "component roles match names"
+      ]
+    }
+  }
+}

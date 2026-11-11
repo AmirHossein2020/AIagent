@@ -5,6 +5,7 @@ import shutil
 
 from agents.architecture import ArchitectureAgent
 from agents.backend_generator import BackendGeneratorAgent
+from agents.domain_generator import DomainTemplateGeneratorAgent
 from agents.file_writer import FileWriterAgent
 from agents.fixer import FixerAgent
 from agents.frontend_generator import FrontendGeneratorAgent
@@ -13,6 +14,12 @@ from agents.planner import PlannerAgent
 from agents.template_generator import TemplateGeneratorAgent
 from agents.validator import ProjectValidatorAgent
 from core.context_manager import ContextManager
+from core.domain import (
+    ArchitectureContractError,
+    DomainContractError,
+    bind_architecture,
+    contract_from_plan,
+)
 from core.memory import ProjectMemory
 from core.project_workspace import ProjectWorkspace
 from core.requirements import normalize_requirements
@@ -31,6 +38,8 @@ class Orchestrator:
         self.planner = PlannerAgent()
         self.architecture = ArchitectureAgent()
         self.template_generator = TemplateGeneratorAgent()
+        self.domain_template = DomainTemplateGeneratorAgent()
+        self._contract = None
         self.backend_generator = BackendGeneratorAgent()
         self.frontend_generator = FrontendGeneratorAgent()
         self.writer = FileWriterAgent()
@@ -52,6 +61,12 @@ class Orchestrator:
                 return "frontend/src/api.js"
             if "App.jsx" in body:
                 return "frontend/src/App.jsx"
+            return None
+        if scope == "conformance":
+            if "App.jsx" in body:
+                return "frontend/src/App.jsx"
+            if "api.js" in body:
+                return "frontend/src/api.js"
             return None
         if scope == "frontend/build":
             return ProjectValidatorAgent.frontend_source_from_error(body)
@@ -75,7 +90,7 @@ class Orchestrator:
     def _repair_stage(self, workspace, context, project_description, targets):
         seen_errors = {}
         for _ in range(self.MAX_REPAIRS_PER_STAGE):
-            if self.validator.validate(workspace.root, targets, self._resource):
+            if self.validator.validate(workspace.root, targets, self._resource, contract=self._contract):
                 return True
             error = self.validator.last_error or "Unknown validation failure"
             error_class = self.validator.classify_error(error)
@@ -106,7 +121,7 @@ class Orchestrator:
                 print("Fixer could not produce a safe repair.")
                 return False
             context.update(fix["path"], fix["content"])
-        return self.validator.validate(workspace.root, targets, self._resource)
+        return self.validator.validate(workspace.root, targets, self._resource, contract=self._contract)
 
     # ------------------------------------------------------------ rollback
     @staticmethod
@@ -152,34 +167,85 @@ class Orchestrator:
         print("Restored the validated deterministic scaffold.")
 
     def _repair_runtime_failure(self, workspace, context, project_description, plan, final_targets, result):
-        """One focused repair for a runtime failure; identical failures stop here."""
-        target = result.repair_target
-        if not target or not target.endswith((".py", ".js", ".jsx")):
-            print("No source file is attributable to this runtime failure; no repair attempted.")
-            return None
-        print(f"Attempting one runtime repair for {target}...")
-        fix = self.fixer.fix(
-            result.last_error,
-            project_description,
-            context.get_context(target),
-            target_path=target,
-        )
-        if not fix or not self.writer.write(workspace, fix["path"], fix["content"]):
-            print("Runtime repair did not produce a safe file.")
-            return None
-        context.update(fix["path"], fix["content"])
-        if not self.validator.validate(workspace.root, final_targets, plan["resource"]):
-            print(f"Runtime repair broke validation: {self.validator.last_error}")
-            return None
-        rerun = self._runtime_tester().run(workspace.root, plan)
-        print(rerun.report())
-        return rerun
+        """Bounded runtime repair; an identical failure is never retried."""
+        seen = set()
+        rerun = result
+        for attempt in range(1, self.MAX_SMOKE_REPAIRS + 1):
+            target = rerun.repair_target
+            if not target or not target.endswith((".py", ".js", ".jsx")):
+                print("No source file is attributable to this runtime failure; no repair attempted.")
+                return None
+            # A 4xx on a create/update means the smoke harness's own payload was
+            # rejected. Patching application code to accept an invented value
+            # hides the mismatch instead of fixing it, so no repair is attempted.
+            if re.search(r"api (?:create|partial update|replace update).*-> 4\d\d", rerun.last_error):
+                print("Runtime failure is an input-validation response to the smoke payload; "
+                      "no application-code repair attempted.")
+                return None
+            signature = (target, rerun.last_error)
+            if signature in seen:
+                print("The identical runtime failure repeated; no further repair attempted.")
+                return None
+            seen.add(signature)
+            print(f"Attempting runtime repair {attempt}/{self.MAX_SMOKE_REPAIRS} for {target}...")
+            fix = self.fixer.fix(
+                rerun.last_error,
+                project_description,
+                context.get_context(target),
+                target_path=target,
+            )
+            if not fix or not self.writer.write(workspace, fix["path"], fix["content"]):
+                print("Runtime repair did not produce a safe file.")
+                return None
+            context.update(fix["path"], fix["content"])
+            if not self.validator.validate(
+                workspace.root, final_targets, plan["resource"], contract=getattr(self, "_contract", None)
+            ):
+                print(f"Runtime repair broke validation: {self.validator.last_error}")
+                return None
+            rerun = self._runtime_tester().run(workspace.root, plan)
+            print(rerun.report())
+            if rerun.ok:
+                return rerun
+        return None
 
     # ---------------------------------------------------------------- pipeline
+    @staticmethod
+    def _stage_failed(stage, error):
+        """Report an infrastructure failure as a classified, non-crashing result."""
+        category = getattr(error, "category", type(error).__name__)
+        print(f"Generation failed at stage '{stage}' [{category}]: {error}")
+        print("Project generation did NOT complete successfully.")
+        return False
+
     def build_project(self, project_description):
-        plan = self.manager.plan_project(project_description)
-        architecture = self.architecture.design(plan)
-        print(f"Project type: {plan['project_type']} (resource: {plan['resource']})")
+        try:
+            plan = self.manager.plan_project(project_description)
+        except Exception as error:  # noqa: BLE001 - provider outages must not crash the CLI
+            return self._stage_failed("planner", error)
+        try:
+            architecture = self.architecture.design(plan)
+        except (ArchitectureContractError, DomainContractError) as error:
+            print(f"Architecture rejected: {error}")
+            print("Project generation did NOT complete successfully.")
+            return False
+        except Exception as error:  # noqa: BLE001 - provider outage
+            return self._stage_failed("architect", error)
+        try:
+            contract = bind_architecture(contract_from_plan(plan), architecture)
+        except (DomainContractError, ArchitectureContractError) as error:
+            print(f"Domain contract rejected: {error}")
+            print("Project generation did NOT complete successfully.")
+            return False
+        # The contract is the single source of truth from here on: the
+        # blueprint, the scaffold, validation and the runtime smoke test all
+        # consume this same object.
+        self._contract = contract
+        plan["resources"] = contract.to_plan()
+        plan["resource"] = contract.resource
+        print(f"Project type: {plan['project_type']} (resources: {', '.join(contract.names())})")
+        if plan.get("dropped_scope"):
+            print("Out-of-scope planner work dropped: " + "; ".join(plan["dropped_scope"][:2]))
         # Architecture validation guarantees this equality before any writes.
         workspace = ProjectWorkspace(plan["project_name"])
         context = ContextManager(workspace)
@@ -195,7 +261,7 @@ class Orchestrator:
         self.template_generator.generate_docs(workspace, plan)
 
         if backend_requested:
-            self.template_generator.generate(workspace, plan["resource"])
+            self.domain_template.generate_backend(workspace, contract)
             context.load_workspace()
             # Validate the deterministic backend before any model-generated UI.
             if not self._repair_stage(workspace, context, project_description, ("backend",)):
@@ -203,12 +269,15 @@ class Orchestrator:
                 return False
         if frontend_requested:
             self.template_generator.generate_react(workspace)
-            self.template_generator.generate_react_app(
-                workspace,
-                plan["resource"],
-                full_stack=backend_requested,
-                crud=plan.get("scaffold", "crud") == "crud",
-            )
+            if plan.get("scaffold", "crud") == "crud" and plan["project_type"] == "full_stack":
+                self.domain_template.generate_frontend(workspace, contract)
+            else:
+                self.template_generator.generate_react_app(
+                    workspace,
+                    plan["resource"],
+                    full_stack=backend_requested,
+                    crud=plan.get("scaffold", "crud") == "crud",
+                )
             context.load_workspace()
             targets = ("frontend", "backend") if backend_requested else ("frontend",)
             print("Starting frontend validation...")
@@ -226,7 +295,14 @@ class Orchestrator:
             print(f"\nStarting generation stage: {stage} ({len(stage_tasks)} task(s))")
             for task in stage_tasks:
                 print(f"Calling {task.agent} generator for {task.file_path}...")
-                result = generators[task.agent].generate(project_description, task.file_path, self.memory, context.get_context(task.file_path))
+                result = generators[task.agent].generate(
+                    project_description,
+                    task.file_path,
+                    self.memory,
+                    context.get_context(task.file_path),
+                    plan["resource"],
+                    getattr(self, "_contract", None),
+                )
                 print(f"{task.agent} generator returned {'a result' if result else 'no result'}.")
                 if not result or not self.writer.write(workspace, result.get("path", ""), result.get("content", "")):
                     print(f"Generation failed safely for {task.file_path}; keeping the deterministic scaffold.")
@@ -249,9 +325,12 @@ class Orchestrator:
 
         final_targets = tuple(target for target in ("backend", "frontend") if getattr(blueprint, f"{target}_files"))
         print("Starting final project validation...")
-        if not self.validator.validate(workspace.root, final_targets, plan["resource"]):
+        if not self.validator.validate(
+            workspace.root, final_targets, plan["resource"], contract=contract
+        ):
             print(f"Project generation failed final validation: {self.validator.last_error}")
             return False
+        print("Static validation and plan conformance passed.")
 
         # Static validation and builds are done. Only now do we prove that the
         # generated applications actually run and talk to each other.
@@ -272,8 +351,18 @@ class Orchestrator:
             self._clean_backend_artifacts(workspace)
         backend_state = "passed" if "backend" in final_targets else "skipped"
         frontend_state = "passed" if "frontend" in final_targets else "skipped"
-        print("Project generation completed successfully.")
+        planned_domain = bool(plan.get("domain_planned", True))
+        resources = len(contract.resources)
+        fields = sum(len(resource.fields) for resource in contract.resources)
+        if planned_domain:
+            print("Project generation completed successfully (READY).")
+            print(f"Plan conformance: passed ({resources} resource(s), {fields} field(s))")
+        else:
+            print("Project generation completed PARTIAL: the planner returned no domain contract,")
+            print(f"so the domain was inferred from the request ({resources} resource(s), {fields} field(s)).")
+            print("Plan conformance: PARTIAL (cannot be proven against an unplanned domain)")
         print(f"Project type: {plan['project_type']}")
+        print(f"Domain contract: {', '.join(contract.names())}")
         print(f"Static validation: backend {backend_state}, frontend {frontend_state}")
         print(f"Runtime integration: {runtime.summary()}")
         print(f"Output: {workspace.root.resolve()}")

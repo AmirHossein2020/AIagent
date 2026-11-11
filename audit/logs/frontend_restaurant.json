@@ -1,0 +1,76 @@
+{
+  "scenario": "restaurant",
+  "project": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\audit\\generated_outputs\\restaurant\\output\\Audit Restaurant Ordering",
+  "checks": [
+    {
+      "name": "resources discovered",
+      "status": "PASS",
+      "detail": "category, customer, menu_item, order, order_item"
+    },
+    {
+      "name": "npm install",
+      "status": "PASS",
+      "detail": "exit=0 "
+    },
+    {
+      "name": "npm run build",
+      "status": "PASS",
+      "detail": "exit=0 dist/index.html=yes "
+    },
+    {
+      "name": "page set (category)",
+      "status": "PASS",
+      "detail": "all four files"
+    },
+    {
+      "name": "page set (customer)",
+      "status": "PASS",
+      "detail": "all four files"
+    },
+    {
+      "name": "page set (menu_item)",
+      "status": "PASS",
+      "detail": "all four files"
+    },
+    {
+      "name": "page set (order)",
+      "status": "PASS",
+      "detail": "all four files"
+    },
+    {
+      "name": "page set (order_item)",
+      "status": "FAIL",
+      "detail": "missing: OrderItemItem.jsx"
+    },
+    {
+      "name": "imports/exports resolve",
+      "status": "PASS",
+      "detail": "22 modules; "
+    },
+    {
+      "name": "api.js matches backend routes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "forms cover backend fields",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all pages wired in App.jsx",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no hardcoded Todo assumptions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "component roles match names",
+      "status": "FAIL",
+      "detail": "CategoryList.jsx is used as a list but consumes 'item' (item, onToggle, onUpdate, onDelete); CategoryItem.jsx is used as a item but consumes 'items' (items, onToggle, onUpdate, onDelete); CustomerList.jsx is used as a list but consumes 'item' (item, onToggle, onUpdate, onDelete); CustomerItem.jsx is used as a item but consumes 'items' (items, onToggle, onUpdate, onDelete); MenuItemList.jsx is used as a list but consumes 'item' (item, onToggle, onUpdate, onDelete); MenuItemItem.jsx is used as a item but consumes 'items' (items, onToggle, onUpdate, onDelete)"
+    }
+  ]
+}

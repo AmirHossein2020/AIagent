@@ -1,0 +1,60 @@
+{
+  "summary": {
+    "project": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\audit\\generated_outputs\\appointment\\output\\Audit Appointment Booking",
+    "checks": [
+      {
+        "step": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\venv\\Scripts\\python.exe -m compileall -q apps config manage.py",
+        "exit_code": 0
+      },
+      {
+        "step": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\venv\\Scripts\\python.exe manage.py check",
+        "exit_code": 0
+      },
+      {
+        "step": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\venv\\Scripts\\python.exe manage.py makemigrations --check --dry-run",
+        "exit_code": 0
+      },
+      {
+        "step": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\venv\\Scripts\\python.exe manage.py migrate --noinput",
+        "exit_code": 0
+      },
+      {
+        "step": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\venv\\Scripts\\python.exe manage.py test --verbosity 1",
+        "exit_code": 0
+      }
+    ],
+    "passed": true
+  },
+  "runs": [
+    {
+      "command": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\venv\\Scripts\\python.exe -m compileall -q apps config manage.py",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\venv\\Scripts\\python.exe manage.py check",
+      "exit_code": 0,
+      "stdout": "System check identified no issues (0 silenced).\n",
+      "stderr": ""
+    },
+    {
+      "command": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\venv\\Scripts\\python.exe manage.py makemigrations --check --dry-run",
+      "exit_code": 0,
+      "stdout": "No changes detected\n",
+      "stderr": ""
+    },
+    {
+      "command": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\venv\\Scripts\\python.exe manage.py migrate --noinput",
+      "exit_code": 0,
+      "stdout": "Operations to perform:\n  Apply all migrations: admin, appointment, auth, contenttypes, customer, service, sessions, staff_member\nRunning migrations:\n  No migrations to apply.\n",
+      "stderr": ""
+    },
+    {
+      "command": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\venv\\Scripts\\python.exe manage.py test --verbosity 1",
+      "exit_code": 0,
+      "stdout": "Found 13 test(s).\nSystem check identified no issues (0 silenced).\n",
+      "stderr": "Creating test database for alias 'default'...\n\n.............\n----------------------------------------------------------------------\nRan 13 tests in 0.091s\n\nOK\nDestroying test database for alias 'default'...\n\n"
+    }
+  ]
+}

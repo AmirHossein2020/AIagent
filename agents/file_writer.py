@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import os
 from core.requirements import normalize_requirements
 
 
@@ -74,14 +75,25 @@ class FileWriterAgent:
 
         return str(content)
 
+    @staticmethod
+    def _workspace_root(project_root):
+        """A workspace object or a plain path, never `Path.root`.
 
+        `hasattr(path, "root")` is true for every pathlib.Path (it is the drive
+        anchor), which used to collapse the workspace to `C:\\`.
+        """
+        if isinstance(project_root, (str, bytes, os.PathLike)):
+            return Path(project_root)
+        root = getattr(project_root, "root", None)
+        if root is None:
+            raise TypeError("workspace must be a path or an object exposing .root")
+        return Path(root)
 
-    def _validate_path(
-        self,
-        path
-    ):
+    def _relative_path_is_safe(self, path):
         path = str(path).replace("\\", "/").strip()
 
+        # Absolute POSIX paths, drive-rooted paths (C:/backend), UNC paths
+        # (//server/share) and any other scheme all contain one of these.
         if not path or path.startswith("/") or ":" in path:
             print(f"Blocked invalid path: {path}")
             return False
@@ -95,19 +107,36 @@ class FileWriterAgent:
             print(f"Blocked invalid path: {path}")
             return False
 
-
         for blocked in self.BLOCKED_PATHS:
-
             if blocked in path:
-
-                print(
-                    f"Blocked invalid path: {path}"
-                )
-
+                print(f"Blocked invalid path: {path}")
                 return False
 
-
         return True
+
+    def _validate_path(
+        self,
+        path
+    ):
+        return self._relative_path_is_safe(path)
+
+    def _safe_target(self, project_root, relative_path):
+        """Resolve the target and prove it stays inside the workspace."""
+        if not self._relative_path_is_safe(relative_path):
+            return None
+        try:
+            base = self._workspace_root(project_root).resolve()
+        except (TypeError, OSError) as error:
+            print(f"Blocked invalid workspace: {error}")
+            return None
+        target = (base / str(relative_path).replace("\\", "/")).resolve()
+        try:
+            target.relative_to(base)
+        except ValueError:
+            # Absolute escapes and symlinks that leave the workspace land here.
+            print(f"Blocked path outside workspace: {relative_path}")
+            return None
+        return target
 
 
 
@@ -199,28 +228,9 @@ class FileWriterAgent:
 
 
 
-        if hasattr(project_root,"root"):
-
-            project_root = project_root.root
-
-
-
-        project_root = Path(
-            project_root
-        )
-
-
-
-        project_root = project_root.resolve()
-        path = (project_root / relative_path).resolve()
-
-        try:
-            path.relative_to(project_root)
-        except ValueError:
-            print(f"Blocked path outside workspace: {relative_path}")
+        path = self._safe_target(project_root, relative_path)
+        if path is None:
             return False
-
-
 
         path.parent.mkdir(
             parents=True,

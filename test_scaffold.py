@@ -172,7 +172,7 @@ class ScaffoldContractTests(unittest.TestCase):
         class Validator:
             last_error = None
 
-            def validate(self, root, targets, resource=None):
+            def validate(self, root, targets, resource=None, contract=None):
                 content = (Path(root) / "frontend/src/App.jsx").read_text(encoding="utf-8")
                 if "broken" in content:
                     self.last_error = "broken frontend"

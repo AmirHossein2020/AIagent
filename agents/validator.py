@@ -309,7 +309,17 @@ class ProjectValidatorAgent:
             return False
         return self.check_component_props(project_root, resource)
 
-    def validate(self, project_root, targets=("backend", "frontend"), resource=None):
+    def validate_contract_domain(self, project_root, contract, targets=None):
+        """The generated files must implement the approved domain contract."""
+        from agents.domain_validator import validate_domain_conformance
+
+        areas = set(targets or {"backend", "frontend"})
+        errors = validate_domain_conformance(project_root, contract, areas)
+        if errors:
+            return self._fail("conformance", "; ".join(errors[:6]))
+        return True
+
+    def validate(self, project_root, targets=("backend", "frontend"), resource=None, contract=None):
         self.last_error = None
         targets = set(targets)
         if "backend" in targets and not self.validate_backend(project_root):
@@ -321,6 +331,15 @@ class ProjectValidatorAgent:
                 return False
             if resource and not self.check_component_props(project_root, resource):
                 return False
-        if {"backend", "frontend"}.issubset(targets) and not self.validate_contract(project_root, resource):
-            return False
+        if "backend" in targets and contract is not None:
+            # Plan conformance is checked even for backend-only projects: a
+            # generic CRUD app must never pass as a domain implementation.
+            if not self.validate_contract_domain(project_root, contract, targets):
+                return False
+        if {"backend", "frontend"}.issubset(targets):
+            if contract is not None:
+                if not self.validate_contract_domain(project_root, contract, targets):
+                    return False
+            elif not self.validate_contract(project_root, resource):
+                return False
         return True

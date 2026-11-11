@@ -1,0 +1,18 @@
+{
+  "scenario": "restaurant",
+  "project": "audit/generated_outputs/restaurant/output/Audit Restaurant Ordering/",
+  "rules": [
+    {
+      "rule": "unit_price_decimal",
+      "classification": "required",
+      "status": "PASS",
+      "detail": "unit price returned as '2.50'"
+    },
+    {
+      "rule": "order_total",
+      "classification": "reasonably implied if a total is exposed",
+      "status": "NOT_APPLICABLE",
+      "detail": "Order exposes no total field; the request did not ask for totals"
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "scenario": "project",
+  "request": "Create a project and team management application with a Django REST API and a React frontend where projects contain tasks, team members receive task assignments, tasks have a priority and a due date, and projects have a status.",
+  "planner_output": {
+    "project_name": "Audit Project and Team Management",
+    "description": "Create a project and team management application with a Django REST API and a React frontend where projects contain tasks, team members receive task assignments, tasks have a priority and a due date, and projects have a status.",
+    "project_type": "full_stack",
+    "resource": "project",
+    "domain_planned": true,
+    "resources": [
+      {
+        "name": "project",
+        "api_path": "projects",
+        "page": "ProjectPage",
+        "components": [
+          "ProjectForm",
+          "ProjectList",
+          "ProjectItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "required": false
+          },
+          {
+            "name": "status",
+            "type": "str",
+            "required": false,
+            "default": "planning",
+            "choices": [
+              "planning",
+              "active",
+              "completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "team_member",
+        "api_path": "team_members",
+        "page": "TeamMemberPage",
+        "components": [
+          "TeamMemberForm",
+          "TeamMemberList",
+          "TeamMemberItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": false
+          },
+          {
+            "name": "role",
+            "type": "str",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "task",
+        "api_path": "tasks",
+        "page": "TaskPage",
+        "components": [
+          "TaskForm",
+          "TaskList",
+          "TaskItem"
+        ],
+        "fields": [
+          {
+            "name": "project",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "project",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "title",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "priority",
+            "type": "str",
+            "required": false,
+            "default": "medium",
+            "choices": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          {
+            "name": "due_date",
+            "type": "date",
+            "required": false
+          },
+          {
+            "name": "status",
+            "type": "str",
+            "required": false,
+            "default": "todo",
+            "choices": [
+              "todo",
+              "in_progress",
+              "done"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "task_assignment",
+        "api_path": "task_assignments",
+        "page": "TaskAssignmentPage",
+        "components": [
+          "TaskAssignmentForm",
+          "TaskAssignmentList",
+          "TaskAssignmentItem"
+        ],
+        "fields": [
+          {
+            "name": "task",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "task",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "team_member",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "team_member",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "assigned_at",
+            "type": "datetime",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "dropped_scope": [],
+    "scaffold": "crud",
+    "backend_tasks": [
+      "Implement the REST API"
+    ],
+    "frontend_tasks": [
+      "Implement the interface"
+    ]
+  },
+  "architecture": {
+    "project_name": "Audit Project and Team Management",
+    "backend_apps": [
+      "project",
+      "team_member",
+      "task",
+      "task_assignment"
+    ],
+    "frontend_pages": [
+      "ProjectPage",
+      "TeamMemberPage",
+      "TaskPage",
+      "TaskAssignmentPage"
+    ],
+    "frontend_components": [
+      "ProjectForm",
+      "ProjectList",
+      "ProjectItem",
+      "TeamMemberForm",
+      "TeamMemberList",
+      "TeamMemberItem",
+      "TaskForm",
+      "TaskList",
+      "TaskItem",
+      "TaskAssignmentForm",
+      "TaskAssignmentList",
+      "TaskAssignmentItem"
+    ]
+  },
+  "contract": {
+    "resources": [
+      {
+        "name": "project",
+        "model": "Project",
+        "api_path": "projects",
+        "page": "ProjectPage",
+        "components": [
+          "ProjectForm",
+          "ProjectList",
+          "ProjectItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "required": false
+          },
+          {
+            "name": "status",
+            "type": "str",
+            "required": false,
+            "default": "planning",
+            "choices": [
+              "planning",
+              "active",
+              "completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "team_member",
+        "model": "TeamMember",
+        "api_path": "team_members",
+        "page": "TeamMemberPage",
+        "components": [
+          "TeamMemberForm",
+          "TeamMemberList",
+          "TeamMemberItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": false
+          },
+          {
+            "name": "role",
+            "type": "str",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "task",
+        "model": "Task",
+        "api_path": "tasks",
+        "page": "TaskPage",
+        "components": [
+          "TaskForm",
+          "TaskList",
+          "TaskItem"
+        ],
+        "fields": [
+          {
+            "name": "project",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "project",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "title",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "priority",
+            "type": "str",
+            "required": false,
+            "default": "medium",
+            "choices": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          {
+            "name": "due_date",
+            "type": "date",
+            "required": false
+          },
+          {
+            "name": "status",
+            "type": "str",
+            "required": false,
+            "default": "todo",
+            "choices": [
+              "todo",
+              "in_progress",
+              "done"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "task_assignment",
+        "model": "TaskAssignment",
+        "api_path": "task_assignments",
+        "page": "TaskAssignmentPage",
+        "components": [
+          "TaskAssignmentForm",
+          "TaskAssignmentList",
+          "TaskAssignmentItem"
+        ],
+        "fields": [
+          {
+            "name": "task",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "task",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "team_member",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "team_member",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "assigned_at",
+            "type": "datetime",
+            "required": false
+          }
+        ]
+      }
+    ]
+  },
+  "pipeline_success": true
+}

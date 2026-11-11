@@ -1,5 +1,6 @@
 import os
 
+from core.providers.errors import ProviderError, classify_provider_error
 from core.providers.groq_provider import GroqProvider
 from core.providers.gemini_provider import GeminiProvider
 
@@ -33,14 +34,14 @@ class AIRouter:
                 print(f"{agent} using {provider.name} ({getattr(provider, 'model', 'unknown')})")
                 result = provider.chat(system_prompt, user_prompt)
             except Exception as error:  # noqa: BLE001 - reported, not hidden
-                failures.append(f"{provider.name}: {type(error).__name__}: {error}")
-                print(f"{provider.name} failed: {error}")
+                category = classify_provider_error(error)
+                failures.append((provider.name, category, f"{type(error).__name__}: {error}"))
+                print(f"{provider.name} failed [{category}]: {error}")
                 continue
             if result and str(result).strip():
                 print(f"{provider.name} success")
                 return result
-            failures.append(f"{provider.name}: returned an empty response")
+            failures.append((provider.name, "empty_response", "returned an empty response"))
             print(f"{provider.name} returned empty")
 
-        detail = "; ".join(failures)
-        raise RuntimeError(f"All AI providers failed for agent: {agent} ({detail})")
+        raise ProviderError(agent, failures)

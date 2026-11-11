@@ -1,0 +1,52 @@
+test_app_shell_that_ignores_a_page_is_reported (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_app_shell_that_ignores_a_page_is_reported) ... ok
+test_baseline_fixture_conforms (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_baseline_fixture_conforms) ... ok
+test_extra_unrequested_backend_field_is_reported (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_extra_unrequested_backend_field_is_reported) ... ok
+test_frontend_field_that_backend_lacks_is_reported (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_frontend_field_that_backend_lacks_is_reported) ... FAIL
+test_frontend_importing_a_missing_export_is_reported (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_frontend_importing_a_missing_export_is_reported) ... ok
+test_missing_api_helper_is_reported (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_missing_api_helper_is_reported) ... ok
+test_missing_field_is_reported (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_missing_field_is_reported) ... ok
+test_missing_frontend_page_is_reported (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_missing_frontend_page_is_reported) ... ok
+test_missing_resource_is_reported (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_missing_resource_is_reported) ... ok
+test_removed_relationship_is_reported (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_removed_relationship_is_reported) ... ok
+test_renamed_resource_app_is_reported (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_renamed_resource_app_is_reported) ... ok
+test_serializer_field_removed_is_reported (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_serializer_field_removed_is_reported) ... ok
+test_missing_planned_app_fails_the_pipeline (audit.tests.conformance_mismatch_tests.OrchestratorNoFalseReadyTests.test_missing_planned_app_fails_the_pipeline) ... ok
+
+======================================================================
+FAIL: test_frontend_field_that_backend_lacks_is_reported (audit.tests.conformance_mismatch_tests.ConformanceMismatchTests.test_frontend_field_that_backend_lacks_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\audit\tests\conformance_mismatch_tests.py", line 169, in test_frontend_field_that_backend_lacks_is_reported
+    self.assertTrue(any("price" in error for error in errors), errors)
+AssertionError: False is not true : []
+
+----------------------------------------------------------------------
+Ran 13 tests in 31.287s
+
+FAILED (failures=1)
+Django domain scaffold written: category, menu_item, order (3 app(s))
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage
+Django domain scaffold written: category, menu_item, order (3 app(s))
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage
+Django domain scaffold written: category, menu_item, order (3 app(s))
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage
+Django domain scaffold written: category, menu_item, order (3 app(s))
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage
+Django domain scaffold written: category, menu_item, order (3 app(s))
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage
+Django domain scaffold written: category, menu_item, order (3 app(s))
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage
+Django domain scaffold written: category, menu_item, order (3 app(s))
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage
+Django domain scaffold written: category, menu_item, order (3 app(s))
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage
+Django domain scaffold written: category, menu_item, order (3 app(s))
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage
+Django domain scaffold written: category, menu_item, order (3 app(s))
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage
+Django domain scaffold written: category, menu_item, order (3 app(s))
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage
+Django domain scaffold written: category, menu_item, order (3 app(s))
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage
+Domain contract rejected: Architecture must be a JSON object
+Project generation did NOT complete successfully.

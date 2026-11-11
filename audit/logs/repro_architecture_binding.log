@@ -1,0 +1,9 @@
+category     -> ['CategoryForm', 'CategoryList', 'CategoryItem']
+customer     -> ['CustomerForm', 'CustomerList', 'CustomerItem']
+menu_item    -> ['MenuItemForm', 'MenuItemList', 'MenuItemItem']
+order        -> ['OrderForm', 'OrderList', 'OrderItem']
+order_item   -> ['OrderItemForm', 'OrderItemList', 'OrderItem']
+components planned: 15, unique: 14
+duplicates: ['OrderItem']
+expected file 'OrderItemItem.jsx' planned: False
+exit=1

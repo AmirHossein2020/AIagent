@@ -40,9 +40,10 @@ FIELD_KINDS = (
     ("PositiveIntegerField", "int"),
     ("IntegerField", "int"),
     ("FloatField", "float"),
-    ("DecimalField", "float"),
+    ("DecimalField", "decimal"),
     ("DateTimeField", "datetime"),
-    ("DateField", "datetime"),
+    ("DateField", "date"),
+    ("TimeField", "time"),
     ("CharField", "str"),
     ("TextField", "str"),
     ("SlugField", "str"),
@@ -65,6 +66,13 @@ class FieldSpec:
     kind: str
     required: bool = False
     writable: bool = True
+    related_app: str = ""
+    related_model: str = ""
+    choices: tuple = ()
+
+    @property
+    def is_relation(self):
+        return bool(self.related_app)
 
 
 @dataclass
@@ -73,6 +81,8 @@ class ProjectContract:
     app: str
     api_path: str
     fields: list = field(default_factory=list)
+    model: str = ""
+    fk_values: dict = field(default_factory=dict)
 
     @property
     def collection_path(self):
@@ -91,32 +101,78 @@ class ProjectContract:
 
     @staticmethod
     def _value(spec, marker):
+        if spec.choices:
+            choice = spec.choices[0]
+            if spec.kind == "int":
+                return int(choice)
+            return choice
         if spec.kind == "bool":
             return False
         if spec.kind == "int":
             return 7
         if spec.kind == "float":
             return 7.5
+        # Django rejects a datetime string on a DateField (and vice versa), so
+        # each kind emits the exact wire format its column accepts.
+        if spec.kind == "decimal":
+            return "7.50"
+        if spec.kind == "date":
+            return "2024-01-01"
         if spec.kind == "datetime":
             return "2024-01-01T00:00:00Z"
+        if spec.kind == "time":
+            return "12:00:00"
         return f"Smoke {marker}"
 
-    def payload(self, marker="test"):
-        return {spec.name: self._value(spec, marker) for spec in self.writable_fields}
+    def _value_for(self, spec, marker, overrides):
+        if spec.name in overrides:
+            return self._relation_value(spec, overrides[spec.name])
+        if spec.is_relation:
+            value = self.fk_values.get(spec.name)
+            return None if value is None else self._relation_value(spec, value)
+        return self._value(spec, marker)
 
-    def required_payload(self):
-        return {spec.name: self._value(spec, "required") for spec in self.required_fields}
+    @staticmethod
+    def _relation_value(spec, value):
+        """A many-to-many relation is written as a list of ids, not one id."""
+        if spec.kind == "list" and not isinstance(value, list):
+            return [value]
+        return value
+
+    def payload(self, marker="test", overrides=None):
+        overrides = overrides or {}
+        payload = {}
+        for spec in self.writable_fields:
+            value = self._value_for(spec, marker, overrides)
+            if value is None:
+                continue
+            payload[spec.name] = value
+        return payload
+
+    def required_payload(self, overrides=None):
+        overrides = overrides or {}
+        payload = {}
+        for spec in self.required_fields:
+            value = self._value_for(spec, "required", overrides)
+            if value is None:
+                continue
+            payload[spec.name] = value
+        return payload
 
     def partial_update(self):
         """A single-field change the API must persist."""
         for spec in self.writable_fields:
-            if spec.kind == "str":
+            if spec.kind == "str" and not spec.is_relation:
+                if spec.choices:
+                    if len(spec.choices) > 1:
+                        return spec.name, spec.choices[1]
+                    continue
                 return spec.name, "Smoke updated"
         for spec in self.writable_fields:
-            if spec.kind == "bool":
+            if spec.kind == "bool" and not spec.is_relation:
                 return spec.name, True
         for spec in self.writable_fields:
-            if spec.kind in {"int", "float"}:
+            if spec.kind in {"int", "float"} and not spec.is_relation:
                 return spec.name, 42
         return None
 
@@ -128,11 +184,31 @@ def _read(path):
         return ""
 
 
+def _same_value(actual, expected):
+    """A serialized number may come back as a string ("42.00" vs 42)."""
+    if actual == expected:
+        return True
+    try:
+        return float(actual) == float(expected)
+    except (TypeError, ValueError):
+        return False
+
+
 def _kind_for(field_class):
     for marker, kind in FIELD_KINDS:
         if marker in field_class:
             return kind
     return "str"
+
+
+CHOICES_RE = re.compile(r"choices\s*=\s*\[(.*?)\]")
+
+
+def _choices_for(args):
+    match = CHOICES_RE.search(args)
+    if not match:
+        return ()
+    return tuple(re.findall(r"""["']([^"']+)["']""", match.group(1)))
 
 
 def load_contract(project_root):
@@ -186,8 +262,129 @@ def load_contract(project_root):
             and "null=True" not in args
             and "default=" not in args
         )
-        specs.append(FieldSpec(name, kind, required=required, writable=writable))
+        specs.append(
+            FieldSpec(
+                name,
+                kind,
+                required=required,
+                writable=writable,
+                choices=_choices_for(args),
+            )
+        )
     return ProjectContract(resource=resource, app=app, api_path=f"api/{resource}", fields=specs)
+
+
+RELATED_RE = re.compile(r"""["']([A-Za-z0-9_]+)\.([A-Za-z0-9_]+)["']""")
+
+
+def _contract_for_app(backend, app, api_path):
+    """Read one generated app's runtime contract from its own source."""
+    app_dir = backend / "apps" / app
+    serializers = _read(app_dir / "serializers.py")
+    models = _read(app_dir / "models.py")
+    if not serializers:
+        raise ContractError(f"apps/{app}/serializers.py is missing")
+    fields_match = re.search(r"fields\s*=\s*\[(.*?)\]", serializers, re.S)
+    if not fields_match:
+        raise ContractError(f"apps/{app}/serializers.py does not declare a fields list")
+    names = re.findall(r"""["']([A-Za-z0-9_]+)["']""", fields_match.group(1))
+    if not names:
+        raise ContractError(f"apps/{app}/serializers.py declares no fields")
+    read_only_match = re.search(r"read_only_fields\s*=\s*\[(.*?)\]", serializers, re.S)
+    read_only = (
+        set(re.findall(r"""["']([A-Za-z0-9_]+)["']""", read_only_match.group(1)))
+        if read_only_match
+        else set()
+    )
+    model_match = re.search(r"class\s+([A-Za-z0-9_]+)\s*\(\s*models\.Model\s*\)", models)
+    model_fields = {}
+    for line in models.splitlines():
+        match = MODEL_FIELD_RE.match(line)
+        if match:
+            model_fields[match.group(1)] = (match.group(2), match.group(3))
+
+    specs = []
+    for name in names:
+        field_class, args = model_fields.get(name, ("CharField", ""))
+        auto = "auto_now" in args or "auto_now_add" in args
+        if name == "id":
+            specs.append(FieldSpec(name, "int", writable=False))
+            continue
+        if name not in model_fields:
+            # Serializer-only members (nested reverse relations, computed
+            # fields) are read-only views over other resources.
+            specs.append(FieldSpec(name, "int", writable=False))
+            continue
+        if field_class in {"ForeignKey", "ManyToManyField", "OneToOneField"}:
+            label = RELATED_RE.search(args)
+            related_app, related_model = (
+                (label.group(1), label.group(2)) if label else ("", "")
+            )
+            kind = "list" if field_class == "ManyToManyField" else "int"
+            required = field_class != "ManyToManyField" and not any(
+                marker in args for marker in ("blank=True", "null=True", "default=")
+            )
+            specs.append(
+                FieldSpec(
+                    name,
+                    kind,
+                    required=required,
+                    writable=True,
+                    related_app=related_app,
+                    related_model=related_model,
+                )
+            )
+            continue
+        writable = not auto and name not in read_only
+        kind = "datetime" if auto else _kind_for(field_class)
+        required = (
+            writable
+            and "blank=True" not in args
+            and "null=True" not in args
+            and "default=" not in args
+        )
+        specs.append(
+            FieldSpec(
+                name,
+                kind,
+                required=required,
+                writable=writable,
+                choices=_choices_for(args),
+            )
+        )
+    return ProjectContract(
+        resource=app,
+        app=app,
+        api_path=f"api/{api_path}",
+        fields=specs,
+        model=model_match.group(1) if model_match else "",
+    )
+
+
+def load_project_contracts(project_root):
+    """Derive every resource contract from the generated backend source."""
+    backend = Path(project_root) / "backend"
+    urls = _read(backend / "config" / "urls.py")
+    pairs = re.findall(
+        r"""path\(\s*["']api/([A-Za-z0-9_]+)/["']\s*,\s*include\(\s*["']apps\.([A-Za-z0-9_]+)\.urls["']""",
+        urls,
+    )
+    if not pairs:
+        raise ContractError("config/urls.py does not expose any api/<resource>/ path")
+    return [_contract_for_app(backend, app, api_path) for api_path, app in pairs]
+
+
+class _PrefixResult:
+    """Reuse the single-resource checks while naming each resource."""
+
+    def __init__(self, result, prefix):
+        self.result = result
+        self.prefix = prefix
+
+    def add(self, name, status, detail="", repair_target=""):
+        return self.result.add(
+            f"{name} ({self.prefix})", status, detail, repair_target=repair_target
+        )
 
 
 @dataclass
@@ -527,7 +724,8 @@ class SmokeTester:
                 field_name, value = partial
                 status, body, _ = self._request("PATCH", detail, {field_name: value})
                 updated = self._json(body)
-                if status != 200 or not isinstance(updated, dict) or updated.get(field_name) != value:
+                # A decimal field round-trips as "42.00", so compare numerals.
+                if status != 200 or not isinstance(updated, dict) or not _same_value(updated.get(field_name), value):
                     result.add("api partial update", "failed", f"PATCH {field_name} -> {status}: {body[:300]}", repair_target=views)
                 else:
                     result.add("api partial update", "passed", f"{field_name} updated")
@@ -655,18 +853,259 @@ class SmokeTester:
         else:
             result.add("api proxy delete", "passed", f"id={created['id']} deleted")
 
+    # ------------------------------------------------------- multi resource
+    def _domain_contracts(self, root, plan, result):
+        """Match generated backend contracts against the approved plan."""
+        try:
+            contracts = load_project_contracts(root)
+        except ContractError as error:
+            result.add("api contract", "failed", str(error))
+            return None, None
+        by_app = {contract.app: contract for contract in contracts}
+        ok = True
+        for raw in plan.get("resources") or []:
+            name = raw.get("name", "")
+            contract = by_app.get(name)
+            target = f"backend/apps/{name}/models.py"
+            if contract is None:
+                result.add(
+                    f"contract ({name})",
+                    "failed",
+                    f"planned resource '{name}' has no backend app or API route",
+                    repair_target=target,
+                )
+                ok = False
+                continue
+            expected = {field["name"] for field in raw.get("fields", [])}
+            actual = {
+                spec.name
+                for spec in contract.fields
+                if spec.writable and spec.name not in {"id", "created_at"}
+            }
+            missing, extra = sorted(expected - actual), sorted(actual - expected)
+            if missing or extra:
+                parts = []
+                if missing:
+                    parts.append(f"missing fields {missing}")
+                if extra:
+                    parts.append(f"unexpected fields {extra}")
+                result.add(f"contract ({name})", "failed", "; ".join(parts), repair_target=target)
+                ok = False
+            else:
+                result.add(
+                    f"contract ({name})",
+                    "passed",
+                    f"{len(expected)} field(s) match the approved plan",
+                )
+        return (contracts, by_app) if ok else (None, None)
+
+    def _ensure_relation(self, base_url, contract, spec, by_app, result, seen=None):
+        """Create one parent record and cache its id for this contract."""
+        if spec.name in contract.fk_values:
+            return contract.fk_values[spec.name]
+        parent = by_app.get(spec.related_app)
+        if parent is None:
+            return None
+        seen = set(seen or ())
+        if parent.app in seen:
+            return None
+        seen.add(parent.app)
+        for parent_spec in parent.writable_fields:
+            if parent_spec.is_relation and parent_spec.related_app in by_app:
+                self._ensure_relation(base_url, parent, parent_spec, by_app, result, seen)
+        status, body, _ = self._request(
+            "POST", base_url + parent.collection_path, parent.payload("relation")
+        )
+        data = self._json(body)
+        if status != 201 or not isinstance(data, dict) or "id" not in data:
+            result.add(
+                f"relationship {contract.app}.{spec.name}",
+                "failed",
+                f"could not create {parent.app}: {status}: {body[:200]}",
+            )
+            return None
+        contract.fk_values[spec.name] = data["id"]
+        return data["id"]
+
+    def _relation_checks(self, base_url, contract, by_app, result):
+        for spec in contract.writable_fields:
+            if not spec.is_relation or spec.related_app not in by_app:
+                continue
+            parent = by_app[spec.related_app]
+            label = f"relationship {contract.app}.{spec.name}"
+            parent_id = contract.fk_values.get(spec.name)
+            if parent_id is None:
+                status, body, _ = self._request(
+                    "POST", base_url + parent.collection_path, parent.payload("relation")
+                )
+                data = self._json(body)
+                if status != 201 or not isinstance(data, dict) or "id" not in data:
+                    result.add(label, "failed", f"could not create {parent.app}: {status}: {body[:200]}")
+                    continue
+                parent_id = data["id"]
+                contract.fk_values[spec.name] = parent_id
+            status, body, _ = self._request(
+                "POST",
+                base_url + contract.collection_path,
+                contract.payload("relation-valid", {spec.name: parent_id}),
+            )
+            created = self._json(body)
+            if status != 201 or not isinstance(created, dict) or "id" not in created:
+                result.add(
+                    label,
+                    "failed",
+                    f"valid {parent.app} reference rejected: {status}: {body[:200]}",
+                    repair_target=f"backend/apps/{contract.app}/serializers.py",
+                )
+            else:
+                result.add(label, "passed", f"valid {parent.app} reference accepted")
+                self._request("DELETE", base_url + contract.detail_path(created["id"]))
+            status, body, _ = self._request(
+                "POST",
+                base_url + contract.collection_path,
+                contract.payload("relation-invalid", {spec.name: 987654321}),
+            )
+            if status != 400:
+                result.add(
+                    label + " invalid reference",
+                    "failed",
+                    f"invalid reference returned {status} (expected 400)",
+                    repair_target=f"backend/apps/{contract.app}/serializers.py",
+                )
+            else:
+                result.add(label + " invalid reference", "passed", "invalid reference rejected with 400")
+
+    def _domain_frontend_checks(self, base_url, contracts, backend_port, result, project_root):
+        status, body, _ = self._request("GET", base_url + "/")
+        if status != 200 or 'id="root"' not in body:
+            result.add("frontend page", "failed", f"GET / -> {status}")
+        else:
+            result.add("frontend page", "passed", "index.html served")
+        if not contracts:
+            result.add("api proxy", "skipped", "project has no backend")
+            return
+        port, overridable = self._proxy_target(Path(project_root) / "frontend" / "vite.config.js")
+        if not overridable and port and port != backend_port:
+            result.add(
+                "api proxy",
+                "skipped",
+                f"vite proxy is fixed to 127.0.0.1:{port} and the backend smoke server runs on {backend_port}",
+            )
+            return
+        for contract in contracts:
+            status, body, _ = self._request("GET", base_url + contract.collection_path)
+            items = self._items(body)
+            label = f"api proxy list ({contract.app})"
+            if status != 200 or items is None:
+                result.add(
+                    label,
+                    "failed",
+                    f"GET {contract.collection_path} via vite -> {status}: {body[:200]}",
+                    repair_target="frontend/vite.config.js",
+                )
+            else:
+                result.add(label, "passed", f"{len(items)} record(s) through the dev proxy")
+        first = contracts[0]
+        status, body, _ = self._request(
+            "POST", base_url + first.collection_path, first.payload("proxy")
+        )
+        created = self._json(body)
+        if status != 201 or not isinstance(created, dict) or "id" not in created:
+            result.add(
+                f"api proxy create ({first.app})",
+                "failed",
+                f"POST via vite -> {status}: {body[:200]}",
+                repair_target="frontend/vite.config.js",
+            )
+            return
+        result.add(f"api proxy create ({first.app})", "passed", f"id={created['id']}")
+        status, body, _ = self._request("DELETE", base_url + first.detail_path(created["id"]))
+        if status != 204:
+            result.add(f"api proxy delete ({first.app})", "failed", f"DELETE via vite -> {status}: {body[:200]}")
+        else:
+            result.add(f"api proxy delete ({first.app})", "passed", f"id={created['id']} deleted")
+
+    def _run_domain(self, root, plan, result):
+        project_type = plan.get("project_type")
+        has_backend = project_type in {"api_only", "full_stack"} and (root / "backend").exists()
+        has_frontend = project_type in {"frontend_only", "full_stack"} and (root / "frontend").exists()
+        if not has_backend:
+            reason = (
+                "frontend_only project has no backend"
+                if project_type == "frontend_only"
+                else "generated project has no backend directory"
+            )
+            result.add("backend runtime", "skipped", reason)
+        if not has_frontend:
+            reason = (
+                "api_only project has no frontend"
+                if project_type == "api_only"
+                else "generated project has no frontend directory"
+            )
+            result.add("frontend runtime", "skipped", reason)
+        if not has_backend and not has_frontend:
+            result.add("integration", "skipped", "nothing to integrate")
+            return result
+
+        contracts = by_app = None
+        if has_backend:
+            contracts, by_app = self._domain_contracts(root, plan, result)
+            if contracts is None:
+                return result
+
+        temp_dir = Path(tempfile.mkdtemp(prefix="ai-developer-smoke-"))
+        try:
+            backend_url = None
+            if has_backend:
+                preferred_port = None
+                if has_frontend:
+                    proxy_port, overridable = self._proxy_target(root / "frontend" / "vite.config.js")
+                    if proxy_port and not overridable and self._port_available(proxy_port):
+                        preferred_port = proxy_port
+                backend_url = self._start_django(root, temp_dir, contracts[0], result, preferred_port)
+                if backend_url:
+                    for contract in contracts:
+                        # Required foreign keys must exist before the generic CRUD
+                        # checks can create this resource.
+                        for spec in contract.writable_fields:
+                            if spec.is_relation and spec.required:
+                                self._ensure_relation(
+                                    backend_url, contract, spec, by_app, result
+                                )
+                        self._backend_checks(
+                            backend_url, contract, _PrefixResult(result, contract.app)
+                        )
+                        self._relation_checks(backend_url, contract, by_app, result)
+            if has_frontend:
+                backend_port = int(backend_url.rsplit(":", 1)[1]) if backend_url else None
+                frontend_url = self._start_vite(root, result, api_target_port=backend_port)
+                if frontend_url:
+                    self._domain_frontend_checks(frontend_url, contracts, backend_port, result, root)
+        finally:
+            self._stop_all()
+            shutil.rmtree(temp_dir, ignore_errors=True)
+        return result
+
     # ------------------------------------------------------------------ run
     def run(self, project_root, plan):
         root = Path(project_root)
         result = SmokeResult()
+        if plan.get("resources"):
+            return self._run_domain(root, plan, result)
         project_type = plan.get("project_type")
         has_backend = project_type in {"api_only", "full_stack"} and (root / "backend").exists()
         has_frontend = project_type in {"frontend_only", "full_stack"} and (root / "frontend").exists()
 
         if not has_backend:
-            result.add("backend runtime", "skipped", "project has no backend")
+            if project_type in {"api_only", "full_stack"}:
+                result.add("backend runtime", "skipped", "generated project has no backend directory")
+            else:
+                result.add("backend runtime", "skipped", f"{project_type} project has no backend")
         if not has_frontend:
-            result.add("frontend runtime", "skipped", "project has no frontend")
+            if project_type in {"frontend_only", "full_stack"}:
+                result.add("frontend runtime", "skipped", "generated project has no frontend directory")
+            else:
+                result.add("frontend runtime", "skipped", f"{project_type} project has no frontend")
         if not has_backend and not has_frontend:
             result.add("integration", "skipped", "nothing to integrate")
             return result

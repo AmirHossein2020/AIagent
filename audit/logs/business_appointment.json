@@ -1,0 +1,18 @@
+{
+  "scenario": "appointment",
+  "project": "audit/generated_outputs/appointment/output/Audit Appointment Booking/",
+  "rules": [
+    {
+      "rule": "baseline appointment create",
+      "classification": "harness prerequisite",
+      "status": "PASS",
+      "detail": "valid POST -> 201"
+    },
+    {
+      "rule": "ends_at_after_starts_at",
+      "classification": "reasonably implied",
+      "status": "FAIL",
+      "detail": "POST reversed window -> 201"
+    }
+  ]
+}

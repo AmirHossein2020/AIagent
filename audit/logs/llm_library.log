@@ -1,0 +1,161 @@
+planner using Groq (openai/gpt-oss-20b)
+Groq success
+
+========== AI RAW RESPONSE ==========
+{
+    "project_name": "Library Management API and Frontend",
+    "project_type": "full_stack",
+    "description": "A Django REST API and React application for managing a small library, including titles, writers, borrowers, and lending records with due dates and return timestamps.",
+    "resources": [
+        {
+            "name": "title",
+            "fields": [
+                {
+                    "name": "title",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "publication_year",
+                    "type": "int",
+                    "required": false,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "writers",
+                    "type": "",
+                    "required": false,
+                    "default": "",
+                    "choices": [],
+                    "relation": "m2m",
+                    "related_to": "writer"
+                }
+            ]
+        },
+        {
+            "name": "writer",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "borrower",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "lending_record",
+            "fields": [
+                {
+                    "name": "title",
+                    "type": "",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "title"
+                },
+                {
+                    "name": "borrower",
+                    "type": "",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "borrower"
+                },
+                {
+                    "name": "due_back",
+                    "type": "date",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "returned_at",
+                    "type": "datetime",
+                    "required": false,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        }
+    ],
+    "backend_tasks": [
+        "Set up Django project and configure REST framework",
+        "Create models for title, writer, borrower, and lending_record with specified fields and relationships",
+        "Generate serializers for each model",
+        "Implement viewsets and routers for CRUD operations",
+        "Add validation to ensure lending_record has a due_back date and optional returned_at timestamp",
+        "Configure URL routing for API endpoints",
+        "Write unit tests for models, serializers, and viewsets",
+        "Set up database migrations and run tests"
+    ],
+    "frontend_tasks": [
+        "Create React app with create-react-app",
+        "Set up routing with React Router",
+        "Build components for listing, creating, updating, and deleting titles, writers, borrowers, and lending records",
+        "Implement forms with validation for each entity",
+        "Consume API endpoints using fetch or axios",
+        "Display lending records with due dates and return status",
+        "Add basic styling with CSS or a UI library",
+        "Write unit tests for React components"
+    ]
+}
+=====================================
+
+Planner output rejected: Planner returned an invalid domain contract: resource 'title' field 'publication_year' default does not match type 'int'
+planner using Groq (openai/gpt-oss-20b)
+Groq returned empty
+planner using Gemini (gemma-4-26b-a4b-it)
+Gemini failed: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\audit\run_llm.py", line 55, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\audit\run_llm.py", line 46, in main
+    success = orchestrator.build_project(request)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\core\orchestrator.py", line 207, in build_project
+    plan = self.manager.plan_project(project_description)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\audit\run_llm.py", line 35, in plan_with_trace
+    result = original_plan(description)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\agents\manager.py", line 85, in plan_project
+    response = self.ai.chat(
+               ^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\core\ai_client.py", line 11, in chat
+    return self.router.chat(agent, system_prompt, user_prompt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\core\providers\router.py", line 46, in chat
+    raise RuntimeError(f"All AI providers failed for agent: {agent} ({detail})")
+RuntimeError: All AI providers failed for agent: planner (Groq: returned an empty response; Gemini: ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}})

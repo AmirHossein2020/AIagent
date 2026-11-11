@@ -1,0 +1,6 @@
+[11/Nov/2026 15:00:12] "GET /api/customers/ HTTP/1.1" 200 1271
+[11/Nov/2026 15:00:23] "POST /api/customers/ HTTP/1.1" 201 136
+[11/Nov/2026 15:00:23] "POST /api/customers/ HTTP/1.1" 201 138
+[11/Nov/2026 15:00:23] "GET /api/customers/ HTTP/1.1" 200 1547
+[11/Nov/2026 15:01:00] "GET /api/customers/ HTTP/1.1" 200 1547
+[11/Nov/2026 15:22:46] "GET /api/customers/ HTTP/1.1" 200 1547

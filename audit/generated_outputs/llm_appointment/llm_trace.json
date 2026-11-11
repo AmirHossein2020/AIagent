@@ -1,0 +1,175 @@
+{
+  "scenario": "appointment",
+  "request": "Create an appointment booking application with a Django REST API and a React frontend where customers book services with staff members at a specific start and end time, and every appointment has a status.",
+  "started": 1794350587.6171212,
+  "planner_output": {
+    "project_name": "Appointment Booking System",
+    "description": "Create an appointment booking application with a Django REST API and a React frontend where customers book services with staff members at a specific start and end time, and every appointment has a status.",
+    "project_type": "full_stack",
+    "resource": "appointment",
+    "domain_planned": true,
+    "resources": [
+      {
+        "name": "appointment",
+        "api_path": "appointments",
+        "page": "AppointmentPage",
+        "components": [
+          "AppointmentForm",
+          "AppointmentList",
+          "AppointmentItem"
+        ],
+        "fields": [
+          {
+            "name": "start_time",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "name": "end_time",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "str",
+            "required": true,
+            "choices": [
+              "pending",
+              "confirmed",
+              "cancelled"
+            ]
+          },
+          {
+            "name": "service",
+            "type": "str",
+            "required": true,
+            "relation": "fk",
+            "related_to": "service",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "staff_member",
+            "type": "str",
+            "required": true,
+            "relation": "fk",
+            "related_to": "staff_member",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "customer",
+            "type": "str",
+            "required": true,
+            "relation": "fk",
+            "related_to": "customer",
+            "on_delete": "CASCADE"
+          }
+        ]
+      },
+      {
+        "name": "service",
+        "api_path": "services",
+        "page": "ServicePage",
+        "components": [
+          "ServiceForm",
+          "ServiceList",
+          "ServiceItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "staff_member",
+        "api_path": "staff_members",
+        "page": "StaffMemberPage",
+        "components": [
+          "StaffMemberForm",
+          "StaffMemberList",
+          "StaffMemberItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "customer",
+        "api_path": "customers",
+        "page": "CustomerPage",
+        "components": [
+          "CustomerForm",
+          "CustomerList",
+          "CustomerItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "dropped_scope": [],
+    "scaffold": "crud",
+    "backend_tasks": [
+      "Define Django models for Appointment, Service, StaffMember, and Customer with the specified fields and relationships.",
+      "Create Django REST Framework serializers for each model.",
+      "Implement API viewsets for CRUD operations on appointments, services, staff members, and customers.",
+      "Add validation to ensure appointment times do not overlap for the same staff member.",
+      "Configure URL routing for the API endpoints.",
+      "Write unit tests for appointment creation, status updates, and time conflict validation."
+    ],
+    "frontend_tasks": [
+      "Set up a React application with routing.",
+      "Create components to list services and staff members fetched from the API.",
+      "Build an appointment booking form with start and end time pickers and dropdowns for service and staff member selection.",
+      "Submit the booking form to the API and handle response statuses.",
+      "Display a list of appointments for a customer with their current status.",
+      "Add basic styling and form validation."
+    ]
+  },
+  "architecture": {
+    "project_name": "Appointment Booking System",
+    "backend_apps": [
+      "appointment",
+      "service",
+      "staff_member",
+      "customer"
+    ],
+    "frontend_pages": [
+      "AppointmentPage",
+      "ServicePage",
+      "StaffMemberPage",
+      "CustomerPage"
+    ],
+    "frontend_components": [
+      "AppointmentForm",
+      "AppointmentList",
+      "AppointmentItem",
+      "ServiceForm",
+      "ServiceList",
+      "ServiceItem",
+      "StaffMemberForm",
+      "StaffMemberList",
+      "StaffMemberItem",
+      "CustomerForm",
+      "CustomerList",
+      "CustomerItem"
+    ]
+  },
+  "pipeline_success": true,
+  "seconds": 72.6
+}

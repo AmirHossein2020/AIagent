@@ -15,7 +15,15 @@ from agents.template_generator import TemplateGeneratorAgent
 from core.memory import ProjectMemory
 from core.orchestrator import Orchestrator
 from core.project_contract import validate_plan
-from core.smoke import ContractError, ManagedServer, SmokeResult, SmokeTester, load_contract
+from core.smoke import (
+    ContractError,
+    FieldSpec,
+    ManagedServer,
+    ProjectContract,
+    SmokeResult,
+    SmokeTester,
+    load_contract,
+)
 
 HAS_DJANGO = importlib.util.find_spec("django") is not None
 HAS_NPM = shutil.which("npm") is not None
@@ -94,6 +102,21 @@ class ContractTests(unittest.TestCase):
             contract = load_contract(workspace.root)
             self.assertEqual(contract.api_path, "api/note")
             self.assertEqual(contract.app, "note")
+
+    def test_many_to_many_payload_uses_a_list_of_ids(self):
+        contract = ProjectContract(
+            resource="note",
+            app="note",
+            api_path="api/note",
+            fields=[
+                FieldSpec("title", "str", required=True),
+                FieldSpec("tags", "list", related_app="tag", related_model="Tag"),
+            ],
+        )
+        self.assertNotIn("tags", contract.payload())
+        contract.fk_values["tags"] = 3
+        self.assertEqual(contract.payload()["tags"], [3])
+        self.assertEqual(contract.payload(overrides={"tags": 4})["tags"], [4])
 
     def test_contract_rejects_a_backend_without_an_api_path(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -247,7 +270,7 @@ class OrchestratorSmokeTests(unittest.TestCase):
         class Validator:
             last_error = None
 
-            def validate(self, root, targets, resource=None):
+            def validate(self, root, targets, resource=None, contract=None):
                 return True
 
             def classify_error(self, error):
