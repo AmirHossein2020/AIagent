@@ -9,17 +9,19 @@ export default function ServiceForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const payload = {
-        name: name,
-        duration_minutes: duration_minutes,
-        price: price,
-    };
-    setSaving(true);
     setError("");
       if (!String(name).trim()) {
         setError("A name is required.");
         return;
       }
+    const payload = {
+        name: name,
+        duration_minutes: duration_minutes,
+        price: price,
+    };
+    // Validation returns early, so `saving` is only raised once the payload is
+    // actually submitted; otherwise the Add button disabled itself forever.
+    setSaving(true);
     try {
       await onCreate(payload);
       setName("");
@@ -37,15 +39,15 @@ export default function ServiceForm({ onCreate }) {
       <div className="item-form__fields">
         <label className="field">
           <span>Name</span>
-          <input type="text" value={name} onChange={(event) => setName(value)} />
+          <input type="text" value={name} onChange={(event) => setName(event.target.value)} />
         </label>
         <label className="field">
           <span>Duration minutes</span>
-          <input type="number" value={duration_minutes} onChange={(event) => setDuration_minutes(Number(value))} />
+          <input type="number" value={duration_minutes} onChange={(event) => setDuration_minutes(Number(event.target.value))} />
         </label>
         <label className="field">
           <span>Price</span>
-          <input type="number" value={price} onChange={(event) => setPrice(Number(value))} />
+          <input type="number" value={price} onChange={(event) => setPrice(Number(event.target.value))} />
         </label>
       </div>
       <button type="submit" className="button button--primary" disabled={saving}>

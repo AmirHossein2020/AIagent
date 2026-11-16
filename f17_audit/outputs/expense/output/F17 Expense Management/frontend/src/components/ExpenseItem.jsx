@@ -1,0 +1,69 @@
+import { useState } from "react";
+
+export default function ExpenseItem({ item, onToggle, onUpdate, onDelete }) {
+  const [editing, setEditing] = useState(false);
+  const [edit, setEdit] = useState({description: item.description ?? "", amount: item.amount ?? 0, spent_on: item.spent_on ?? "", category: item.category ?? 0, payment_method: item.payment_method ?? 0});
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function run(action) {
+    setBusy(true);
+    setError("");
+    try {
+      await action();
+    } catch (actionError) {
+      setError(actionError.message || "The action failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleSave(event) {
+    event.preventDefault();
+    await run(async () => {
+      await onUpdate(item, edit);
+      setEditing(false);
+    });
+  }
+
+  return (
+    <li className="item">
+      {editing ? (
+        <form className="item__edit" onSubmit={handleSave}>
+
+            <label className="field"><span>Description</span><input type="text" value={edit.description ?? ""} onChange={(event) => setEdit({...edit, description: event.target.value})} /></label>
+
+            <label className="field"><span>Amount</span><input type="number" value={edit.amount ?? ""} onChange={(event) => setEdit({...edit, amount: event.target.value})} /></label>
+
+            <label className="field"><span>Spent on</span><input type="date" value={edit.spent_on ?? ""} onChange={(event) => setEdit({...edit, spent_on: event.target.value})} /></label>
+
+            <label className="field"><span>Category</span><input type="number" value={edit.category ?? ""} onChange={(event) => setEdit({...edit, category: event.target.value})} /></label>
+
+            <label className="field"><span>Payment method</span><input type="number" value={edit.payment_method ?? ""} onChange={(event) => setEdit({...edit, payment_method: event.target.value})} /></label>
+          <div className="item__actions">
+            <button type="submit" className="button button--primary" disabled={busy}>Save</button>
+            <button type="button" className="button" onClick={() => setEditing(false)} disabled={busy}>Cancel</button>
+          </div>
+        </form>
+      ) : (
+        <div className="item__body">
+          <div className="item__text">
+            <p className="item__title">{item.description}</p>
+          <p className="item__description">Description: {item.description}</p>
+          <p className="item__description">Amount: {item.amount}</p>
+          <p className="item__description">Spent on: {item.spent_on}</p>
+          <p className="item__description">Category: {item.category}</p>
+          <p className="item__description">Payment method: {item.payment_method}</p>
+          </div>
+          <div className="item__actions">
+            <button type="button" className="button" onClick={() => setEditing(true)} disabled={busy}>Edit</button>
+            <button type="button" className="button button--danger" onClick={() => run(() => onDelete(item))} disabled={busy}>
+              Delete
+            </button>
+          </div>
+        </div>
+      )}
+      {error ? <p className="form-error" role="alert">{error}</p> : null}
+    </li>
+  );
+}

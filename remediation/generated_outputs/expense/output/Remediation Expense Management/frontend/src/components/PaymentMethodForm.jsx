@@ -8,16 +8,18 @@ export default function PaymentMethodForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const payload = {
-        name: name,
-        details: details,
-    };
-    setSaving(true);
     setError("");
       if (!String(name).trim()) {
         setError("A name is required.");
         return;
       }
+    const payload = {
+        name: name,
+        details: details,
+    };
+    // Validation returns early, so `saving` is only raised once the payload is
+    // actually submitted; otherwise the Add button disabled itself forever.
+    setSaving(true);
     try {
       await onCreate(payload);
       setName("");
@@ -34,7 +36,7 @@ export default function PaymentMethodForm({ onCreate }) {
       <div className="item-form__fields">
         <label className="field">
           <span>Name</span>
-          <input type="text" value={name} onChange={(event) => setName(value)} />
+          <input type="text" value={name} onChange={(event) => setName(event.target.value)} />
         </label>
         <label className="field">
           <span>Details</span>

@@ -1,0 +1,159 @@
+{
+  "project": "Internet for people not profit Mozilla Global",
+  "base_url": "http://127.0.0.1:51546",
+  "ok": true,
+  "summary": "23 passed",
+  "checks": [
+    {
+      "name": "route /en-US/ renders page-en-us",
+      "status": "passed",
+      "detail": "h1 = 'Mozilla - Internet for people, not profit (US)', <title> = 'Mozilla - Internet for people, not profit (US) | Internet for people, not profit — Mozilla Global'"
+    },
+    {
+      "name": "route /en-US/ heading",
+      "status": "passed",
+      "detail": "h1 text 'Mozilla - Internet for people, not profit (US)'"
+    },
+    {
+      "name": "route /en-US/ document title",
+      "status": "passed",
+      "detail": "<title> 'Mozilla - Internet for people, not profit (US) | Internet for people, not profit — Mozilla Global' vs planned 'Mozilla - Internet for people, not profit (US)'"
+    },
+    {
+      "name": "route /en-US/privacy/websites/cookie-settings/ renders page-en-us-privacy-websites-cookie-settings",
+      "status": "passed",
+      "detail": "h1 = 'Cookie settings — Mozilla', <title> = 'Cookie settings — Mozilla | Internet for people, not profit — Mozilla Global'"
+    },
+    {
+      "name": "route /en-US/privacy/websites/cookie-settings/ heading",
+      "status": "passed",
+      "detail": "h1 text 'Cookie settings — Mozilla'"
+    },
+    {
+      "name": "route /en-US/privacy/websites/cookie-settings/ document title",
+      "status": "passed",
+      "detail": "<title> 'Cookie settings — Mozilla | Internet for people, not profit — Mozilla Global' vs planned 'Cookie settings — Mozilla'"
+    },
+    {
+      "name": "route /en-US/products/ renders page-en-us-products",
+      "status": "passed",
+      "detail": "h1 = 'Mozilla’s products — Mozilla (US) — Mozilla', <title> = 'Mozilla’s products — Mozilla (US) — Mozilla | Internet for people, not profit — Mozilla Global'"
+    },
+    {
+      "name": "route /en-US/products/ heading",
+      "status": "passed",
+      "detail": "h1 text 'Mozilla’s products — Mozilla (US) — Mozilla'"
+    },
+    {
+      "name": "route /en-US/products/ document title",
+      "status": "passed",
+      "detail": "<title> 'Mozilla’s products — Mozilla (US) — Mozilla | Internet for people, not profit — Mozilla Global' vs planned 'Mozilla’s products — Mozilla (US) — Mozilla'"
+    },
+    {
+      "name": "route / renders page-root",
+      "status": "passed",
+      "detail": "h1 = 'Internet for people, not profit — Mozilla Global', <title> = 'Internet for people, not profit — Mozilla Global'"
+    },
+    {
+      "name": "route / heading",
+      "status": "passed",
+      "detail": "h1 text 'Internet for people, not profit — Mozilla Global'"
+    },
+    {
+      "name": "route / document title",
+      "status": "passed",
+      "detail": "<title> 'Internet for people, not profit — Mozilla Global' vs planned 'Internet for people, not profit — Mozilla Global'"
+    },
+    {
+      "name": "all declared routes rendered",
+      "status": "passed",
+      "detail": "4/4 declared pages rendered: ['page-en-us', 'page-en-us-privacy-websites-cookie-settings', 'page-en-us-products', 'page-root']"
+    },
+    {
+      "name": "route table matches the plan",
+      "status": "passed",
+      "detail": "every route maps to its declared page id"
+    },
+    {
+      "name": "shared layout renders",
+      "status": "passed",
+      "detail": "header=1 primary nav=1 footer=1"
+    },
+    {
+      "name": "navigation link /en-US/products/",
+      "status": "passed",
+      "detail": "clicked /en-US/products/ -> page id page-en-us-products, hash '/en-US/products/'"
+    },
+    {
+      "name": "internal navigation",
+      "status": "passed",
+      "detail": "1 internal destination(s) reached by clicking: ['/en-US/products/']"
+    },
+    {
+      "name": "unknown route",
+      "status": "passed",
+      "detail": "#/this-route-was-never-inspected/ rendered the app's not-found page; hash kept: #/this-route-was-never-inspected/"
+    },
+    {
+      "name": "unresolved destinations are not links",
+      "status": "passed",
+      "detail": "15 unresolved destination(s) rendered as non-links, 0 relative href(s) invented"
+    },
+    {
+      "name": "external destinations keep their observed URL",
+      "status": "passed",
+      "detail": "34 external link(s), e.g. https://0din.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products"
+    },
+    {
+      "name": "no iframe embeds the source site",
+      "status": "passed",
+      "detail": "0 iframe(s) in the document"
+    },
+    {
+      "name": "no runtime request reaches the source website",
+      "status": "passed",
+      "detail": "requested hosts: ['none beyond the local server']"
+    },
+    {
+      "name": "no browser console errors",
+      "status": "passed",
+      "detail": "0 error(s)"
+    }
+  ],
+  "screenshots": [
+    "f22_audit/mozilla.org/verification/screenshots/page-en-us.png",
+    "f22_audit/mozilla.org/verification/screenshots/page-en-us-privacy-websites-cookie-settings.png",
+    "f22_audit/mozilla.org/verification/screenshots/page-en-us-products.png",
+    "f22_audit/mozilla.org/verification/screenshots/page-root.png"
+  ],
+  "pages": [
+    {
+      "route": "/en-US/",
+      "page_id": "page-en-us",
+      "document_title": "Mozilla - Internet for people, not profit (US) | Internet for people, not profit — Mozilla Global",
+      "heading": "Mozilla - Internet for people, not profit (US)",
+      "screenshot": "f22_audit/mozilla.org/verification/screenshots/page-en-us.png"
+    },
+    {
+      "route": "/en-US/privacy/websites/cookie-settings/",
+      "page_id": "page-en-us-privacy-websites-cookie-settings",
+      "document_title": "Cookie settings — Mozilla | Internet for people, not profit — Mozilla Global",
+      "heading": "Cookie settings — Mozilla",
+      "screenshot": "f22_audit/mozilla.org/verification/screenshots/page-en-us-privacy-websites-cookie-settings.png"
+    },
+    {
+      "route": "/en-US/products/",
+      "page_id": "page-en-us-products",
+      "document_title": "Mozilla’s products — Mozilla (US) — Mozilla | Internet for people, not profit — Mozilla Global",
+      "heading": "Mozilla’s products — Mozilla (US) — Mozilla",
+      "screenshot": "f22_audit/mozilla.org/verification/screenshots/page-en-us-products.png"
+    },
+    {
+      "route": "/",
+      "page_id": "page-root",
+      "document_title": "Internet for people, not profit — Mozilla Global",
+      "heading": "Internet for people, not profit — Mozilla Global",
+      "screenshot": "f22_audit/mozilla.org/verification/screenshots/page-root.png"
+    }
+  ]
+}

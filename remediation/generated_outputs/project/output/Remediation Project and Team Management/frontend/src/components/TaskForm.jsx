@@ -11,6 +11,11 @@ export default function TaskForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    setError("");
+      if (!String(title).trim()) {
+        setError("A title is required.");
+        return;
+      }
     const payload = {
         project: project === "" ? null : Number(project),
         title: title,
@@ -18,12 +23,9 @@ export default function TaskForm({ onCreate }) {
         due_date: due_date,
         status: status,
     };
+    // Validation returns early, so `saving` is only raised once the payload is
+    // actually submitted; otherwise the Add button disabled itself forever.
     setSaving(true);
-    setError("");
-      if (!String(title).trim()) {
-        setError("A title is required.");
-        return;
-      }
     try {
       await onCreate(payload);
       setTitle("");
@@ -46,7 +48,7 @@ export default function TaskForm({ onCreate }) {
         </label>
         <label className="field">
           <span>Title</span>
-          <input type="text" value={title} onChange={(event) => setTitle(value)} />
+          <input type="text" value={title} onChange={(event) => setTitle(event.target.value)} />
         </label>
         <label className="field">
           <span>Priority</span>
@@ -58,7 +60,7 @@ export default function TaskForm({ onCreate }) {
         </label>
         <label className="field">
           <span>Due date</span>
-          <input type="date" value={due_date} onChange={(event) => setDue_date(value)} />
+          <input type="date" value={due_date} onChange={(event) => setDue_date(event.target.value)} />
         </label>
         <label className="field">
           <span>Status</span>

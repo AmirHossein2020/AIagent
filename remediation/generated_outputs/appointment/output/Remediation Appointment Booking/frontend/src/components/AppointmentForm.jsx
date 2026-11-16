@@ -13,16 +13,6 @@ export default function AppointmentForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const payload = {
-        customer: customer === "" ? null : Number(customer),
-        service: service === "" ? null : Number(service),
-        staff_member: staff_member === "" ? null : Number(staff_member),
-        starts_at: starts_at,
-        ends_at: ends_at,
-        status: status,
-        notes: notes,
-    };
-    setSaving(true);
     setError("");
       if (!String(starts_at).trim()) {
         setError("A starts at is required.");
@@ -32,6 +22,18 @@ export default function AppointmentForm({ onCreate }) {
         setError("A ends at is required.");
         return;
       }
+    const payload = {
+        customer: customer === "" ? null : Number(customer),
+        service: service === "" ? null : Number(service),
+        staff_member: staff_member === "" ? null : Number(staff_member),
+        starts_at: starts_at,
+        ends_at: ends_at,
+        status: status,
+        notes: notes,
+    };
+    // Validation returns early, so `saving` is only raised once the payload is
+    // actually submitted; otherwise the Add button disabled itself forever.
+    setSaving(true);
     try {
       await onCreate(payload);
       setStarts_at("");
@@ -62,11 +64,11 @@ export default function AppointmentForm({ onCreate }) {
         </label>
         <label className="field">
           <span>Starts at</span>
-          <input type="datetime-local" value={starts_at} onChange={(event) => setStarts_at(value)} />
+          <input type="datetime-local" value={starts_at} onChange={(event) => setStarts_at(event.target.value)} />
         </label>
         <label className="field">
           <span>Ends at</span>
-          <input type="datetime-local" value={ends_at} onChange={(event) => setEnds_at(value)} />
+          <input type="datetime-local" value={ends_at} onChange={(event) => setEnds_at(event.target.value)} />
         </label>
         <label className="field">
           <span>Status</span>

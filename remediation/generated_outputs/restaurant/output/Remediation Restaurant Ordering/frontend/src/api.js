@@ -28,6 +28,16 @@ async function request(url, options = {}) {
   return data;
 }
 
+function targetOf(idOrRecord, payload) {
+  if (idOrRecord && typeof idOrRecord === "object") {
+    return {
+      id: idOrRecord.id,
+      payload: payload === undefined ? idOrRecord : payload,
+    };
+  }
+  return { id: idOrRecord, payload };
+}
+
 const CATEGORY_URL = `${API_BASE}/categories/`;
 const MENU_ITEM_URL = `${API_BASE}/menu_items/`;
 const CUSTOMER_URL = `${API_BASE}/customers/`;
@@ -43,11 +53,12 @@ export function createCategory(payload) {
 }
 
 export function updateCategory(id, payload) {
-  return request(`${CATEGORY_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${CATEGORY_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteCategory(id) {
-  return request(`${CATEGORY_URL}${id}/`, { method: "DELETE" });
+  return request(`${CATEGORY_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listMenuItems() {
@@ -59,11 +70,12 @@ export function createMenuItem(payload) {
 }
 
 export function updateMenuItem(id, payload) {
-  return request(`${MENU_ITEM_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${MENU_ITEM_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteMenuItem(id) {
-  return request(`${MENU_ITEM_URL}${id}/`, { method: "DELETE" });
+  return request(`${MENU_ITEM_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listCustomers() {
@@ -75,11 +87,12 @@ export function createCustomer(payload) {
 }
 
 export function updateCustomer(id, payload) {
-  return request(`${CUSTOMER_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${CUSTOMER_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteCustomer(id) {
-  return request(`${CUSTOMER_URL}${id}/`, { method: "DELETE" });
+  return request(`${CUSTOMER_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listOrders() {
@@ -91,11 +104,12 @@ export function createOrder(payload) {
 }
 
 export function updateOrder(id, payload) {
-  return request(`${ORDER_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${ORDER_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteOrder(id) {
-  return request(`${ORDER_URL}${id}/`, { method: "DELETE" });
+  return request(`${ORDER_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listOrderItems() {
@@ -107,9 +121,10 @@ export function createOrderItem(payload) {
 }
 
 export function updateOrderItem(id, payload) {
-  return request(`${ORDER_ITEM_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${ORDER_ITEM_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteOrderItem(id) {
-  return request(`${ORDER_ITEM_URL}${id}/`, { method: "DELETE" });
+  return request(`${ORDER_ITEM_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }

@@ -11,14 +11,6 @@ export default function ExpenseForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const payload = {
-        description: description,
-        amount: amount,
-        spent_on: spent_on,
-        category: category === "" ? null : Number(category),
-        payment_method: payment_method === "" ? null : Number(payment_method),
-    };
-    setSaving(true);
     setError("");
       if (!String(description).trim()) {
         setError("A description is required.");
@@ -32,6 +24,16 @@ export default function ExpenseForm({ onCreate }) {
         setError("A spent on is required.");
         return;
       }
+    const payload = {
+        description: description,
+        amount: amount,
+        spent_on: spent_on,
+        category: category === "" ? null : Number(category),
+        payment_method: payment_method === "" ? null : Number(payment_method),
+    };
+    // Validation returns early, so `saving` is only raised once the payload is
+    // actually submitted; otherwise the Add button disabled itself forever.
+    setSaving(true);
     try {
       await onCreate(payload);
       setDescription("");
@@ -49,15 +51,15 @@ export default function ExpenseForm({ onCreate }) {
       <div className="item-form__fields">
         <label className="field">
           <span>Description</span>
-          <input type="text" value={description} onChange={(event) => setDescription(value)} />
+          <input type="text" value={description} onChange={(event) => setDescription(event.target.value)} />
         </label>
         <label className="field">
           <span>Amount</span>
-          <input type="number" value={amount} onChange={(event) => setAmount(Number(value))} />
+          <input type="number" value={amount} onChange={(event) => setAmount(Number(event.target.value))} />
         </label>
         <label className="field">
           <span>Spent on</span>
-          <input type="date" value={spent_on} onChange={(event) => setSpent_on(value)} />
+          <input type="date" value={spent_on} onChange={(event) => setSpent_on(event.target.value)} />
         </label>
         <label className="field">
           <span>Category (Category id)</span>

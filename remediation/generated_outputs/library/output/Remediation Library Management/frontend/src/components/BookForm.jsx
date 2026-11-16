@@ -10,18 +10,20 @@ export default function BookForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    setError("");
+      if (!String(title).trim()) {
+        setError("A title is required.");
+        return;
+      }
     const payload = {
         title: title,
         isbn: isbn,
         published_year: published_year,
         authors: authors.split(",").map((entry) => Number(entry.trim())).filter((entry) => !Number.isNaN(entry)),
     };
+    // Validation returns early, so `saving` is only raised once the payload is
+    // actually submitted; otherwise the Add button disabled itself forever.
     setSaving(true);
-    setError("");
-      if (!String(title).trim()) {
-        setError("A title is required.");
-        return;
-      }
     try {
       await onCreate(payload);
       setTitle("");
@@ -39,15 +41,15 @@ export default function BookForm({ onCreate }) {
       <div className="item-form__fields">
         <label className="field">
           <span>Title</span>
-          <input type="text" value={title} onChange={(event) => setTitle(value)} />
+          <input type="text" value={title} onChange={(event) => setTitle(event.target.value)} />
         </label>
         <label className="field">
           <span>Isbn</span>
-          <input type="text" value={isbn} onChange={(event) => setIsbn(value)} />
+          <input type="text" value={isbn} onChange={(event) => setIsbn(event.target.value)} />
         </label>
         <label className="field">
           <span>Published year</span>
-          <input type="number" value={published_year} onChange={(event) => setPublished_year(Number(value))} />
+          <input type="number" value={published_year} onChange={(event) => setPublished_year(Number(event.target.value))} />
         </label>
         <label className="field">
           <span>Authors (Author ids, comma separated)</span>

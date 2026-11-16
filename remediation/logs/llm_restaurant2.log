@@ -1,0 +1,170 @@
+planner using Groq (openai/gpt-oss-20b)
+Groq success
+
+========== AI RAW RESPONSE ==========
+{
+    "project_name": "Restaurant Order Management",
+    "project_type": "full_stack",
+    "description": "A Django REST API and React frontend for managing restaurant menu items, categories, and customer orders with order items and status tracking.",
+    "resources": [
+        {
+            "name": "category",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "menu_item",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "description",
+                    "type": "text",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "price",
+                    "type": "decimal",
+                    "required": true,
+                    "default": "0.00",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "category",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "category"
+                }
+            ]
+        },
+        {
+            "name": "order",
+            "fields": [
+                {
+                    "name": "status",
+                    "type": "str",
+                    "required": true,
+                    "default": "pending",
+                    "choices": ["pending", "preparing", "ready", "completed", "cancelled"],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "customer_name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "order_item",
+            "fields": [
+                {
+                    "name": "quantity",
+                    "type": "int",
+                    "required": true,
+                    "default": "1",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "unit_price",
+                    "type": "decimal",
+                    "required": true,
+                    "default": "0.00",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "order",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "order"
+                },
+                {
+                    "name": "menu_item",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "menu_item"
+                }
+            ]
+        }
+    ],
+    "backend_tasks": [
+        "Create Django models for Category, MenuItem, Order, and OrderItem with specified fields and relationships.",
+        "Generate serializers for each model using Django REST Framework.",
+        "Implement viewsets and routers for CRUD operations on all resources.",
+        "Add validation to ensure Order status is one of the allowed choices.",
+        "Create API endpoints for placing orders and adding order items.",
+        "Write unit tests for all API endpoints.",
+        "Configure Django REST Framework settings and URL routing.",
+        "Set up database migrations and run tests."
+    ],
+    "frontend_tasks": [
+        "Set up a React application using create-react-app.",
+        "Create components to display menu categories and items fetched from the API.",
+        "Implement a form for customers to place orders, selecting items and quantities.",
+        "Handle order submission to the backend API.",
+        "Display order status and allow status updates where appropriate.",
+        "Implement navigation between menu view and order view.",
+        "Style components with CSS or a UI library.",
+        "Add error handling for API requests.",
+        "Write unit tests for React components."
+    ]
+}
+=====================================
+
+architect using Groq (openai/gpt-oss-20b)
+Groq success
+Project type: full_stack (resources: category, menu_item, order, order_item)
+Django domain scaffold written: category, menu_item, order, order_item (4 app(s))
+React template copied.
+React domain scaffold written: CategoryPage, MenuItemPage, OrderPage, OrderItemPage
+Starting frontend validation...
+Frontend directory: output\Restaurant Order Management\frontend
+Checking frontend dependencies: npm install
+Validation failure [VALIDATION_ERROR]: [frontend/dependencies] Command: C:\Program Files\nodejs\npm.CMD install
+Exit code: 124
+Command timed out after 180 seconds: C:\Program Files\nodejs\npm.CMD install
+Fixer could not produce a safe repair.
+Frontend template failed validation: [frontend/dependencies] Command: C:\Program Files\nodejs\npm.CMD install
+Exit code: 124
+Command timed out after 180 seconds: C:\Program Files\nodejs\npm.CMD install
+REMEDIATION LLM RESULT: restaurant=False

@@ -28,6 +28,16 @@ async function request(url, options = {}) {
   return data;
 }
 
+function targetOf(idOrRecord, payload) {
+  if (idOrRecord && typeof idOrRecord === "object") {
+    return {
+      id: idOrRecord.id,
+      payload: payload === undefined ? idOrRecord : payload,
+    };
+  }
+  return { id: idOrRecord, payload };
+}
+
 const CATEGORY_URL = `${API_BASE}/categories/`;
 const PAYMENT_METHOD_URL = `${API_BASE}/payment_methods/`;
 const EXPENSE_URL = `${API_BASE}/expenses/`;
@@ -41,11 +51,12 @@ export function createCategory(payload) {
 }
 
 export function updateCategory(id, payload) {
-  return request(`${CATEGORY_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${CATEGORY_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteCategory(id) {
-  return request(`${CATEGORY_URL}${id}/`, { method: "DELETE" });
+  return request(`${CATEGORY_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listPaymentMethods() {
@@ -57,11 +68,12 @@ export function createPaymentMethod(payload) {
 }
 
 export function updatePaymentMethod(id, payload) {
-  return request(`${PAYMENT_METHOD_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${PAYMENT_METHOD_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deletePaymentMethod(id) {
-  return request(`${PAYMENT_METHOD_URL}${id}/`, { method: "DELETE" });
+  return request(`${PAYMENT_METHOD_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listExpenses() {
@@ -73,9 +85,10 @@ export function createExpense(payload) {
 }
 
 export function updateExpense(id, payload) {
-  return request(`${EXPENSE_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${EXPENSE_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteExpense(id) {
-  return request(`${EXPENSE_URL}${id}/`, { method: "DELETE" });
+  return request(`${EXPENSE_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }

@@ -1,0 +1,85 @@
+Project type: full_stack (resources: product, supplier, stock_movement)
+Django domain scaffold written: product, supplier, stock_movement (3 app(s))
+React template copied.
+React domain scaffold written: ProductPage, SupplierPage, StockMovementPage
+Starting frontend validation...
+Frontend directory: output\F17 Inventory Management\frontend
+Checking frontend dependencies: npm install
+Frontend dependency installation passed.
+Running frontend build: npm run build
+Frontend build exit code: 0
+Frontend validation passed.
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned no result.
+Generation failed safely for frontend/src/App.jsx; keeping the deterministic scaffold.
+Restored the validated deterministic scaffold.
+Starting validation after frontend_app: backend, frontend...
+Frontend directory: output\F17 Inventory Management\frontend
+Frontend dependencies already available.
+Running frontend build: npm run build
+Frontend build exit code: 0
+Frontend validation passed.
+Starting final project validation...
+Frontend directory: output\F17 Inventory Management\frontend
+Frontend dependencies already available.
+Running frontend build: npm run build
+Frontend build exit code: 0
+Frontend validation passed.
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [passed] contract (product): 3 field(s) match the approved plan
+  [passed] contract (supplier): 1 field(s) match the approved plan
+  [passed] contract (stock_movement): 4 field(s) match the approved plan
+  [passed] backend migrate (isolated db): temporary sqlite database
+  [passed] backend startup: http://127.0.0.1:3636
+  [passed] api list (product): 0 record(s)
+  [passed] api create (product): id=1, fields=id, sku, price, quantity, created_at, stock_movements
+  [passed] api retrieve (product): id=1
+  [passed] api partial update (product): sku updated
+  [passed] api replace update (product): id=1
+  [passed] api delete (product): id=1 deleted
+  [passed] api delete verification (product): deleted record returns 404
+  [passed] api invalid input (product): missing required fields rejected with 400
+  [passed] api missing resource (product): unknown id returns 404
+  [passed] api list (supplier): 0 record(s)
+  [passed] api create (supplier): id=1, fields=id, name, created_at, stock_movements
+  [passed] api retrieve (supplier): id=1
+  [passed] api partial update (supplier): name updated
+  [passed] api replace update (supplier): id=1
+  [passed] api delete (supplier): id=1 deleted
+  [passed] api delete verification (supplier): deleted record returns 404
+  [passed] api invalid input (supplier): missing required fields rejected with 400
+  [passed] api missing resource (supplier): unknown id returns 404
+  [passed] api list (stock_movement): 0 record(s)
+  [passed] api create (stock_movement): id=1, fields=id, product, supplier, quantity, timestamp, created_at
+  [passed] api retrieve (stock_movement): id=1
+  [passed] api partial update (stock_movement): quantity updated
+  [passed] api replace update (stock_movement): id=1
+  [passed] api delete (stock_movement): id=1 deleted
+  [passed] api delete verification (stock_movement): deleted record returns 404
+  [passed] api invalid input (stock_movement): missing required fields rejected with 400
+  [passed] api missing resource (stock_movement): unknown id returns 404
+  [passed] relationship stock_movement.product: valid product reference accepted
+  [passed] relationship stock_movement.product invalid reference: invalid reference rejected with 400
+  [passed] relationship stock_movement.supplier: valid supplier reference accepted
+  [passed] relationship stock_movement.supplier invalid reference: invalid reference rejected with 400
+  [passed] frontend startup: http://127.0.0.1:3674
+  [passed] frontend page: index.html served
+  [passed] api proxy list (product): 1 record(s) through the dev proxy
+  [passed] api proxy list (supplier): 1 record(s) through the dev proxy
+  [passed] api proxy list (stock_movement): 0 record(s) through the dev proxy
+  [passed] api proxy create (product): id=3
+  [passed] api proxy delete (product): id=3 deleted
+Integration result: PASSED (43 checks)
+Project generation completed successfully (READY).
+Plan conformance: passed (3 resource(s), 8 field(s))
+Project type: full_stack
+Domain contract: product, supplier, stock_movement
+Static validation: backend passed, frontend passed
+Runtime integration: PASSED (43 checks)
+Output: C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f17_audit\outputs\inventory\output\F17 Inventory Management
+F17 DETERMINISTIC RESULT: inventory=True

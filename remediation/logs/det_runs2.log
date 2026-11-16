@@ -1,0 +1,13 @@
+=== appointment
+appointment: exit=0 domain=27/27 122.0s
+=== expense
+expense: exit=0 domain=23/23 117.7s
+=== library
+library: exit=0 domain=26/26 121.8s
+=== project
+project: exit=0 domain=28/28 145.6s
+=== learning
+learning: exit=0 domain=24/24 139.6s
+=== restaurant
+restaurant: exit=0 domain=31/31 120.0s
+det exit=0

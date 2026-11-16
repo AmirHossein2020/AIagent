@@ -28,6 +28,16 @@ async function request(url, options = {}) {
   return data;
 }
 
+function targetOf(idOrRecord, payload) {
+  if (idOrRecord && typeof idOrRecord === "object") {
+    return {
+      id: idOrRecord.id,
+      payload: payload === undefined ? idOrRecord : payload,
+    };
+  }
+  return { id: idOrRecord, payload };
+}
+
 const PROJECT_URL = `${API_BASE}/projects/`;
 const TEAM_MEMBER_URL = `${API_BASE}/team_members/`;
 const TASK_URL = `${API_BASE}/tasks/`;
@@ -42,11 +52,12 @@ export function createProject(payload) {
 }
 
 export function updateProject(id, payload) {
-  return request(`${PROJECT_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${PROJECT_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteProject(id) {
-  return request(`${PROJECT_URL}${id}/`, { method: "DELETE" });
+  return request(`${PROJECT_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listTeamMembers() {
@@ -58,11 +69,12 @@ export function createTeamMember(payload) {
 }
 
 export function updateTeamMember(id, payload) {
-  return request(`${TEAM_MEMBER_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${TEAM_MEMBER_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteTeamMember(id) {
-  return request(`${TEAM_MEMBER_URL}${id}/`, { method: "DELETE" });
+  return request(`${TEAM_MEMBER_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listTasks() {
@@ -74,11 +86,12 @@ export function createTask(payload) {
 }
 
 export function updateTask(id, payload) {
-  return request(`${TASK_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${TASK_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteTask(id) {
-  return request(`${TASK_URL}${id}/`, { method: "DELETE" });
+  return request(`${TASK_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listTaskAssignments() {
@@ -90,9 +103,10 @@ export function createTaskAssignment(payload) {
 }
 
 export function updateTaskAssignment(id, payload) {
-  return request(`${TASK_ASSIGNMENT_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${TASK_ASSIGNMENT_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteTaskAssignment(id) {
-  return request(`${TASK_ASSIGNMENT_URL}${id}/`, { method: "DELETE" });
+  return request(`${TASK_ASSIGNMENT_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }

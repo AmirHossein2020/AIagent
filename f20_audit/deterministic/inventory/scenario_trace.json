@@ -1,0 +1,99 @@
+{
+  "domain": "inventory",
+  "request": "Build an inventory management system with products, suppliers and stock movements. Products have a sku, a price and a quantity on hand. Stock movements reference a product and an optional supplier, record a quantity and a timestamp.",
+  "project_name": "F20 Inventory Management",
+  "plan": {
+    "project_name": "F20 Inventory Management",
+    "description": "Build an inventory management system with products, suppliers and stock movements. Products have a sku, a price and a quantity on hand. Stock movements reference a product and an optional supplier, record a quantity and a timestamp.",
+    "project_type": "full_stack",
+    "resource": "product",
+    "domain_planned": true,
+    "resources": [
+      {
+        "name": "product",
+        "api_path": "products",
+        "page": "",
+        "components": [],
+        "fields": [
+          {
+            "name": "sku",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "price",
+            "type": "decimal",
+            "required": true
+          },
+          {
+            "name": "quantity",
+            "type": "int",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "supplier",
+        "api_path": "suppliers",
+        "page": "",
+        "components": [],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "stock_movement",
+        "api_path": "stock_movements",
+        "page": "",
+        "components": [],
+        "fields": [
+          {
+            "name": "product",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "product",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "supplier",
+            "type": "int",
+            "required": false,
+            "relation": "fk",
+            "related_to": "supplier",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "quantity",
+            "type": "int",
+            "required": true
+          },
+          {
+            "name": "timestamp",
+            "type": "datetime",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "dropped_scope": [],
+    "scaffold": "crud",
+    "backend_tasks": [
+      "Implement the REST API"
+    ],
+    "frontend_tasks": [
+      "Implement the interface"
+    ]
+  },
+  "contract_errors": [],
+  "shell_errors": [],
+  "resources": [
+    "product",
+    "supplier",
+    "stock_movement"
+  ]
+}

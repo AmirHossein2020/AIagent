@@ -78,7 +78,11 @@ never frontend work. Do not add features that were not requested.
 """
 
         last_error = ""
-        for attempt in range(2):
+        # Two plan attempts stay the bound: a truncated response is retried
+        # inside the provider, so it never reaches this loop.
+        attempts = 2
+        for attempt in range(attempts):
+            final_attempt = attempt == attempts - 1
             prompt = project_description
             if last_error:
                 prompt = f"{project_description}\n\nYour previous plan was rejected: {last_error}\nReturn a corrected plan."
@@ -98,14 +102,14 @@ never frontend work. Do not add features that were not requested.
                 # model can fix from "invalid project_name" feedback.
                 last_error = "the response contained no parsable JSON (truncated?)"
                 print(f"Planner output rejected: {last_error}")
-                if attempt:
+                if final_attempt:
                     raise ValueError(f"Planner returned no usable plan: {last_error}")
                 continue
             try:
                 return validate_plan(data, project_description)
             except ValueError as error:
                 last_error = str(error)
-                if attempt:
+                if final_attempt:
                     raise
                 print(f"Planner output rejected: {error}")
         raise ValueError(last_error or "Planner did not return a usable plan")

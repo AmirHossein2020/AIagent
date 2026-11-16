@@ -1,0 +1,12 @@
+slow proxy on :8031 -> http://127.0.0.1:8040 (+4.0s)
+127.0.0.1 - "GET /api/categories/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/orders/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/order_items/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/menu_items/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/categories/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/customers/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/order_items/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/menu_items/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/orders/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/customers/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/categories/ HTTP/1.1" 200 -

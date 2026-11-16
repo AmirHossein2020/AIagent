@@ -1,0 +1,141 @@
+{
+  "domain": "library",
+  "request": "Create a library management application with a Django REST API and a React frontend where books have authors, members borrow books through loans, and every loan records its due date and return date.",
+  "project_name": "F20 Library Management",
+  "plan": {
+    "project_name": "F20 Library Management",
+    "description": "Create a library management application with a Django REST API and a React frontend where books have authors, members borrow books through loans, and every loan records its due date and return date.",
+    "project_type": "full_stack",
+    "resource": "author",
+    "domain_planned": true,
+    "resources": [
+      {
+        "name": "author",
+        "api_path": "authors",
+        "page": "",
+        "components": [],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "bio",
+            "type": "text",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "book",
+        "api_path": "books",
+        "page": "",
+        "components": [],
+        "fields": [
+          {
+            "name": "title",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "isbn",
+            "type": "str",
+            "required": false
+          },
+          {
+            "name": "published_year",
+            "type": "int",
+            "required": false
+          },
+          {
+            "name": "authors",
+            "type": "int",
+            "required": false,
+            "relation": "m2m",
+            "related_to": "author",
+            "on_delete": "CASCADE"
+          }
+        ]
+      },
+      {
+        "name": "member",
+        "api_path": "members",
+        "page": "",
+        "components": [],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": false
+          },
+          {
+            "name": "joined_on",
+            "type": "date",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "loan",
+        "api_path": "loans",
+        "page": "",
+        "components": [],
+        "fields": [
+          {
+            "name": "book",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "book",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "member",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "member",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "borrowed_at",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "name": "due_at",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "name": "returned_at",
+            "type": "datetime",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "dropped_scope": [],
+    "scaffold": "crud",
+    "backend_tasks": [
+      "Implement the REST API"
+    ],
+    "frontend_tasks": [
+      "Implement the interface"
+    ]
+  },
+  "contract_errors": [],
+  "shell_errors": [],
+  "resources": [
+    "author",
+    "book",
+    "member",
+    "loan"
+  ]
+}

@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import "./App.css";
+import { useResources } from "./crud.js";
 import {
   listCategories,
   createCategory,
@@ -19,81 +20,18 @@ import CategoryPage from "./pages/CategoryPage.jsx";
 import PaymentMethodPage from "./pages/PaymentMethodPage.jsx";
 import ExpensePage from "./pages/ExpensePage.jsx";
 
-const loaders = {
-  category: listCategories,
-  payment_method: listPaymentMethods,
-  expense: listExpenses,
+// The generated CRUD controller owns record state, record identity and every
+// API call. App.jsx only wires the generated pages to that controller, so an
+// edit or delete updates the list from the server response immediately.
+const resources = {
+  category: { list: listCategories, create: createCategory, update: updateCategory, remove: deleteCategory },
+  payment_method: { list: listPaymentMethods, create: createPaymentMethod, update: updatePaymentMethod, remove: deletePaymentMethod },
+  expense: { list: listExpenses, create: createExpense, update: updateExpense, remove: deleteExpense },
 };
-
-const creators = {
-  category: createCategory,
-  payment_method: createPaymentMethod,
-  expense: createExpense,
-};
-
-const updaters = {
-  category: updateCategory,
-  payment_method: updatePaymentMethod,
-  expense: updateExpense,
-};
-
-const deleters = {
-  category: deleteCategory,
-  payment_method: deletePaymentMethod,
-  expense: deleteExpense,
-};
-
-const resourceNames = ["category", "payment_method", "expense"];
 
 export default function App() {
   const [active, setActive] = useState("category");
-  const [items, setItems] = useState({ category: [], payment_method: [], expense: [] });
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let alive = true;
-    Promise.all(
-      resourceNames.map((name) =>
-        loaders[name]().then((data) => [name, Array.isArray(data) ? data : data.results ?? []])
-      )
-    )
-      .then((entries) => {
-        if (alive) {
-          setItems((current) => ({ ...current, ...Object.fromEntries(entries) }));
-        }
-      })
-      .catch((loadError) => {
-        if (alive) {
-          setError(loadError.message || "Could not load records from the API.");
-        }
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  async function handleCreate(resource, payload) {
-    const created = await creators[resource](payload);
-    setItems((current) => ({ ...current, [resource]: [created, ...current[resource]] }));
-  }
-
-  async function handleUpdate(resource, record, payload) {
-    const updated = await updaters[resource](record.id, payload);
-    setItems((current) => ({
-      ...current,
-      [resource]: current[resource].map((entry) => (entry.id === updated.id ? updated : entry)),
-    }));
-  }
-
-  async function handleDelete(resource, record) {
-    await deleters[resource](record.id);
-    setItems((current) => ({
-      ...current,
-      [resource]: current[resource].filter((entry) => entry.id !== record.id),
-    }));
-  }
-
-
+  const { items, error, create, update, remove } = useResources(resources);
 
   return (
     <main className="app">
@@ -135,25 +73,25 @@ export default function App() {
         {active === "category" ? (
           <CategoryPage
             items={items.category}
-            onCreate={(payload) => handleCreate("category", payload)}
-            onUpdate={(record, payload) => handleUpdate("category", record, payload)}
-            onDelete={(record) => handleDelete("category", record)}
+            onCreate={(payload) => create("category", payload)}
+            onUpdate={(record, changes) => update("category", record, changes)}
+            onDelete={(record) => remove("category", record)}
           />
         ) : null}
         {active === "payment_method" ? (
           <PaymentMethodPage
             items={items.payment_method}
-            onCreate={(payload) => handleCreate("payment_method", payload)}
-            onUpdate={(record, payload) => handleUpdate("payment_method", record, payload)}
-            onDelete={(record) => handleDelete("payment_method", record)}
+            onCreate={(payload) => create("payment_method", payload)}
+            onUpdate={(record, changes) => update("payment_method", record, changes)}
+            onDelete={(record) => remove("payment_method", record)}
           />
         ) : null}
         {active === "expense" ? (
           <ExpensePage
             items={items.expense}
-            onCreate={(payload) => handleCreate("expense", payload)}
-            onUpdate={(record, payload) => handleUpdate("expense", record, payload)}
-            onDelete={(record) => handleDelete("expense", record)}
+            onCreate={(payload) => create("expense", payload)}
+            onUpdate={(record, changes) => update("expense", record, changes)}
+            onDelete={(record) => remove("expense", record)}
           />
         ) : null}
     </main>

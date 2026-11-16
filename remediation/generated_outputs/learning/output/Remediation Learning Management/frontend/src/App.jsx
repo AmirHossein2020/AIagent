@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import "./App.css";
+import { useResources } from "./crud.js";
 import {
   listCourses,
   createCourse,
@@ -24,85 +25,19 @@ import LessonPage from "./pages/LessonPage.jsx";
 import StudentPage from "./pages/StudentPage.jsx";
 import EnrollmentPage from "./pages/EnrollmentPage.jsx";
 
-const loaders = {
-  course: listCourses,
-  lesson: listLessons,
-  student: listStudents,
-  enrollment: listEnrollments,
+// The generated CRUD controller owns record state, record identity and every
+// API call. App.jsx only wires the generated pages to that controller, so an
+// edit or delete updates the list from the server response immediately.
+const resources = {
+  course: { list: listCourses, create: createCourse, update: updateCourse, remove: deleteCourse },
+  lesson: { list: listLessons, create: createLesson, update: updateLesson, remove: deleteLesson },
+  student: { list: listStudents, create: createStudent, update: updateStudent, remove: deleteStudent },
+  enrollment: { list: listEnrollments, create: createEnrollment, update: updateEnrollment, remove: deleteEnrollment },
 };
-
-const creators = {
-  course: createCourse,
-  lesson: createLesson,
-  student: createStudent,
-  enrollment: createEnrollment,
-};
-
-const updaters = {
-  course: updateCourse,
-  lesson: updateLesson,
-  student: updateStudent,
-  enrollment: updateEnrollment,
-};
-
-const deleters = {
-  course: deleteCourse,
-  lesson: deleteLesson,
-  student: deleteStudent,
-  enrollment: deleteEnrollment,
-};
-
-const resourceNames = ["course", "lesson", "student", "enrollment"];
 
 export default function App() {
   const [active, setActive] = useState("course");
-  const [items, setItems] = useState({ course: [], lesson: [], student: [], enrollment: [] });
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let alive = true;
-    Promise.all(
-      resourceNames.map((name) =>
-        loaders[name]().then((data) => [name, Array.isArray(data) ? data : data.results ?? []])
-      )
-    )
-      .then((entries) => {
-        if (alive) {
-          setItems((current) => ({ ...current, ...Object.fromEntries(entries) }));
-        }
-      })
-      .catch((loadError) => {
-        if (alive) {
-          setError(loadError.message || "Could not load records from the API.");
-        }
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  async function handleCreate(resource, payload) {
-    const created = await creators[resource](payload);
-    setItems((current) => ({ ...current, [resource]: [created, ...current[resource]] }));
-  }
-
-  async function handleUpdate(resource, record, payload) {
-    const updated = await updaters[resource](record.id, payload);
-    setItems((current) => ({
-      ...current,
-      [resource]: current[resource].map((entry) => (entry.id === updated.id ? updated : entry)),
-    }));
-  }
-
-  async function handleDelete(resource, record) {
-    await deleters[resource](record.id);
-    setItems((current) => ({
-      ...current,
-      [resource]: current[resource].filter((entry) => entry.id !== record.id),
-    }));
-  }
-
-
+  const { items, error, create, update, remove } = useResources(resources);
 
   return (
     <main className="app">
@@ -152,33 +87,33 @@ export default function App() {
         {active === "course" ? (
           <CoursePage
             items={items.course}
-            onCreate={(payload) => handleCreate("course", payload)}
-            onUpdate={(record, payload) => handleUpdate("course", record, payload)}
-            onDelete={(record) => handleDelete("course", record)}
+            onCreate={(payload) => create("course", payload)}
+            onUpdate={(record, changes) => update("course", record, changes)}
+            onDelete={(record) => remove("course", record)}
           />
         ) : null}
         {active === "lesson" ? (
           <LessonPage
             items={items.lesson}
-            onCreate={(payload) => handleCreate("lesson", payload)}
-            onUpdate={(record, payload) => handleUpdate("lesson", record, payload)}
-            onDelete={(record) => handleDelete("lesson", record)}
+            onCreate={(payload) => create("lesson", payload)}
+            onUpdate={(record, changes) => update("lesson", record, changes)}
+            onDelete={(record) => remove("lesson", record)}
           />
         ) : null}
         {active === "student" ? (
           <StudentPage
             items={items.student}
-            onCreate={(payload) => handleCreate("student", payload)}
-            onUpdate={(record, payload) => handleUpdate("student", record, payload)}
-            onDelete={(record) => handleDelete("student", record)}
+            onCreate={(payload) => create("student", payload)}
+            onUpdate={(record, changes) => update("student", record, changes)}
+            onDelete={(record) => remove("student", record)}
           />
         ) : null}
         {active === "enrollment" ? (
           <EnrollmentPage
             items={items.enrollment}
-            onCreate={(payload) => handleCreate("enrollment", payload)}
-            onUpdate={(record, payload) => handleUpdate("enrollment", record, payload)}
-            onDelete={(record) => handleDelete("enrollment", record)}
+            onCreate={(payload) => create("enrollment", payload)}
+            onUpdate={(record, changes) => update("enrollment", record, changes)}
+            onDelete={(record) => remove("enrollment", record)}
           />
         ) : null}
     </main>

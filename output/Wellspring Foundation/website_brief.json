@@ -1,0 +1,1005 @@
+{
+  "brief_version": "website-inspired/1.0",
+  "brief_id": "ab0bd378336c2881",
+  "seed": 217982295890268,
+  "source": {
+    "plan_id": "wplan-2d2de1e1a0a9",
+    "plan_version": "1.0",
+    "reconstruction_id": "rec-bb152785d5b3",
+    "url": "https://www.mozilla.org/"
+  },
+  "category": {
+    "value": "marketing",
+    "label": "organisation website",
+    "basis": "inferred",
+    "confidence": 0.71,
+    "explanation": "Navigation and headings describe an organisation, its work and its people, so the reference behaves like an organisation or product website.",
+    "signals": [
+      {
+        "signal": "site purpose is content or form led",
+        "weight": 2,
+        "matched": "form_site",
+        "basis": "observed"
+      },
+      {
+        "signal": "organisation routes",
+        "weight": 2,
+        "matched": "About",
+        "basis": "observed"
+      },
+      {
+        "signal": "organisation navigation",
+        "weight": 2,
+        "matched": "About us",
+        "basis": "observed"
+      },
+      {
+        "signal": "mission or welcome headings",
+        "weight": 1,
+        "matched": "Welcome",
+        "basis": "observed"
+      }
+    ],
+    "scores": {
+      "documentation": 3,
+      "ecommerce": 4,
+      "editorial": 4,
+      "marketing": 7
+    },
+    "alternatives": [
+      {
+        "value": "ecommerce",
+        "score": 4
+      },
+      {
+        "value": "editorial",
+        "score": 4
+      },
+      {
+        "value": "documentation",
+        "score": 3
+      }
+    ],
+    "note": ""
+  },
+  "brand": {
+    "name": "Wellspring Foundation",
+    "tagline": "Small grants, long relationships.",
+    "voice": "plainspoken, grounded",
+    "description": "A foundation that backs neighbourhood projects with money, time and introductions.",
+    "monogram": "WF",
+    "basis": "new",
+    "monogram_source": "generated from the new brand's initials"
+  },
+  "design": {
+    "palette": {
+      "ink": "#241e1f",
+      "muted": "#757071",
+      "surface": "#faf7f7",
+      "raised": "#fdfbfb",
+      "sunken": "#f1eae9",
+      "accent": "#76432d",
+      "accent_text": "#76432d",
+      "accent_soft": "rgba(118, 67, 45, 0.12)",
+      "on_accent": "#ffffff",
+      "border": "rgba(96, 91, 91, 0.28)",
+      "success": "#157347",
+      "danger": "#a02828",
+      "warning": "#8c5c0a"
+    },
+    "radii": {
+      "sm": "4px",
+      "md": "10px",
+      "lg": "18px",
+      "pill": "999px"
+    },
+    "typography": {
+      "body": "Inter, \"Segoe UI\", system-ui, -apple-system, Helvetica, Arial, sans-serif",
+      "display": "Inter, \"Segoe UI\", system-ui, -apple-system, Helvetica, Arial, sans-serif",
+      "sizes": {
+        "xs": "11px",
+        "sm": "12.8px",
+        "md": "16px",
+        "lg": "20px",
+        "xl": "25px",
+        "2xl": "31.2px",
+        "3xl": "39.1px"
+      }
+    },
+    "space": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "40px",
+      "2xl": "64px"
+    },
+    "layout": {
+      "measure": "76rem",
+      "reading": "68ch",
+      "breakpoints": {
+        "mobile": 320,
+        "tablet": 1440
+      }
+    },
+    "decisions": [
+      {
+        "area": "colour",
+        "decision": "New brand accent at hue 18° (#76432d), shifted 18° from the reference's emphasis colour.",
+        "inspired_by": "reference accent colour",
+        "why": "Keeps the reference's colour temperature while giving the new site its own identity."
+      },
+      {
+        "area": "colour",
+        "decision": "Neutral surfaces and ink are re-derived from the new accent, not copied from the reference.",
+        "inspired_by": "reference surface colour",
+        "why": "The reference's measured pairs included white-on-white text; every pair used here is contrast checked."
+      },
+      {
+        "area": "typography",
+        "decision": "Modular type scale from a 16px body size at a 1.25 ratio, with a variable display size.",
+        "inspired_by": "reference type scale",
+        "why": "Reproduces the reference's reading comfort without reusing its font stack or sizes verbatim."
+      },
+      {
+        "area": "shape",
+        "decision": "10px corner radius, derived from the reference's corner samples.",
+        "inspired_by": "2 measured radius value(s)",
+        "why": "Keeps the reference's softness while standardising it to a usable scale."
+      }
+    ],
+    "contrast": {
+      "ink_on_surface": 15.39,
+      "muted_on_surface": 4.57,
+      "on_accent_on_accent": 8.04,
+      "accent_text_on_surface": 7.55,
+      "accent_fill_is_decorative": true
+    }
+  },
+  "site": {
+    "title": "Wellspring Foundation — Small grants, long relationships.",
+    "language": "en",
+    "home_route": "/",
+    "nav": [
+      {
+        "label": "Home",
+        "route": "/"
+      },
+      {
+        "label": "Programmes",
+        "route": "/programmes/"
+      },
+      {
+        "label": "About",
+        "route": "/about/"
+      },
+      {
+        "label": "Contact",
+        "route": "/contact/"
+      }
+    ],
+    "pages": [
+      {
+        "id": "home",
+        "route": "/",
+        "nav_label": "Home",
+        "title": "Wellspring Foundation — Small grants, long relationships.",
+        "summary": "A foundation that backs neighbourhood projects with money, time and introductions.",
+        "sections": [
+          {
+            "kind": "hero",
+            "eyebrow": "Small grants, long relationships.",
+            "headline": "Money, time and introductions for the people already doing the work.",
+            "body": "Wellspring Foundation funds neighbourhood projects with small grants, staff hours and the kind of introduction that saves a year.",
+            "primary": {
+              "label": "See the programmes",
+              "route": "/programmes/"
+            },
+            "secondary": {
+              "label": "Read the criteria",
+              "route": "/about/"
+            },
+            "highlights": [
+              "Decisions in three weeks",
+              "No attachments",
+              "A named contact"
+            ]
+          },
+          {
+            "kind": "stats",
+            "items": [
+              {
+                "value": "£1.4m",
+                "label": "granted since 2019"
+              },
+              {
+                "value": "86",
+                "label": "projects funded"
+              },
+              {
+                "value": "3",
+                "label": "weeks to a decision"
+              },
+              {
+                "value": "4",
+                "label": "staff who answer the phone"
+              }
+            ]
+          },
+          {
+            "kind": "features",
+            "title": "What we fund",
+            "intro": "Four things the money is for.",
+            "items": [
+              {
+                "title": "Grants that arrive quickly",
+                "body": "A short application, a decision in three weeks, money in the bank in five."
+              },
+              {
+                "title": "Local knowledge first",
+                "body": "Programmes are designed with the people already doing the work."
+              },
+              {
+                "title": "Money plus time",
+                "body": "Staff hours and introductions come with every grant."
+              },
+              {
+                "title": "Reported plainly",
+                "body": "What worked, what did not and what it cost, published every quarter."
+              }
+            ]
+          },
+          {
+            "kind": "quotes",
+            "title": "What people say",
+            "disclaimer": "Sample content written for this demo site. Not real customer statements.",
+            "items": [
+              {
+                "quote": "They funded the boring part — the coordinator's hours — and that is why it worked.",
+                "attribution": "A partner organisation"
+              },
+              {
+                "quote": "The application took an afternoon. The decision took three weeks, as promised.",
+                "attribution": "A grantee, youth music project"
+              }
+            ]
+          },
+          {
+            "kind": "cta",
+            "headline": "Applying should not cost a weekend",
+            "body": "Eight questions, plain language, a decision in three weeks.",
+            "cta": {
+              "label": "Start an application",
+              "route": "/programmes/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "programmes",
+        "route": "/programmes/",
+        "nav_label": "Programmes",
+        "title": "Programmes",
+        "summary": "What we fund, who it is for and how to apply.",
+        "sections": [
+          {
+            "kind": "steps",
+            "title": "How a grant works",
+            "items": [
+              {
+                "title": "Report back simply",
+                "body": "A one-page update each quarter, with receipts summarised."
+              },
+              {
+                "title": "Read the criteria",
+                "body": "Programmes, amounts and deadlines are published in full, in plain language."
+              },
+              {
+                "title": "Apply in one sitting",
+                "body": "Eight questions, no attachments, a named person to call."
+              }
+            ]
+          },
+          {
+            "kind": "features",
+            "title": "Programmes open now",
+            "intro": "Each one has a person attached to it.",
+            "items": [
+              {
+                "title": "Reported plainly",
+                "body": "What worked, what did not and what it cost, published every quarter."
+              },
+              {
+                "title": "Grants that arrive quickly",
+                "body": "A short application, a decision in three weeks, money in the bank in five."
+              },
+              {
+                "title": "Local knowledge first",
+                "body": "Programmes are designed with the people already doing the work."
+              },
+              {
+                "title": "Money plus time",
+                "body": "Staff hours and introductions come with every grant."
+              }
+            ]
+          },
+          {
+            "kind": "faq",
+            "title": "Questions people actually ask",
+            "items": [
+              {
+                "question": "What do you not fund?",
+                "answer": "Capital building work, retrospective costs and anything with a political campaign purpose."
+              },
+              {
+                "question": "How long is a decision?",
+                "answer": "Three weeks from the closing date, with a named contact throughout."
+              },
+              {
+                "question": "Who can apply?",
+                "answer": "Any constituted group working in the region with an annual income under £250,000."
+              }
+            ]
+          },
+          {
+            "kind": "cta",
+            "headline": "Talk to a person before you apply",
+            "body": "Ten minutes on the phone saves most applicants an afternoon.",
+            "cta": {
+              "label": "Arrange a call",
+              "route": "/contact/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "about",
+        "route": "/about/",
+        "nav_label": "About",
+        "title": "About",
+        "summary": "Why the foundation exists and how it decides.",
+        "sections": [
+          {
+            "kind": "split",
+            "title": "Why a small foundation, on purpose",
+            "body": "Wellspring Foundation was set up with an endowment and a suspicion of process. We keep the paperwork short so the money moves while the project still needs it.",
+            "bullets": [
+              "Grants between £500 and £25,000.",
+              "A decision in three weeks, with a named contact.",
+              "Quarterly reporting on one page.",
+              "Everything we fund is published, including what did not work."
+            ],
+            "aside": {
+              "title": "Where the money goes",
+              "body": "Local advice services, youth music, food projects and the coordinator hours that hold them together."
+            }
+          },
+          {
+            "kind": "stats",
+            "items": [
+              {
+                "value": "2019",
+                "label": "first grants made"
+              },
+              {
+                "value": "86",
+                "label": "projects funded"
+              },
+              {
+                "value": "£1.4m",
+                "label": "granted"
+              },
+              {
+                "value": "0",
+                "label": "consultants employed"
+              }
+            ]
+          },
+          {
+            "kind": "faq",
+            "title": "Questions people actually ask",
+            "items": [
+              {
+                "question": "How long is a decision?",
+                "answer": "Three weeks from the closing date, with a named contact throughout."
+              },
+              {
+                "question": "Who can apply?",
+                "answer": "Any constituted group working in the region with an annual income under £250,000."
+              },
+              {
+                "question": "What do you not fund?",
+                "answer": "Capital building work, retrospective costs and anything with a political campaign purpose."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "contact",
+        "route": "/contact/",
+        "nav_label": "Contact",
+        "title": "Contact",
+        "summary": "Talk to a person about a programme or an application.",
+        "sections": [
+          {
+            "kind": "contact",
+            "title": "Send a message",
+            "body": "A person reads every message. We answer within two working days.",
+            "subjects": [
+              "A programme",
+              "An application",
+              "Something else"
+            ],
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email address",
+                "type": "email",
+                "required": true
+              },
+              {
+                "name": "message",
+                "label": "Message",
+                "type": "textarea",
+                "required": true,
+                "min_length": 20
+              }
+            ],
+            "submit_label": "Send message",
+            "note": "This form validates in the browser and keeps your message on the page. No server is connected.",
+            "brand": "Wellspring Foundation"
+          },
+          {
+            "kind": "newsletter",
+            "title": "One email, when there is something worth reading",
+            "body": "No countdowns, no re-sends. Unsubscribe in one click.",
+            "label": "Email address",
+            "cta": "Subscribe",
+            "note": "Demo only: the address is validated and kept in the page, not sent anywhere."
+          }
+        ]
+      }
+    ],
+    "category": "marketing",
+    "category_label": "organisation website",
+    "inspired_by": {
+      "url": "https://www.mozilla.org/",
+      "category": "marketing",
+      "category_confidence": 0.71,
+      "statement": "An independent demo site inspired by the structure of this reference. Not affiliated with it, and it shares no content, branding or assets with it."
+    },
+    "disclaimers": {
+      "sample": "Catalogue entries, prices and reader quotes are sample content for a demonstration site.",
+      "bag": "The bag is kept in this browser tab; no order is placed and no payment is taken.",
+      "form": "Forms validate in the browser and keep their input on the page; no server is connected."
+    }
+  },
+  "reference": {
+    "url": "https://www.mozilla.org/",
+    "title": "Internet for people, not profit — Mozilla Global",
+    "language": "en",
+    "page_count": 4,
+    "category": {
+      "value": "marketing",
+      "label": "organisation website",
+      "basis": "inferred",
+      "confidence": 0.71,
+      "explanation": "Navigation and headings describe an organisation, its work and its people, so the reference behaves like an organisation or product website.",
+      "signals": [
+        {
+          "signal": "site purpose is content or form led",
+          "weight": 2,
+          "matched": "form_site",
+          "basis": "observed"
+        },
+        {
+          "signal": "organisation routes",
+          "weight": 2,
+          "matched": "About",
+          "basis": "observed"
+        },
+        {
+          "signal": "organisation navigation",
+          "weight": 2,
+          "matched": "About us",
+          "basis": "observed"
+        },
+        {
+          "signal": "mission or welcome headings",
+          "weight": 1,
+          "matched": "Welcome",
+          "basis": "observed"
+        }
+      ],
+      "scores": {
+        "documentation": 3,
+        "ecommerce": 4,
+        "editorial": 4,
+        "marketing": 7
+      },
+      "alternatives": [
+        {
+          "value": "ecommerce",
+          "score": 4
+        },
+        {
+          "value": "editorial",
+          "score": 4
+        },
+        {
+          "value": "documentation",
+          "score": 3
+        }
+      ],
+      "note": ""
+    },
+    "purpose": {
+      "value": "organisation website",
+      "basis": "inferred",
+      "confidence": 0.71,
+      "evidence": [
+        "project purpose recorded as 'form_site'",
+        "Navigation and headings describe an organisation, its work and its people, so the reference behaves like an organisation or product website."
+      ]
+    },
+    "audience": {
+      "value": "people deciding whether to get involved with, fund or join the organisation",
+      "basis": "inferred",
+      "confidence": 0.5,
+      "evidence": [
+        "pages that explain the mission, the work and how to apply address a visitor who is evaluating the organisation"
+      ],
+      "note": "inferred from the site category and its page roles; the reference never states its audience"
+    },
+    "pages": [
+      {
+        "page_id": "page-en-us",
+        "route": "/en-US/",
+        "title": "Mozilla - Internet for people, not profit (US)",
+        "role": "form",
+        "role_basis": "inferred",
+        "role_confidence": 0.5,
+        "sections": [
+          {
+            "order": 0,
+            "role": "content",
+            "heading": "Welcome to Mozilla",
+            "text_length": 143,
+            "links": 1
+          },
+          {
+            "order": 1,
+            "role": "content",
+            "heading": "",
+            "text_length": 0,
+            "links": 0
+          },
+          {
+            "order": 2,
+            "role": "content",
+            "heading": "Love the internet again",
+            "text_length": 748,
+            "links": 8
+          },
+          {
+            "order": 3,
+            "role": "content",
+            "heading": "Build A Better Future",
+            "text_length": 390,
+            "links": 1
+          },
+          {
+            "order": 4,
+            "role": "content",
+            "heading": "",
+            "text_length": 0,
+            "links": 0
+          },
+          {
+            "order": 5,
+            "role": "content",
+            "heading": "Explore issues shaping the technology landscape",
+            "text_length": 241,
+            "links": 2
+          },
+          {
+            "order": 6,
+            "role": "content",
+            "heading": "State of Mozilla",
+            "text_length": 221,
+            "links": 1
+          },
+          {
+            "order": 7,
+            "role": "collection",
+            "heading": "AI for the people",
+            "text_length": 1096,
+            "links": 6
+          },
+          {
+            "order": 8,
+            "role": "content",
+            "heading": "Latest News",
+            "text_length": 586,
+            "links": 6
+          }
+        ],
+        "form_count": 2,
+        "largest_list": 9
+      },
+      {
+        "page_id": "page-en-us-privacy-websites-cookie-settings",
+        "route": "/en-US/privacy/websites/cookie-settings/",
+        "title": "Cookie settings — Mozilla",
+        "role": "form",
+        "role_basis": "inferred",
+        "role_confidence": 0.5,
+        "sections": [
+          {
+            "order": 0,
+            "role": "header",
+            "heading": "Cookie settings",
+            "text_length": 579,
+            "links": 0
+          },
+          {
+            "order": 1,
+            "role": "form",
+            "heading": "How Mozilla uses Cookies",
+            "text_length": 295,
+            "links": 0
+          },
+          {
+            "order": 2,
+            "role": "content",
+            "heading": "Our privacy notice",
+            "text_length": 204,
+            "links": 1
+          }
+        ],
+        "form_count": 2,
+        "largest_list": 9
+      },
+      {
+        "page_id": "page-en-us-products",
+        "route": "/en-US/products/",
+        "title": "Mozilla’s products — Mozilla (US) — Mozilla",
+        "role": "form",
+        "role_basis": "inferred",
+        "role_confidence": 0.5,
+        "sections": [
+          {
+            "order": 0,
+            "role": "header",
+            "heading": "Products",
+            "text_length": 123,
+            "links": 0
+          },
+          {
+            "order": 1,
+            "role": "content",
+            "heading": "For everyone",
+            "text_length": 1315,
+            "links": 16
+          },
+          {
+            "order": 2,
+            "role": "content",
+            "heading": "One login. Everything Mozilla.",
+            "text_length": 226,
+            "links": 4
+          }
+        ],
+        "form_count": 2,
+        "largest_list": 9
+      },
+      {
+        "page_id": "page-root",
+        "route": "/",
+        "title": "Internet for people, not profit — Mozilla Global",
+        "role": "listing",
+        "role_basis": "inferred",
+        "role_confidence": 0.45,
+        "sections": [
+          {
+            "order": 0,
+            "role": "header",
+            "heading": "Choose your language or locale to browse Mozilla.org",
+            "text_length": 96,
+            "links": 0
+          },
+          {
+            "order": 1,
+            "role": "collection",
+            "heading": "",
+            "text_length": 799,
+            "links": 80
+          }
+        ],
+        "form_count": 0,
+        "largest_list": 80
+      }
+    ],
+    "navigation": {
+      "model": "flat primary navigation in a shared header, pages reached by link",
+      "basis": "inferred",
+      "confidence": 0.75,
+      "item_count": 10,
+      "resolved_pages": 2,
+      "unresolved_count": 15,
+      "external_count": 34,
+      "items": [
+        {
+          "label": "",
+          "target": "/en-US/",
+          "resolved": true
+        },
+        {
+          "label": "All products",
+          "target": "/en-US/products/",
+          "resolved": true
+        },
+        {
+          "label": "Products",
+          "target": "/en-US/products/",
+          "resolved": true
+        },
+        {
+          "label": "About Mozilla",
+          "target": "/en-US/about/",
+          "resolved": false
+        },
+        {
+          "label": "About us",
+          "target": "/en-US/about/",
+          "resolved": false
+        },
+        {
+          "label": "The Mozilla Manifesto",
+          "target": "/en-US/about/manifesto/",
+          "resolved": false
+        },
+        {
+          "label": "Mozilla Advertising",
+          "target": "/en-US/advertising/",
+          "resolved": false
+        },
+        {
+          "label": "Get Involved",
+          "target": "/en-US/contribute/",
+          "resolved": false
+        },
+        {
+          "label": "Mozilla Monitor",
+          "target": "/en-US/products/monitor/",
+          "resolved": false
+        },
+        {
+          "label": "Mozilla VPN",
+          "target": "/en-US/products/vpn/",
+          "resolved": false
+        }
+      ],
+      "evidence": [
+        "10 item(s) in the primary menu, 2 resolved to inspected pages",
+        "15 destination(s) were never inspected, so they are not modelled"
+      ]
+    },
+    "design_language": {
+      "accent": {
+        "value": "#000000",
+        "basis": "observed"
+      },
+      "surface": {
+        "value": "#ffffff",
+        "basis": "observed"
+      },
+      "ink": {
+        "value": "#000000",
+        "basis": "observed"
+      },
+      "font_character": "serif",
+      "font_basis": "observed",
+      "font_evidence": [
+        "\"Mozilla Text\", \"Helvetica Neue\", Arial, X-LocaleSpecific, sans-serif",
+        "\"Mozilla Headline\", \"Helvetica Neue\", Arial, X-LocaleSpecific, sans-serif"
+      ],
+      "body_size_px": null,
+      "largest_size_px": null,
+      "radii_px": [
+        4.0,
+        16.0
+      ],
+      "breakpoints": [
+        "(forced-colors)",
+        "(max-width: 400px)",
+        "(max-width: 400px) and (min-width: 768px)",
+        "(max-width: 768px)",
+        "(max-width: 768px) and (prefers-reduced-motion: reduce)",
+        "(min-height: 600px)"
+      ],
+      "dark_mode": {
+        "value": "",
+        "basis": "unknown",
+        "note": "color-scheme preference was not measured; Phase 2 reads rendered styles only"
+      },
+      "most_used_colours": [
+        {
+          "value": "#000000",
+          "uses": 951
+        },
+        {
+          "value": "#ffffff",
+          "uses": 423
+        },
+        {
+          "value": "#161616",
+          "uses": 18
+        },
+        {
+          "value": "#0060df",
+          "uses": 13
+        },
+        {
+          "value": "#b3b3b3",
+          "uses": 12
+        }
+      ],
+      "note": "measured computed styles from the inspected pages; the new site derives its own palette from them and re-checks contrast"
+    },
+    "workflows": [
+      {
+        "name": "browse_listing",
+        "kind": "workflow",
+        "evidence": "1 page(s) render a long list: ['/']",
+        "status": "implemented",
+        "implemented_as": "a programme overview page with its own sections",
+        "note": ""
+      },
+      {
+        "name": "newsletter",
+        "kind": "form",
+        "evidence": "2 email control(s), e.g. 'Your email address:'",
+        "status": "implemented",
+        "implemented_as": "a validated email field that confirms in the page",
+        "note": ""
+      },
+      {
+        "name": "faq_toggle",
+        "kind": "control",
+        "evidence": "5 question-shaped toggle(s) and 6 disclosure widget(s) observed",
+        "status": "implemented",
+        "implemented_as": "expandable questions on the programmes and about pages",
+        "note": ""
+      },
+      {
+        "name": "language_switch",
+        "kind": "control",
+        "evidence": "4 language control(s) observed on every inspected page",
+        "status": "not_implemented",
+        "implemented_as": "",
+        "note": "The reference offered a language selector. A single-language site does not claim to translate, so no language control is rendered."
+      }
+    ],
+    "unknowns": {
+      "recorded_in_plan": 137,
+      "unobserved_behaviour": [
+        "form submission: no form was submitted during inspection, so validation, error surfaces and any server-side effect are unknown",
+        "control activation: clicks, toggles, menus and tabs were counted, never exercised",
+        "client-side state: tabs, modals, accordions and client routing were not measured",
+        "authentication: access-controlled areas were not inspected",
+        "data mutation: no create, update or delete was performed, so write behaviour is unknown"
+      ],
+      "summary": [
+        "form submissions were described from the DOM and never exercised, so no response shape is known",
+        "control effects (what a button does) were recorded as unknown, so no server behaviour is assumed",
+        "destinations that were never inspected are not modelled as pages"
+      ]
+    },
+    "not_reproduced": {
+      "text": "no body copy is copied; the new site is written from scratch",
+      "brand": "names, logos and monograms are invented for the new product",
+      "assets": "no reference image, font file or stylesheet is fetched at build or runtime",
+      "code": "no generated component, class name or markup is derived from the reference"
+    }
+  },
+  "structure_map": [
+    {
+      "reference": "the reference's landing page",
+      "reference_routes": [
+        "/"
+      ],
+      "new_page": "/",
+      "rationale": "the new site opens on its own landing page in the same role"
+    },
+    {
+      "reference": "the reference's listing pages",
+      "reference_routes": [
+        "/"
+      ],
+      "new_page": "/programmes/",
+      "rationale": "one catalogue-style page with search and filters replaces N near-identical listing routes"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/en-US/",
+        "/en-US/privacy/websites/cookie-settings/",
+        "/en-US/products/"
+      ],
+      "new_page": "/about/",
+      "rationale": "the same role is covered by the new site's 'About' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/en-US/",
+        "/en-US/privacy/websites/cookie-settings/",
+        "/en-US/products/"
+      ],
+      "new_page": "/contact/",
+      "rationale": "the same role is covered by the new site's 'Contact' page"
+    }
+  ],
+  "decisions": [
+    {
+      "area": "colour",
+      "decision": "New brand accent at hue 18° (#76432d), shifted 18° from the reference's emphasis colour.",
+      "inspired_by": "reference accent colour",
+      "why": "Keeps the reference's colour temperature while giving the new site its own identity."
+    },
+    {
+      "area": "colour",
+      "decision": "Neutral surfaces and ink are re-derived from the new accent, not copied from the reference.",
+      "inspired_by": "reference surface colour",
+      "why": "The reference's measured pairs included white-on-white text; every pair used here is contrast checked."
+    },
+    {
+      "area": "typography",
+      "decision": "Modular type scale from a 16px body size at a 1.25 ratio, with a variable display size.",
+      "inspired_by": "reference type scale",
+      "why": "Reproduces the reference's reading comfort without reusing its font stack or sizes verbatim."
+    },
+    {
+      "area": "shape",
+      "decision": "10px corner radius, derived from the reference's corner samples.",
+      "inspired_by": "2 measured radius value(s)",
+      "why": "Keeps the reference's softness while standardising it to a usable scale."
+    },
+    {
+      "area": "information architecture",
+      "decision": "4 pages with flat top-level navigation and a single shared header/footer.",
+      "inspired_by": "reference primary menu with 10 item(s) and 15 unresolved destination(s)",
+      "why": "keeps the reference's flat navigation logic without reproducing its page names or its un-inspected destinations."
+    },
+    {
+      "area": "content",
+      "decision": "Original organisation website copy written for a new brand in this category.",
+      "inspired_by": "reference page roles and section order (not its text)",
+      "why": "the reference's words and product claims are its own; the new site has to be able to stand alone."
+    },
+    {
+      "area": "interaction",
+      "decision": "Search, filters, sorting, a local bag, a reading list, expandable questions and validated forms are implemented in the client against the new site's own data.",
+      "inspired_by": "observed controls and listings",
+      "why": "a generated site whose controls do nothing would not be a working website; no server is invented."
+    }
+  ],
+  "assumptions": [
+    "The reference's category, page roles and design tokens are inferred from measured structure, not from a claim the reference makes about itself.",
+    "Where the reference's backend behaviour was unobservable, the new site implements the client-side half only and says so in the interface.",
+    "All organisation website catalogue data, prices, quotes and names are sample content written for this site; they describe no real product, person or transaction."
+  ],
+  "unknowns": [
+    "The reference's server behaviour, data model and analytics are outside what an inspection can observe.",
+    "Language switching, personalisation and A/B variants of the reference are not reproduced.",
+    "The new site is a demonstration: it has no database, no accounts and no payment integration."
+  ]
+}

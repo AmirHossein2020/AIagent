@@ -1,0 +1,898 @@
+{
+  "project_name": "Internet for people not profit Mozilla Global",
+  "description": "Reconstruct Internet for people not profit Mozilla Global as a frontend_only application from a validated website specification. 4 page(s): /en-US/, /en-US/privacy/websites/cookie-settings/, /en-US/products/, /. no database resources: every declared page is static content. Pages, routes, navigation, forms and design tokens come from the specification; behaviour that was not exercised during inspection stays unimplemented.",
+  "project_type": "frontend_only",
+  "resource": "",
+  "resources": [],
+  "domain_planned": false,
+  "dropped_scope": [],
+  "scaffold": "static",
+  "backend_tasks": [],
+  "frontend_tasks": [
+    "Render 4 declared page route(s)"
+  ],
+  "website": {
+    "planner_version": "1.0",
+    "plan_version": "1.0",
+    "plan_id": "wplan-2d2de1e1a0a9",
+    "reconstruction_id": "rec-bb152785d5b3",
+    "source_url": "https://www.mozilla.org/",
+    "project_type_basis": {
+      "value": "frontend_only",
+      "basis": "inferred",
+      "confidence": 0.7,
+      "note": "no data surface with write evidence was observed, so no backend is planned"
+    },
+    "pages": [
+      {
+        "id": "page-en-us",
+        "route": "/en-US/",
+        "url": "https://www.mozilla.org/en-US/",
+        "title": "Mozilla - Internet for people, not profit (US)",
+        "purpose": "form",
+        "purpose_basis": "inferred",
+        "parent_id": "",
+        "components": [
+          "nav-footer-2",
+          "nav-primary-1"
+        ],
+        "form_count": 2,
+        "section_roles": [
+          "content",
+          "content",
+          "content",
+          "content",
+          "content",
+          "content",
+          "content",
+          "collection",
+          "content"
+        ]
+      },
+      {
+        "id": "page-en-us-privacy-websites-cookie-settings",
+        "route": "/en-US/privacy/websites/cookie-settings/",
+        "url": "https://www.mozilla.org/en-US/privacy/websites/cookie-settings/",
+        "title": "Cookie settings — Mozilla",
+        "purpose": "form",
+        "purpose_basis": "inferred",
+        "parent_id": "page-en-us",
+        "components": [
+          "nav-footer-2",
+          "nav-primary-1"
+        ],
+        "form_count": 2,
+        "section_roles": [
+          "header",
+          "form",
+          "content"
+        ]
+      },
+      {
+        "id": "page-en-us-products",
+        "route": "/en-US/products/",
+        "url": "https://www.mozilla.org/en-US/products/",
+        "title": "Mozilla’s products — Mozilla (US) — Mozilla",
+        "purpose": "form",
+        "purpose_basis": "inferred",
+        "parent_id": "page-en-us",
+        "components": [
+          "nav-footer-2",
+          "nav-primary-1"
+        ],
+        "form_count": 2,
+        "section_roles": [
+          "header",
+          "content",
+          "content"
+        ]
+      },
+      {
+        "id": "page-root",
+        "route": "/",
+        "url": "https://www.mozilla.org/",
+        "title": "Internet for people, not profit — Mozilla Global",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "",
+        "components": [
+          "nav-footer-2",
+          "nav-primary-1"
+        ],
+        "form_count": 0,
+        "section_roles": [
+          "header",
+          "collection"
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "path": "/",
+        "page_id": "page-root"
+      },
+      {
+        "path": "/en-US/",
+        "page_id": "page-en-us"
+      },
+      {
+        "path": "/en-US/privacy/websites/cookie-settings/",
+        "page_id": "page-en-us-privacy-websites-cookie-settings"
+      },
+      {
+        "path": "/en-US/products/",
+        "page_id": "page-en-us-products"
+      }
+    ],
+    "navigation": {
+      "primary": [
+        {
+          "label": "",
+          "target": "/en-US/",
+          "route": "/en-US/",
+          "page_id": "page-en-us",
+          "resolved": true
+        },
+        {
+          "label": "All products",
+          "target": "/en-US/products/",
+          "route": "/en-US/products/",
+          "page_id": "page-en-us-products",
+          "resolved": true
+        },
+        {
+          "label": "Products",
+          "target": "/en-US/products/",
+          "route": "/en-US/products/",
+          "page_id": "page-en-us-products",
+          "resolved": true
+        },
+        {
+          "label": "About Mozilla",
+          "target": "/en-US/about/",
+          "route": "/en-US/about/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "About us",
+          "target": "/en-US/about/",
+          "route": "/en-US/about/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "The Mozilla Manifesto",
+          "target": "/en-US/about/manifesto/",
+          "route": "/en-US/about/manifesto/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Mozilla Advertising",
+          "target": "/en-US/advertising/",
+          "route": "/en-US/advertising/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Get Involved",
+          "target": "/en-US/contribute/",
+          "route": "/en-US/contribute/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Mozilla Monitor",
+          "target": "/en-US/products/monitor/",
+          "route": "/en-US/products/monitor/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Mozilla VPN",
+          "target": "/en-US/products/vpn/",
+          "route": "/en-US/products/vpn/",
+          "page_id": "",
+          "resolved": false
+        }
+      ],
+      "footer": [
+        {
+          "label": "Cookies",
+          "target": "/en-US/privacy/websites/cookie-settings/",
+          "route": "/en-US/privacy/websites/cookie-settings/",
+          "page_id": "page-en-us-privacy-websites-cookie-settings",
+          "resolved": true
+        },
+        {
+          "label": "Leadership",
+          "target": "/en-US/about/leadership/",
+          "route": "/en-US/about/leadership/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Legal",
+          "target": "/en-US/about/legal/",
+          "route": "/en-US/about/legal/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Careers",
+          "target": "/en-US/careers/",
+          "route": "/en-US/careers/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Contact",
+          "target": "/en-US/contact/",
+          "route": "/en-US/contact/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Creative Commons license",
+          "target": "/en-US/foundation/licensing/website-content/",
+          "route": "/en-US/foundation/licensing/website-content/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Website Privacy Notice",
+          "target": "/en-US/privacy/websites/",
+          "route": "/en-US/privacy/websites/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Security",
+          "target": "/en-US/security/",
+          "route": "/en-US/security/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "All languages",
+          "target": "/locales/",
+          "route": "/locales/",
+          "page_id": "",
+          "resolved": false
+        }
+      ],
+      "unresolved": [
+        {
+          "target": "/en-US/about/",
+          "menu": "primary"
+        },
+        {
+          "target": "/en-US/about/",
+          "menu": "primary"
+        },
+        {
+          "target": "/en-US/about/manifesto/",
+          "menu": "primary"
+        },
+        {
+          "target": "/en-US/advertising/",
+          "menu": "primary"
+        },
+        {
+          "target": "/en-US/contribute/",
+          "menu": "primary"
+        },
+        {
+          "target": "/en-US/products/monitor/",
+          "menu": "primary"
+        },
+        {
+          "target": "/en-US/products/vpn/",
+          "menu": "primary"
+        },
+        {
+          "target": "/en-US/about/leadership/",
+          "menu": "footer"
+        },
+        {
+          "target": "/en-US/about/legal/",
+          "menu": "footer"
+        },
+        {
+          "target": "/en-US/careers/",
+          "menu": "footer"
+        },
+        {
+          "target": "/en-US/contact/",
+          "menu": "footer"
+        },
+        {
+          "target": "/en-US/foundation/licensing/website-content/",
+          "menu": "footer"
+        },
+        {
+          "target": "/en-US/privacy/websites/",
+          "menu": "footer"
+        },
+        {
+          "target": "/en-US/security/",
+          "menu": "footer"
+        },
+        {
+          "target": "/locales/",
+          "menu": "footer"
+        }
+      ],
+      "parents": {
+        "page-en-us": "None",
+        "page-en-us-privacy-websites-cookie-settings": "None",
+        "page-en-us-products": "None",
+        "page-root": "None"
+      }
+    },
+    "resource_names": [],
+    "unknowns": [
+      {
+        "scope": "https://www.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/products/vpn/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/products/monitor/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://relay.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://developer.mozilla.org/plus?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.thunderbird.net/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://0din.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://tabstack.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://otari.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/about/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/about/manifesto/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/contribute/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://blog.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozillafoundation.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://mozilla.vc/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/advertising/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://builders.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://newproducts.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/ach/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/ar/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/ast/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/be/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/bg/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/br/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/bs/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/ca/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/cak/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/cs/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/cy/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/da/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/de/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/dsb/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/el/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-CA/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/products/vpn/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/products/monitor/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://relay.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://developer.mozilla.org/plus?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.thunderbird.net/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://0din.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://tabstack.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://otari.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/about/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/about/manifesto/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/contribute/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://blog.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozillafoundation.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://mozilla.vc/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/advertising/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://builders.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://newproducts.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/privacy/websites/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/about/leadership/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://blog.mozilla.org/category/mozilla/news/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=footer&utm_content=company",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/careers/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://shop.mozilla.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=footer&utm_content=company",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/contact/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://support.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=footer&utm_content=support",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://bugzilla.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=footer&utm_content=support",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://pontoon.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=footer&utm_content=support",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/security/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.firefox.com/channel/desktop/developer/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=footer",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.firefox.com/browsers/enterprise/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=footer",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://firefox-source-docs.mozilla.org/devtools-user/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=footer&utm_content=developers",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://developer.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=footer",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.firefox.com/firefox/160.0/releasenotes/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=footer",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/products/vpn/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/products/monitor/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://relay.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://developer.mozilla.org/plus?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.thunderbird.net/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://0din.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://tabstack.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://otari.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/about/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/about/manifesto/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/contribute/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://blog.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozillafoundation.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://mozilla.vc/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/advertising/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://builders.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://newproducts.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=home",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.thunderbird.net/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=home",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://relay.firefox.com/??utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=home",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://0din.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=home",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://tabstack.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=home",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozillafoundation.org/en/join-us/?utm_medium=referral&utm_source=www.mozilla.org&utm_campaign=home&utm_content=text_build-a-better-future&utm_term=en",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://stateofopensource.ai/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://newsletter.ownersnotrenters.com/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://stateof.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=home",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://blog.mozilla.org/en/firefox/come-back-to-firefox/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=home",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://mozilladatacollective.com/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://thunderbolt.io/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/products/vpn/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/products/monitor/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://relay.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://developer.mozilla.org/plus?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.thunderbird.net/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://0din.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://tabstack.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://otari.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/about/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/about/manifesto/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/contribute/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://blog.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozillafoundation.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://mozilla.vc/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/advertising/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://builders.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://newproducts.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://play.google.com/store/apps/details?id=org.mozilla.firefox&referrer=utm_source%3Dwww.mozilla.org%26utm_medium%3Dreferral%26utm_campaign%3Dproducts&hl=en",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://apps.apple.com/us/app/apple-store/id989804926?mz_pr=firefox_mobile&pt=373246&ct=products&mt=8",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.firefox.com/mobile/focus/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://relay.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://developer.mozilla.org/plus/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.thunderbird.net/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://0din.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://tabstack.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.mozilla.org/en-US/firefox/enterprise/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://otari.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=products",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "page-root:identity.canonical_url",
+        "reason": "absent"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      }
+    ],
+    "capabilities": {
+      "page_count": 4,
+      "resource_count": 0,
+      "requires_page_router": true,
+      "current_shell_support": {
+        "supported": false,
+        "basis": "inferred",
+        "confidence": 0.5,
+        "reason": "the F20 shell renders one tab per domain resource and cannot render a plan with none",
+        "limitation": "tabs are resources, not routes: declared routes are not rendered by the current shell"
+      }
+    }
+  }
+}

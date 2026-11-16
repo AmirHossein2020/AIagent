@@ -1,0 +1,19 @@
+[12/Nov/2026 12:46:41] "GET /api/orders/ HTTP/1.1" 200 2
+[12/Nov/2026 12:46:41] "POST /api/categories/ HTTP/1.1" 201 102
+Bad Request: /api/customers/
+[12/Nov/2026 12:46:41] "POST /api/customers/ HTTP/1.1" 400 37
+[12/Nov/2026 12:46:41] "GET /api/orders/ HTTP/1.1" 200 2
+[12/Nov/2026 12:47:25] "POST /api/customers/ HTTP/1.1" 201 132
+[12/Nov/2026 12:47:25] "POST /api/menu_items/ HTTP/1.1" 201 135
+[12/Nov/2026 12:47:25] "POST /api/orders/ HTTP/1.1" 201 102
+[12/Nov/2026 12:47:25] "GET /api/orders/ HTTP/1.1" 200 104
+[12/Nov/2026 12:48:16] "GET /api/menu_items/ HTTP/1.1" 200 137
+[12/Nov/2026 12:48:16] "GET /api/order_items/ HTTP/1.1" 200 2
+[12/Nov/2026 12:48:16] "GET /api/orders/ HTTP/1.1" 200 104
+[12/Nov/2026 12:48:16] "GET /api/categories/ HTTP/1.1" 200 239
+[12/Nov/2026 12:48:16] "GET /api/customers/ HTTP/1.1" 200 236
+[12/Nov/2026 12:48:16] "GET /api/order_items/ HTTP/1.1" 200 2
+[12/Nov/2026 12:48:16] "GET /api/menu_items/ HTTP/1.1" 200 137
+[12/Nov/2026 12:48:16] "GET /api/orders/ HTTP/1.1" 200 104
+[12/Nov/2026 12:48:16] "GET /api/categories/ HTTP/1.1" 200 239
+[12/Nov/2026 12:48:16] "GET /api/customers/ HTTP/1.1" 200 236

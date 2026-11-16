@@ -209,11 +209,15 @@ class FrontendFieldConformanceTests(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.temp, ignore_errors=True)
 
     def test_form_that_drops_a_contract_field_is_reported(self):
+        """Forms render from fieldSchema.js, so that is where a field must exist."""
         request, resources = REQUESTS["restaurant"]
         root = self.temp / "restaurant"
         contract = build_project(root, plan(resources))
-        form = root / "frontend" / "src" / "components" / "MenuItemForm.jsx"
-        form.write_text(form.read_text(encoding="utf-8").replace("price", "unit_cost"), encoding="utf-8")
+        schema = root / "frontend" / "src" / "fieldSchema.js"
+        schema.write_text(
+            schema.read_text(encoding="utf-8").replace('name: "price"', 'name: "unit_cost"'),
+            encoding="utf-8",
+        )
         errors = validate_domain_conformance(root, contract)
         self.assertTrue(any("price" in error for error in errors), errors)
 

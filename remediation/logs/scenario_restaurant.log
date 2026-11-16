@@ -37,7 +37,7 @@ Runtime integration checks:
   [passed] contract (order): 3 field(s) match the approved plan
   [passed] contract (order_item): 4 field(s) match the approved plan
   [passed] backend migrate (isolated db): temporary sqlite database
-  [passed] backend startup: http://127.0.0.1:64759
+  [passed] backend startup: http://127.0.0.1:30190
   [passed] api list (category): 0 record(s)
   [passed] api create (category): id=1, fields=id, name, created_at, menu_items
   [passed] api retrieve (category): id=1
@@ -91,7 +91,7 @@ Runtime integration checks:
   [passed] relationship order_item.order invalid reference: invalid reference rejected with 400
   [passed] relationship order_item.menu_item: valid menu_item reference accepted
   [passed] relationship order_item.menu_item invalid reference: invalid reference rejected with 400
-  [passed] frontend startup: http://127.0.0.1:64823
+  [passed] frontend startup: http://127.0.0.1:54630
   [passed] frontend page: index.html served
   [passed] api proxy list (category): 1 record(s) through the dev proxy
   [passed] api proxy list (menu_item): 1 record(s) through the dev proxy

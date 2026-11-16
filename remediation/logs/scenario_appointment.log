@@ -36,7 +36,7 @@ Runtime integration checks:
   [passed] contract (staff_member): 2 field(s) match the approved plan
   [passed] contract (appointment): 7 field(s) match the approved plan
   [passed] backend migrate (isolated db): temporary sqlite database
-  [passed] backend startup: http://127.0.0.1:50163
+  [passed] backend startup: http://127.0.0.1:5038
   [passed] api list (customer): 0 record(s)
   [passed] api create (customer): id=1, fields=id, name, email, phone, created_at, appointments
   [passed] api retrieve (customer): id=1
@@ -79,7 +79,7 @@ Runtime integration checks:
   [passed] relationship appointment.service invalid reference: invalid reference rejected with 400
   [passed] relationship appointment.staff_member: valid staff_member reference accepted
   [passed] relationship appointment.staff_member invalid reference: invalid reference rejected with 400
-  [passed] frontend startup: http://127.0.0.1:50218
+  [passed] frontend startup: http://127.0.0.1:5095
   [passed] frontend page: index.html served
   [passed] api proxy list (customer): 1 record(s) through the dev proxy
   [passed] api proxy list (service): 1 record(s) through the dev proxy

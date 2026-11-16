@@ -9,13 +9,15 @@ export default function TaskAssignmentForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    setError("");
     const payload = {
         task: task === "" ? null : Number(task),
         team_member: team_member === "" ? null : Number(team_member),
         assigned_at: assigned_at,
     };
+    // Validation returns early, so `saving` is only raised once the payload is
+    // actually submitted; otherwise the Add button disabled itself forever.
     setSaving(true);
-    setError("");
     try {
       await onCreate(payload);
       setAssigned_at("");
@@ -39,7 +41,7 @@ export default function TaskAssignmentForm({ onCreate }) {
         </label>
         <label className="field">
           <span>Assigned at</span>
-          <input type="datetime-local" value={assigned_at} onChange={(event) => setAssigned_at(value)} />
+          <input type="datetime-local" value={assigned_at} onChange={(event) => setAssigned_at(event.target.value)} />
         </label>
       </div>
       <button type="submit" className="button button--primary" disabled={saving}>

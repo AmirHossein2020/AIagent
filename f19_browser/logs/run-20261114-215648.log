@@ -1,0 +1,35 @@
+[21:56:48] staged D:\f19_work\staged\restaurant
+[21:56:48] linked dependencies 999f591b04a1c131 from D:\f19_work\_deps\999f591b04a1c131
+[21:56:52] server passed: backend migrate (isolated db) (temporary sqlite database)
+[21:56:52] server passed: backend startup (http://127.0.0.1:32126)
+[21:56:52] server passed: frontend startup (http://127.0.0.1:32129)
+[21:56:52] api http://127.0.0.1:32126 / web http://127.0.0.1:32129
+[21:57:22] restaurant: FAIL (pass 71, fail 2, skip 2, error 0) -> C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f19_browser\results\restaurant.json
+[21:57:22] staged D:\f19_work\staged\inventory
+[21:57:22] linked dependencies 999f591b04a1c131 from D:\f19_work\_deps\999f591b04a1c131
+[21:57:26] server passed: backend migrate (isolated db) (temporary sqlite database)
+[21:57:26] server passed: backend startup (http://127.0.0.1:32463)
+[21:57:26] server passed: frontend startup (http://127.0.0.1:32466)
+[21:57:26] api http://127.0.0.1:32463 / web http://127.0.0.1:32466
+[21:57:49] inventory: FAIL (pass 56, fail 3, skip 1, error 0) -> C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f19_browser\results\inventory.json
+[21:57:49] staged D:\f19_work\staged\appointment
+[21:57:49] linked dependencies 999f591b04a1c131 from D:\f19_work\_deps\999f591b04a1c131
+[21:57:54] server passed: backend migrate (isolated db) (temporary sqlite database)
+[21:57:54] server passed: backend startup (http://127.0.0.1:32762)
+[21:57:54] server passed: frontend startup (http://127.0.0.1:32765)
+[21:57:54] api http://127.0.0.1:32762 / web http://127.0.0.1:32765
+[21:58:20] appointment: FAIL (pass 72, fail 1, skip 2, error 0) -> C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f19_browser\results\appointment.json
+[21:58:20] staged D:\f19_work\staged\expense
+[21:58:20] linked dependencies 999f591b04a1c131 from D:\f19_work\_deps\999f591b04a1c131
+[21:58:25] server passed: backend migrate (isolated db) (temporary sqlite database)
+[21:58:25] server passed: backend startup (http://127.0.0.1:33077)
+[21:58:25] server passed: frontend startup (http://127.0.0.1:33081)
+[21:58:25] api http://127.0.0.1:33077 / web http://127.0.0.1:33081
+[21:58:48] expense: FAIL (pass 51, fail 3, skip 4, error 0) -> C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f19_browser\results\expense.json
+[21:58:48] staged D:\f19_work\staged\library
+[21:58:49] linked dependencies 999f591b04a1c131 from D:\f19_work\_deps\999f591b04a1c131
+[21:58:53] server passed: backend migrate (isolated db) (temporary sqlite database)
+[21:58:53] server passed: backend startup (http://127.0.0.1:33352)
+[21:58:53] server passed: frontend startup (http://127.0.0.1:33355)
+[21:58:53] api http://127.0.0.1:33352 / web http://127.0.0.1:33355
+[21:59:21] library: FAIL (pass 72, fail 1, skip 1, error 0) -> C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f19_browser\results\library.json

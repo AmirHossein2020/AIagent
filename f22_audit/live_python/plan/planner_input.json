@@ -1,0 +1,801 @@
+{
+  "project_name": "Welcome to Python org",
+  "description": "Reconstruct Welcome to Python org as a frontend_only application from a validated website specification. 3 page(s): /jobs/, /psf-landing/, /. no database resources: every declared page is static content. Pages, routes, navigation, forms and design tokens come from the specification; behaviour that was not exercised during inspection stays unimplemented.",
+  "project_type": "frontend_only",
+  "resource": "",
+  "resources": [],
+  "domain_planned": false,
+  "dropped_scope": [],
+  "scaffold": "static",
+  "backend_tasks": [],
+  "frontend_tasks": [
+    "Render 3 declared page route(s)"
+  ],
+  "website": {
+    "planner_version": "1.0",
+    "plan_version": "1.0",
+    "plan_id": "wplan-fea6dfc1fbcd",
+    "reconstruction_id": "rec-93a1cd7c6dcd",
+    "source_url": "https://www.python.org/",
+    "project_type_basis": {
+      "value": "frontend_only",
+      "basis": "inferred",
+      "confidence": 0.7,
+      "note": "no data surface with write evidence was observed, so no backend is planned"
+    },
+    "pages": [
+      {
+        "id": "page-jobs",
+        "route": "/jobs/",
+        "url": "https://www.python.org/jobs/",
+        "title": "Python Job Board | Python.org",
+        "purpose": "content",
+        "purpose_basis": "inferred",
+        "parent_id": "page-root",
+        "components": [
+          "nav-footer-2",
+          "nav-primary-1",
+          "section-content",
+          "section-footer"
+        ],
+        "form_count": 1,
+        "section_roles": [
+          "content",
+          "content",
+          "header",
+          "content",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-psf-landing",
+        "route": "/psf-landing/",
+        "url": "https://www.python.org/psf-landing/",
+        "title": "Python Software Foundation",
+        "purpose": "content",
+        "purpose_basis": "inferred",
+        "parent_id": "page-root",
+        "components": [
+          "nav-footer-2",
+          "nav-primary-1",
+          "section-content",
+          "section-footer"
+        ],
+        "form_count": 1,
+        "section_roles": [
+          "content",
+          "content",
+          "header",
+          "content",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-root",
+        "route": "/",
+        "url": "https://www.python.org/",
+        "title": "Welcome to Python.org",
+        "purpose": "content",
+        "purpose_basis": "inferred",
+        "parent_id": "",
+        "components": [
+          "nav-footer-2",
+          "nav-primary-1",
+          "section-content",
+          "section-footer"
+        ],
+        "form_count": 1,
+        "section_roles": [
+          "content",
+          "content",
+          "header",
+          "content",
+          "footer"
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "path": "/",
+        "page_id": "page-root"
+      },
+      {
+        "path": "/jobs/",
+        "page_id": "page-jobs"
+      },
+      {
+        "path": "/psf-landing/",
+        "page_id": "page-psf-landing"
+      }
+    ],
+    "navigation": {
+      "primary": [
+        {
+          "label": "Python",
+          "target": "/",
+          "route": "/",
+          "page_id": "page-root",
+          "resolved": true
+        },
+        {
+          "label": "Jobs",
+          "target": "/jobs/",
+          "route": "/jobs/",
+          "page_id": "page-jobs",
+          "resolved": true
+        },
+        {
+          "label": "Community",
+          "target": "/community/",
+          "route": "/community/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "PSF",
+          "target": "/psf/",
+          "route": "/psf/",
+          "page_id": "",
+          "resolved": false
+        }
+      ],
+      "footer": [
+        {
+          "label": "About",
+          "target": "/about/",
+          "route": "/about/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Applications",
+          "target": "/about/apps/",
+          "route": "/about/apps/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Getting Started",
+          "target": "/about/gettingstarted/",
+          "route": "/about/gettingstarted/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Help",
+          "target": "/about/help/",
+          "route": "/about/help/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Quotes",
+          "target": "/about/quotes/",
+          "route": "/about/quotes/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Community",
+          "target": "/community/",
+          "route": "/community/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Diversity",
+          "target": "/community/diversity/",
+          "route": "/community/diversity/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Forums",
+          "target": "/community/forums/",
+          "route": "/community/forums/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "IRC",
+          "target": "/community/irc/",
+          "route": "/community/irc/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Mailing Lists",
+          "target": "/community/lists/",
+          "route": "/community/lists/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Docs",
+          "target": "/doc/",
+          "route": "/doc/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Documentation",
+          "target": "/doc/",
+          "route": "/doc/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Audio/Visual Talks",
+          "target": "/doc/av",
+          "route": "/doc/av",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Python Essays",
+          "target": "/doc/essays/",
+          "route": "/doc/essays/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Alternative Implementations",
+          "target": "/download/alternatives",
+          "route": "/download/alternatives",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Other Platforms",
+          "target": "/download/other/",
+          "route": "/download/other/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "All releases",
+          "target": "/downloads/",
+          "route": "/downloads/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Downloads",
+          "target": "/downloads/",
+          "route": "/downloads/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Android",
+          "target": "/downloads/android/",
+          "route": "/downloads/android/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "iOS",
+          "target": "/downloads/ios/",
+          "route": "/downloads/ios/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "macOS",
+          "target": "/downloads/macos/",
+          "route": "/downloads/macos/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Source code",
+          "target": "/downloads/source/",
+          "route": "/downloads/source/",
+          "page_id": "",
+          "resolved": false
+        },
+        {
+          "label": "Windows",
+          "target": "/downloads/windows/",
+          "route": "/downloads/windows/",
+          "page_id": "",
+          "resolved": false
+        }
+      ],
+      "unresolved": [
+        {
+          "target": "/community/",
+          "menu": "primary"
+        },
+        {
+          "target": "/psf/",
+          "menu": "primary"
+        },
+        {
+          "target": "/about/",
+          "menu": "footer"
+        },
+        {
+          "target": "/about/apps/",
+          "menu": "footer"
+        },
+        {
+          "target": "/about/gettingstarted/",
+          "menu": "footer"
+        },
+        {
+          "target": "/about/help/",
+          "menu": "footer"
+        },
+        {
+          "target": "/about/quotes/",
+          "menu": "footer"
+        },
+        {
+          "target": "/community/",
+          "menu": "footer"
+        },
+        {
+          "target": "/community/diversity/",
+          "menu": "footer"
+        },
+        {
+          "target": "/community/forums/",
+          "menu": "footer"
+        },
+        {
+          "target": "/community/irc/",
+          "menu": "footer"
+        },
+        {
+          "target": "/community/lists/",
+          "menu": "footer"
+        },
+        {
+          "target": "/doc/",
+          "menu": "footer"
+        },
+        {
+          "target": "/doc/",
+          "menu": "footer"
+        },
+        {
+          "target": "/doc/av",
+          "menu": "footer"
+        },
+        {
+          "target": "/doc/essays/",
+          "menu": "footer"
+        },
+        {
+          "target": "/download/alternatives",
+          "menu": "footer"
+        },
+        {
+          "target": "/download/other/",
+          "menu": "footer"
+        },
+        {
+          "target": "/downloads/",
+          "menu": "footer"
+        },
+        {
+          "target": "/downloads/",
+          "menu": "footer"
+        },
+        {
+          "target": "/downloads/android/",
+          "menu": "footer"
+        },
+        {
+          "target": "/downloads/ios/",
+          "menu": "footer"
+        },
+        {
+          "target": "/downloads/macos/",
+          "menu": "footer"
+        },
+        {
+          "target": "/downloads/source/",
+          "menu": "footer"
+        },
+        {
+          "target": "/downloads/windows/",
+          "menu": "footer"
+        }
+      ],
+      "parents": {
+        "page-jobs": "None",
+        "page-psf-landing": "None",
+        "page-root": "None"
+      }
+    },
+    "resource_names": [],
+    "unknowns": [
+      {
+        "scope": "https://docs.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://pypi.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/community/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://donate.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.linkedin.com/company/python-software-foundation/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://fosstodon.org/@ThePSF",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/community/irc/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://twitter.com/ThePSF",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/accounts/login/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/accounts/signup/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/about/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/about/apps/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/about/quotes/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/about/gettingstarted/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/about/help/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/about",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/downloads/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/downloads/source/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/downloads/windows/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/downloads/macos/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/downloads/android/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/downloads/ios/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/download/other/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/license.html",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/download/alternatives",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/psf-landing/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf-landing/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://docs.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://pypi.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/community/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf-landing/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf-landing/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://donate.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/psf-landing/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.linkedin.com/company/python-software-foundation/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://fosstodon.org/@ThePSF",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/community/irc/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://twitter.com/ThePSF",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/accounts/login/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/accounts/signup/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/about/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/mission/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/board/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/strategy/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/records/staff/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/annual-report/2024/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/fiscal-sponsorees/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/records/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/about/legal-and-policies/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/faq/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/developersinresidence/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/sponsorship/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/sponsors/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/sponsors/application/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/prospectus2026/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/psf/membership/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://docs.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://pypi.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/community/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://donate.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.linkedin.com/company/python-software-foundation/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://fosstodon.org/@ThePSF",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/community/irc/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://twitter.com/ThePSF",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/accounts/login/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/accounts/signup/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/types/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/back-end/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/big-data/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/cloud/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/database/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/finance/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/front-end/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/integration/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/lead/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/machine-learning/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/management/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/numeric-processing/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/systems/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/testing/",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://www.python.org/jobs/type/text-processing/",
+        "reason": "depth"
+      },
+      {
+        "scope": "page-root:identity.canonical_url",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-root:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-jobs:identity.canonical_url",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-jobs:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-psf-landing:identity.canonical_url",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-psf-landing:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      }
+    ],
+    "capabilities": {
+      "page_count": 3,
+      "resource_count": 0,
+      "requires_page_router": true,
+      "current_shell_support": {
+        "supported": false,
+        "basis": "inferred",
+        "confidence": 0.5,
+        "reason": "the F20 shell renders one tab per domain resource and cannot render a plan with none",
+        "limitation": "tabs are resources, not routes: declared routes are not rendered by the current shell"
+      }
+    }
+  }
+}

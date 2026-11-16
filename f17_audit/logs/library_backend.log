@@ -1,0 +1,64 @@
+[13/Nov/2026 03:48:31] "GET /api/books/ HTTP/1.1" 200 2
+[13/Nov/2026 03:48:31] "POST /api/authors/ HTTP/1.1" 201 77
+[13/Nov/2026 03:48:31] "POST /api/authors/ HTTP/1.1" 201 75
+[13/Nov/2026 03:48:31] "POST /api/members/ HTTP/1.1" 201 118
+[13/Nov/2026 03:48:31] "GET /api/authors/ HTTP/1.1" 200 155
+[13/Nov/2026 03:48:38] "GET /api/authors/ HTTP/1.1" 200 155
+[13/Nov/2026 03:48:38] "GET /api/loans/ HTTP/1.1" 200 2
+[13/Nov/2026 03:48:38] "GET /api/books/ HTTP/1.1" 200 2
+[13/Nov/2026 03:48:38] "GET /api/members/ HTTP/1.1" 200 120
+[13/Nov/2026 03:48:38] "GET /api/authors/ HTTP/1.1" 200 155
+[13/Nov/2026 03:48:38] "GET /api/loans/ HTTP/1.1" 200 2
+[13/Nov/2026 03:48:38] "GET /api/books/ HTTP/1.1" 200 2
+[13/Nov/2026 03:48:38] "GET /api/members/ HTTP/1.1" 200 120
+Bad Request: /api/books/
+[13/Nov/2026 03:48:52] "POST /api/books/ HTTP/1.1" 400 57
+[13/Nov/2026 03:48:54] "GET /api/books/ HTTP/1.1" 200 2
+[13/Nov/2026 03:49:10] "POST /api/books/ HTTP/1.1" 201 129
+[13/Nov/2026 03:49:11] "GET /api/books/ HTTP/1.1" 200 131
+[13/Nov/2026 03:49:26] "GET /api/books/1/ HTTP/1.1" 200 129
+[13/Nov/2026 03:49:47] "POST /api/books/ HTTP/1.1" 201 133
+[13/Nov/2026 03:49:58] "GET /api/books/ HTTP/1.1" 200 265
+[13/Nov/2026 03:50:16] "GET /api/authors/ HTTP/1.1" 200 155
+[13/Nov/2026 03:50:16] "GET /api/members/ HTTP/1.1" 200 120
+[13/Nov/2026 03:50:16] "GET /api/loans/ HTTP/1.1" 200 2
+[13/Nov/2026 03:50:16] "GET /api/books/ HTTP/1.1" 200 265
+[13/Nov/2026 03:50:16] "GET /api/loans/ HTTP/1.1" 200 2
+[13/Nov/2026 03:50:16] "GET /api/authors/ HTTP/1.1" 200 155
+[13/Nov/2026 03:50:16] "GET /api/members/ HTTP/1.1" 200 120
+[13/Nov/2026 03:50:16] "GET /api/books/ HTTP/1.1" 200 265
+Bad Request: /api/books/
+[13/Nov/2026 03:50:39] "POST /api/books/ HTTP/1.1" 400 57
+[13/Nov/2026 03:50:41] "GET /api/books/ HTTP/1.1" 200 265
+Bad Request: /api/loans/
+[13/Nov/2026 03:50:55] "POST /api/loans/ HTTP/1.1" 400 129
+[13/Nov/2026 03:50:57] "GET /api/loans/ HTTP/1.1" 200 2
+Bad Request: /api/members/
+[13/Nov/2026 03:51:13] "POST /api/members/ HTTP/1.1" 400 86
+[13/Nov/2026 03:51:15] "GET /api/members/ HTTP/1.1" 200 120
+Operations to perform:
+  Apply all migrations: admin, auth, author, book, contenttypes, loan, member, sessions
+Running migrations:
+  No migrations to apply.
+[13/Nov/2026 04:00:52] "GET /api/books/ HTTP/1.1" 200 265
+[13/Nov/2026 04:00:52] "GET /api/books/ HTTP/1.1" 200 265
+[13/Nov/2026 04:00:55] "GET /api/authors/ HTTP/1.1" 200 155
+[13/Nov/2026 04:00:55] "GET /api/books/ HTTP/1.1" 200 265
+[13/Nov/2026 04:00:55] "GET /api/loans/ HTTP/1.1" 200 2
+[13/Nov/2026 04:00:55] "GET /api/authors/ HTTP/1.1" 200 155
+[13/Nov/2026 04:00:55] "GET /api/members/ HTTP/1.1" 200 120
+[13/Nov/2026 04:00:55] "GET /api/loans/ HTTP/1.1" 200 2
+[13/Nov/2026 04:00:55] "GET /api/books/ HTTP/1.1" 200 265
+[13/Nov/2026 04:00:55] "GET /api/members/ HTTP/1.1" 200 120
+[13/Nov/2026 04:00:57] "GET /api/books/ HTTP/1.1" 200 265
+[13/Nov/2026 04:00:57] "GET /api/books/ HTTP/1.1" 200 265
+[13/Nov/2026 04:01:01] "GET /api/loans/ HTTP/1.1" 200 2
+[13/Nov/2026 04:01:01] "GET /api/authors/ HTTP/1.1" 200 155
+[13/Nov/2026 04:01:01] "GET /api/members/ HTTP/1.1" 200 120
+[13/Nov/2026 04:01:01] "GET /api/books/ HTTP/1.1" 200 265
+[13/Nov/2026 04:01:01] "GET /api/loans/ HTTP/1.1" 200 2
+[13/Nov/2026 04:01:01] "GET /api/authors/ HTTP/1.1" 200 155
+[13/Nov/2026 04:01:01] "GET /api/members/ HTTP/1.1" 200 120
+[13/Nov/2026 04:01:01] "GET /api/books/ HTTP/1.1" 200 265
+Bad Request: /api/books/
+[13/Nov/2026 04:01:16] "POST /api/books/ HTTP/1.1" 400 57

@@ -1,6 +1,7 @@
 from core.ai_client import AIClient
 from core.project_contract import api_names
 from core.domain import contract_from_plan, plural_name
+from agents.frontend_runtime import app_source as render_app_source
 import re
 
 
@@ -14,10 +15,38 @@ class FrontendGeneratorAgent:
     def _domain_contract(file_path, domain):
         """Describe the real generated domain instead of a fixed schema."""
         resources = domain.resources
+        if file_path.endswith("appConfig.js"):
+            # The only frontend file a model writes in a domain project: the
+            # page copy, never the shell. Every value has a generated fallback,
+            # so a wrong label cannot break navigation or a request.
+            import json as _json
+
+            labels = {
+                resource.name: plural_name(resource.model).capitalize()
+                for resource in resources
+            }
+            return (
+                "Write the application page copy. Export exactly two names:\n"
+                "export const APP_SUBTITLE = \"<one sentence describing what this "
+                "application manages>\";\n"
+                "export const PAGE_LABELS = "
+                + _json.dumps(labels, indent=2)
+                + ";\n"
+                "Change only the label strings and the subtitle sentence; keep every "
+                "key exactly as listed, keep both exports, import nothing, and do not "
+                "add navigation, React code, components or API calls. The shell that "
+                "renders this file is generated and is not yours to write.\n"
+                "Application resources: "
+                + ", ".join(f"{item.name} (fields {', '.join(f.name for f in item.fields)})" for item in resources)
+                + ". Project: "
+                + domain.project_name
+                + "."
+            )
         if file_path.endswith("App.jsx"):
             pages = ", ".join(page.page_name for page in resources)
             described = []
             imported = []
+            mapping = []
             for item in resources:
                 field_names = ", ".join(field.name for field in item.fields)
                 described.append(f"{item.name} (/api/{item.api_path}/, fields {field_names})")
@@ -25,16 +54,38 @@ class FrontendGeneratorAgent:
                 imported.extend(
                     names[key] for key in ("list", "create", "update", "delete")
                 )
+                mapping.append(
+                    f"  {item.name}: {{ list: {names['list']}, create: {names['create']}, "
+                    f"update: {names['update']}, remove: {names['delete']} }},"
+                )
+            first = resources[0]
             return (
                 "Compose the application shell only: render the existing pages ("
                 + pages
-                + "). Each page already owns its form, list and item components and receives "
+                + "). Every page already owns its form, list and item components and receives "
                 "items, onCreate, onUpdate, onDelete and onToggle props from App. "
-                "src/api.js has NO default export; import its named functions exactly: "
+                "Record state and record identity belong to the generated controller: import "
+                "{ useResources } from './crud.js'; never call the API helpers yourself, never "
+                "keep records in your own state, never compare a record with an id. "
+                "Use this shape and fill in the pages you render:\n"
+                "import { useState } from 'react';\n"
+                "import { useResources } from './crud.js';\n"
                 "import { "
                 + ", ".join(imported)
-                + " } from './api.js'; never write `import api from './api.js'`. "
-                "Resources and their fields: "
+                + " } from './api.js';\n"
+                + "const resources = {\n"
+                + "\n".join(mapping)
+                + "\n};\n"
+                "export default function App() {\n"
+                f"  const [active, setActive] = useState('{first.name}');\n"
+                "  const { items, error, create, update, remove } = useResources(resources);\n"
+                "  return (<main className=\"app\">{"
+                f"<{first.page_name} items={{items.{first.name}}} "
+                f"onCreate={{(payload) => create('{first.name}', payload)}} "
+                f"onUpdate={{(record, changes) => update('{first.name}', record, changes)}} "
+                f"onDelete={{(record) => remove('{first.name}', record)}} />"
+                "}</main>);\n}\n"
+                "src/api.js has NO default export. Resources and their fields: "
                 + "; ".join(described)
                 + ". Keep the import of './App.css', render a page heading as <h1>, and show "
                 "request failures in a role=\"alert\" element. Do not add packages, routing "
@@ -85,6 +136,13 @@ class FrontendGeneratorAgent:
         return "Use only dependencies already in package.json."
 
     def generate(self, project_description, file_path, memory=None, project_context="", resource=None, domain=None):
+        if file_path.endswith("App.jsx") and domain is not None and len(domain.resources) > 1:
+            # F20: a multi-resource project has exactly one shell, and no model
+            # may author a second one. A caller that still schedules App.jsx gets
+            # the canonical shell directly, without a model round trip. The
+            # single-resource template path keeps its own composed App.
+            print("App.jsx is generated deterministically; the model is not asked for a shell.")
+            return {"path": file_path, "content": render_app_source(domain)}
         if resource is None:
             project = getattr(memory, "project", None) or {}
             resource = project.get("resource", "item")

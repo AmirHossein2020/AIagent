@@ -1,0 +1,184 @@
+{
+  "scenario": "learning",
+  "request": "Create a learning management application with a Django REST API and a React frontend where courses contain lessons, students enrol in courses, and each enrolment has a status.",
+  "started": 1794743582.334967,
+  "planner_output": {
+    "project_name": "Learning Management System",
+    "description": "Create a learning management application with a Django REST API and a React frontend where courses contain lessons, students enrol in courses, and each enrolment has a status.",
+    "project_type": "full_stack",
+    "resource": "course",
+    "domain_planned": true,
+    "resources": [
+      {
+        "name": "course",
+        "api_path": "courses",
+        "page": "CoursePage",
+        "components": [
+          "CourseForm",
+          "CourseList",
+          "CourseItem"
+        ],
+        "fields": [
+          {
+            "name": "title",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "required": false,
+            "default": ""
+          }
+        ]
+      },
+      {
+        "name": "lesson",
+        "api_path": "lessons",
+        "page": "LessonPage",
+        "components": [
+          "LessonForm",
+          "LessonList",
+          "LessonItem"
+        ],
+        "fields": [
+          {
+            "name": "title",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "content",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "order",
+            "type": "int",
+            "required": true
+          },
+          {
+            "name": "course",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "course",
+            "on_delete": "CASCADE"
+          }
+        ]
+      },
+      {
+        "name": "student",
+        "api_path": "students",
+        "page": "StudentPage",
+        "components": [
+          "StudentForm",
+          "StudentList",
+          "StudentItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "enrolment",
+        "api_path": "enrolments",
+        "page": "EnrolmentPage",
+        "components": [
+          "EnrolmentForm",
+          "EnrolmentList",
+          "EnrolmentItem"
+        ],
+        "fields": [
+          {
+            "name": "student",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "student",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "course",
+            "type": "int",
+            "required": true,
+            "relation": "fk",
+            "related_to": "course",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "status",
+            "type": "str",
+            "required": true,
+            "choices": [
+              "enrolled",
+              "completed",
+              "dropped"
+            ]
+          }
+        ]
+      }
+    ],
+    "dropped_scope": [
+      "Document API endpoints using OpenAPI/Swagger.",
+      "Create components: CourseList, CourseDetail, LessonList, LessonDetail, EnrolmentForm, StudentDashboard.",
+      "Implement routing with React Router for navigation between courses, lessons, and enrolment pages.",
+      "Use Axios or Fetch API to consume the Django REST API endpoints.",
+      "Style components with CSS or a UI library like Material-UI."
+    ],
+    "scaffold": "crud",
+    "backend_tasks": [
+      "Define Django models for Course, Lesson, Student, and Enrolment with appropriate fields and relationships.",
+      "Create serializers for each model using Django REST Framework.",
+      "Implement viewsets and routers for CRUD operations on courses, lessons, students, and enrolments.",
+      "Write unit tests for models, serializers, and API endpoints.",
+      "Set up database migrations and run tests.",
+      "Configure Django settings for REST framework and CORS."
+    ],
+    "frontend_tasks": [
+      "Set up React project with create-react-app or Vite.",
+      "Build forms for enrolling students in courses and updating enrolment status.",
+      "Write unit tests for React components using Jest and React Testing Library."
+    ]
+  },
+  "architecture": {
+    "project_name": "Learning Management System",
+    "backend_apps": [
+      "course",
+      "lesson",
+      "student",
+      "enrolment"
+    ],
+    "frontend_pages": [
+      "CoursePage",
+      "LessonPage",
+      "StudentPage",
+      "EnrolmentPage"
+    ],
+    "frontend_components": [
+      "CourseForm",
+      "CourseList",
+      "CourseItem",
+      "LessonForm",
+      "LessonList",
+      "LessonItem",
+      "StudentForm",
+      "StudentList",
+      "StudentItem",
+      "EnrolmentForm",
+      "EnrolmentList",
+      "EnrolmentItem"
+    ]
+  },
+  "pipeline_success": true,
+  "seconds": 60.9
+}

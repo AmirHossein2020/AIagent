@@ -164,6 +164,61 @@ def _check_api_usage(errors, app_source, api_source):
             errors.append(
                 "frontend/src/App.jsx default-imports ./api.js, which only provides named exports"
             )
+    _check_update_handlers(errors, app_source)
+
+
+def _check_update_handlers(errors, app_source):
+    """`onUpdate` is called with (record, changes) by every item component.
+
+    A handler that declares a single parameter silently drops the changes, so
+    an edit re-sends the unchanged record and the user's input is lost.
+    """
+    for prop in re.findall(r"onUpdate=\{\{?\s*([A-Za-z_$][\w$]*)\s*\}?\}", app_source):
+        declaration = re.search(
+            rf"(?:function\s+{re.escape(prop)}\s*\(|(?:const|let|var)\s+{re.escape(prop)}\s*=\s*(?:async\s*)?)\(?([^)=\n]*)\)?",
+            app_source,
+        )
+        if declaration is None:
+            continue
+        parameters = [part for part in declaration.group(1).split(",") if part.strip()]
+        if len(parameters) < 2:
+            errors.append(
+                f"frontend/src/App.jsx: {prop} ignores the changed values (onUpdate passes record, changes)"
+            )
+
+
+def _check_crud_controller(errors, frontend, app_source):
+    """Record state, identity and mutations belong to the generated controller.
+
+    The controller resolves the canonical id, replaces the matching record from
+    the server response and removes only the deleted record. An App.jsx that
+    keeps its own records state, or calls the API helpers itself, re-introduces
+    the callback mismatch where a record is compared with an id.
+    """
+    source_dir = frontend / "src"
+    identity_source = _read(source_dir / "recordIdentity.js")
+    controller_source = _read(source_dir / "crud.js")
+    if not controller_source:
+        return
+    for helper in ("recordId", "sameRecord", "mergeRecord", "removeRecord", "requireRecordId"):
+        if f"function {helper}" not in identity_source:
+            errors.append(f"frontend/src/recordIdentity.js is missing {helper}()")
+    if "export function useResources" not in controller_source:
+        errors.append("frontend/src/crud.js does not export useResources()")
+    if "mergeRecord(" not in controller_source:
+        errors.append("frontend/src/crud.js does not reconcile the updated record")
+    if "removeRecord(" not in controller_source:
+        errors.append("frontend/src/crud.js does not remove the deleted record")
+    if not app_source:
+        return
+    if "./crud.js" not in app_source or "useResources" not in app_source:
+        errors.append(
+            "frontend/src/App.jsx must use the shared CRUD controller (./crud.js -> useResources)"
+        )
+    if re.search(r"\b(?:update|delete)[A-Z]\w*\s*\(", app_source):
+        errors.append(
+            "frontend/src/App.jsx calls the API client directly; mutations must go through useResources()"
+        )
 
 
 def _validate_frontend(errors, contract, frontend):
@@ -179,6 +234,7 @@ def _validate_frontend(errors, contract, frontend):
         errors.append("frontend/src/App.jsx must use the shared API client (./api.js)")
     elif api_source:
         _check_api_usage(errors, app_source, api_source)
+    _check_crud_controller(errors, frontend, app_source)
 
     for resource in contract.resources:
         if api_source:
@@ -204,22 +260,67 @@ def _validate_frontend(errors, contract, frontend):
         if app_source and resource.page_name not in app_source:
             errors.append(f"frontend/src/App.jsx does not render {resource.page_name}")
 
-        haystack = "\n".join(
-            _read(components / f"{name}.jsx") + (_read(page) if page.exists() else "")
-            for name in (form, listing, item)
+        # The shared field metadata is part of what renders the form: a field
+        # declared there is rendered by the shared control component.
+        schema_source = _read(frontend / "src" / "fieldSchema.js")
+        haystack = (
+            "\n".join(
+                _read(components / f"{name}.jsx") + (_read(page) if page.exists() else "")
+                for name in (form, listing, item)
+            )
+            + "\n"
+            + schema_source
         )
         for field in resource.fields:
             if field.name not in haystack:
                 errors.append(f"frontend does not reference contract field '{field.name}'")
 
+        # The loop above is a substring test, so 'unit_price' would satisfy
+        # 'price'. The shared metadata is the authoritative declaration: match a
+        # whole `name: "..."` entry instead.
+        declared_names = set(re.findall(r'name: "([A-Za-z_][A-Za-z0-9_]*)"', schema_source))
+        for field in resource.fields:
+            if field.name not in declared_names:
+                errors.append(
+                    f"frontend field metadata does not declare contract field '{field.name}'"
+                )
+
         # Each component has its own duty: the form must offer every writable
         # field, and the row must not read a field the backend never declares.
         form_source = _read(components / f"{form}.jsx")
+        shared_controls = "FieldControl" in form_source and f"FIELDS.{resource.name}" in form_source
+        item_source = _read(components / f"{item}.jsx")
+        if not shared_controls:
+            errors.append(
+                f"frontend form {form}.jsx does not use the shared FieldControl renderer "
+                f"with FIELDS.{resource.name}"
+            )
+        if "FieldControl" not in item_source:
+            errors.append(
+                f"frontend component {item}.jsx does not use the shared FieldControl renderer"
+            )
         for field in resource.fields:
-            if field.name not in form_source:
+            if field.name in form_source:
+                continue
+            if shared_controls and field.name in declared_names:
+                continue
+            errors.append(
+                f"frontend form {form}.jsx does not offer contract field '{field.name}'"
+            )
+        for handler in re.findall(r"onChange=\{[^\n]*\}", form_source):
+            # `onChange={(event) => setX(value)}` compiles but writes undefined,
+            # so the input never updates state; the handler must read the event.
+            if "event.target" not in handler and "target.value" not in handler:
                 errors.append(
-                    f"frontend form {form}.jsx does not offer contract field '{field.name}'"
+                    f"frontend form {form}.jsx ignores the change event: {handler.strip()}"
                 )
+        saving_at = form_source.find("setSaving(true)")
+        validation_at = form_source.find("is required.")
+        if -1 < saving_at < validation_at:
+            errors.append(
+                f"frontend form {form}.jsx marks itself saving before validating, "
+                "which leaves the submit button disabled"
+            )
         known = {field.name for field in resource.fields} | {"id", "created_at"}
         used = set(
             re.findall(r"\b(?:item|edit)\.([a-z_][a-z0-9_]*)", _read(components / f"{item}.jsx"))
