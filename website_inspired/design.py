@@ -194,6 +194,8 @@ def derive_design(plan, seed, brand):
     # Two accent roles, because one colour cannot do both jobs: the fill keeps the
     # brand hue (its own text is contrast checked against it), while links and accent
     # text are walked until they are readable on the surface.
+    # A button fill has to carry white text even when the reference's accent is light.
+    accent = _ensure_contrast(accent, (255, 255, 255, 1.0), MIN_TEXT_CONTRAST)
     on_accent = _ensure_contrast(readable_on(accent), accent, MIN_TEXT_CONTRAST, darker=False)
     accent_text = _ensure_contrast(accent, surface, MIN_TEXT_CONTRAST)
     border = rgba_of(mix(ink, surface, 0.72), 0.28)
@@ -288,6 +290,11 @@ def derive_design(plan, seed, brand):
 
 SERIF_STACK = 'Georgia, "Iowan Old Style", Charter, "Palatino Linotype", serif'
 SANS_STACK = 'Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif'
+# Used when the reference itself asks for Inter: the new site keeps a sans character
+# but must not render in the reference's own first family.
+ALT_SANS_STACK = '"Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif'
+# Used when the reference's own first family is a system alias we would otherwise share.
+PLAIN_SANS_STACK = 'Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
 # Named serif families only. "serif" is deliberately absent as a marker: it is a
 # substring of "sans-serif", which would make every sans-serif reference serif.
 SERIF_MARKERS = ("georgia", "times", "palatino", "iowan", "charter", "garamond", "book antiqua", "hoefler")
@@ -323,9 +330,15 @@ def _font_stack(tokens, brand):
     families that ship with common systems, so the new site renders consistently and
     has no network dependency.
     """
-    for stack in _reference_fonts(tokens)[:1]:
+    fonts = _reference_fonts(tokens)
+    for stack in fonts[:1]:
         if _is_serif(stack):
             return SERIF_STACK
+    first = (_families_in(fonts[0])[0].lower() if fonts else "")
+    if first == "inter":
+        return ALT_SANS_STACK
+    if first in {"-apple-system", "system-ui", "blinkmacsystemfont"}:
+        return PLAIN_SANS_STACK
     return SANS_STACK
 
 

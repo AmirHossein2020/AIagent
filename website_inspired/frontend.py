@@ -257,16 +257,17 @@ export default function __NAME__() {
 """
 
 PAGE_LAYOUT_TEMPLATE = """import Section from "./Section.jsx";
+import DocsNav from "./DocsNav.jsx";
 
 export default function PageLayout({ page }) {
   if (!page) {
     return null;
   }
   const first = page.sections[0];
-  const firstIsHero = first && first.kind === "hero";
-  return (
-    <article className="page" data-page-id={page.id} data-route={page.route}>
-      {firstIsHero ? null : (
+  const firstIsLead = first && (first.kind === "hero" || first.kind === "article");
+  const body = (
+    <>
+      {firstIsLead ? null : (
         <header className="page-header">
           <p className="page-header__eyebrow">{page.navLabel}</p>
           <h1 className="page-header__title">{page.title}</h1>
@@ -278,6 +279,19 @@ export default function PageLayout({ page }) {
           <Section key={page.id + "-section-" + index} section={section} index={index} />
         ))}
       </div>
+    </>
+  );
+  if (page.layout === "docs") {
+    return (
+      <article className="page page--docs" data-page-id={page.id} data-route={page.route}>
+        <DocsNav current={page.id} />
+        <div className="page__body">{body}</div>
+      </article>
+    );
+  }
+  return (
+    <article className="page" data-page-id={page.id} data-route={page.route}>
+      {body}
     </article>
   );
 }
@@ -297,6 +311,10 @@ import Modules from "./Modules.jsx";
 import Releases from "./Releases.jsx";
 import ContactForm from "./ContactForm.jsx";
 import Newsletter from "./Newsletter.jsx";
+import Article from "./Article.jsx";
+import Topics from "./Topics.jsx";
+import CodeBlock from "./CodeBlock.jsx";
+import Pager from "./Pager.jsx";
 
 // Every content kind the brief can emit has exactly one renderer. A kind without a
 // renderer fails generation, so this table is the contract between the two stages.
@@ -315,6 +333,10 @@ const RENDERERS = {
   releases: Releases,
   contact: ContactForm,
   newsletter: Newsletter,
+  article: Article,
+  topics: Topics,
+  code: CodeBlock,
+  pager: Pager,
 };
 
 export default function Section({ section, index }) {
@@ -850,7 +872,13 @@ export default function Articles({ section }) {
                   <p className="article__tag">{item.tag}</p>
                   <p className="article__meta">{item.meta}</p>
                 </div>
-                <h3 className="article__title">{item.title}</h3>
+                <h3 className="article__title">
+                  {item.route ? (
+                    <a href={href(item.route)} data-story-link={item.id}>{item.title}</a>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
                 <p className="article__summary">{item.summary}</p>
                 <button
                   type="button"
@@ -1137,6 +1165,195 @@ export default function Newsletter({ section }) {
 }
 """
 
+DOCS_NAV_TEMPLATE = """import { href } from "../router.js";
+import { SITE } from "../site.js";
+
+// The documentation sidebar is generated from the brief's docs pages, so a page and
+// its navigation come from the same record and cannot disagree.
+export default function DocsNav({ current }) {
+  const groups = SITE.docsNav || [];
+  if (!groups.length) {
+    return null;
+  }
+  return (
+    <aside className="docs-nav" aria-label="Documentation">
+      <a className="docs-nav__home" href={href(SITE.home.route)}>{SITE.brand.monogram} docs</a>
+      {groups.map((group) => (
+        <section className="docs-nav__group" key={group.label}>
+          <h2 className="docs-nav__label">{group.label}</h2>
+          <ul className="docs-nav__list">
+            {group.items.map((item) => (
+              <li key={item.route}>
+                <a
+                  className={"docs-nav__link" + (item.page_id === current ? " docs-nav__link--active" : "")}
+                  href={href(item.route)}
+                  data-docs-link={item.page_id}
+                  aria-current={item.page_id === current ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </aside>
+  );
+}
+"""
+
+ARTICLE_TEMPLATE = """import { href } from "../router.js";
+import CodeBlock from "./CodeBlock.jsx";
+
+function Block({ block }) {
+  if (block.type === "h2") {
+    return <h2 className="article-body__heading">{block.text}</h2>;
+  }
+  if (block.type === "h3") {
+    return <h3 className="article-body__subheading">{block.text}</h3>;
+  }
+  if (block.type === "quote") {
+    return (
+      <blockquote className="article-body__quote">
+        <p>{block.text}</p>
+        {block.attribution ? <cite>{block.attribution}</cite> : null}
+      </blockquote>
+    );
+  }
+  if (block.type === "list") {
+    return (
+      <ul className="article-body__list">
+        {block.items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    );
+  }
+  if (block.type === "code") {
+    return <CodeBlock section={{ code: block.code, language: block.language, caption: block.caption }} compact />;
+  }
+  return <p className="article-body__paragraph">{block.text}</p>;
+}
+
+export default function Article({ section }) {
+  const isEditorial = Boolean(section.author);
+  return (
+    <section className={"article-body" + (isEditorial ? " article-body--editorial" : "")} data-section-kind="article">
+      <header className="article-body__head">
+        {section.tag ? <p className="article-body__tag">{section.tag}</p> : null}
+        <h1 className="article-body__title">{section.title}</h1>
+        <p className="article-body__dek">{section.dek}</p>
+        {isEditorial ? (
+          <p className="article-body__meta" data-article-meta="true">
+            {section.author} · {section.published} · {section.reading_time}
+          </p>
+        ) : null}
+        {section.sample_note ? (
+          <p className="article-body__sample" data-sample-note="true">{section.sample_note}</p>
+        ) : null}
+      </header>
+      <div className="article-body__content">
+        {section.blocks.map((block, index) => (
+          <Block key={section.title + "-block-" + index} block={block} />
+        ))}
+      </div>
+      {section.related && section.related.length ? (
+        <aside className="article-body__related" aria-label="Related stories">
+          <h2 className="article-body__related-title">Related</h2>
+          <ul>
+            {section.related.map((entry) => (
+              <li key={entry.route}>
+                <a href={href(entry.route)} data-related-link={entry.route}>{entry.title}</a>
+                <span>{entry.tag}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      ) : null}
+    </section>
+  );
+}
+"""
+
+TOPICS_TEMPLATE = """import { href } from "../router.js";
+
+export default function Topics({ section }) {
+  return (
+    <section className="section section--topics" data-section-kind="topics">
+      <header className="section__header">
+        <h2 className="section__title">{section.title}</h2>
+        {section.intro ? <p className="section__intro">{section.intro}</p> : null}
+      </header>
+      <div className="topic-grid">
+        {section.items.map((item) => (
+          <a className="topic-card" key={item.route} href={href(item.route)} data-topic-link={item.route}>
+            <p className="topic-card__count">{item.count} {item.count === 1 ? "story" : "stories"}</p>
+            <h3 className="topic-card__title">{item.label}</h3>
+            <p className="topic-card__blurb">{item.blurb}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+"""
+
+CODE_TEMPLATE = """import { useState } from "react";
+
+export default function CodeBlock({ section, compact = false }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(section.code);
+    } catch (error) {
+      // Clipboard access can be denied; the button still reports what it did.
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  }
+
+  return (
+    <figure className={"code-block" + (compact ? " code-block--compact" : "")} data-section-kind={compact ? undefined : "code"}>
+      <header className="code-block__head">
+        <p className="code-block__caption">{section.caption || section.language || "code"}</p>
+        <button type="button" className="code-block__copy" data-copy-code onClick={copy} aria-label="Copy code">
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </header>
+      {section.title ? <p className="code-block__title">{section.title}</p> : null}
+      <pre className="code-block__pre"><code data-code-language={section.language || "text"}>{section.code}</code></pre>
+      {section.note ? <figcaption className="code-block__note">{section.note}</figcaption> : null}
+    </figure>
+  );
+}
+"""
+
+PAGER_TEMPLATE = """import { href } from "../router.js";
+
+export default function Pager({ section }) {
+  if (!section.prev && !section.next) {
+    return null;
+  }
+  return (
+    <nav className="pager" aria-label="Previous and next pages" data-section-kind="pager">
+      {section.prev ? (
+        <a className="pager__link pager__link--prev" href={href(section.prev.route)} data-pager="prev">
+          <span className="pager__label">Previous</span>
+          <span className="pager__title">{section.prev.label}</span>
+        </a>
+      ) : null}
+      {section.next ? (
+        <a className="pager__link pager__link--next" href={href(section.next.route)} data-pager="next">
+          <span className="pager__label">Next</span>
+          <span className="pager__title">{section.next.label}</span>
+        </a>
+      ) : null}
+    </nav>
+  );
+}
+"""
+
 NOT_FOUND_TEMPLATE = """import { SITE } from "../site.js";
 import { href } from "../router.js";
 
@@ -1205,6 +1422,7 @@ def site_payload(brief):
                 "id": page.get("id", ""),
                 "route": page.get("route", ""),
                 "navLabel": page.get("nav_label", ""),
+                "layout": page.get("layout", ""),
                 "title": page.get("title", ""),
                 "summary": page.get("summary", ""),
                 "sections": list(page.get("sections") or []),
@@ -1212,6 +1430,7 @@ def site_payload(brief):
             for page in site.get("pages") or []
         ],
         "nav": list(site.get("nav") or []),
+        "docsNav": list(site.get("docs_nav") or []),
         "inspiredBy": site.get("inspired_by") or {},
         "disclaimers": site.get("disclaimers") or {},
     }
@@ -2555,6 +2774,350 @@ code {
 }
 
 /* ---------------------------------------------------------------- footer */
+/* Documentation shell */
+.page--docs {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  gap: var(--space-xl);
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+  align-items: start;
+}
+
+.docs-nav {
+  position: sticky;
+  top: var(--space-lg);
+  border-right: 1px solid var(--color-border);
+  padding-right: var(--space-lg);
+}
+
+.docs-nav__home {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+  margin-bottom: var(--space-lg);
+}
+
+.docs-nav__group + .docs-nav__group {
+  margin-top: var(--space-lg);
+}
+
+.docs-nav__label {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.docs-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.docs-nav__link {
+  display: block;
+  padding: 6px 10px;
+  border-left: 2px solid transparent;
+  color: var(--color-ink);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.docs-nav__link:hover {
+  background: var(--color-sunken);
+}
+
+.docs-nav__link--active {
+  border-left-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  font-weight: 600;
+}
+
+.page__body {
+  min-width: 0;
+}
+
+/* Article body and documentation prose */
+.article-body {
+  max-width: var(--reading);
+}
+
+.article-body__tag {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-accent-text);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.article-body__title {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  line-height: 1.12;
+}
+
+.article-body__dek {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+}
+
+.article-body__meta {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.article-body__sample {
+  margin: 0 0 var(--space-lg);
+  padding: var(--space-xs) var(--space-sm);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-accent-soft);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.article-body__paragraph {
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+}
+
+.article-body__heading {
+  margin: var(--space-xl) 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+}
+
+.article-body__subheading {
+  margin: var(--space-lg) 0 var(--space-xs);
+  font-size: var(--text-xl);
+}
+
+.article-body__quote {
+  margin: var(--space-lg) 0;
+  padding: var(--space-sm) var(--space-lg);
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-raised);
+}
+
+.article-body__quote p {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.4;
+}
+
+.article-body__quote cite {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  font-style: normal;
+}
+
+.article-body__list {
+  margin: 0 0 var(--space-md);
+  padding-left: var(--space-lg);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.article-body__related {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.article-body__related h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-lg);
+}
+
+.article-body__related ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.article-body__related li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+}
+
+.article-body__related span {
+  color: var(--color-muted);
+}
+
+/* Code blocks */
+.code-block {
+  margin: var(--space-lg) 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-sunken);
+  overflow: hidden;
+}
+
+.code-block__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.code-block__caption {
+  margin: 0;
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.code-block__copy {
+  border: 1px solid var(--color-border);
+  background: var(--color-raised);
+  color: var(--color-ink);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--text-xs);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.code-block__pre {
+  margin: 0;
+  padding: var(--space-sm);
+  overflow-x: auto;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.code-block__title {
+  margin: var(--space-sm) var(--space-sm) 0;
+  font-weight: 600;
+}
+
+.code-block__note {
+  padding: 0 var(--space-sm) var(--space-sm);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.code-block--compact {
+  margin: var(--space-md) 0;
+}
+
+/* Pager, topics, article links */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.pager__link {
+  display: grid;
+  gap: 2px;
+  max-width: 45%;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.pager__link--next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.pager__label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+}
+
+.pager__title {
+  font-weight: 600;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+.topic-card {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-raised);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.topic-card:hover {
+  border-color: var(--color-accent);
+}
+
+.topic-card__count {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-accent-text);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.topic-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.topic-card__blurb {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.article__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.article__title a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .page--docs {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--space-lg);
+  }
+
+  .docs-nav {
+    position: static;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+    padding: 0 0 var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+}
+
 .site-footer {
   border-top: 1px solid var(--color-border);
   background: var(--color-raised);
@@ -2764,6 +3327,11 @@ def frontend_files(brief):
         "frontend/src/components/Releases.jsx": RELEASES_TEMPLATE,
         "frontend/src/components/ContactForm.jsx": CONTACT_TEMPLATE,
         "frontend/src/components/Newsletter.jsx": NEWSLETTER_TEMPLATE,
+        "frontend/src/components/DocsNav.jsx": DOCS_NAV_TEMPLATE,
+        "frontend/src/components/Article.jsx": ARTICLE_TEMPLATE,
+        "frontend/src/components/Topics.jsx": TOPICS_TEMPLATE,
+        "frontend/src/components/CodeBlock.jsx": CODE_TEMPLATE,
+        "frontend/src/components/Pager.jsx": PAGER_TEMPLATE,
         "frontend/src/pages/NotFoundPage.jsx": NOT_FOUND_TEMPLATE,
     }
     for page in pages:

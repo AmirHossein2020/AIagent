@@ -1,0 +1,858 @@
+{
+  "project_name": "The Python Tutorial Python 3 15 2 documentation",
+  "description": "Reconstruct The Python Tutorial Python 3 15 2 documentation as a frontend_only application from a validated website specification. 7 page(s): /3/bugs.html, /3/genindex.html, /3/improve-page.html, /3/index.html, /3/py-modindex.html, /3/tutorial/, and 1 more. no database resources: every declared page is static content. Pages, routes, navigation, forms and design tokens come from the specification; behaviour that was not exercised during inspection stays unimplemented.",
+  "project_type": "frontend_only",
+  "resource": "",
+  "resources": [],
+  "domain_planned": false,
+  "dropped_scope": [],
+  "scaffold": "static",
+  "backend_tasks": [],
+  "frontend_tasks": [
+    "Render 7 declared page route(s)"
+  ],
+  "website": {
+    "planner_version": "1.0",
+    "plan_version": "1.0",
+    "plan_id": "wplan-8eda8d13749d",
+    "reconstruction_id": "rec-da5382b531c4",
+    "source_url": "https://docs.python.org/3/tutorial/",
+    "project_type_basis": {
+      "value": "frontend_only",
+      "basis": "inferred",
+      "confidence": 0.7,
+      "note": "no data surface with write evidence was observed, so no backend is planned"
+    },
+    "pages": [
+      {
+        "id": "page-3-bugs-html",
+        "route": "/3/bugs.html",
+        "url": "https://docs.python.org/3/bugs.html",
+        "title": "Dealing with Bugs — Python 3.15.2 documentation",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-3-tutorial",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-navigation-h3-navigation"
+        ],
+        "form_count": 3,
+        "section_roles": [
+          "navigation",
+          "navigation",
+          "content",
+          "navigation",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-3-genindex-html",
+        "route": "/3/genindex.html",
+        "url": "https://docs.python.org/3/genindex.html",
+        "title": "Index — Python 3.15.2 documentation",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-3-tutorial",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-navigation",
+          "section-navigation-h3-navigation"
+        ],
+        "form_count": 3,
+        "section_roles": [
+          "navigation",
+          "navigation",
+          "content",
+          "navigation",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-3-improve-page-html-pagetitle-the-python-tutoria",
+        "route": "/3/improve-page.html",
+        "url": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst",
+        "title": "Improve a documentation page — Python 3.15.2 documentation",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-3-tutorial",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-navigation-h3-navigation"
+        ],
+        "form_count": 3,
+        "section_roles": [
+          "navigation",
+          "navigation",
+          "content",
+          "navigation",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-3-index-html",
+        "route": "/3/index.html",
+        "url": "https://docs.python.org/3/index.html",
+        "title": "Python 3.15.2 documentation",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-3-tutorial",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-navigation-h3-navigation"
+        ],
+        "form_count": 3,
+        "section_roles": [
+          "navigation",
+          "navigation",
+          "content",
+          "navigation",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-3-py-modindex-html",
+        "route": "/3/py-modindex.html",
+        "url": "https://docs.python.org/3/py-modindex.html",
+        "title": "Python Module Index — Python 3.15.2 documentation",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-3-tutorial",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-navigation",
+          "section-navigation-h3-navigation"
+        ],
+        "form_count": 3,
+        "section_roles": [
+          "navigation",
+          "navigation",
+          "content",
+          "navigation",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-3-tutorial",
+        "route": "/3/tutorial/",
+        "url": "https://docs.python.org/3/tutorial/",
+        "title": "The Python Tutorial — Python 3.15.2 documentation",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-navigation-h3-navigation",
+          "section-navigation-h4-previous-topic"
+        ],
+        "form_count": 3,
+        "section_roles": [
+          "navigation",
+          "navigation",
+          "content",
+          "navigation",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-3-tutorial-appetite-html",
+        "route": "/3/tutorial/appetite.html",
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "title": "1. Whetting Your Appetite — Python 3.15.2 documentation",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-3-tutorial",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-navigation-h3-navigation",
+          "section-navigation-h4-previous-topic"
+        ],
+        "form_count": 3,
+        "section_roles": [
+          "navigation",
+          "navigation",
+          "content",
+          "navigation",
+          "footer"
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "path": "/3/bugs.html",
+        "page_id": "page-3-bugs-html"
+      },
+      {
+        "path": "/3/genindex.html",
+        "page_id": "page-3-genindex-html"
+      },
+      {
+        "path": "/3/improve-page.html",
+        "page_id": "page-3-improve-page-html-pagetitle-the-python-tutoria"
+      },
+      {
+        "path": "/3/index.html",
+        "page_id": "page-3-index-html"
+      },
+      {
+        "path": "/3/py-modindex.html",
+        "page_id": "page-3-py-modindex-html"
+      },
+      {
+        "path": "/3/tutorial/",
+        "page_id": "page-3-tutorial"
+      },
+      {
+        "path": "/3/tutorial/appetite.html",
+        "page_id": "page-3-tutorial-appetite-html"
+      }
+    ],
+    "navigation": {
+      "primary": [],
+      "footer": [],
+      "unresolved": [],
+      "parents": {
+        "page-3-bugs-html": "None",
+        "page-3-genindex-html": "None",
+        "page-3-improve-page-html-pagetitle-the-python-tutoria": "None",
+        "page-3-index-html": "None",
+        "page-3-py-modindex-html": "None",
+        "page-3-tutorial": "None",
+        "page-3-tutorial-appetite-html": "None"
+      }
+    },
+    "resource_names": [],
+    "unknowns": [
+      {
+        "scope": "https://docs.python.org/3/whatsnew/changelog.html",
+        "reason": "page_failed"
+      },
+      {
+        "scope": "https://www.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://github.com/python/cpython/blob/3.15/Doc/tutorial/index.rst?plain=1",
+        "reason": "nofollow"
+      },
+      {
+        "scope": "https://docs.python.org/3/builtins/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/library/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/reference/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/extending/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/c-api/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/glossary.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/introduction.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/introduction.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/introduction.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/introduction.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/introduction.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/introduction.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/controlflow.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/controlflow.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/controlflow.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/controlflow.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/controlflow.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/improve-page.html?pagetitle=1.+Whetting+Your+Appetite&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2Fappetite.html&pagesource=tutorial%2Fappetite.rst",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://github.com/python/cpython/blob/3.15/Doc/tutorial/appetite.rst?plain=1",
+        "reason": "nofollow"
+      },
+      {
+        "scope": "https://docs.python.org/3/copyright.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/license.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/psf/donations/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://docs.python.org/bugs.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.sphinx-doc.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://docs.python.org/3/contents.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/about.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/copyright.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/improve-page.html?pagetitle=Dealing+with+Bugs&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Fbugs.html&pagesource=bugs.rst",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://github.com/python/cpython/blob/3.15/Doc/bugs.rst?plain=1",
+        "reason": "nofollow"
+      },
+      {
+        "scope": "https://discuss.python.org/c/documentation/26",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://github.com/python/python-docs-theme",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://github.com/python/cpython/issues?q=is%3Aissue+is%3Aopen+label%3Adocs",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://devguide.python.org/tracker/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://devguide.python.org/docquality/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://devguide.python.org/documentation/translations/translating/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://github.com/python/cpython/issues",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.chiark.greenend.org.uk/~sgtatham/bugs.html",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://devguide.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://mail.python.org/mailman3/lists/core-mentorship.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://docs.python.org/3/improve-page.html?pagetitle=Improve+a+documentation+page&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Fimprove-page.html&pagesource=improve-page.rst",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://github.com/python/cpython/blob/3.15/Doc/improve-page.rst?plain=1",
+        "reason": "nofollow"
+      },
+      {
+        "scope": "https://github.com/python/cpython/blob/main/Doc/tutorial/index.rst?plain=1",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://discuss.python.org/new-topic?category=documentation&title=Question+about+page+%22The%20Python%20Tutorial%22&body=About+the+page+at+https://docs.python.org/3/tutorial/%3A",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://github.com/python/cpython/issues/new?template=documentation.yml&title=Docs%3A+problem+with+page+%22The%20Python%20Tutorial%22&description=The+page+at+https://docs.python.org/3/tutorial/+has+a+problem%3A",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://docs.python.org/3/copyright.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/license.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/psf/donations/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://docs.python.org/bugs.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.sphinx-doc.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-Symbols.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-_.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-A.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-B.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-C.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-D.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-E.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-F.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-G.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-H.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-I.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-J.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-K.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-L.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-M.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-N.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-O.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-P.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-Q.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-R.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-S.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-T.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-U.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-V.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-W.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-X.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-Y.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-Z.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/genindex-all.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://docs.python.org/3/library/__future__.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/library/__main__.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/library/_thread.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/library/tkinter.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/library/abc.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/library/aifc.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/library/annotationlib.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/library/argparse.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://www.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://docs.python.org/3/download.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3.16/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3.15/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3.14/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3.13/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3.12/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3.11/",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3.10/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://docs.python.org/3.9/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://docs.python.org/3.8/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://docs.python.org/3.7/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://docs.python.org/3.6/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://docs.python.org/3.5/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://docs.python.org/3.4/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://docs.python.org/3.3/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://docs.python.org/3.2/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://docs.python.org/3.1/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://docs.python.org/3.0/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://docs.python.org/2.7/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://docs.python.org/2.6/",
+        "reason": "robots"
+      },
+      {
+        "scope": "https://www.python.org/doc/versions/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://peps.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://wiki.python.org/moin/BeginnersGuide",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://wiki.python.org/moin/PythonBooks",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://www.python.org/doc/av/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://devguide.python.org/",
+        "reason": "cross_origin"
+      },
+      {
+        "scope": "https://docs.python.org/3/whatsnew/3.15.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/whatsnew/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/tutorial/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/builtins/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/library/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/reference/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/using/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://docs.python.org/3/howto/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "page-3-bugs-html:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-3-genindex-html:identity.meta_description",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-3-genindex-html:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-3-improve-page-html-pagetitle-the-python-tutoria:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-3-index-html:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-3-py-modindex-html:identity.meta_description",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-3-py-modindex-html:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-3-tutorial:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-3-tutorial-appetite-html:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      }
+    ],
+    "capabilities": {
+      "page_count": 7,
+      "resource_count": 0,
+      "requires_page_router": true,
+      "current_shell_support": {
+        "supported": false,
+        "basis": "inferred",
+        "confidence": 0.5,
+        "reason": "the F20 shell renders one tab per domain resource and cannot render a plan with none",
+        "limitation": "tabs are resources, not routes: declared routes are not rendered by the current shell"
+      }
+    }
+  }
+}

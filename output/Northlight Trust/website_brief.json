@@ -241,12 +241,12 @@
             "disclaimer": "Sample content written for this demo site. Not real customer statements.",
             "items": [
               {
-                "quote": "They funded the boring part — the coordinator's hours — and that is why it worked.",
-                "attribution": "A partner organisation"
-              },
-              {
                 "quote": "The application took an afternoon. The decision took three weeks, as promised.",
                 "attribution": "A grantee, youth music project"
+              },
+              {
+                "quote": "They funded the boring part — the coordinator's hours — and that is why it worked.",
+                "attribution": "A partner organisation"
               }
             ]
           },
@@ -273,16 +273,16 @@
             "title": "How a grant works",
             "items": [
               {
-                "title": "Report back simply",
-                "body": "A one-page update each quarter, with receipts summarised."
-              },
-              {
                 "title": "Read the criteria",
                 "body": "Programmes, amounts and deadlines are published in full, in plain language."
               },
               {
                 "title": "Apply in one sitting",
                 "body": "Eight questions, no attachments, a named person to call."
+              },
+              {
+                "title": "Report back simply",
+                "body": "A one-page update each quarter, with receipts summarised."
               }
             ]
           },
@@ -291,10 +291,6 @@
             "title": "Programmes open now",
             "intro": "Each one has a person attached to it.",
             "items": [
-              {
-                "title": "Reported plainly",
-                "body": "What worked, what did not and what it cost, published every quarter."
-              },
               {
                 "title": "Grants that arrive quickly",
                 "body": "A short application, a decision in three weeks, money in the bank in five."
@@ -306,6 +302,10 @@
               {
                 "title": "Money plus time",
                 "body": "Staff hours and introductions come with every grant."
+              },
+              {
+                "title": "Reported plainly",
+                "body": "What worked, what did not and what it cost, published every quarter."
               }
             ]
           },
@@ -314,16 +314,16 @@
             "title": "Questions people actually ask",
             "items": [
               {
+                "question": "Who can apply?",
+                "answer": "Any constituted group working in the region with an annual income under £250,000."
+              },
+              {
                 "question": "What do you not fund?",
                 "answer": "Capital building work, retrospective costs and anything with a political campaign purpose."
               },
               {
                 "question": "How long is a decision?",
                 "answer": "Three weeks from the closing date, with a named contact throughout."
-              },
-              {
-                "question": "Who can apply?",
-                "answer": "Any constituted group working in the region with an annual income under £250,000."
               }
             ]
           },
@@ -386,16 +386,16 @@
             "title": "Questions people actually ask",
             "items": [
               {
-                "question": "How long is a decision?",
-                "answer": "Three weeks from the closing date, with a named contact throughout."
-              },
-              {
                 "question": "Who can apply?",
                 "answer": "Any constituted group working in the region with an annual income under £250,000."
               },
               {
                 "question": "What do you not fund?",
                 "answer": "Capital building work, retrospective costs and anything with a political campaign purpose."
+              },
+              {
+                "question": "How long is a decision?",
+                "answer": "Three weeks from the closing date, with a named contact throughout."
               }
             ]
           }
@@ -462,7 +462,7 @@
       "statement": "An independent demo site inspired by the structure of this reference. Not affiliated with it, and it shares no content, branding or assets with it."
     },
     "disclaimers": {
-      "sample": "Catalogue entries, prices and reader quotes are sample content for a demonstration site.",
+      "sample": "Programmes, figures and quotes are sample content for a demonstration site.",
       "bag": "The bag is kept in this browser tab; no order is placed and no payment is taken.",
       "form": "Forms validate in the browser and keep their input on the page; no server is connected."
     }
@@ -522,13 +522,27 @@
       ]
     },
     "audience": {
-      "value": "people deciding whether to get involved with, fund or join the organisation",
+      "value": "neighbourhood groups and the coordinators who run them",
       "basis": "inferred",
       "confidence": 0.5,
       "evidence": [
-        "pages that explain the mission, the work and how to apply address a visitor who is evaluating the organisation"
+        "3 vocabulary match(es) for community: ['community', 'job', 'foundation']"
       ],
       "note": "inferred from the site category and its page roles; the reference never states its audience"
+    },
+    "focus": {
+      "value": "community",
+      "basis": "inferred",
+      "confidence": 0.55,
+      "evidence": [
+        "3 vocabulary match(es) for community: ['community', 'job', 'foundation']",
+        "2 vocabulary match(es) for technology: ['internet', 'software']"
+      ],
+      "scores": {
+        "technology": 2,
+        "community": 3
+      },
+      "note": "inferred from navigation labels, page titles and section headings; the reference never states its own subject"
     },
     "pages": [
       {
@@ -934,6 +948,12 @@
       "decision": "Original organisation website copy written for a new brand in this category.",
       "inspired_by": "reference page roles and section order (not its text)",
       "why": "the reference's words and product claims are its own; the new site has to be able to stand alone."
+    },
+    {
+      "area": "content focus",
+      "decision": "An independent community grants site, with its own programmes, figures and questions.",
+      "inspired_by": "3 vocabulary match(es) for community: ['community', 'job', 'foundation']",
+      "why": "the reference's subject was inferred from its own vocabulary, not copied; its programmes, figures and wording are replaced with a new organisation's."
     },
     {
       "area": "interaction",

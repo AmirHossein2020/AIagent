@@ -107,6 +107,8 @@ class InspiredProject:
 def _safe_project_name(brief, project_name=None):
     brand = (brief.get("brand") or {}).get("name", "New Website")
     name = str(project_name or brand)
+    # "&" is legal in a folder name but not in the shell command that builds it.
+    name = name.replace("&", " and ")
     name = INVALID_NAME.sub(" ", name)
     name = re.sub(r"\s+", " ", name).strip(" .")
     return name[:80] or "New Website"

@@ -1,0 +1,5280 @@
+{
+  "plan_version": "1.0",
+  "adapter": "website_plan/1.0",
+  "source": {
+    "spec_version": "1.0",
+    "reconstruction_id": "rec-da5382b531c4",
+    "url": "https://docs.python.org/3/tutorial/",
+    "final_url": "https://docs.python.org/3/tutorial/",
+    "origin": "https://docs.python.org",
+    "authorized_by": "user",
+    "inspection_artifacts": [
+      "f23_audit\\docs.python.org\\tutorial\\inspection\\inspection.json"
+    ],
+    "spec_provenance": {
+      "observed_fields": 33,
+      "inferred_fields": 118,
+      "unknown_fields": 4,
+      "fields_with_evidence": 33,
+      "evidence_ratio": 1.0,
+      "inferred_ratio": 0.761
+    },
+    "plan_id": "wplan-8eda8d13749d"
+  },
+  "project": {
+    "name": "The Python Tutorial Python 3 15 2 documentation",
+    "project_type": "frontend_only",
+    "type_basis": {
+      "value": "frontend_only",
+      "basis": "inferred",
+      "confidence": 0.7,
+      "note": "no data surface with write evidence was observed, so no backend is planned"
+    },
+    "title": {
+      "value": "The Python Tutorial — Python 3.15.2 documentation",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://docs.python.org/3/tutorial/",
+          "page": "https://docs.python.org/3/tutorial/",
+          "excerpt": "The Python Tutorial — Python 3.15.2 documentation"
+        }
+      ]
+    },
+    "purpose": {
+      "value": "listing_site",
+      "basis": "inferred",
+      "confidence": 0.4,
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://docs.python.org/3/bugs.html",
+          "page": "https://docs.python.org/3/bugs.html"
+        },
+        {
+          "kind": "page",
+          "ref": "https://docs.python.org/3/genindex.html",
+          "page": "https://docs.python.org/3/genindex.html"
+        },
+        {
+          "kind": "page",
+          "ref": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst",
+          "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+        }
+      ],
+      "note": "7 of 7 pages classified as listing by structural signals"
+    },
+    "language": {
+      "value": "en",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://docs.python.org/3/bugs.html",
+          "page": "https://docs.python.org/3/bugs.html",
+          "excerpt": "<html lang>"
+        }
+      ]
+    },
+    "audience": {
+      "value": "",
+      "basis": "unknown",
+      "note": "no semantic model in Phase 3; audience inference belongs to Phase 4's analyst"
+    },
+    "scope": {
+      "pages": 7,
+      "resources": 0,
+      "forms": 21,
+      "components": 5,
+      "has_backend_evidence": false
+    }
+  },
+  "pages": [
+    {
+      "id": "page-3-bugs-html",
+      "route": "/3/bugs.html",
+      "url": "https://docs.python.org/3/bugs.html",
+      "title": {
+        "value": "Dealing with Bugs — Python 3.15.2 documentation",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://docs.python.org/3/bugs.html",
+            "page": "https://docs.python.org/3/bugs.html",
+            "excerpt": "Dealing with Bugs — Python 3.15.2 documentation"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "listing",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2) > ul",
+            "page": "https://docs.python.org/3/bugs.html"
+          }
+        ],
+        "note": "a list of five or more linked items"
+      },
+      "parent_id": "page-3-tutorial",
+      "depth": 1,
+      "layout": {
+        "value": "navigation -> navigation -> content -> navigation -> footer",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(1)",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2)",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(3)",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(4)",
+            "page": "https://docs.python.org/3/bugs.html"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(1)",
+                "page": "https://docs.python.org/3/bugs.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Table of Contents",
+          "component_id": "",
+          "text_length": 1165,
+          "link_count": 11
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(2)",
+                "page": "https://docs.python.org/3/bugs.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 527,
+          "link_count": 7
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(3)",
+                "page": "https://docs.python.org/3/bugs.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: Dealing with Bugs",
+          "component_id": "",
+          "text_length": 3963,
+          "link_count": 27
+        },
+        {
+          "order": 3,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(4)",
+                "page": "https://docs.python.org/3/bugs.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 527,
+          "link_count": 7
+        },
+        {
+          "order": 4,
+          "role": {
+            "value": "footer",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(5)",
+                "page": "https://docs.python.org/3/bugs.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "section-navigation",
+          "text_length": 442,
+          "link_count": 5
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "section-footer",
+        "section-navigation-h3-navigation"
+      ],
+      "forms": [
+        {
+          "id": "form-3-bugs.html-0",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-bugs.html-1",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-bugs.html-2",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        }
+      ],
+      "collections": [
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 1,
+          "in_nav": true
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": true
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": true
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 12,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 1,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 12,
+          "in_nav": false
+        }
+      ],
+      "assets": {
+        "images": [
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg"
+        ],
+        "stylesheets": [
+          "https://docs.python.org/3/_static/pygments.css?v=b86133f3",
+          "https://docs.python.org/3/_static/pygments_dark.css?v=0fc419ee",
+          "https://docs.python.org/3/_static/classic.css?v=234b1a7c",
+          "https://docs.python.org/3/_static/pydoctheme.css?v=48df1187",
+          "https://docs.python.org/3/_static/pydoctheme_dark.css"
+        ],
+        "icons": [
+          "https://docs.python.org/3/_static/py.svg"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 4,
+          "inputs": 7,
+          "selects": 9,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 1,
+          "contenteditable": 0,
+          "hash_anchors": 16,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "role=button",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/bugs.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/bugs.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-controls",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/bugs.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "Documentation bugs",
+            "css": "div > nav > div:nth-of-type(2) > ul > li > ul > li:nth-of-type(1) > a",
+            "visible": false,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "div > nav > div:nth-of-type(2) > ul > li > ul > li:nth-of-type(1) > a",
+                  "page": "https://docs.python.org/3/bugs.html",
+                  "excerpt": "Documentation bugs"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "Using the Python issue tracker",
+            "css": "div > nav > div:nth-of-type(2) > ul > li > ul > li:nth-of-type(2) > a",
+            "visible": false,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "div > nav > div:nth-of-type(2) > ul > li > ul > li:nth-of-type(2) > a",
+                  "page": "https://docs.python.org/3/bugs.html",
+                  "excerpt": "Using the Python issue tracker"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "Getting started contributing to Python yourself",
+            "css": "div > nav > div:nth-of-type(2) > ul > li > ul > li:nth-of-type(3) > a",
+            "visible": false,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "div > nav > div:nth-of-type(2) > ul > li > ul > li:nth-of-type(3) > a",
+                  "page": "https://docs.python.org/3/bugs.html",
+                  "excerpt": "Getting started contributing to Python yourself"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "¶",
+            "css": "body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > section > h1 > a",
+            "visible": false,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > section > h1 > a",
+                  "page": "https://docs.python.org/3/bugs.html",
+                  "excerpt": "¶"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "contribute",
+            "css": "body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > section > p:nth-of-type(2) > a",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > section > p:nth-of-type(2) > a",
+                  "page": "https://docs.python.org/3/bugs.html",
+                  "excerpt": "contribute"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 20,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/docs.python.org/tutorial/inspection/docs.python.org-3-bugs.html-d1.png"
+    },
+    {
+      "id": "page-3-genindex-html",
+      "route": "/3/genindex.html",
+      "url": "https://docs.python.org/3/genindex.html",
+      "title": {
+        "value": "Index — Python 3.15.2 documentation",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://docs.python.org/3/genindex.html",
+            "page": "https://docs.python.org/3/genindex.html",
+            "excerpt": "Index — Python 3.15.2 documentation"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "listing",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2) > ul",
+            "page": "https://docs.python.org/3/genindex.html"
+          }
+        ],
+        "note": "a list of five or more linked items"
+      },
+      "parent_id": "page-3-tutorial",
+      "depth": 1,
+      "layout": {
+        "value": "navigation -> navigation -> content -> navigation -> footer",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(1)",
+            "page": "https://docs.python.org/3/genindex.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2)",
+            "page": "https://docs.python.org/3/genindex.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(3)",
+            "page": "https://docs.python.org/3/genindex.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(4)",
+            "page": "https://docs.python.org/3/genindex.html"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(1)",
+                "page": "https://docs.python.org/3/genindex.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "section-navigation",
+          "text_length": 405,
+          "link_count": 1
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(2)",
+                "page": "https://docs.python.org/3/genindex.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 497,
+          "link_count": 5
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(3)",
+                "page": "https://docs.python.org/3/genindex.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: Index",
+          "component_id": "",
+          "text_length": 183,
+          "link_count": 29
+        },
+        {
+          "order": 3,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(4)",
+                "page": "https://docs.python.org/3/genindex.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 497,
+          "link_count": 5
+        },
+        {
+          "order": 4,
+          "role": {
+            "value": "footer",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(5)",
+                "page": "https://docs.python.org/3/genindex.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "section-navigation",
+          "text_length": 442,
+          "link_count": 5
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "section-footer",
+        "section-navigation",
+        "section-navigation-h3-navigation"
+      ],
+      "forms": [
+        {
+          "id": "form-3-genindex.html-0",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-genindex.html-1",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-genindex.html-2",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        }
+      ],
+      "collections": [
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 10,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 10,
+          "in_nav": false
+        }
+      ],
+      "assets": {
+        "images": [
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg"
+        ],
+        "stylesheets": [
+          "https://docs.python.org/3/_static/pygments.css?v=b86133f3",
+          "https://docs.python.org/3/_static/pygments_dark.css?v=0fc419ee",
+          "https://docs.python.org/3/_static/classic.css?v=234b1a7c",
+          "https://docs.python.org/3/_static/pydoctheme.css?v=48df1187",
+          "https://docs.python.org/3/_static/pydoctheme_dark.css"
+        ],
+        "icons": [
+          "https://docs.python.org/3/_static/py.svg"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 4,
+          "inputs": 7,
+          "selects": 9,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 1,
+          "contenteditable": 0,
+          "hash_anchors": 2,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "role=button",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/genindex.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/genindex.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-controls",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/genindex.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 6,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/docs.python.org/tutorial/inspection/docs.python.org-3-genindex.html-d1.png"
+    },
+    {
+      "id": "page-3-improve-page-html-pagetitle-the-python-tutoria",
+      "route": "/3/improve-page.html",
+      "url": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst",
+      "title": {
+        "value": "Improve a documentation page — Python 3.15.2 documentation",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst",
+            "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst",
+            "excerpt": "Improve a documentation page — Python 3.15.2 documentation"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "listing",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2) > ul",
+            "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+          }
+        ],
+        "note": "a list of five or more linked items"
+      },
+      "parent_id": "page-3-tutorial",
+      "depth": 1,
+      "layout": {
+        "value": "navigation -> navigation -> content -> navigation -> footer",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(1)",
+            "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2)",
+            "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(3)",
+            "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(4)",
+            "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(1)",
+                "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: This page",
+          "component_id": "",
+          "text_length": 978,
+          "link_count": 4
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(2)",
+                "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 520,
+          "link_count": 5
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(3)",
+                "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: Improve a documentation page",
+          "component_id": "",
+          "text_length": 744,
+          "link_count": 9
+        },
+        {
+          "order": 3,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(4)",
+                "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 520,
+          "link_count": 5
+        },
+        {
+          "order": 4,
+          "role": {
+            "value": "footer",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(5)",
+                "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "section-navigation",
+          "text_length": 442,
+          "link_count": 5
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "section-footer",
+        "section-navigation-h3-navigation"
+      ],
+      "forms": [
+        {
+          "id": "form-3-improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst-0",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst-1",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst-2",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        }
+      ],
+      "collections": [
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": true
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 10,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 10,
+          "in_nav": false
+        }
+      ],
+      "assets": {
+        "images": [
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg"
+        ],
+        "stylesheets": [
+          "https://docs.python.org/3/_static/pygments.css?v=b86133f3",
+          "https://docs.python.org/3/_static/pygments_dark.css?v=0fc419ee",
+          "https://docs.python.org/3/_static/classic.css?v=234b1a7c",
+          "https://docs.python.org/3/_static/pydoctheme.css?v=48df1187",
+          "https://docs.python.org/3/_static/pydoctheme_dark.css"
+        ],
+        "icons": [
+          "https://docs.python.org/3/_static/py.svg"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 4,
+          "inputs": 7,
+          "selects": 9,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 1,
+          "contenteditable": 0,
+          "hash_anchors": 1,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "role=button",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-controls",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "¶",
+            "css": "body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > section > h1 > a",
+            "visible": false,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > section > h1 > a",
+                  "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst",
+                  "excerpt": "¶"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 9,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/docs.python.org/tutorial/inspection/docs.python.org-3-improve-page.html-page-d1.png"
+    },
+    {
+      "id": "page-3-index-html",
+      "route": "/3/index.html",
+      "url": "https://docs.python.org/3/index.html",
+      "title": {
+        "value": "Python 3.15.2 documentation",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://docs.python.org/3/index.html",
+            "page": "https://docs.python.org/3/index.html",
+            "excerpt": "Python 3.15.2 documentation"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "listing",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2) > ul",
+            "page": "https://docs.python.org/3/index.html"
+          }
+        ],
+        "note": "a list of five or more linked items"
+      },
+      "parent_id": "page-3-tutorial",
+      "depth": 1,
+      "layout": {
+        "value": "navigation -> navigation -> content -> navigation -> footer",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(1)",
+            "page": "https://docs.python.org/3/index.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2)",
+            "page": "https://docs.python.org/3/index.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(3)",
+            "page": "https://docs.python.org/3/index.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(4)",
+            "page": "https://docs.python.org/3/index.html"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(1)",
+                "page": "https://docs.python.org/3/index.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Download",
+          "component_id": "",
+          "text_length": 945,
+          "link_count": 27
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(2)",
+                "page": "https://docs.python.org/3/index.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 491,
+          "link_count": 5
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(3)",
+                "page": "https://docs.python.org/3/index.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: Python 3.15.2 documentation",
+          "component_id": "",
+          "text_length": 2020,
+          "link_count": 55
+        },
+        {
+          "order": 3,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(4)",
+                "page": "https://docs.python.org/3/index.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 491,
+          "link_count": 5
+        },
+        {
+          "order": 4,
+          "role": {
+            "value": "footer",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(5)",
+                "page": "https://docs.python.org/3/index.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "section-navigation",
+          "text_length": 442,
+          "link_count": 5
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "section-footer",
+        "section-navigation-h3-navigation"
+      ],
+      "forms": [
+        {
+          "id": "form-3-index.html-0",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-index.html-1",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-index.html-2",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        }
+      ],
+      "collections": [
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 20,
+          "in_nav": true
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 5,
+          "in_nav": true
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 10,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 6,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 6,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 2,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 2,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": false
+        }
+      ],
+      "assets": {
+        "images": [
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg"
+        ],
+        "stylesheets": [
+          "https://docs.python.org/3/_static/pygments.css?v=b86133f3",
+          "https://docs.python.org/3/_static/pygments_dark.css?v=0fc419ee",
+          "https://docs.python.org/3/_static/classic.css?v=234b1a7c",
+          "https://docs.python.org/3/_static/pydoctheme.css?v=48df1187",
+          "https://docs.python.org/3/_static/pydoctheme_dark.css"
+        ],
+        "icons": [
+          "https://docs.python.org/3/_static/py.svg"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 4,
+          "inputs": 7,
+          "selects": 9,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 1,
+          "contenteditable": 0,
+          "hash_anchors": 2,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "role=button",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/index.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/index.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-controls",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/index.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 34,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/docs.python.org/tutorial/inspection/docs.python.org-3-index.html-d1.png"
+    },
+    {
+      "id": "page-3-py-modindex-html",
+      "route": "/3/py-modindex.html",
+      "url": "https://docs.python.org/3/py-modindex.html",
+      "title": {
+        "value": "Python Module Index — Python 3.15.2 documentation",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://docs.python.org/3/py-modindex.html",
+            "page": "https://docs.python.org/3/py-modindex.html",
+            "excerpt": "Python Module Index — Python 3.15.2 documentation"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "listing",
+        "basis": "inferred",
+        "confidence": 0.5,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > table",
+            "page": "https://docs.python.org/3/py-modindex.html"
+          }
+        ],
+        "note": "a table of three or more rows"
+      },
+      "parent_id": "page-3-tutorial",
+      "depth": 1,
+      "layout": {
+        "value": "navigation -> navigation -> content -> navigation -> footer",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(1)",
+            "page": "https://docs.python.org/3/py-modindex.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2)",
+            "page": "https://docs.python.org/3/py-modindex.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(3)",
+            "page": "https://docs.python.org/3/py-modindex.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(4)",
+            "page": "https://docs.python.org/3/py-modindex.html"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(1)",
+                "page": "https://docs.python.org/3/py-modindex.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "section-navigation",
+          "text_length": 405,
+          "link_count": 1
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(2)",
+                "page": "https://docs.python.org/3/py-modindex.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 511,
+          "link_count": 5
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(3)",
+                "page": "https://docs.python.org/3/py-modindex.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: Python Module Index",
+          "component_id": "",
+          "text_length": 10966,
+          "link_count": 346
+        },
+        {
+          "order": 3,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(4)",
+                "page": "https://docs.python.org/3/py-modindex.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 511,
+          "link_count": 5
+        },
+        {
+          "order": 4,
+          "role": {
+            "value": "footer",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(5)",
+                "page": "https://docs.python.org/3/py-modindex.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "section-navigation",
+          "text_length": 442,
+          "link_count": 5
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "section-footer",
+        "section-navigation",
+        "section-navigation-h3-navigation"
+      ],
+      "forms": [
+        {
+          "id": "form-3-py-modindex.html-0",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-py-modindex.html-1",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-py-modindex.html-2",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        }
+      ],
+      "collections": [
+        {
+          "kind": "table",
+          "columns": [],
+          "row_count": 373,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 10,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 10,
+          "in_nav": false
+        }
+      ],
+      "assets": {
+        "images": [
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/plus.png",
+          "https://docs.python.org/3/_static/plus.png",
+          "https://docs.python.org/3/_static/plus.png",
+          "https://docs.python.org/3/_static/plus.png",
+          "https://docs.python.org/3/_static/plus.png",
+          "https://docs.python.org/3/_static/plus.png",
+          "https://docs.python.org/3/_static/plus.png",
+          "https://docs.python.org/3/_static/plus.png",
+          "https://docs.python.org/3/_static/plus.png",
+          "https://docs.python.org/3/_static/plus.png"
+        ],
+        "stylesheets": [
+          "https://docs.python.org/3/_static/pygments.css?v=b86133f3",
+          "https://docs.python.org/3/_static/pygments_dark.css?v=0fc419ee",
+          "https://docs.python.org/3/_static/classic.css?v=234b1a7c",
+          "https://docs.python.org/3/_static/pydoctheme.css?v=48df1187",
+          "https://docs.python.org/3/_static/pydoctheme_dark.css"
+        ],
+        "icons": [
+          "https://docs.python.org/3/_static/py.svg"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 4,
+          "inputs": 7,
+          "selects": 9,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 1,
+          "contenteditable": 0,
+          "hash_anchors": 28,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "role=button",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/py-modindex.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/py-modindex.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-controls",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/py-modindex.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "_",
+            "css": "html > body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > div:nth-of-type(1) > a:nth-of-type(1)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > div:nth-of-type(1) > a:nth-of-type(1)",
+                  "page": "https://docs.python.org/3/py-modindex.html",
+                  "excerpt": "_"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "a",
+            "css": "html > body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > div:nth-of-type(1) > a:nth-of-type(2)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > div:nth-of-type(1) > a:nth-of-type(2)",
+                  "page": "https://docs.python.org/3/py-modindex.html",
+                  "excerpt": "a"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "b",
+            "css": "html > body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > div:nth-of-type(1) > a:nth-of-type(3)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > div:nth-of-type(1) > a:nth-of-type(3)",
+                  "page": "https://docs.python.org/3/py-modindex.html",
+                  "excerpt": "b"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "c",
+            "css": "html > body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > div:nth-of-type(1) > a:nth-of-type(4)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > div:nth-of-type(1) > a:nth-of-type(4)",
+                  "page": "https://docs.python.org/3/py-modindex.html",
+                  "excerpt": "c"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "d",
+            "css": "html > body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > div:nth-of-type(1) > a:nth-of-type(5)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > div:nth-of-type(1) > a:nth-of-type(5)",
+                  "page": "https://docs.python.org/3/py-modindex.html",
+                  "excerpt": "d"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 115,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/docs.python.org/tutorial/inspection/docs.python.org-3-py-modindex.html-d1.png"
+    },
+    {
+      "id": "page-3-tutorial",
+      "route": "/3/tutorial/",
+      "url": "https://docs.python.org/3/tutorial/",
+      "title": {
+        "value": "The Python Tutorial — Python 3.15.2 documentation",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://docs.python.org/3/tutorial/",
+            "page": "https://docs.python.org/3/tutorial/",
+            "excerpt": "The Python Tutorial — Python 3.15.2 documentation"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "listing",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2) > ul",
+            "page": "https://docs.python.org/3/tutorial/"
+          }
+        ],
+        "note": "a list of five or more linked items"
+      },
+      "parent_id": "",
+      "depth": 0,
+      "layout": {
+        "value": "navigation -> navigation -> content -> navigation -> footer",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(1)",
+            "page": "https://docs.python.org/3/tutorial/"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2)",
+            "page": "https://docs.python.org/3/tutorial/"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(3)",
+            "page": "https://docs.python.org/3/tutorial/"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(4)",
+            "page": "https://docs.python.org/3/tutorial/"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(1)",
+                "page": "https://docs.python.org/3/tutorial/"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h4: Previous topic",
+          "component_id": "section-navigation-h4-previous-topic",
+          "text_length": 1042,
+          "link_count": 6
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(2)",
+                "page": "https://docs.python.org/3/tutorial/"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 529,
+          "link_count": 7
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(3)",
+                "page": "https://docs.python.org/3/tutorial/"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: The Python Tutorial",
+          "component_id": "",
+          "text_length": 6281,
+          "link_count": 151
+        },
+        {
+          "order": 3,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(4)",
+                "page": "https://docs.python.org/3/tutorial/"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 529,
+          "link_count": 7
+        },
+        {
+          "order": 4,
+          "role": {
+            "value": "footer",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(5)",
+                "page": "https://docs.python.org/3/tutorial/"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "section-navigation",
+          "text_length": 442,
+          "link_count": 5
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "section-footer",
+        "section-navigation-h3-navigation",
+        "section-navigation-h4-previous-topic"
+      ],
+      "forms": [
+        {
+          "id": "form-3-tutorial-0",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-tutorial-1",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-tutorial-2",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        }
+      ],
+      "collections": [
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": true
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 12,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 16,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 2,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 2,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 1,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 2,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 10,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 8,
+          "in_nav": false
+        }
+      ],
+      "assets": {
+        "images": [
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg"
+        ],
+        "stylesheets": [
+          "https://docs.python.org/3/_static/pygments.css?v=b86133f3",
+          "https://docs.python.org/3/_static/pygments_dark.css?v=0fc419ee",
+          "https://docs.python.org/3/_static/classic.css?v=234b1a7c",
+          "https://docs.python.org/3/_static/pydoctheme.css?v=48df1187",
+          "https://docs.python.org/3/_static/pydoctheme_dark.css"
+        ],
+        "icons": [
+          "https://docs.python.org/3/_static/py.svg"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 4,
+          "inputs": 7,
+          "selects": 9,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 1,
+          "contenteditable": 0,
+          "hash_anchors": 1,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "role=button",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/tutorial/",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/tutorial/",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-controls",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/tutorial/",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "¶",
+            "css": "body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > section > h1 > a",
+            "visible": false,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > section > h1 > a",
+                  "page": "https://docs.python.org/3/tutorial/",
+                  "excerpt": "¶"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 15,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/docs.python.org/tutorial/inspection/docs.python.org-3-tutorial-d0.png"
+    },
+    {
+      "id": "page-3-tutorial-appetite-html",
+      "route": "/3/tutorial/appetite.html",
+      "url": "https://docs.python.org/3/tutorial/appetite.html",
+      "title": {
+        "value": "1. Whetting Your Appetite — Python 3.15.2 documentation",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://docs.python.org/3/tutorial/appetite.html",
+            "page": "https://docs.python.org/3/tutorial/appetite.html",
+            "excerpt": "1. Whetting Your Appetite — Python 3.15.2 documentation"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "listing",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2) > ul",
+            "page": "https://docs.python.org/3/tutorial/appetite.html"
+          }
+        ],
+        "note": "a list of five or more linked items"
+      },
+      "parent_id": "page-3-tutorial",
+      "depth": 1,
+      "layout": {
+        "value": "navigation -> navigation -> content -> navigation -> footer",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(1)",
+            "page": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(2)",
+            "page": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(3)",
+            "page": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > div:nth-of-type(4)",
+            "page": "https://docs.python.org/3/tutorial/appetite.html"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(1)",
+                "page": "https://docs.python.org/3/tutorial/appetite.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h4: Previous topic",
+          "component_id": "section-navigation-h4-previous-topic",
+          "text_length": 1061,
+          "link_count": 6
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(2)",
+                "page": "https://docs.python.org/3/tutorial/appetite.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 557,
+          "link_count": 8
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(3)",
+                "page": "https://docs.python.org/3/tutorial/appetite.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: 1. Whetting Your Appetite",
+          "component_id": "",
+          "text_length": 4532,
+          "link_count": 6
+        },
+        {
+          "order": 3,
+          "role": {
+            "value": "navigation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(4)",
+                "page": "https://docs.python.org/3/tutorial/appetite.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h3: Navigation",
+          "component_id": "section-navigation-h3-navigation",
+          "text_length": 557,
+          "link_count": 8
+        },
+        {
+          "order": 4,
+          "role": {
+            "value": "footer",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div:nth-of-type(5)",
+                "page": "https://docs.python.org/3/tutorial/appetite.html"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "section-navigation",
+          "text_length": 442,
+          "link_count": 5
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "section-footer",
+        "section-navigation-h3-navigation",
+        "section-navigation-h4-previous-topic"
+      ],
+      "forms": [
+        {
+          "id": "form-3-tutorial-appetite.html-0",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-tutorial-appetite.html-1",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        },
+        {
+          "id": "form-3-tutorial-appetite.html-2",
+          "method": "GET",
+          "action": "https://docs.python.org/3/search.html",
+          "control_count": 2,
+          "required_count": 0,
+          "submit_label": "Go",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Quick search",
+              "required": false,
+              "disabled": false
+            },
+            {
+              "tag": "input",
+              "type": "submit",
+              "name": "",
+              "label": "Go",
+              "required": false,
+              "disabled": false
+            }
+          ],
+          "submission": {
+            "value": "unobserved",
+            "basis": "unknown",
+            "note": "the form was described from the DOM; it was never submitted"
+          }
+        }
+      ],
+      "collections": [
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": true
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 13,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 3,
+          "in_nav": false
+        },
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 13,
+          "in_nav": false
+        }
+      ],
+      "assets": {
+        "images": [
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg",
+          "https://docs.python.org/3/_static/py.svg"
+        ],
+        "stylesheets": [
+          "https://docs.python.org/3/_static/pygments.css?v=b86133f3",
+          "https://docs.python.org/3/_static/pygments_dark.css?v=0fc419ee",
+          "https://docs.python.org/3/_static/classic.css?v=234b1a7c",
+          "https://docs.python.org/3/_static/pydoctheme.css?v=48df1187",
+          "https://docs.python.org/3/_static/pydoctheme_dark.css"
+        ],
+        "icons": [
+          "https://docs.python.org/3/_static/py.svg"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 4,
+          "inputs": 7,
+          "selects": 9,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 1,
+          "contenteditable": 0,
+          "hash_anchors": 1,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "role=button",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/tutorial/appetite.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/tutorial/appetite.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-controls",
+            "label": "Menu",
+            "css": "html > body > div:nth-of-type(1) > input",
+            "visible": false,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > div:nth-of-type(1) > input",
+                  "page": "https://docs.python.org/3/tutorial/appetite.html",
+                  "excerpt": "Menu"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "hash-link",
+            "label": "¶",
+            "css": "body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > section > h1 > a",
+            "visible": false,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > section > h1 > a",
+                  "page": "https://docs.python.org/3/tutorial/appetite.html",
+                  "excerpt": "¶"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 15,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/docs.python.org/tutorial/inspection/docs.python.org-3-tutorial-appetite.html-d1.png"
+    }
+  ],
+  "routes": [
+    {
+      "path": "/3/bugs.html",
+      "page_id": "page-3-bugs-html",
+      "url": "https://docs.python.org/3/bugs.html",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://docs.python.org/3/bugs.html",
+          "page": "https://docs.python.org/3/bugs.html"
+        }
+      ]
+    },
+    {
+      "path": "/3/genindex.html",
+      "page_id": "page-3-genindex-html",
+      "url": "https://docs.python.org/3/genindex.html",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://docs.python.org/3/genindex.html",
+          "page": "https://docs.python.org/3/genindex.html"
+        }
+      ]
+    },
+    {
+      "path": "/3/improve-page.html",
+      "page_id": "page-3-improve-page-html-pagetitle-the-python-tutoria",
+      "url": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst",
+          "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+        }
+      ]
+    },
+    {
+      "path": "/3/index.html",
+      "page_id": "page-3-index-html",
+      "url": "https://docs.python.org/3/index.html",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://docs.python.org/3/index.html",
+          "page": "https://docs.python.org/3/index.html"
+        }
+      ]
+    },
+    {
+      "path": "/3/py-modindex.html",
+      "page_id": "page-3-py-modindex-html",
+      "url": "https://docs.python.org/3/py-modindex.html",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://docs.python.org/3/py-modindex.html",
+          "page": "https://docs.python.org/3/py-modindex.html"
+        }
+      ]
+    },
+    {
+      "path": "/3/tutorial/",
+      "page_id": "page-3-tutorial",
+      "url": "https://docs.python.org/3/tutorial/",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://docs.python.org/3/tutorial/",
+          "page": "https://docs.python.org/3/tutorial/"
+        }
+      ]
+    },
+    {
+      "path": "/3/tutorial/appetite.html",
+      "page_id": "page-3-tutorial-appetite-html",
+      "url": "https://docs.python.org/3/tutorial/appetite.html",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://docs.python.org/3/tutorial/appetite.html",
+          "page": "https://docs.python.org/3/tutorial/appetite.html"
+        }
+      ]
+    }
+  ],
+  "navigation": {
+    "primary": [],
+    "footer": [],
+    "unresolved": [],
+    "external": [
+      {
+        "label": "",
+        "target": "https://www.python.org/",
+        "route": "",
+        "page_id": "",
+        "resolved": false,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "https://www.python.org/",
+            "page": "https://docs.python.org/3/bugs.html"
+          }
+        ],
+        "menu": "primary"
+      }
+    ],
+    "parents": {
+      "page-3-bugs-html": "None",
+      "page-3-genindex-html": "None",
+      "page-3-improve-page-html-pagetitle-the-python-tutoria": "None",
+      "page-3-index-html": "None",
+      "page-3-py-modindex-html": "None",
+      "page-3-tutorial": "None",
+      "page-3-tutorial-appetite-html": "None"
+    },
+    "route_tree": {
+      "path": "/",
+      "page_id": null,
+      "children": [
+        {
+          "path": "/3",
+          "page_id": null,
+          "children": [
+            {
+              "path": "/3/bugs.html",
+              "page_id": "page-3-bugs-html",
+              "children": []
+            },
+            {
+              "path": "/3/genindex.html",
+              "page_id": "page-3-genindex-html",
+              "children": []
+            },
+            {
+              "path": "/3/improve-page.html",
+              "page_id": "page-3-improve-page-html-pagetitle-the-python-tutoria",
+              "children": []
+            },
+            {
+              "path": "/3/index.html",
+              "page_id": "page-3-index-html",
+              "children": []
+            },
+            {
+              "path": "/3/py-modindex.html",
+              "page_id": "page-3-py-modindex-html",
+              "children": []
+            },
+            {
+              "path": "/3/tutorial",
+              "page_id": "page-3-tutorial",
+              "children": [
+                {
+                  "path": "/3/tutorial/appetite.html",
+                  "page_id": "page-3-tutorial-appetite-html",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "id": "nav-primary-1",
+      "kind": "navigation",
+      "page_ids": [
+        "page-3-bugs-html",
+        "page-3-genindex-html",
+        "page-3-improve-page-html-pagetitle-the-python-tutoria",
+        "page-3-index-html",
+        "page-3-py-modindex-html",
+        "page-3-tutorial",
+        "page-3-tutorial-appetite-html"
+      ],
+      "labels": [],
+      "link_count": 1,
+      "grouping": {
+        "value": "identical",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "html > body > div:nth-of-type(1) > nav",
+            "page": "https://docs.python.org/3/bugs.html"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "link",
+          "ref": "html > body > div:nth-of-type(1) > nav",
+          "page": "https://docs.python.org/3/bugs.html"
+        }
+      ]
+    },
+    {
+      "id": "section-footer",
+      "kind": "footer",
+      "page_ids": [
+        "page-3-bugs-html",
+        "page-3-genindex-html",
+        "page-3-improve-page-html-pagetitle-the-python-tutoria",
+        "page-3-index-html",
+        "page-3-py-modindex-html",
+        "page-3-tutorial",
+        "page-3-tutorial-appetite-html"
+      ],
+      "labels": [],
+      "link_count": 0,
+      "grouping": {
+        "value": "",
+        "basis": "unknown",
+        "note": "the specification recorded no grouping"
+      },
+      "evidence": [
+        {
+          "kind": "selector",
+          "ref": "html > body > div:nth-of-type(5)",
+          "page": "https://docs.python.org/3/bugs.html"
+        }
+      ]
+    },
+    {
+      "id": "section-navigation",
+      "kind": "navigation",
+      "page_ids": [
+        "page-3-genindex-html",
+        "page-3-py-modindex-html"
+      ],
+      "labels": [],
+      "link_count": 0,
+      "grouping": {
+        "value": "",
+        "basis": "unknown",
+        "note": "the specification recorded no grouping"
+      },
+      "evidence": [
+        {
+          "kind": "selector",
+          "ref": "html > body > div:nth-of-type(1)",
+          "page": "https://docs.python.org/3/genindex.html"
+        }
+      ]
+    },
+    {
+      "id": "section-navigation-h3-navigation",
+      "kind": "navigation",
+      "page_ids": [
+        "page-3-bugs-html",
+        "page-3-genindex-html",
+        "page-3-improve-page-html-pagetitle-the-python-tutoria",
+        "page-3-index-html",
+        "page-3-py-modindex-html",
+        "page-3-tutorial",
+        "page-3-tutorial-appetite-html"
+      ],
+      "labels": [],
+      "link_count": 0,
+      "grouping": {
+        "value": "",
+        "basis": "unknown",
+        "note": "the specification recorded no grouping"
+      },
+      "evidence": [
+        {
+          "kind": "selector",
+          "ref": "html > body > div:nth-of-type(2)",
+          "page": "https://docs.python.org/3/bugs.html",
+          "excerpt": "h3: Navigation"
+        }
+      ]
+    },
+    {
+      "id": "section-navigation-h4-previous-topic",
+      "kind": "navigation",
+      "page_ids": [
+        "page-3-tutorial",
+        "page-3-tutorial-appetite-html"
+      ],
+      "labels": [],
+      "link_count": 0,
+      "grouping": {
+        "value": "",
+        "basis": "unknown",
+        "note": "the specification recorded no grouping"
+      },
+      "evidence": [
+        {
+          "kind": "selector",
+          "ref": "html > body > div:nth-of-type(1)",
+          "page": "https://docs.python.org/3/tutorial/",
+          "excerpt": "h4: Previous topic"
+        }
+      ]
+    }
+  ],
+  "design": {
+    "tokens": {
+      "palette_roles": {
+        "text_primary": {
+          "value": "#000000",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body color: rgb(0, 0, 0)",
+              "page": "https://docs.python.org/3/bugs.html"
+            }
+          ]
+        },
+        "surface": {
+          "value": "#ffffff",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body background_color: rgb(255, 255, 255)",
+              "page": "https://docs.python.org/3/bugs.html"
+            }
+          ]
+        },
+        "accent": {
+          "value": "#0090c0",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > div:nth-of-type(1) > nav > span > a color: rgb(0, 144, 192)",
+              "page": "https://docs.python.org/3/bugs.html"
+            }
+          ]
+        }
+      },
+      "palette_raw": [
+        {
+          "value": "#000000",
+          "uses": 1471,
+          "page_count": 7,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-py-modindex-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "measured_as": [
+            "rgb(0, 0, 0)"
+          ]
+        },
+        {
+          "value": "#0072aa",
+          "uses": 434,
+          "page_count": 7,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-py-modindex-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "measured_as": [
+            "rgb(0, 114, 170)"
+          ]
+        },
+        {
+          "value": "#444444",
+          "uses": 213,
+          "page_count": 7,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-py-modindex-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "measured_as": [
+            "rgb(68, 68, 68)"
+          ]
+        },
+        {
+          "value": "#ffffff",
+          "uses": 113,
+          "page_count": 7,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-py-modindex-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "measured_as": [
+            "rgb(255, 255, 255)"
+          ]
+        },
+        {
+          "value": "#555555",
+          "uses": 36,
+          "page_count": 6,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "measured_as": [
+            "rgb(85, 85, 85)"
+          ]
+        },
+        {
+          "value": "#f0f0f0",
+          "uses": 20,
+          "page_count": 7,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-py-modindex-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "measured_as": [
+            "rgb(240, 240, 240)"
+          ]
+        },
+        {
+          "value": "#0090c0",
+          "uses": 7,
+          "page_count": 7,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-py-modindex-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "measured_as": [
+            "rgb(0, 144, 192)"
+          ]
+        },
+        {
+          "value": "#cccccc",
+          "uses": 6,
+          "page_count": 6,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "measured_as": [
+            "rgb(204, 204, 204)"
+          ]
+        },
+        {
+          "value": "#eeeeee",
+          "uses": 6,
+          "page_count": 6,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "measured_as": [
+            "rgb(238, 238, 238)"
+          ]
+        },
+        {
+          "value": "#ffffcc",
+          "uses": 2,
+          "page_count": 1,
+          "source_pages": [
+            "page-3-bugs-html"
+          ],
+          "measured_as": [
+            "rgb(255, 255, 204)"
+          ]
+        },
+        {
+          "value": "#ddffdd",
+          "uses": 1,
+          "page_count": 1,
+          "source_pages": [
+            "page-3-tutorial"
+          ],
+          "measured_as": [
+            "rgb(221, 255, 221)"
+          ]
+        }
+      ],
+      "shared_colours": [
+        "#000000",
+        "#0072aa",
+        "#444444",
+        "#ffffff",
+        "#555555",
+        "#f0f0f0",
+        "#0090c0",
+        "#cccccc",
+        "#eeeeee"
+      ],
+      "page_specific_colours": [
+        "#ffffcc",
+        "#ddffdd"
+      ],
+      "type_scale": [
+        {
+          "role": "body",
+          "size": "16px",
+          "weight": "400",
+          "family": "-apple-system, BlinkMacSystemFont, \"avenir next\", avenir, \"segoe ui\", \"helvetica neue\", helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif",
+          "color": "rgb(0, 0, 0)",
+          "page_count": 7,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-py-modindex-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body font-size 16px weight 400",
+              "page": "https://docs.python.org/3/bugs.html"
+            }
+          ]
+        },
+        {
+          "role": "h1",
+          "size": "32px",
+          "weight": "400",
+          "family": "-apple-system, BlinkMacSystemFont, \"avenir next\", avenir, \"segoe ui\", \"helvetica neue\", helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif",
+          "color": "rgb(0, 0, 0)",
+          "page_count": 7,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-py-modindex-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > section > h1 font-size 32px weight 400",
+              "page": "https://docs.python.org/3/bugs.html"
+            }
+          ]
+        },
+        {
+          "role": "h2",
+          "size": "25.6px",
+          "weight": "400",
+          "family": "-apple-system, BlinkMacSystemFont, \"avenir next\", avenir, \"segoe ui\", \"helvetica neue\", helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif",
+          "color": "rgb(0, 0, 0)",
+          "page_count": 1,
+          "source_pages": [
+            "page-3-bugs-html"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "body > div:nth-of-type(3) > div:nth-of-type(1) > div > div > section > section:nth-of-type(1) > h2 font-size 25.6px weight 400",
+              "page": "https://docs.python.org/3/bugs.html"
+            }
+          ]
+        },
+        {
+          "role": "h3",
+          "size": "18.72px",
+          "weight": "700",
+          "family": "-apple-system, BlinkMacSystemFont, \"avenir next\", avenir, \"segoe ui\", \"helvetica neue\", helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif",
+          "color": "rgb(0, 0, 0)",
+          "page_count": 5,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > div:nth-of-type(1) > div > nav > div:nth-of-type(2) > h3 font-size 18.72px weight 700",
+              "page": "https://docs.python.org/3/bugs.html"
+            }
+          ]
+        },
+        {
+          "role": "p",
+          "size": "16px",
+          "weight": "400",
+          "family": "-apple-system, BlinkMacSystemFont, \"avenir next\", avenir, \"segoe ui\", \"helvetica neue\", helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif",
+          "color": "rgb(0, 0, 0)",
+          "page_count": 6,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > div:nth-of-type(1) > div > nav > div:nth-of-type(3) > p font-size 16px weight 400",
+              "page": "https://docs.python.org/3/bugs.html"
+            }
+          ]
+        },
+        {
+          "role": "a",
+          "size": "16px",
+          "weight": "400",
+          "family": "-apple-system, BlinkMacSystemFont, \"avenir next\", avenir, \"segoe ui\", \"helvetica neue\", helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif",
+          "color": "rgb(0, 144, 192)",
+          "page_count": 7,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-py-modindex-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > div:nth-of-type(1) > nav > span > a font-size 16px weight 400",
+              "page": "https://docs.python.org/3/bugs.html"
+            }
+          ]
+        },
+        {
+          "role": "input",
+          "size": "13.3333px",
+          "weight": "400",
+          "family": "Arial",
+          "color": "rgb(0, 0, 0)",
+          "page_count": 7,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-py-modindex-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > div:nth-of-type(1) > input font-size 13.3333px weight 400",
+              "page": "https://docs.python.org/3/bugs.html"
+            }
+          ]
+        },
+        {
+          "role": "li",
+          "size": "16px",
+          "weight": "400",
+          "family": "-apple-system, BlinkMacSystemFont, \"avenir next\", avenir, \"segoe ui\", \"helvetica neue\", helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif",
+          "color": "rgb(0, 0, 0)",
+          "page_count": 5,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > div:nth-of-type(1) > div > nav > div:nth-of-type(2) > ul > li font-size 16px weight 400",
+              "page": "https://docs.python.org/3/bugs.html"
+            }
+          ]
+        }
+      ],
+      "font_stacks": [
+        {
+          "value": "-apple-system, BlinkMacSystemFont, \"avenir next\", avenir, \"segoe ui\", \"helvetica neue\", helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif",
+          "uses": 2086,
+          "page_count": 7,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-py-modindex-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ]
+        },
+        {
+          "value": "Arial",
+          "uses": 81,
+          "page_count": 7,
+          "source_pages": [
+            "page-3-bugs-html",
+            "page-3-genindex-html",
+            "page-3-improve-page-html-pagetitle-the-python-tutoria",
+            "page-3-index-html",
+            "page-3-py-modindex-html",
+            "page-3-tutorial",
+            "page-3-tutorial-appetite-html"
+          ]
+        }
+      ],
+      "radii": [
+        {
+          "value": "3px",
+          "uses": 29
+        },
+        {
+          "value": "5px",
+          "uses": 6
+        }
+      ],
+      "breakpoints": {
+        "value": [
+          "(max-width: 1023px)",
+          "(max-width: 600px)",
+          "(min-width: 1024px)",
+          "only screen",
+          "print"
+        ],
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "computed-style",
+            "ref": "CSSMediaRule conditionText: (max-width: 1023px)",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "computed-style",
+            "ref": "CSSMediaRule conditionText: (max-width: 600px)",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "computed-style",
+            "ref": "CSSMediaRule conditionText: (min-width: 1024px)",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "computed-style",
+            "ref": "CSSMediaRule conditionText: only screen",
+            "page": "https://docs.python.org/3/bugs.html"
+          }
+        ],
+        "note": "media conditions read from CSSOM; layout thresholds are not inferred from them"
+      },
+      "dark_mode": {
+        "value": "",
+        "basis": "unknown",
+        "note": "color-scheme preference was not measured; Phase 2 reads rendered styles only"
+      }
+    }
+  },
+  "assets": {
+    "images": [
+      {
+        "url": "https://docs.python.org/3/_static/plus.png",
+        "alt": "-",
+        "source_pages": [
+          "page-3-py-modindex-html"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/plus.png",
+            "page": "https://docs.python.org/3/py-modindex.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/plus.png",
+            "page": "https://docs.python.org/3/py-modindex.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/plus.png",
+            "page": "https://docs.python.org/3/py-modindex.html"
+          }
+        ]
+      },
+      {
+        "url": "https://docs.python.org/3/_static/py.svg",
+        "alt": "Python logo",
+        "source_pages": [
+          "page-3-bugs-html",
+          "page-3-genindex-html",
+          "page-3-improve-page-html-pagetitle-the-python-tutoria",
+          "page-3-index-html",
+          "page-3-py-modindex-html",
+          "page-3-tutorial",
+          "page-3-tutorial-appetite-html"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/py.svg",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/py.svg",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/py.svg",
+            "page": "https://docs.python.org/3/bugs.html"
+          }
+        ]
+      }
+    ],
+    "stylesheets": [
+      {
+        "url": "https://docs.python.org/3/_static/classic.css?v=234b1a7c",
+        "alt": "",
+        "source_pages": [
+          "page-3-bugs-html",
+          "page-3-genindex-html",
+          "page-3-improve-page-html-pagetitle-the-python-tutoria",
+          "page-3-index-html",
+          "page-3-py-modindex-html",
+          "page-3-tutorial",
+          "page-3-tutorial-appetite-html"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/classic.css?v=234b1a7c",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/classic.css?v=234b1a7c",
+            "page": "https://docs.python.org/3/genindex.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/classic.css?v=234b1a7c",
+            "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+          }
+        ]
+      },
+      {
+        "url": "https://docs.python.org/3/_static/pydoctheme.css?v=48df1187",
+        "alt": "",
+        "source_pages": [
+          "page-3-bugs-html",
+          "page-3-genindex-html",
+          "page-3-improve-page-html-pagetitle-the-python-tutoria",
+          "page-3-index-html",
+          "page-3-py-modindex-html",
+          "page-3-tutorial",
+          "page-3-tutorial-appetite-html"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/pydoctheme.css?v=48df1187",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/pydoctheme.css?v=48df1187",
+            "page": "https://docs.python.org/3/genindex.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/pydoctheme.css?v=48df1187",
+            "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+          }
+        ]
+      },
+      {
+        "url": "https://docs.python.org/3/_static/pydoctheme_dark.css",
+        "alt": "",
+        "source_pages": [
+          "page-3-bugs-html",
+          "page-3-genindex-html",
+          "page-3-improve-page-html-pagetitle-the-python-tutoria",
+          "page-3-index-html",
+          "page-3-py-modindex-html",
+          "page-3-tutorial",
+          "page-3-tutorial-appetite-html"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/pydoctheme_dark.css",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/pydoctheme_dark.css",
+            "page": "https://docs.python.org/3/genindex.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/pydoctheme_dark.css",
+            "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+          }
+        ]
+      },
+      {
+        "url": "https://docs.python.org/3/_static/pygments.css?v=b86133f3",
+        "alt": "",
+        "source_pages": [
+          "page-3-bugs-html",
+          "page-3-genindex-html",
+          "page-3-improve-page-html-pagetitle-the-python-tutoria",
+          "page-3-index-html",
+          "page-3-py-modindex-html",
+          "page-3-tutorial",
+          "page-3-tutorial-appetite-html"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/pygments.css?v=b86133f3",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/pygments.css?v=b86133f3",
+            "page": "https://docs.python.org/3/genindex.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/pygments.css?v=b86133f3",
+            "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+          }
+        ]
+      },
+      {
+        "url": "https://docs.python.org/3/_static/pygments_dark.css?v=0fc419ee",
+        "alt": "",
+        "source_pages": [
+          "page-3-bugs-html",
+          "page-3-genindex-html",
+          "page-3-improve-page-html-pagetitle-the-python-tutoria",
+          "page-3-index-html",
+          "page-3-py-modindex-html",
+          "page-3-tutorial",
+          "page-3-tutorial-appetite-html"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/pygments_dark.css?v=0fc419ee",
+            "page": "https://docs.python.org/3/bugs.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/pygments_dark.css?v=0fc419ee",
+            "page": "https://docs.python.org/3/genindex.html"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://docs.python.org/3/_static/pygments_dark.css?v=0fc419ee",
+            "page": "https://docs.python.org/3/improve-page.html?pagetitle=The+Python+Tutorial&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2F&pagesource=tutorial%2Findex.rst"
+          }
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "url": "https://docs.python.org/3/_static/py.svg",
+        "alt": "",
+        "source_pages": [
+          "page-3-bugs-html",
+          "page-3-genindex-html",
+          "page-3-improve-page-html-pagetitle-the-python-tutoria",
+          "page-3-index-html",
+          "page-3-py-modindex-html",
+          "page-3-tutorial",
+          "page-3-tutorial-appetite-html"
+        ],
+        "evidence": []
+      }
+    ],
+    "fonts": [],
+    "font_families": [
+      "\"Vazirmatn NL\""
+    ],
+    "note": "references only: no asset was downloaded in Phase 2 or Phase 3; fonts lists font files (none were measured), font_families lists the font-family stacks observed in computed styles"
+  },
+  "resources": [],
+  "resource_evidence": {},
+  "unmapped_entities": {},
+  "unknowns": [
+    {
+      "scope": "https://docs.python.org/3/whatsnew/changelog.html",
+      "reason": "page_failed",
+      "detail": "too_large: Content-Length 7519557 exceeds 4194304 bytes",
+      "impact": "page discovered but not inspected; absent from the page inventory"
+    },
+    {
+      "scope": "https://www.python.org/",
+      "reason": "cross_origin",
+      "detail": "https://www.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://github.com/python/cpython/blob/3.15/Doc/tutorial/index.rst?plain=1",
+      "reason": "nofollow",
+      "detail": "the anchor declares rel=nofollow",
+      "impact": "not followed: the anchor declares rel=nofollow"
+    },
+    {
+      "scope": "https://docs.python.org/3/builtins/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/library/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/reference/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/extending/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/c-api/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/glossary.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/introduction.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/introduction.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/introduction.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/introduction.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/introduction.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/introduction.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/controlflow.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/controlflow.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/controlflow.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/controlflow.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/controlflow.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://www.python.org/",
+      "reason": "cross_origin",
+      "detail": "https://www.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/interpreter.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/improve-page.html?pagetitle=1.+Whetting+Your+Appetite&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Ftutorial%2Fappetite.html&pagesource=tutorial%2Fappetite.rst",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://github.com/python/cpython/blob/3.15/Doc/tutorial/appetite.rst?plain=1",
+      "reason": "nofollow",
+      "detail": "the anchor declares rel=nofollow",
+      "impact": "not followed: the anchor declares rel=nofollow"
+    },
+    {
+      "scope": "https://docs.python.org/3/copyright.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/license.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://www.python.org/psf/donations/",
+      "reason": "cross_origin",
+      "detail": "https://www.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://docs.python.org/bugs.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://www.sphinx-doc.org/",
+      "reason": "cross_origin",
+      "detail": "https://www.sphinx-doc.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://www.python.org/",
+      "reason": "cross_origin",
+      "detail": "https://www.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://docs.python.org/3/contents.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/about.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/copyright.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/improve-page.html?pagetitle=Dealing+with+Bugs&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Fbugs.html&pagesource=bugs.rst",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://github.com/python/cpython/blob/3.15/Doc/bugs.rst?plain=1",
+      "reason": "nofollow",
+      "detail": "the anchor declares rel=nofollow",
+      "impact": "not followed: the anchor declares rel=nofollow"
+    },
+    {
+      "scope": "https://discuss.python.org/c/documentation/26",
+      "reason": "cross_origin",
+      "detail": "https://discuss.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://github.com/python/python-docs-theme",
+      "reason": "cross_origin",
+      "detail": "https://github.com is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://github.com/python/cpython/issues?q=is%3Aissue+is%3Aopen+label%3Adocs",
+      "reason": "cross_origin",
+      "detail": "https://github.com is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://devguide.python.org/tracker/",
+      "reason": "cross_origin",
+      "detail": "https://devguide.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://devguide.python.org/docquality/",
+      "reason": "cross_origin",
+      "detail": "https://devguide.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://devguide.python.org/documentation/translations/translating/",
+      "reason": "cross_origin",
+      "detail": "https://devguide.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://github.com/python/cpython/issues",
+      "reason": "cross_origin",
+      "detail": "https://github.com is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://www.chiark.greenend.org.uk/~sgtatham/bugs.html",
+      "reason": "cross_origin",
+      "detail": "https://www.chiark.greenend.org.uk is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html",
+      "reason": "cross_origin",
+      "detail": "https://bugzilla.mozilla.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://devguide.python.org/",
+      "reason": "cross_origin",
+      "detail": "https://devguide.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://mail.python.org/mailman3/lists/core-mentorship.python.org/",
+      "reason": "cross_origin",
+      "detail": "https://mail.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://www.python.org/",
+      "reason": "cross_origin",
+      "detail": "https://www.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://docs.python.org/3/improve-page.html?pagetitle=Improve+a+documentation+page&pageurl=https%3A%2F%2Fdocs.python.org%2F3%2Fimprove-page.html&pagesource=improve-page.rst",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://github.com/python/cpython/blob/3.15/Doc/improve-page.rst?plain=1",
+      "reason": "nofollow",
+      "detail": "the anchor declares rel=nofollow",
+      "impact": "not followed: the anchor declares rel=nofollow"
+    },
+    {
+      "scope": "https://github.com/python/cpython/blob/main/Doc/tutorial/index.rst?plain=1",
+      "reason": "cross_origin",
+      "detail": "https://github.com is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://discuss.python.org/new-topic?category=documentation&title=Question+about+page+%22The%20Python%20Tutorial%22&body=About+the+page+at+https://docs.python.org/3/tutorial/%3A",
+      "reason": "cross_origin",
+      "detail": "https://discuss.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://github.com/python/cpython/issues/new?template=documentation.yml&title=Docs%3A+problem+with+page+%22The%20Python%20Tutorial%22&description=The+page+at+https://docs.python.org/3/tutorial/+has+a+problem%3A",
+      "reason": "cross_origin",
+      "detail": "https://github.com is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://docs.python.org/3/copyright.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/license.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://www.python.org/psf/donations/",
+      "reason": "cross_origin",
+      "detail": "https://www.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://docs.python.org/bugs.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://www.sphinx-doc.org/",
+      "reason": "cross_origin",
+      "detail": "https://www.sphinx-doc.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://www.python.org/",
+      "reason": "cross_origin",
+      "detail": "https://www.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-Symbols.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-_.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-A.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-B.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-C.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-D.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-E.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-F.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-G.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-H.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-I.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-J.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-K.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-L.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-M.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-N.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-O.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-P.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-Q.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-R.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-S.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-T.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-U.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-V.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-W.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-X.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-Y.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-Z.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/genindex-all.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://www.python.org/",
+      "reason": "cross_origin",
+      "detail": "https://www.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://docs.python.org/3/library/__future__.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/library/__main__.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/library/_thread.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/library/tkinter.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/library/abc.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/library/aifc.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/library/annotationlib.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/library/argparse.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://www.python.org/",
+      "reason": "cross_origin",
+      "detail": "https://www.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://docs.python.org/3/download.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3.16/",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3.15/",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3.14/",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3.13/",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3.12/",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3.11/",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3.10/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://docs.python.org/3.9/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://docs.python.org/3.8/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://docs.python.org/3.7/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://docs.python.org/3.6/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://docs.python.org/3.5/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://docs.python.org/3.4/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://docs.python.org/3.3/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://docs.python.org/3.2/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://docs.python.org/3.1/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://docs.python.org/3.0/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://docs.python.org/2.7/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://docs.python.org/2.6/",
+      "reason": "robots",
+      "detail": "disallowed by robots.txt for our user agent",
+      "impact": "not inspected: robots.txt disallows it for our user agent"
+    },
+    {
+      "scope": "https://www.python.org/doc/versions/",
+      "reason": "cross_origin",
+      "detail": "https://www.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://peps.python.org/",
+      "reason": "cross_origin",
+      "detail": "https://peps.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://wiki.python.org/moin/BeginnersGuide",
+      "reason": "cross_origin",
+      "detail": "https://wiki.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://wiki.python.org/moin/PythonBooks",
+      "reason": "cross_origin",
+      "detail": "https://wiki.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://www.python.org/doc/av/",
+      "reason": "cross_origin",
+      "detail": "https://www.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://devguide.python.org/",
+      "reason": "cross_origin",
+      "detail": "https://devguide.python.org is outside https://docs.python.org",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://docs.python.org/3/whatsnew/3.15.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/whatsnew/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/tutorial/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/builtins/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/library/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/reference/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/using/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://docs.python.org/3/howto/index.html",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "page-3-bugs-html:structure.landmarks.main",
+      "reason": "absent",
+      "detail": "no <main> element; sections were taken from the direct children of <body>",
+      "impact": "the specification records this as missing rather than guessing it"
+    },
+    {
+      "scope": "page-3-genindex-html:identity.meta_description",
+      "reason": "absent",
+      "detail": "no meta description",
+      "impact": "the specification records this as missing rather than guessing it"
+    },
+    {
+      "scope": "page-3-genindex-html:structure.landmarks.main",
+      "reason": "absent",
+      "detail": "no <main> element; sections were taken from the direct children of <body>",
+      "impact": "the specification records this as missing rather than guessing it"
+    },
+    {
+      "scope": "page-3-improve-page-html-pagetitle-the-python-tutoria:structure.landmarks.main",
+      "reason": "absent",
+      "detail": "no <main> element; sections were taken from the direct children of <body>",
+      "impact": "the specification records this as missing rather than guessing it"
+    },
+    {
+      "scope": "page-3-index-html:structure.landmarks.main",
+      "reason": "absent",
+      "detail": "no <main> element; sections were taken from the direct children of <body>",
+      "impact": "the specification records this as missing rather than guessing it"
+    },
+    {
+      "scope": "page-3-py-modindex-html:identity.meta_description",
+      "reason": "absent",
+      "detail": "no meta description",
+      "impact": "the specification records this as missing rather than guessing it"
+    },
+    {
+      "scope": "page-3-py-modindex-html:structure.landmarks.main",
+      "reason": "absent",
+      "detail": "no <main> element; sections were taken from the direct children of <body>",
+      "impact": "the specification records this as missing rather than guessing it"
+    },
+    {
+      "scope": "page-3-tutorial:structure.landmarks.main",
+      "reason": "absent",
+      "detail": "no <main> element; sections were taken from the direct children of <body>",
+      "impact": "the specification records this as missing rather than guessing it"
+    },
+    {
+      "scope": "page-3-tutorial-appetite-html:structure.landmarks.main",
+      "reason": "absent",
+      "detail": "no <main> element; sections were taken from the direct children of <body>",
+      "impact": "the specification records this as missing rather than guessing it"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "no control was activated: clicks, toggles and menus are counted, never exercised",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "no form was submitted, so validation behaviour and error surfaces are unobserved",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "client-side state transitions (tabs, modals, accordions) are unobserved",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "hover, focus and disabled visual states were not measured",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "sorting, filtering, search and pagination behaviour is unobserved",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "authenticated and access-controlled areas were not inspected",
+      "impact": "not measurable from the inspection"
+    }
+  ],
+  "unobserved_behaviour": [
+    "form submission: no form was submitted during inspection, so validation, error surfaces and any server-side effect are unknown",
+    "control activation: clicks, toggles, menus and tabs were counted, never exercised",
+    "client-side state: tabs, modals, accordions and client routing were not measured",
+    "authentication: access-controlled areas were not inspected",
+    "data mutation: no create, update or delete was performed, so write behaviour is unknown"
+  ],
+  "capabilities": {
+    "multi_page": true,
+    "page_count": 7,
+    "resource_count": 0,
+    "requires_page_router": true,
+    "requires_data_backend": false,
+    "current_shell_support": {
+      "supported": false,
+      "basis": "inferred",
+      "confidence": 0.5,
+      "reason": "the F20 shell renders one tab per domain resource and cannot render a plan with none",
+      "limitation": "tabs are resources, not routes: declared routes are not rendered by the current shell"
+    }
+  },
+  "provenance_summary": {
+    "observed_fields": 33,
+    "inferred_fields": 118,
+    "unknown_fields": 4,
+    "fields_with_evidence": 33,
+    "evidence_ratio": 1.0,
+    "inferred_ratio": 0.761
+  }
+}

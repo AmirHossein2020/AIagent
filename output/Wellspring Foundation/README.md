@@ -10,7 +10,7 @@ A foundation that backs neighbourhood projects with money, time and introduction
 ## Routes
 
 - `/` — Wellspring Foundation — Small grants, long relationships.
-- `/programmes/` — Programmes
+- `/programmes/` — Funding
 - `/about/` — About
 - `/contact/` — Contact
 
@@ -43,6 +43,6 @@ images and fonts are not used anywhere in this project.
 
 ## Sample content
 
-- Catalogue entries, prices and reader quotes are sample content for a demonstration site.
+- Programmes, figures and quotes are sample content for a demonstration site.
 - The bag is kept in this browser tab; no order is placed and no payment is taken.
 - Forms validate in the browser and keep their input on the page; no server is connected.

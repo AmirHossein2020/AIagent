@@ -292,7 +292,7 @@
           {
             "kind": "products",
             "variant": "catalogue",
-            "title": "The shelves",
+            "title": "Browse the shelf",
             "intro": "Search, filter by shelf or sort by price. The bag keeps your place.",
             "search_label": "Search titles and authors",
             "filters": [
@@ -634,6 +634,7 @@
       ],
       "note": "inferred from the site category and its page roles; the reference never states its audience"
     },
+    "focus": null,
     "pages": [
       {
         "page_id": "page-catalogue-category-books-1-index-html",

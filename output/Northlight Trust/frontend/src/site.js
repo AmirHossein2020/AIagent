@@ -180,12 +180,12 @@ export const SITE = {
           "disclaimer": "Sample content written for this demo site. Not real customer statements.",
           "items": [
             {
-              "quote": "They funded the boring part — the coordinator's hours — and that is why it worked.",
-              "attribution": "A partner organisation"
-            },
-            {
               "quote": "The application took an afternoon. The decision took three weeks, as promised.",
               "attribution": "A grantee, youth music project"
+            },
+            {
+              "quote": "They funded the boring part — the coordinator's hours — and that is why it worked.",
+              "attribution": "A partner organisation"
             }
           ]
         },
@@ -212,16 +212,16 @@ export const SITE = {
           "title": "How a grant works",
           "items": [
             {
-              "title": "Report back simply",
-              "body": "A one-page update each quarter, with receipts summarised."
-            },
-            {
               "title": "Read the criteria",
               "body": "Programmes, amounts and deadlines are published in full, in plain language."
             },
             {
               "title": "Apply in one sitting",
               "body": "Eight questions, no attachments, a named person to call."
+            },
+            {
+              "title": "Report back simply",
+              "body": "A one-page update each quarter, with receipts summarised."
             }
           ]
         },
@@ -230,10 +230,6 @@ export const SITE = {
           "title": "Programmes open now",
           "intro": "Each one has a person attached to it.",
           "items": [
-            {
-              "title": "Reported plainly",
-              "body": "What worked, what did not and what it cost, published every quarter."
-            },
             {
               "title": "Grants that arrive quickly",
               "body": "A short application, a decision in three weeks, money in the bank in five."
@@ -245,6 +241,10 @@ export const SITE = {
             {
               "title": "Money plus time",
               "body": "Staff hours and introductions come with every grant."
+            },
+            {
+              "title": "Reported plainly",
+              "body": "What worked, what did not and what it cost, published every quarter."
             }
           ]
         },
@@ -253,16 +253,16 @@ export const SITE = {
           "title": "Questions people actually ask",
           "items": [
             {
+              "question": "Who can apply?",
+              "answer": "Any constituted group working in the region with an annual income under £250,000."
+            },
+            {
               "question": "What do you not fund?",
               "answer": "Capital building work, retrospective costs and anything with a political campaign purpose."
             },
             {
               "question": "How long is a decision?",
               "answer": "Three weeks from the closing date, with a named contact throughout."
-            },
-            {
-              "question": "Who can apply?",
-              "answer": "Any constituted group working in the region with an annual income under £250,000."
             }
           ]
         },
@@ -325,16 +325,16 @@ export const SITE = {
           "title": "Questions people actually ask",
           "items": [
             {
-              "question": "How long is a decision?",
-              "answer": "Three weeks from the closing date, with a named contact throughout."
-            },
-            {
               "question": "Who can apply?",
               "answer": "Any constituted group working in the region with an annual income under £250,000."
             },
             {
               "question": "What do you not fund?",
               "answer": "Capital building work, retrospective costs and anything with a political campaign purpose."
+            },
+            {
+              "question": "How long is a decision?",
+              "answer": "Three weeks from the closing date, with a named contact throughout."
             }
           ]
         }
@@ -417,7 +417,7 @@ export const SITE = {
     "statement": "An independent demo site inspired by the structure of this reference. Not affiliated with it, and it shares no content, branding or assets with it."
   },
   "disclaimers": {
-    "sample": "Catalogue entries, prices and reader quotes are sample content for a demonstration site.",
+    "sample": "Programmes, figures and quotes are sample content for a demonstration site.",
     "bag": "The bag is kept in this browser tab; no order is placed and no payment is taken.",
     "form": "Forms validate in the browser and keep their input on the page; no server is connected."
   }

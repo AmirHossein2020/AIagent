@@ -224,7 +224,7 @@ export const SITE = {
         {
           "kind": "products",
           "variant": "catalogue",
-          "title": "The shelves",
+          "title": "Browse the shelf",
           "intro": "Search, filter by shelf or sort by price. The bag keeps your place.",
           "search_label": "Search titles and authors",
           "filters": [
