@@ -28,6 +28,16 @@ async function request(url, options = {}) {
   return data;
 }
 
+function targetOf(idOrRecord, payload) {
+  if (idOrRecord && typeof idOrRecord === "object") {
+    return {
+      id: idOrRecord.id,
+      payload: payload === undefined ? idOrRecord : payload,
+    };
+  }
+  return { id: idOrRecord, payload };
+}
+
 const COURSE_URL = `${API_BASE}/courses/`;
 const LESSON_URL = `${API_BASE}/lessons/`;
 const STUDENT_URL = `${API_BASE}/students/`;
@@ -42,11 +52,12 @@ export function createCourse(payload) {
 }
 
 export function updateCourse(id, payload) {
-  return request(`${COURSE_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${COURSE_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteCourse(id) {
-  return request(`${COURSE_URL}${id}/`, { method: "DELETE" });
+  return request(`${COURSE_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listLessons() {
@@ -58,11 +69,12 @@ export function createLesson(payload) {
 }
 
 export function updateLesson(id, payload) {
-  return request(`${LESSON_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${LESSON_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteLesson(id) {
-  return request(`${LESSON_URL}${id}/`, { method: "DELETE" });
+  return request(`${LESSON_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listStudents() {
@@ -74,11 +86,12 @@ export function createStudent(payload) {
 }
 
 export function updateStudent(id, payload) {
-  return request(`${STUDENT_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${STUDENT_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteStudent(id) {
-  return request(`${STUDENT_URL}${id}/`, { method: "DELETE" });
+  return request(`${STUDENT_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listEnrollments() {
@@ -90,9 +103,10 @@ export function createEnrollment(payload) {
 }
 
 export function updateEnrollment(id, payload) {
-  return request(`${ENROLLMENT_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${ENROLLMENT_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteEnrollment(id) {
-  return request(`${ENROLLMENT_URL}${id}/`, { method: "DELETE" });
+  return request(`${ENROLLMENT_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }

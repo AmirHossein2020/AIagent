@@ -28,6 +28,16 @@ async function request(url, options = {}) {
   return data;
 }
 
+function targetOf(idOrRecord, payload) {
+  if (idOrRecord && typeof idOrRecord === "object") {
+    return {
+      id: idOrRecord.id,
+      payload: payload === undefined ? idOrRecord : payload,
+    };
+  }
+  return { id: idOrRecord, payload };
+}
+
 const CUSTOMER_URL = `${API_BASE}/customers/`;
 const SERVICE_URL = `${API_BASE}/services/`;
 const STAFF_MEMBER_URL = `${API_BASE}/staff_members/`;
@@ -42,11 +52,12 @@ export function createCustomer(payload) {
 }
 
 export function updateCustomer(id, payload) {
-  return request(`${CUSTOMER_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${CUSTOMER_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteCustomer(id) {
-  return request(`${CUSTOMER_URL}${id}/`, { method: "DELETE" });
+  return request(`${CUSTOMER_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listServices() {
@@ -58,11 +69,12 @@ export function createService(payload) {
 }
 
 export function updateService(id, payload) {
-  return request(`${SERVICE_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${SERVICE_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteService(id) {
-  return request(`${SERVICE_URL}${id}/`, { method: "DELETE" });
+  return request(`${SERVICE_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listStaffMembers() {
@@ -74,11 +86,12 @@ export function createStaffMember(payload) {
 }
 
 export function updateStaffMember(id, payload) {
-  return request(`${STAFF_MEMBER_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${STAFF_MEMBER_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteStaffMember(id) {
-  return request(`${STAFF_MEMBER_URL}${id}/`, { method: "DELETE" });
+  return request(`${STAFF_MEMBER_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listAppointments() {
@@ -90,9 +103,10 @@ export function createAppointment(payload) {
 }
 
 export function updateAppointment(id, payload) {
-  return request(`${APPOINTMENT_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${APPOINTMENT_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteAppointment(id) {
-  return request(`${APPOINTMENT_URL}${id}/`, { method: "DELETE" });
+  return request(`${APPOINTMENT_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }

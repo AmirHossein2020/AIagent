@@ -10,18 +10,20 @@ export default function OrderItemForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    setError("");
+      if (!String(unit_price).trim()) {
+        setError("A unit price is required.");
+        return;
+      }
     const payload = {
         order: order === "" ? null : Number(order),
         menu_item: menu_item === "" ? null : Number(menu_item),
         quantity: quantity,
         unit_price: unit_price,
     };
+    // Validation returns early, so `saving` is only raised once the payload is
+    // actually submitted; otherwise the Add button disabled itself forever.
     setSaving(true);
-    setError("");
-      if (!String(unit_price).trim()) {
-        setError("A unit price is required.");
-        return;
-      }
     try {
       await onCreate(payload);
       setQuantity(1);
@@ -46,11 +48,11 @@ export default function OrderItemForm({ onCreate }) {
         </label>
         <label className="field">
           <span>Quantity</span>
-          <input type="number" value={quantity} onChange={(event) => setQuantity(Number(value))} />
+          <input type="number" value={quantity} onChange={(event) => setQuantity(Number(event.target.value))} />
         </label>
         <label className="field">
           <span>Unit price</span>
-          <input type="number" value={unit_price} onChange={(event) => setUnit_price(Number(value))} />
+          <input type="number" value={unit_price} onChange={(event) => setUnit_price(Number(event.target.value))} />
         </label>
       </div>
       <button type="submit" className="button button--primary" disabled={saving}>

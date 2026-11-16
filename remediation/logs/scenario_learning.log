@@ -36,7 +36,7 @@ Runtime integration checks:
   [passed] contract (student): 2 field(s) match the approved plan
   [passed] contract (enrollment): 4 field(s) match the approved plan
   [passed] backend migrate (isolated db): temporary sqlite database
-  [passed] backend startup: http://127.0.0.1:64518
+  [passed] backend startup: http://127.0.0.1:28995
   [passed] api list (course): 0 record(s)
   [passed] api create (course): id=1, fields=id, title, description, created_at, lessons, enrollments
   [passed] api retrieve (course): id=1
@@ -79,7 +79,7 @@ Runtime integration checks:
   [passed] relationship enrollment.course invalid reference: invalid reference rejected with 400
   [passed] relationship enrollment.student: valid student reference accepted
   [passed] relationship enrollment.student invalid reference: invalid reference rejected with 400
-  [passed] frontend startup: http://127.0.0.1:64573
+  [passed] frontend startup: http://127.0.0.1:29046
   [passed] frontend page: index.html served
   [passed] api proxy list (course): 2 record(s) through the dev proxy
   [passed] api proxy list (lesson): 0 record(s) through the dev proxy

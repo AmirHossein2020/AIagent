@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import "./App.css";
+import { useResources } from "./crud.js";
 import {
   listProjects,
   createProject,
@@ -24,85 +25,19 @@ import TeamMemberPage from "./pages/TeamMemberPage.jsx";
 import TaskPage from "./pages/TaskPage.jsx";
 import TaskAssignmentPage from "./pages/TaskAssignmentPage.jsx";
 
-const loaders = {
-  project: listProjects,
-  team_member: listTeamMembers,
-  task: listTasks,
-  task_assignment: listTaskAssignments,
+// The generated CRUD controller owns record state, record identity and every
+// API call. App.jsx only wires the generated pages to that controller, so an
+// edit or delete updates the list from the server response immediately.
+const resources = {
+  project: { list: listProjects, create: createProject, update: updateProject, remove: deleteProject },
+  team_member: { list: listTeamMembers, create: createTeamMember, update: updateTeamMember, remove: deleteTeamMember },
+  task: { list: listTasks, create: createTask, update: updateTask, remove: deleteTask },
+  task_assignment: { list: listTaskAssignments, create: createTaskAssignment, update: updateTaskAssignment, remove: deleteTaskAssignment },
 };
-
-const creators = {
-  project: createProject,
-  team_member: createTeamMember,
-  task: createTask,
-  task_assignment: createTaskAssignment,
-};
-
-const updaters = {
-  project: updateProject,
-  team_member: updateTeamMember,
-  task: updateTask,
-  task_assignment: updateTaskAssignment,
-};
-
-const deleters = {
-  project: deleteProject,
-  team_member: deleteTeamMember,
-  task: deleteTask,
-  task_assignment: deleteTaskAssignment,
-};
-
-const resourceNames = ["project", "team_member", "task", "task_assignment"];
 
 export default function App() {
   const [active, setActive] = useState("project");
-  const [items, setItems] = useState({ project: [], team_member: [], task: [], task_assignment: [] });
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let alive = true;
-    Promise.all(
-      resourceNames.map((name) =>
-        loaders[name]().then((data) => [name, Array.isArray(data) ? data : data.results ?? []])
-      )
-    )
-      .then((entries) => {
-        if (alive) {
-          setItems((current) => ({ ...current, ...Object.fromEntries(entries) }));
-        }
-      })
-      .catch((loadError) => {
-        if (alive) {
-          setError(loadError.message || "Could not load records from the API.");
-        }
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  async function handleCreate(resource, payload) {
-    const created = await creators[resource](payload);
-    setItems((current) => ({ ...current, [resource]: [created, ...current[resource]] }));
-  }
-
-  async function handleUpdate(resource, record, payload) {
-    const updated = await updaters[resource](record.id, payload);
-    setItems((current) => ({
-      ...current,
-      [resource]: current[resource].map((entry) => (entry.id === updated.id ? updated : entry)),
-    }));
-  }
-
-  async function handleDelete(resource, record) {
-    await deleters[resource](record.id);
-    setItems((current) => ({
-      ...current,
-      [resource]: current[resource].filter((entry) => entry.id !== record.id),
-    }));
-  }
-
-
+  const { items, error, create, update, remove } = useResources(resources);
 
   return (
     <main className="app">
@@ -152,33 +87,33 @@ export default function App() {
         {active === "project" ? (
           <ProjectPage
             items={items.project}
-            onCreate={(payload) => handleCreate("project", payload)}
-            onUpdate={(record, payload) => handleUpdate("project", record, payload)}
-            onDelete={(record) => handleDelete("project", record)}
+            onCreate={(payload) => create("project", payload)}
+            onUpdate={(record, changes) => update("project", record, changes)}
+            onDelete={(record) => remove("project", record)}
           />
         ) : null}
         {active === "team_member" ? (
           <TeamMemberPage
             items={items.team_member}
-            onCreate={(payload) => handleCreate("team_member", payload)}
-            onUpdate={(record, payload) => handleUpdate("team_member", record, payload)}
-            onDelete={(record) => handleDelete("team_member", record)}
+            onCreate={(payload) => create("team_member", payload)}
+            onUpdate={(record, changes) => update("team_member", record, changes)}
+            onDelete={(record) => remove("team_member", record)}
           />
         ) : null}
         {active === "task" ? (
           <TaskPage
             items={items.task}
-            onCreate={(payload) => handleCreate("task", payload)}
-            onUpdate={(record, payload) => handleUpdate("task", record, payload)}
-            onDelete={(record) => handleDelete("task", record)}
+            onCreate={(payload) => create("task", payload)}
+            onUpdate={(record, changes) => update("task", record, changes)}
+            onDelete={(record) => remove("task", record)}
           />
         ) : null}
         {active === "task_assignment" ? (
           <TaskAssignmentPage
             items={items.task_assignment}
-            onCreate={(payload) => handleCreate("task_assignment", payload)}
-            onUpdate={(record, payload) => handleUpdate("task_assignment", record, payload)}
-            onDelete={(record) => handleDelete("task_assignment", record)}
+            onCreate={(payload) => create("task_assignment", payload)}
+            onUpdate={(record, changes) => update("task_assignment", record, changes)}
+            onDelete={(record) => remove("task_assignment", record)}
           />
         ) : null}
     </main>

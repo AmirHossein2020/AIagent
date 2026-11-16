@@ -1,0 +1,35 @@
+[13/Nov/2026 03:45:54] "GET /api/customers/ HTTP/1.1" 200 2
+[13/Nov/2026 03:45:54] "POST /api/customers/ HTTP/1.1" 201 120
+[13/Nov/2026 03:45:55] "POST /api/services/ HTTP/1.1" 201 124
+[13/Nov/2026 03:45:55] "POST /api/staff_members/ HTTP/1.1" 201 111
+[13/Nov/2026 03:45:55] "GET /api/appointments/ HTTP/1.1" 200 2
+[13/Nov/2026 03:46:06] "GET /api/customers/ HTTP/1.1" 200 122
+[13/Nov/2026 03:46:06] "GET /api/appointments/ HTTP/1.1" 200 2
+[13/Nov/2026 03:46:06] "GET /api/staff_members/ HTTP/1.1" 200 113
+[13/Nov/2026 03:46:06] "GET /api/services/ HTTP/1.1" 200 126
+[13/Nov/2026 03:46:06] "GET /api/appointments/ HTTP/1.1" 200 2
+[13/Nov/2026 03:46:06] "GET /api/staff_members/ HTTP/1.1" 200 113
+[13/Nov/2026 03:46:06] "GET /api/customers/ HTTP/1.1" 200 122
+[13/Nov/2026 03:46:06] "GET /api/services/ HTTP/1.1" 200 126
+Bad Request: /api/appointments/
+[13/Nov/2026 03:46:21] "POST /api/appointments/ HTTP/1.1" 400 90
+[13/Nov/2026 03:46:22] "GET /api/appointments/ HTTP/1.1" 200 2
+[13/Nov/2026 03:46:34] "POST /api/appointments/ HTTP/1.1" 201 193
+[13/Nov/2026 03:46:35] "GET /api/appointments/ HTTP/1.1" 200 195
+Operations to perform:
+  Apply all migrations: admin, appointment, auth, contenttypes, customer, service, sessions, staff_member
+Running migrations:
+  No migrations to apply.
+[13/Nov/2026 03:59:23] "GET /api/appointments/ HTTP/1.1" 200 195
+[13/Nov/2026 03:59:23] "GET /api/appointments/ HTTP/1.1" 200 195
+[13/Nov/2026 03:59:34] "GET /api/appointments/ HTTP/1.1" 200 195
+[13/Nov/2026 03:59:38] "GET /api/appointments/ HTTP/1.1" 200 195
+[13/Nov/2026 03:59:38] "GET /api/services/ HTTP/1.1" 200 319
+[13/Nov/2026 03:59:38] "GET /api/customers/ HTTP/1.1" 200 315
+[13/Nov/2026 03:59:38] "GET /api/staff_members/ HTTP/1.1" 200 306
+[13/Nov/2026 03:59:38] "GET /api/appointments/ HTTP/1.1" 200 195
+[13/Nov/2026 03:59:38] "GET /api/services/ HTTP/1.1" 200 319
+[13/Nov/2026 03:59:38] "GET /api/staff_members/ HTTP/1.1" 200 306
+[13/Nov/2026 03:59:38] "GET /api/customers/ HTTP/1.1" 200 315
+[13/Nov/2026 04:00:26] "POST /api/appointments/ HTTP/1.1" 201 193
+[13/Nov/2026 04:00:30] "GET /api/appointments/ HTTP/1.1" 200 389

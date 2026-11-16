@@ -48,7 +48,10 @@ class ComponentRoleTests(unittest.TestCase):
             self.assertIn(f"export default function {listing}(", list_source, label)
             self.assertIn("items", list_source, label)
             self.assertIn(f'import {item} from "./{item}.jsx"', list_source, label)
-            self.assertIn("items.map", list_source, label)
+            # The list pages the incoming records, but every record must still
+            # reach the row component: it maps the visible slice, never a copy.
+            self.assertIn("items.slice(", list_source, label)
+            self.assertIn("visible.map((item) =>", list_source, label)
 
             self.assertIn(f"export default function {item}(", item_source, label)
             self.assertRegex(item_source, r"\{ item,", label)

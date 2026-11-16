@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import "./App.css";
+import { useResources } from "./crud.js";
 import {
   listCategories,
   createCategory,
@@ -29,91 +30,20 @@ import CustomerPage from "./pages/CustomerPage.jsx";
 import OrderPage from "./pages/OrderPage.jsx";
 import OrderItemPage from "./pages/OrderItemPage.jsx";
 
-const loaders = {
-  category: listCategories,
-  menu_item: listMenuItems,
-  customer: listCustomers,
-  order: listOrders,
-  order_item: listOrderItems,
+// The generated CRUD controller owns record state, record identity and every
+// API call. App.jsx only wires the generated pages to that controller, so an
+// edit or delete updates the list from the server response immediately.
+const resources = {
+  category: { list: listCategories, create: createCategory, update: updateCategory, remove: deleteCategory },
+  menu_item: { list: listMenuItems, create: createMenuItem, update: updateMenuItem, remove: deleteMenuItem },
+  customer: { list: listCustomers, create: createCustomer, update: updateCustomer, remove: deleteCustomer },
+  order: { list: listOrders, create: createOrder, update: updateOrder, remove: deleteOrder },
+  order_item: { list: listOrderItems, create: createOrderItem, update: updateOrderItem, remove: deleteOrderItem },
 };
-
-const creators = {
-  category: createCategory,
-  menu_item: createMenuItem,
-  customer: createCustomer,
-  order: createOrder,
-  order_item: createOrderItem,
-};
-
-const updaters = {
-  category: updateCategory,
-  menu_item: updateMenuItem,
-  customer: updateCustomer,
-  order: updateOrder,
-  order_item: updateOrderItem,
-};
-
-const deleters = {
-  category: deleteCategory,
-  menu_item: deleteMenuItem,
-  customer: deleteCustomer,
-  order: deleteOrder,
-  order_item: deleteOrderItem,
-};
-
-const resourceNames = ["category", "menu_item", "customer", "order", "order_item"];
 
 export default function App() {
   const [active, setActive] = useState("category");
-  const [items, setItems] = useState({ category: [], menu_item: [], customer: [], order: [], order_item: [] });
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let alive = true;
-    Promise.all(
-      resourceNames.map((name) =>
-        loaders[name]().then((data) => [name, Array.isArray(data) ? data : data.results ?? []])
-      )
-    )
-      .then((entries) => {
-        if (alive) {
-          setItems((current) => ({ ...current, ...Object.fromEntries(entries) }));
-        }
-      })
-      .catch((loadError) => {
-        if (alive) {
-          setError(loadError.message || "Could not load records from the API.");
-        }
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  async function handleCreate(resource, payload) {
-    const created = await creators[resource](payload);
-    setItems((current) => ({ ...current, [resource]: [created, ...current[resource]] }));
-  }
-
-  async function handleUpdate(resource, record, payload) {
-    const updated = await updaters[resource](record.id, payload);
-    setItems((current) => ({
-      ...current,
-      [resource]: current[resource].map((entry) => (entry.id === updated.id ? updated : entry)),
-    }));
-  }
-
-  async function handleDelete(resource, record) {
-    await deleters[resource](record.id);
-    setItems((current) => ({
-      ...current,
-      [resource]: current[resource].filter((entry) => entry.id !== record.id),
-    }));
-  }
-
-  async function handleToggleMenuItem(record) {
-    await handleUpdate("menu_item", record, { available: !record.available });
-  }
+  const { items, error, create, update, remove } = useResources(resources);
 
   return (
     <main className="app">
@@ -171,41 +101,41 @@ export default function App() {
         {active === "category" ? (
           <CategoryPage
             items={items.category}
-            onCreate={(payload) => handleCreate("category", payload)}
-            onUpdate={(record, payload) => handleUpdate("category", record, payload)}
-            onDelete={(record) => handleDelete("category", record)}
+            onCreate={(payload) => create("category", payload)}
+            onUpdate={(record, changes) => update("category", record, changes)}
+            onDelete={(record) => remove("category", record)}
           />
         ) : null}
         {active === "menu_item" ? (
           <MenuItemPage
             items={items.menu_item}
-            onCreate={(payload) => handleCreate("menu_item", payload)}
-            onUpdate={(record, payload) => handleUpdate("menu_item", record, payload)}
-            onDelete={(record) => handleDelete("menu_item", record)} onToggle={handleToggleMenuItem}
+            onCreate={(payload) => create("menu_item", payload)}
+            onUpdate={(record, changes) => update("menu_item", record, changes)}
+            onDelete={(record) => remove("menu_item", record)} onToggle={(record) => update("menu_item", record, { available: !record.available })}
           />
         ) : null}
         {active === "customer" ? (
           <CustomerPage
             items={items.customer}
-            onCreate={(payload) => handleCreate("customer", payload)}
-            onUpdate={(record, payload) => handleUpdate("customer", record, payload)}
-            onDelete={(record) => handleDelete("customer", record)}
+            onCreate={(payload) => create("customer", payload)}
+            onUpdate={(record, changes) => update("customer", record, changes)}
+            onDelete={(record) => remove("customer", record)}
           />
         ) : null}
         {active === "order" ? (
           <OrderPage
             items={items.order}
-            onCreate={(payload) => handleCreate("order", payload)}
-            onUpdate={(record, payload) => handleUpdate("order", record, payload)}
-            onDelete={(record) => handleDelete("order", record)}
+            onCreate={(payload) => create("order", payload)}
+            onUpdate={(record, changes) => update("order", record, changes)}
+            onDelete={(record) => remove("order", record)}
           />
         ) : null}
         {active === "order_item" ? (
           <OrderItemPage
             items={items.order_item}
-            onCreate={(payload) => handleCreate("order_item", payload)}
-            onUpdate={(record, payload) => handleUpdate("order_item", record, payload)}
-            onDelete={(record) => handleDelete("order_item", record)}
+            onCreate={(payload) => create("order_item", payload)}
+            onUpdate={(record, changes) => update("order_item", record, changes)}
+            onDelete={(record) => remove("order_item", record)}
           />
         ) : null}
     </main>

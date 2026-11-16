@@ -1,0 +1,227 @@
+{
+  "scenario": "restaurant",
+  "request": "Build a Django REST API and React frontend for a restaurant. Menu items belong to categories. Customers place orders, and each order contains order items with a quantity and a unit price. An order's status is one of pending, preparing, ready, completed or cancelled.",
+  "started": 1794527870.819458,
+  "planner_output": {
+    "project_name": "Restaurant Order Management API",
+    "description": "Build a Django REST API and React frontend for a restaurant. Menu items belong to categories. Customers place orders, and each order contains order items with a quantity and a unit price. An order's status is one of pending, preparing, ready, completed or cancelled.",
+    "project_type": "full_stack",
+    "resource": "customer",
+    "domain_planned": true,
+    "resources": [
+      {
+        "name": "customer",
+        "api_path": "customers",
+        "page": "CustomerPage",
+        "components": [
+          "CustomerForm",
+          "CustomerList",
+          "CustomerItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "phone",
+            "type": "str",
+            "required": false,
+            "default": ""
+          }
+        ]
+      },
+      {
+        "name": "category",
+        "api_path": "categories",
+        "page": "CategoryPage",
+        "components": [
+          "CategoryForm",
+          "CategoryList",
+          "CategoryItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "required": false,
+            "default": ""
+          }
+        ]
+      },
+      {
+        "name": "menu_item",
+        "api_path": "menu_items",
+        "page": "MenuItemPage",
+        "components": [
+          "MenuItemForm",
+          "MenuItemList",
+          "MenuItemItem"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "required": false,
+            "default": ""
+          },
+          {
+            "name": "price",
+            "type": "decimal",
+            "required": true
+          },
+          {
+            "name": "category",
+            "type": "str",
+            "required": true,
+            "relation": "fk",
+            "related_to": "category",
+            "on_delete": "CASCADE"
+          }
+        ]
+      },
+      {
+        "name": "order",
+        "api_path": "orders",
+        "page": "OrderPage",
+        "components": [
+          "OrderForm",
+          "OrderList",
+          "OrderItem"
+        ],
+        "fields": [
+          {
+            "name": "customer",
+            "type": "str",
+            "required": true,
+            "relation": "fk",
+            "related_to": "customer",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "status",
+            "type": "str",
+            "required": true,
+            "choices": [
+              "pending",
+              "preparing",
+              "ready",
+              "completed",
+              "cancelled"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "order_item",
+        "api_path": "order_items",
+        "page": "OrderItemPage",
+        "components": [
+          "OrderItemForm",
+          "OrderItemList",
+          "OrderItemItem"
+        ],
+        "fields": [
+          {
+            "name": "order",
+            "type": "str",
+            "required": true,
+            "relation": "fk",
+            "related_to": "order",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "menu_item",
+            "type": "str",
+            "required": true,
+            "relation": "fk",
+            "related_to": "menu_item",
+            "on_delete": "CASCADE"
+          },
+          {
+            "name": "quantity",
+            "type": "int",
+            "required": true
+          },
+          {
+            "name": "unit_price",
+            "type": "decimal",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "dropped_scope": [
+      "Implement API service using Axios for CRUD operations"
+    ],
+    "scaffold": "crud",
+    "backend_tasks": [
+      "Create Django project and app",
+      "Define models for Customer, Category, MenuItem, Order, OrderItem",
+      "Generate and apply database migrations",
+      "Create serializers for each model",
+      "Implement viewsets and routers for CRUD operations",
+      "Add validation for order status choices",
+      "Write unit tests for models, serializers, and viewsets"
+    ],
+    "frontend_tasks": [
+      "Set up React project with create-react-app",
+      "Create components: CategoryList, MenuItemList, OrderForm, OrderItemList, OrderStatusUpdate",
+      "Build UI for placing orders and viewing order status",
+      "Add form validation for order items and quantities",
+      "Write unit tests for React components"
+    ]
+  },
+  "architecture": {
+    "project_name": "Restaurant Order Management API",
+    "backend_apps": [
+      "customer",
+      "category",
+      "menu_item",
+      "order",
+      "order_item"
+    ],
+    "frontend_pages": [
+      "CustomerPage",
+      "CategoryPage",
+      "MenuItemPage",
+      "OrderPage",
+      "OrderItemPage"
+    ],
+    "frontend_components": [
+      "CustomerForm",
+      "CustomerList",
+      "CustomerItem",
+      "CategoryForm",
+      "CategoryList",
+      "CategoryItem",
+      "MenuItemForm",
+      "MenuItemList",
+      "MenuItemItem",
+      "OrderForm",
+      "OrderList",
+      "OrderItem",
+      "OrderItemForm",
+      "OrderItemList",
+      "OrderItemItem"
+    ]
+  },
+  "pipeline_success": true,
+  "seconds": 51.2
+}

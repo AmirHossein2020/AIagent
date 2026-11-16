@@ -1,0 +1,164 @@
+{
+  "project": "Welcome to Python org",
+  "base_url": "http://127.0.0.1:51486",
+  "ok": true,
+  "summary": "24 passed",
+  "checks": [
+    {
+      "name": "route /community/ renders page-community",
+      "status": "passed",
+      "detail": "h1 = 'Our Community | Python.org', <title> = 'Our Community | Python.org | Welcome to Python.org'"
+    },
+    {
+      "name": "route /community/ heading",
+      "status": "passed",
+      "detail": "h1 text 'Our Community | Python.org'"
+    },
+    {
+      "name": "route /community/ document title",
+      "status": "passed",
+      "detail": "<title> 'Our Community | Python.org | Welcome to Python.org' vs planned 'Our Community | Python.org'"
+    },
+    {
+      "name": "route /jobs/ renders page-jobs",
+      "status": "passed",
+      "detail": "h1 = 'Python Job Board | Python.org', <title> = 'Python Job Board | Python.org | Welcome to Python.org'"
+    },
+    {
+      "name": "route /jobs/ heading",
+      "status": "passed",
+      "detail": "h1 text 'Python Job Board | Python.org'"
+    },
+    {
+      "name": "route /jobs/ document title",
+      "status": "passed",
+      "detail": "<title> 'Python Job Board | Python.org | Welcome to Python.org' vs planned 'Python Job Board | Python.org'"
+    },
+    {
+      "name": "route /psf-landing/ renders page-psf-landing",
+      "status": "passed",
+      "detail": "h1 = 'Python Software Foundation', <title> = 'Python Software Foundation | Welcome to Python.org'"
+    },
+    {
+      "name": "route /psf-landing/ heading",
+      "status": "passed",
+      "detail": "h1 text 'Python Software Foundation'"
+    },
+    {
+      "name": "route /psf-landing/ document title",
+      "status": "passed",
+      "detail": "<title> 'Python Software Foundation | Welcome to Python.org' vs planned 'Python Software Foundation'"
+    },
+    {
+      "name": "route / renders page-root",
+      "status": "passed",
+      "detail": "h1 = 'Welcome to Python.org', <title> = 'Welcome to Python.org'"
+    },
+    {
+      "name": "route / heading",
+      "status": "passed",
+      "detail": "h1 text 'Welcome to Python.org'"
+    },
+    {
+      "name": "route / document title",
+      "status": "passed",
+      "detail": "<title> 'Welcome to Python.org' vs planned 'Welcome to Python.org'"
+    },
+    {
+      "name": "all declared routes rendered",
+      "status": "passed",
+      "detail": "4/4 declared pages rendered: ['page-community', 'page-jobs', 'page-psf-landing', 'page-root']"
+    },
+    {
+      "name": "route table matches the plan",
+      "status": "passed",
+      "detail": "every route maps to its declared page id"
+    },
+    {
+      "name": "shared layout renders",
+      "status": "passed",
+      "detail": "header=1 primary nav=1 footer=1"
+    },
+    {
+      "name": "navigation link /community/",
+      "status": "passed",
+      "detail": "clicked /community/ -> page id page-community, hash '/community/'"
+    },
+    {
+      "name": "navigation link /jobs/",
+      "status": "passed",
+      "detail": "clicked /jobs/ -> page id page-jobs, hash '/jobs/'"
+    },
+    {
+      "name": "internal navigation",
+      "status": "passed",
+      "detail": "2 internal destination(s) reached by clicking: ['/community/', '/jobs/']"
+    },
+    {
+      "name": "unknown route",
+      "status": "passed",
+      "detail": "#/this-route-was-never-inspected/ rendered the app's not-found page; hash kept: #/this-route-was-never-inspected/"
+    },
+    {
+      "name": "unresolved destinations are not links",
+      "status": "passed",
+      "detail": "23 unresolved destination(s) rendered as non-links, 0 relative href(s) invented"
+    },
+    {
+      "name": "external destinations keep their observed URL",
+      "status": "passed",
+      "detail": "8 external link(s), e.g. https://docs.python.org/"
+    },
+    {
+      "name": "no iframe embeds the source site",
+      "status": "passed",
+      "detail": "0 iframe(s) in the document"
+    },
+    {
+      "name": "no runtime request reaches the source website",
+      "status": "passed",
+      "detail": "requested hosts: ['none beyond the local server']"
+    },
+    {
+      "name": "no browser console errors",
+      "status": "passed",
+      "detail": "0 error(s)"
+    }
+  ],
+  "screenshots": [
+    "f22_audit/python.org/verification/screenshots/page-community.png",
+    "f22_audit/python.org/verification/screenshots/page-jobs.png",
+    "f22_audit/python.org/verification/screenshots/page-psf-landing.png",
+    "f22_audit/python.org/verification/screenshots/page-root.png"
+  ],
+  "pages": [
+    {
+      "route": "/community/",
+      "page_id": "page-community",
+      "document_title": "Our Community | Python.org | Welcome to Python.org",
+      "heading": "Our Community | Python.org",
+      "screenshot": "f22_audit/python.org/verification/screenshots/page-community.png"
+    },
+    {
+      "route": "/jobs/",
+      "page_id": "page-jobs",
+      "document_title": "Python Job Board | Python.org | Welcome to Python.org",
+      "heading": "Python Job Board | Python.org",
+      "screenshot": "f22_audit/python.org/verification/screenshots/page-jobs.png"
+    },
+    {
+      "route": "/psf-landing/",
+      "page_id": "page-psf-landing",
+      "document_title": "Python Software Foundation | Welcome to Python.org",
+      "heading": "Python Software Foundation",
+      "screenshot": "f22_audit/python.org/verification/screenshots/page-psf-landing.png"
+    },
+    {
+      "route": "/",
+      "page_id": "page-root",
+      "document_title": "Welcome to Python.org",
+      "heading": "Welcome to Python.org",
+      "screenshot": "f22_audit/python.org/verification/screenshots/page-root.png"
+    }
+  ]
+}

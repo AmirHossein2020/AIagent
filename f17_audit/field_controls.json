@@ -1,0 +1,1693 @@
+[
+  {
+    "domain": "restaurant",
+    "project": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\f17_audit\\outputs\\restaurant\\output\\F17 Restaurant Ordering",
+    "rows": [
+      {
+        "resource": "category",
+        "field": "name",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={name} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.name ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "menu_item",
+        "field": "name",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={name} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.name ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "menu_item",
+        "field": "price",
+        "type": "decimal",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Price",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={price} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Price",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.price ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "number-without-step",
+        "edit_verdict": "number-without-step"
+      },
+      {
+        "resource": "menu_item",
+        "field": "category",
+        "type": "int",
+        "relation": "fk",
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Category (Category id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing category"
+          },
+          "control": "<input type=\"number\" value={category} placeholder=\"ID of an existing category\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Category",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.category ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      },
+      {
+        "resource": "menu_item",
+        "field": "available",
+        "type": "bool",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Available",
+          "label_class": "field field--inline",
+          "tag": "input",
+          "attrs": {
+            "type": "checkbox"
+          },
+          "control": "<input type=\"checkbox\" checked={available} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Available",
+          "label_class": "field field--inline",
+          "tag": "input",
+          "attrs": {
+            "type": "checkbox"
+          },
+          "control": "<input type=\"checkbox\" checked={Boolean(edit.available)} onChange={(event) =>"
+        },
+        "add_verdict": "checkbox-ok",
+        "edit_verdict": "checkbox-ok"
+      },
+      {
+        "resource": "customer",
+        "field": "name",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={name} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.name ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "customer",
+        "field": "phone",
+        "type": "str",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Phone",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={phone} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Phone",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.phone ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "order",
+        "field": "customer",
+        "type": "int",
+        "relation": "fk",
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Customer (Customer id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing customer"
+          },
+          "control": "<input type=\"number\" value={customer} placeholder=\"ID of an existing customer\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Customer",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.customer ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      },
+      {
+        "resource": "order",
+        "field": "status",
+        "type": "str",
+        "relation": null,
+        "required": false,
+        "choices": [
+          "open",
+          "preparing",
+          "served",
+          "paid"
+        ],
+        "add_control": {
+          "label": "Status",
+          "label_class": "field",
+          "tag": "select",
+          "attrs": {},
+          "control": "<select value={status} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Status",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.status ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "choices-select",
+        "edit_verdict": "choices-input-text"
+      },
+      {
+        "resource": "order",
+        "field": "placed_at",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Placed at",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "datetime-local"
+          },
+          "control": "<input type=\"datetime-local\" value={placed_at} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Placed at",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.placed_at ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "datetime-local-ok",
+        "edit_verdict": "text-instead-of-datetime-local"
+      },
+      {
+        "resource": "order_item",
+        "field": "order",
+        "type": "int",
+        "relation": "fk",
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Order (Order id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing order"
+          },
+          "control": "<input type=\"number\" value={order} placeholder=\"ID of an existing order\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Order",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.order ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      },
+      {
+        "resource": "order_item",
+        "field": "menu_item",
+        "type": "int",
+        "relation": "fk",
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Menu item (MenuItem id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing menu_item"
+          },
+          "control": "<input type=\"number\" value={menu_item} placeholder=\"ID of an existing menu_item\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Menu item",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.menu_item ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      },
+      {
+        "resource": "order_item",
+        "field": "quantity",
+        "type": "int",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Quantity",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={quantity} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Quantity",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.quantity ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "number-without-step",
+        "edit_verdict": "number-without-step"
+      },
+      {
+        "resource": "order_item",
+        "field": "unit_price",
+        "type": "decimal",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Unit price",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={unit_price} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Unit price",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.unit_price ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "number-without-step",
+        "edit_verdict": "number-without-step"
+      }
+    ],
+    "app_uses_controller": true
+  },
+  {
+    "domain": "inventory",
+    "project": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\f17_audit\\outputs\\inventory\\output\\F17 Inventory Management",
+    "rows": [
+      {
+        "resource": "product",
+        "field": "sku",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Sku",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={sku} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Sku",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.sku ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "product",
+        "field": "price",
+        "type": "decimal",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Price",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={price} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Price",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.price ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "number-without-step",
+        "edit_verdict": "number-without-step"
+      },
+      {
+        "resource": "product",
+        "field": "quantity",
+        "type": "int",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Quantity",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={quantity} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Quantity",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.quantity ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "number-without-step",
+        "edit_verdict": "number-without-step"
+      },
+      {
+        "resource": "supplier",
+        "field": "name",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={name} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.name ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "stock_movement",
+        "field": "product",
+        "type": "int",
+        "relation": "fk",
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Product (Product id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing product"
+          },
+          "control": "<input type=\"number\" value={product} placeholder=\"ID of an existing product\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Product",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.product ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      },
+      {
+        "resource": "stock_movement",
+        "field": "supplier",
+        "type": "int",
+        "relation": "fk",
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Supplier (Supplier id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing supplier"
+          },
+          "control": "<input type=\"number\" value={supplier} placeholder=\"ID of an existing supplier\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Supplier",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.supplier ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      },
+      {
+        "resource": "stock_movement",
+        "field": "quantity",
+        "type": "int",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Quantity",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={quantity} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Quantity",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.quantity ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "number-without-step",
+        "edit_verdict": "number-without-step"
+      },
+      {
+        "resource": "stock_movement",
+        "field": "timestamp",
+        "type": "datetime",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Timestamp",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "datetime-local"
+          },
+          "control": "<input type=\"datetime-local\" value={timestamp} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Timestamp",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.timestamp ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "datetime-local-ok",
+        "edit_verdict": "text-instead-of-datetime-local"
+      }
+    ],
+    "app_uses_controller": true
+  },
+  {
+    "domain": "appointment",
+    "project": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\f17_audit\\outputs\\appointment\\output\\F17 Appointment Booking",
+    "rows": [
+      {
+        "resource": "customer",
+        "field": "name",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={name} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.name ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "customer",
+        "field": "email",
+        "type": "str",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Email",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={email} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Email",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.email ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "customer",
+        "field": "phone",
+        "type": "str",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Phone",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={phone} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Phone",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.phone ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "service",
+        "field": "name",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={name} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.name ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "service",
+        "field": "duration_minutes",
+        "type": "int",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Duration minutes",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={duration_minutes} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Duration minutes",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.duration_minutes ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "number-without-step",
+        "edit_verdict": "number-without-step"
+      },
+      {
+        "resource": "service",
+        "field": "price",
+        "type": "decimal",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Price",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={price} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Price",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.price ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "number-without-step",
+        "edit_verdict": "number-without-step"
+      },
+      {
+        "resource": "staff_member",
+        "field": "name",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={name} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.name ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "staff_member",
+        "field": "email",
+        "type": "str",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Email",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={email} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Email",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.email ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "appointment",
+        "field": "customer",
+        "type": "int",
+        "relation": "fk",
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Customer (Customer id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing customer"
+          },
+          "control": "<input type=\"number\" value={customer} placeholder=\"ID of an existing customer\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Customer",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.customer ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      },
+      {
+        "resource": "appointment",
+        "field": "service",
+        "type": "int",
+        "relation": "fk",
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Service (Service id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing service"
+          },
+          "control": "<input type=\"number\" value={service} placeholder=\"ID of an existing service\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Service",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.service ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      },
+      {
+        "resource": "appointment",
+        "field": "staff_member",
+        "type": "int",
+        "relation": "fk",
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Staff member (StaffMember id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing staff_member"
+          },
+          "control": "<input type=\"number\" value={staff_member} placeholder=\"ID of an existing staff_member\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Staff member",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.staff_member ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      },
+      {
+        "resource": "appointment",
+        "field": "starts_at",
+        "type": "datetime",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Starts at",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "datetime-local"
+          },
+          "control": "<input type=\"datetime-local\" value={starts_at} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Starts at",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.starts_at ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "datetime-local-ok",
+        "edit_verdict": "text-instead-of-datetime-local"
+      },
+      {
+        "resource": "appointment",
+        "field": "ends_at",
+        "type": "datetime",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Ends at",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "datetime-local"
+          },
+          "control": "<input type=\"datetime-local\" value={ends_at} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Ends at",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.ends_at ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "datetime-local-ok",
+        "edit_verdict": "text-instead-of-datetime-local"
+      },
+      {
+        "resource": "appointment",
+        "field": "status",
+        "type": "str",
+        "relation": null,
+        "required": false,
+        "choices": [
+          "scheduled",
+          "completed",
+          "cancelled"
+        ],
+        "add_control": {
+          "label": "Status",
+          "label_class": "field",
+          "tag": "select",
+          "attrs": {},
+          "control": "<select value={status} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Status",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.status ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "choices-select",
+        "edit_verdict": "choices-input-text"
+      },
+      {
+        "resource": "appointment",
+        "field": "notes",
+        "type": "text",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Notes",
+          "label_class": "field",
+          "tag": "textarea",
+          "attrs": {},
+          "control": "<textarea value={notes} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Notes",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.notes ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "textarea-text-for-text",
+        "edit_verdict": "text-instead-of-textarea"
+      }
+    ],
+    "app_uses_controller": true
+  },
+  {
+    "domain": "expense",
+    "project": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\f17_audit\\outputs\\expense\\output\\F17 Expense Management",
+    "rows": [
+      {
+        "resource": "category",
+        "field": "name",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={name} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.name ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "payment_method",
+        "field": "name",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={name} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.name ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "payment_method",
+        "field": "details",
+        "type": "text",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Details",
+          "label_class": "field",
+          "tag": "textarea",
+          "attrs": {},
+          "control": "<textarea value={details} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Details",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.details ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "textarea-text-for-text",
+        "edit_verdict": "text-instead-of-textarea"
+      },
+      {
+        "resource": "expense",
+        "field": "description",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Description",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={description} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Description",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.description ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "expense",
+        "field": "amount",
+        "type": "decimal",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Amount",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={amount} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Amount",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.amount ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "number-without-step",
+        "edit_verdict": "number-without-step"
+      },
+      {
+        "resource": "expense",
+        "field": "spent_on",
+        "type": "date",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Spent on",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "date"
+          },
+          "control": "<input type=\"date\" value={spent_on} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Spent on",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "date"
+          },
+          "control": "<input type=\"date\" value={edit.spent_on ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "date-ok",
+        "edit_verdict": "date-ok"
+      },
+      {
+        "resource": "expense",
+        "field": "category",
+        "type": "int",
+        "relation": "fk",
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Category (Category id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing category"
+          },
+          "control": "<input type=\"number\" value={category} placeholder=\"ID of an existing category\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Category",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.category ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      },
+      {
+        "resource": "expense",
+        "field": "payment_method",
+        "type": "int",
+        "relation": "fk",
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Payment method (PaymentMethod id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing payment_method"
+          },
+          "control": "<input type=\"number\" value={payment_method} placeholder=\"ID of an existing payment_method\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Payment method",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.payment_method ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      }
+    ],
+    "app_uses_controller": true
+  },
+  {
+    "domain": "library",
+    "project": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\f17_audit\\outputs\\library\\output\\F17 Library Management",
+    "rows": [
+      {
+        "resource": "author",
+        "field": "name",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={name} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.name ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "author",
+        "field": "bio",
+        "type": "text",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Bio",
+          "label_class": "field",
+          "tag": "textarea",
+          "attrs": {},
+          "control": "<textarea value={bio} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Bio",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.bio ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "textarea-text-for-text",
+        "edit_verdict": "text-instead-of-textarea"
+      },
+      {
+        "resource": "book",
+        "field": "title",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Title",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={title} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Title",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.title ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "book",
+        "field": "isbn",
+        "type": "str",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Isbn",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={isbn} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Isbn",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.isbn ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "book",
+        "field": "published_year",
+        "type": "int",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Published year",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={published_year} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Published year",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.published_year ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "number-without-step",
+        "edit_verdict": "number-without-step"
+      },
+      {
+        "resource": "book",
+        "field": "authors",
+        "type": "int",
+        "relation": "m2m",
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Authors (Author ids, comma separated)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={authors} onChange={(event) =>"
+        },
+        "edit_control": null,
+        "add_verdict": "m2m-raw-ids-input",
+        "edit_verdict": "missing"
+      },
+      {
+        "resource": "member",
+        "field": "name",
+        "type": "str",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={name} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Name",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.name ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "member",
+        "field": "email",
+        "type": "str",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Email",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={email} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Email",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.email ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "text-instead-of-None",
+        "edit_verdict": "text-instead-of-None"
+      },
+      {
+        "resource": "member",
+        "field": "joined_on",
+        "type": "date",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Joined on",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "date"
+          },
+          "control": "<input type=\"date\" value={joined_on} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Joined on",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "date"
+          },
+          "control": "<input type=\"date\" value={edit.joined_on ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "date-ok",
+        "edit_verdict": "date-ok"
+      },
+      {
+        "resource": "loan",
+        "field": "book",
+        "type": "int",
+        "relation": "fk",
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Book (Book id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing book"
+          },
+          "control": "<input type=\"number\" value={book} placeholder=\"ID of an existing book\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Book",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.book ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      },
+      {
+        "resource": "loan",
+        "field": "member",
+        "type": "int",
+        "relation": "fk",
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Member (Member id)",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number",
+            "placeholder": "ID of an existing member"
+          },
+          "control": "<input type=\"number\" value={member} placeholder=\"ID of an existing member\" onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Member",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "number"
+          },
+          "control": "<input type=\"number\" value={edit.member ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "fk-raw-id-input",
+        "edit_verdict": "fk-other"
+      },
+      {
+        "resource": "loan",
+        "field": "borrowed_at",
+        "type": "datetime",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Borrowed at",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "datetime-local"
+          },
+          "control": "<input type=\"datetime-local\" value={borrowed_at} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Borrowed at",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.borrowed_at ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "datetime-local-ok",
+        "edit_verdict": "text-instead-of-datetime-local"
+      },
+      {
+        "resource": "loan",
+        "field": "due_at",
+        "type": "datetime",
+        "relation": null,
+        "required": true,
+        "choices": null,
+        "add_control": {
+          "label": "Due at",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "datetime-local"
+          },
+          "control": "<input type=\"datetime-local\" value={due_at} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Due at",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.due_at ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "datetime-local-ok",
+        "edit_verdict": "text-instead-of-datetime-local"
+      },
+      {
+        "resource": "loan",
+        "field": "returned_at",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "choices": null,
+        "add_control": {
+          "label": "Returned at",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "datetime-local"
+          },
+          "control": "<input type=\"datetime-local\" value={returned_at} onChange={(event) =>"
+        },
+        "edit_control": {
+          "label": "Returned at",
+          "label_class": "field",
+          "tag": "input",
+          "attrs": {
+            "type": "text"
+          },
+          "control": "<input type=\"text\" value={edit.returned_at ?? \"\"} onChange={(event) =>"
+        },
+        "add_verdict": "datetime-local-ok",
+        "edit_verdict": "text-instead-of-datetime-local"
+      }
+    ],
+    "app_uses_controller": true
+  }
+]

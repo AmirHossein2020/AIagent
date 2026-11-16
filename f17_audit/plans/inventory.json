@@ -1,0 +1,30 @@
+{
+  "title": "Inventory Management",
+  "request": "Build an inventory management system with products, suppliers and stock movements. Products have a sku, a price and a quantity on hand. Stock movements reference a product and an optional supplier, record a quantity and a timestamp.",
+  "project_name": "F17 Inventory Management",
+  "resources": [
+    {
+      "name": "product",
+      "fields": [
+        { "name": "sku", "type": "str", "required": true },
+        { "name": "price", "type": "decimal", "required": true },
+        { "name": "quantity", "type": "int", "required": true }
+      ]
+    },
+    {
+      "name": "supplier",
+      "fields": [
+        { "name": "name", "type": "str", "required": true }
+      ]
+    },
+    {
+      "name": "stock_movement",
+      "fields": [
+        { "name": "product", "type": "fk", "related_to": "product", "required": true },
+        { "name": "supplier", "type": "fk", "related_to": "supplier" },
+        { "name": "quantity", "type": "int", "required": true },
+        { "name": "timestamp", "type": "datetime", "required": true }
+      ]
+    }
+  ]
+}

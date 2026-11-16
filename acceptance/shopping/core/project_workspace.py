@@ -3,9 +3,12 @@ from pathlib import Path
 
 class ProjectWorkspace:
 
-    def __init__(self, project_name):
+    def __init__(self, project_name, base="output"):
 
-        self.root = Path("output") / project_name
+        # ``base`` defaults to the historical output/ root; a caller that needs a
+        # different parent (a reconstruction output directory, a test temporary
+        # directory) passes it explicitly instead of post-processing the path.
+        self.root = Path(base) / project_name
 
         self.root.mkdir(
             parents=True,

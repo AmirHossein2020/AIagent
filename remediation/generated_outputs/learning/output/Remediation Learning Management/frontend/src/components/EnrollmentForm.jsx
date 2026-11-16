@@ -10,14 +10,16 @@ export default function EnrollmentForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    setError("");
     const payload = {
         course: course === "" ? null : Number(course),
         student: student === "" ? null : Number(student),
         status: status,
         enrolled_at: enrolled_at,
     };
+    // Validation returns early, so `saving` is only raised once the payload is
+    // actually submitted; otherwise the Add button disabled itself forever.
     setSaving(true);
-    setError("");
     try {
       await onCreate(payload);
       setStatus('active');
@@ -50,7 +52,7 @@ export default function EnrollmentForm({ onCreate }) {
         </label>
         <label className="field">
           <span>Enrolled at</span>
-          <input type="datetime-local" value={enrolled_at} onChange={(event) => setEnrolled_at(value)} />
+          <input type="datetime-local" value={enrolled_at} onChange={(event) => setEnrolled_at(event.target.value)} />
         </label>
       </div>
       <button type="submit" className="button button--primary" disabled={saving}>

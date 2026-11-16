@@ -1,0 +1,117 @@
+planner using Groq (openai/gpt-oss-20b)
+Groq success
+
+========== AI RAW RESPONSE ==========
+{
+    "project_name": "ExpenseTracker",
+    "project_type": "full_stack",
+    "description": "A Django REST API and React frontend for tracking expenses with categories and payment methods.",
+    "resources": [
+        {
+            "name": "expense",
+            "fields": [
+                {
+                    "name": "description",
+                    "type": "text",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "amount",
+                    "type": "decimal",
+                    "required": true,
+                    "default": "0.00",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "date_spent",
+                    "type": "date",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "recorded_at",
+                    "type": "datetime",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                },
+                {
+                    "name": "category",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "category"
+                },
+                {
+                    "name": "payment_method",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "fk",
+                    "related_to": "payment_method"
+                }
+            ]
+        },
+        {
+            "name": "category",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        },
+        {
+            "name": "payment_method",
+            "fields": [
+                {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "default": "",
+                    "choices": [],
+                    "relation": "",
+                    "related_to": ""
+                }
+            ]
+        }
+    ],
+    "backend_tasks": [
+        "Define Expense, Category, and PaymentMethod models with the specified fields.",
+        "Create serializers for each model.",
+        "Implement viewsets and routers for CRUD operations on each resource.",
+        "Add URL routing for the API endpoints.",
+        "Write unit tests for models and API endpoints.",
+        "Configure Django settings for REST framework and database."
+    ],
+    "frontend_tasks": [
+        "Set up a React project using create-react-app or Vite.",
+        "Create an ExpenseList component to display all expenses.",
+        "Create an ExpenseForm component to add or edit expenses.",
+        "Implement dropdowns for selecting Category and PaymentMethod.",
+        "Set up an API service to interact with the Django REST endpoints.",
+        "Add routing for the expense list and form pages."
+    ]
+}
+=====================================
+
+architect using Groq (openai/gpt-oss-20b)

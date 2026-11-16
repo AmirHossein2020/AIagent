@@ -1,0 +1,20 @@
+[
+  {
+    "scenario": "project",
+    "directory": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\f20_audit\\llm_project_shell",
+    "exit_code": 0,
+    "pipeline_success": true,
+    "output": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\f20_audit\\llm_project_shell\\output\\Team Project Management",
+    "seconds": 94.8,
+    "log": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\f20_audit\\logs\\llm_project_shell.log"
+  },
+  {
+    "scenario": "learning",
+    "directory": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\f20_audit\\llm_learning_shell",
+    "exit_code": 0,
+    "pipeline_success": true,
+    "output": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\f20_audit\\llm_learning_shell\\output\\Learning Management System",
+    "seconds": 91.1,
+    "log": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\f20_audit\\logs\\llm_learning_shell.log"
+  }
+]

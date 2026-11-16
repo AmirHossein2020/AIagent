@@ -11,14 +11,6 @@ export default function LoanForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const payload = {
-        book: book === "" ? null : Number(book),
-        member: member === "" ? null : Number(member),
-        borrowed_at: borrowed_at,
-        due_at: due_at,
-        returned_at: returned_at,
-    };
-    setSaving(true);
     setError("");
       if (!String(borrowed_at).trim()) {
         setError("A borrowed at is required.");
@@ -28,6 +20,16 @@ export default function LoanForm({ onCreate }) {
         setError("A due at is required.");
         return;
       }
+    const payload = {
+        book: book === "" ? null : Number(book),
+        member: member === "" ? null : Number(member),
+        borrowed_at: borrowed_at,
+        due_at: due_at,
+        returned_at: returned_at,
+    };
+    // Validation returns early, so `saving` is only raised once the payload is
+    // actually submitted; otherwise the Add button disabled itself forever.
+    setSaving(true);
     try {
       await onCreate(payload);
       setBorrowed_at("");
@@ -53,15 +55,15 @@ export default function LoanForm({ onCreate }) {
         </label>
         <label className="field">
           <span>Borrowed at</span>
-          <input type="datetime-local" value={borrowed_at} onChange={(event) => setBorrowed_at(value)} />
+          <input type="datetime-local" value={borrowed_at} onChange={(event) => setBorrowed_at(event.target.value)} />
         </label>
         <label className="field">
           <span>Due at</span>
-          <input type="datetime-local" value={due_at} onChange={(event) => setDue_at(value)} />
+          <input type="datetime-local" value={due_at} onChange={(event) => setDue_at(event.target.value)} />
         </label>
         <label className="field">
           <span>Returned at</span>
-          <input type="datetime-local" value={returned_at} onChange={(event) => setReturned_at(value)} />
+          <input type="datetime-local" value={returned_at} onChange={(event) => setReturned_at(event.target.value)} />
         </label>
       </div>
       <button type="submit" className="button button--primary" disabled={saving}>

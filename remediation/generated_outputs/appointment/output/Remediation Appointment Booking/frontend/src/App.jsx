@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import "./App.css";
+import { useResources } from "./crud.js";
 import {
   listCustomers,
   createCustomer,
@@ -24,85 +25,19 @@ import ServicePage from "./pages/ServicePage.jsx";
 import StaffMemberPage from "./pages/StaffMemberPage.jsx";
 import AppointmentPage from "./pages/AppointmentPage.jsx";
 
-const loaders = {
-  customer: listCustomers,
-  service: listServices,
-  staff_member: listStaffMembers,
-  appointment: listAppointments,
+// The generated CRUD controller owns record state, record identity and every
+// API call. App.jsx only wires the generated pages to that controller, so an
+// edit or delete updates the list from the server response immediately.
+const resources = {
+  customer: { list: listCustomers, create: createCustomer, update: updateCustomer, remove: deleteCustomer },
+  service: { list: listServices, create: createService, update: updateService, remove: deleteService },
+  staff_member: { list: listStaffMembers, create: createStaffMember, update: updateStaffMember, remove: deleteStaffMember },
+  appointment: { list: listAppointments, create: createAppointment, update: updateAppointment, remove: deleteAppointment },
 };
-
-const creators = {
-  customer: createCustomer,
-  service: createService,
-  staff_member: createStaffMember,
-  appointment: createAppointment,
-};
-
-const updaters = {
-  customer: updateCustomer,
-  service: updateService,
-  staff_member: updateStaffMember,
-  appointment: updateAppointment,
-};
-
-const deleters = {
-  customer: deleteCustomer,
-  service: deleteService,
-  staff_member: deleteStaffMember,
-  appointment: deleteAppointment,
-};
-
-const resourceNames = ["customer", "service", "staff_member", "appointment"];
 
 export default function App() {
   const [active, setActive] = useState("customer");
-  const [items, setItems] = useState({ customer: [], service: [], staff_member: [], appointment: [] });
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let alive = true;
-    Promise.all(
-      resourceNames.map((name) =>
-        loaders[name]().then((data) => [name, Array.isArray(data) ? data : data.results ?? []])
-      )
-    )
-      .then((entries) => {
-        if (alive) {
-          setItems((current) => ({ ...current, ...Object.fromEntries(entries) }));
-        }
-      })
-      .catch((loadError) => {
-        if (alive) {
-          setError(loadError.message || "Could not load records from the API.");
-        }
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  async function handleCreate(resource, payload) {
-    const created = await creators[resource](payload);
-    setItems((current) => ({ ...current, [resource]: [created, ...current[resource]] }));
-  }
-
-  async function handleUpdate(resource, record, payload) {
-    const updated = await updaters[resource](record.id, payload);
-    setItems((current) => ({
-      ...current,
-      [resource]: current[resource].map((entry) => (entry.id === updated.id ? updated : entry)),
-    }));
-  }
-
-  async function handleDelete(resource, record) {
-    await deleters[resource](record.id);
-    setItems((current) => ({
-      ...current,
-      [resource]: current[resource].filter((entry) => entry.id !== record.id),
-    }));
-  }
-
-
+  const { items, error, create, update, remove } = useResources(resources);
 
   return (
     <main className="app">
@@ -152,33 +87,33 @@ export default function App() {
         {active === "customer" ? (
           <CustomerPage
             items={items.customer}
-            onCreate={(payload) => handleCreate("customer", payload)}
-            onUpdate={(record, payload) => handleUpdate("customer", record, payload)}
-            onDelete={(record) => handleDelete("customer", record)}
+            onCreate={(payload) => create("customer", payload)}
+            onUpdate={(record, changes) => update("customer", record, changes)}
+            onDelete={(record) => remove("customer", record)}
           />
         ) : null}
         {active === "service" ? (
           <ServicePage
             items={items.service}
-            onCreate={(payload) => handleCreate("service", payload)}
-            onUpdate={(record, payload) => handleUpdate("service", record, payload)}
-            onDelete={(record) => handleDelete("service", record)}
+            onCreate={(payload) => create("service", payload)}
+            onUpdate={(record, changes) => update("service", record, changes)}
+            onDelete={(record) => remove("service", record)}
           />
         ) : null}
         {active === "staff_member" ? (
           <StaffMemberPage
             items={items.staff_member}
-            onCreate={(payload) => handleCreate("staff_member", payload)}
-            onUpdate={(record, payload) => handleUpdate("staff_member", record, payload)}
-            onDelete={(record) => handleDelete("staff_member", record)}
+            onCreate={(payload) => create("staff_member", payload)}
+            onUpdate={(record, changes) => update("staff_member", record, changes)}
+            onDelete={(record) => remove("staff_member", record)}
           />
         ) : null}
         {active === "appointment" ? (
           <AppointmentPage
             items={items.appointment}
-            onCreate={(payload) => handleCreate("appointment", payload)}
-            onUpdate={(record, payload) => handleUpdate("appointment", record, payload)}
-            onDelete={(record) => handleDelete("appointment", record)}
+            onCreate={(payload) => create("appointment", payload)}
+            onUpdate={(record, changes) => update("appointment", record, changes)}
+            onDelete={(record) => remove("appointment", record)}
           />
         ) : null}
     </main>

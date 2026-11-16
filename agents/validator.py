@@ -10,9 +10,19 @@ import sys
 from core.requirements import normalize_requirements
 
 REQUIRED_FIELDS = ("id", "title", "description", "completed", "created_at")
+# A cold dependency install is slow but not a code defect; a build is not.
+INSTALL_TIMEOUT = 900
 IMPORT_RE = re.compile(
     r"""(?:^|\n)\s*import\s+(?:[\w{},*\s]+?\s+from\s+)?["'](\.{1,2}/[^"']+)["']"""
 )
+
+
+def _as_text(value):
+    if not value:
+        return ""
+    if isinstance(value, bytes):
+        return value.decode("utf-8", "ignore")
+    return str(value)
 
 
 class ProjectValidatorAgent:
@@ -65,11 +75,14 @@ class ProjectValidatorAgent:
         return None
 
     @staticmethod
-    def _command(command, cwd):
+    def _command(command, cwd, timeout=180):
+        # Dependency installs are allowed far more time than a build: a cold
+        # npm/pip cache legitimately takes minutes, and killing the install
+        # reported a harness timeout as if the generated code were wrong.
         try:
-            return subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=180)
+            return subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired as error:
-            return type("Result", (), {"returncode": 124, "stdout": error.stdout or "", "stderr": f"Command timed out after 180 seconds: {' '.join(command)}"})()
+            return type("Result", (), {"returncode": 124, "stdout": _as_text(error.stdout), "stderr": f"Command timed out after {timeout} seconds: {' '.join(command)}"})()
         except OSError as error:
             return type("Result", (), {"returncode": 1, "stdout": "", "stderr": str(error)})()
 
@@ -105,7 +118,9 @@ class ProjectValidatorAgent:
         if not self.check_requirements(backend / "requirements.txt"):
             return False
         install = self._command(
-            [sys.executable, "-m", "pip", "install", "-r", "requirements.txt"], backend
+            [sys.executable, "-m", "pip", "install", "-r", "requirements.txt"],
+            backend,
+            timeout=INSTALL_TIMEOUT,
         )
         if install.returncode:
             return self._fail("backend/dependencies", install.stderr or install.stdout)
@@ -157,9 +172,12 @@ class ProjectValidatorAgent:
         # Install only when dependencies are absent; then always run the real build.
         if not (frontend / "node_modules").exists():
             print("Checking frontend dependencies: npm install")
-            install = self._command([npm, "install"], frontend)
+            # --prefer-offline keeps repeated runs fast while still resolving
+            # anything the local cache does not have.
+            install_command = [npm, "install", "--no-audit", "--no-fund", "--prefer-offline"]
+            install = self._command(install_command, frontend, timeout=INSTALL_TIMEOUT)
             if install.returncode:
-                return self._fail("frontend/dependencies", self._failure_details([npm, "install"], install))
+                return self._fail("frontend/dependencies", self._failure_details(install_command, install))
             print("Frontend dependency installation passed.")
         else:
             print("Frontend dependencies already available.")
@@ -219,8 +237,22 @@ class ProjectValidatorAgent:
             f"{name}Item": (f"components/{name}List.jsx", ("item", "onToggle", "onUpdate", "onDelete")),
         }
 
-    def check_app_shell(self, project_root, require_error_surface=True):
-        """Styling and error handling are part of the accepted interface."""
+    def check_app_shell(self, project_root, require_error_surface=True, contract=None):
+        """The shell must be the shared one, not merely a styled page.
+
+        Two levels, because two kinds of project share this check:
+
+        * without a contract (the single-resource scaffold) the original checks
+          apply: the stylesheet import, an ``<h1>`` and the error surface;
+        * with a contract (every domain project) the canonical shell from
+          ``agents.frontend_shell`` is required as well: one ``main.app`` root,
+          the ``nav.tabs`` row, one page gated at a time, an active tab marked
+          ``aria-current`` and a control that switches to every page.
+
+        Neither level proves that navigation works. Only the F19 browser cases
+        do that; this check exists so a structurally wrong shell fails before a
+        build and before a user sees it.
+        """
         src = Path(project_root) / "frontend" / "src"
         if not (src / "App.css").exists() or not (src / "App.jsx").exists():
             return True
@@ -231,6 +263,24 @@ class ProjectValidatorAgent:
             return self._fail("contract", "frontend/src/App.jsx must render a page heading (<h1>) for the interface")
         if require_error_surface and 'role="alert"' not in app_source:
             return self._fail("contract", "frontend/src/App.jsx must surface request errors in a role=\"alert\" element")
+        if contract is not None and len(getattr(contract, "resources", []) or []) > 1:
+            # A multi-resource application must render the shared shell and get
+            # its page copy from appConfig.js. The single-resource template path
+            # is unchanged: it has no pages to hide.
+            from agents.frontend_shell import app_config_errors, canonical_shell_errors
+
+            problems = canonical_shell_errors(app_source, contract)
+            if problems:
+                return self._fail("contract", problems[0])
+            config = src / "appConfig.js"
+            if not config.exists():
+                return self._fail(
+                    "contract",
+                    "frontend/src/appConfig.js is missing, so the page copy has no source",
+                )
+            config_problems = app_config_errors(config.read_text(encoding="utf-8"), contract)
+            if config_problems:
+                return self._fail("contract", config_problems[0])
         return True
 
     def check_component_props(self, project_root, resource):
@@ -326,7 +376,12 @@ class ProjectValidatorAgent:
             return False
         if "frontend" in targets and not self.validate_frontend(project_root):
             return False
-        if "frontend" in targets and "backend" not in targets:
+        if "frontend" in targets and contract is not None:
+            # F20: a domain project's shell is checked whatever the target set
+            # is, so a full-stack run cannot skip the structural shell rules.
+            if not self.check_app_shell(project_root, contract=contract):
+                return False
+        elif "frontend" in targets and "backend" not in targets:
             if not self.check_app_shell(project_root, require_error_surface=False):
                 return False
             if resource and not self.check_component_props(project_root, resource):

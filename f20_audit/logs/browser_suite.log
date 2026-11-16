@@ -1,0 +1,143 @@
+work root: D:\f19_work (free 206913 MiB)
+
+=== f20:restaurant: C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f20_audit\deterministic\restaurant\output\F20 Restaurant Ordering
+[15:24:26] staged D:\f19_work\staged\f20-restaurant
+[15:24:26] linked dependencies 999f591b04a1c131 from D:\f19_work\_deps\999f591b04a1c131
+[15:24:31] server passed: backend migrate (isolated db) (temporary sqlite database)
+[15:24:31] server passed: backend startup (http://127.0.0.1:42177)
+[15:24:31] server passed: frontend startup (http://127.0.0.1:42180)
+[15:24:31] api http://127.0.0.1:42177 / web http://127.0.0.1:42180
+  navigation: 1.2s
+  empty_state: 0.1s
+  field_controls: 2.2s
+  typed_values: 0.0s
+  crud: 1.3s
+  relationships: 0.5s
+  datetime_local: 0.4s
+  reliability: 17.6s
+  responsive: 0.7s
+  datetime_timezone: 0.7s
+[15:25:00] f20:restaurant: PASS (with skips) (pass 77, fail 0, skip 2, error 0) -> f20_audit\browser_results\f20-restaurant.json
+
+=== f20:inventory: C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f20_audit\deterministic\inventory\output\F20 Inventory Management
+[15:25:00] staged D:\f19_work\staged\f20-inventory
+[15:25:00] linked dependencies 999f591b04a1c131 from D:\f19_work\_deps\999f591b04a1c131
+[15:25:05] server passed: backend migrate (isolated db) (temporary sqlite database)
+[15:25:05] server passed: backend startup (http://127.0.0.1:42470)
+[15:25:05] server passed: frontend startup (http://127.0.0.1:42473)
+[15:25:05] api http://127.0.0.1:42470 / web http://127.0.0.1:42473
+  navigation: 1.0s
+  empty_state: 0.1s
+  field_controls: 1.3s
+  typed_values: 0.0s
+  crud: 1.2s
+  relationships: 1.0s
+  datetime_local: 0.3s
+  reliability: 12.8s
+  responsive: 0.7s
+  datetime_timezone: 0.7s
+[15:25:28] f20:inventory: PASS (with skips) (pass 64, fail 0, skip 1, error 0) -> f20_audit\browser_results\f20-inventory.json
+
+=== f20:appointment: C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f20_audit\deterministic\appointment\output\F20 Appointment Booking
+[15:25:28] staged D:\f19_work\staged\f20-appointment
+[15:25:28] linked dependencies 999f591b04a1c131 from D:\f19_work\_deps\999f591b04a1c131
+[15:25:33] server passed: backend migrate (isolated db) (temporary sqlite database)
+[15:25:33] server passed: backend startup (http://127.0.0.1:42728)
+[15:25:33] server passed: frontend startup (http://127.0.0.1:42731)
+[15:25:33] api http://127.0.0.1:42728 / web http://127.0.0.1:42731
+  navigation: 0.6s
+  empty_state: 0.1s
+  field_controls: 1.5s
+  typed_values: 0.0s
+  crud: 1.1s
+  relationships: 0.5s
+  datetime_local: 0.3s
+  reliability: 14.3s
+  responsive: 0.4s
+  datetime_timezone: 0.5s
+[15:25:55] f20:appointment: PASS (with skips) (pass 77, fail 0, skip 2, error 0) -> f20_audit\browser_results\f20-appointment.json
+
+=== f20:expense: C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f20_audit\deterministic\expense\output\F20 Expense Management
+[15:25:55] staged D:\f19_work\staged\f20-expense
+[15:25:55] linked dependencies 999f591b04a1c131 from D:\f19_work\_deps\999f591b04a1c131
+[15:25:59] server passed: backend migrate (isolated db) (temporary sqlite database)
+[15:25:59] server passed: backend startup (http://127.0.0.1:43007)
+[15:25:59] server passed: frontend startup (http://127.0.0.1:43010)
+[15:25:59] api http://127.0.0.1:43007 / web http://127.0.0.1:43010
+  navigation: 0.5s
+  empty_state: 0.1s
+  field_controls: 0.9s
+  typed_values: 0.0s
+  crud: 0.9s
+  relationships: 0.5s
+  datetime_local: 0.0s
+  reliability: 12.2s
+  responsive: 0.3s
+  datetime_timezone: 0.0s
+[15:26:17] f20:expense: PASS (with skips) (pass 59, fail 0, skip 4, error 0) -> f20_audit\browser_results\f20-expense.json
+
+=== f20:library: C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f20_audit\deterministic\library\output\F20 Library Management
+[15:26:17] staged D:\f19_work\staged\f20-library
+[15:26:17] linked dependencies 999f591b04a1c131 from D:\f19_work\_deps\999f591b04a1c131
+[15:26:21] server passed: backend migrate (isolated db) (temporary sqlite database)
+[15:26:21] server passed: backend startup (http://127.0.0.1:43238)
+[15:26:21] server passed: frontend startup (http://127.0.0.1:43241)
+[15:26:21] api http://127.0.0.1:43238 / web http://127.0.0.1:43241
+  navigation: 0.5s
+  empty_state: 0.0s
+  field_controls: 1.5s
+  typed_values: 0.0s
+  crud: 1.0s
+  relationships: 1.3s
+  datetime_local: 0.3s
+  reliability: 14.3s
+  responsive: 0.4s
+  datetime_timezone: 0.4s
+[15:26:43] f20:library: PASS (with skips) (pass 77, fail 0, skip 1, error 0) -> f20_audit\browser_results\f20-library.json
+
+=== llm:f20-project: C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f20_audit\llm_project_shell\output\Team Project Management
+[15:26:43] staged D:\f19_work\staged\llm-f20-project
+[15:26:44] linked dependencies d3ae963495e10d2d from D:\f19_work\_deps\d3ae963495e10d2d
+[15:26:47] server passed: backend migrate (isolated db) (temporary sqlite database)
+[15:26:47] server passed: backend startup (http://127.0.0.1:43516)
+[15:26:47] server passed: frontend startup (http://127.0.0.1:43519)
+[15:26:47] api http://127.0.0.1:43516 / web http://127.0.0.1:43519
+  navigation: 0.5s
+  empty_state: 0.0s
+  field_controls: 1.4s
+  typed_values: 0.0s
+  crud: 1.1s
+  relationships: 0.5s
+  datetime_local: 0.3s
+  reliability: 14.4s
+  responsive: 0.4s
+  datetime_timezone: 0.4s
+[15:27:09] llm:f20-project: PASS (with skips) (pass 71, fail 0, skip 2, error 0) -> f20_audit\browser_results\llm-f20-project.json
+
+=== llm:f20-learning: C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f20_audit\llm_learning_shell\output\Learning Management System
+[15:27:09] staged D:\f19_work\staged\llm-f20-learning
+[15:27:09] linked dependencies d3ae963495e10d2d from D:\f19_work\_deps\d3ae963495e10d2d
+[15:27:13] server passed: backend migrate (isolated db) (temporary sqlite database)
+[15:27:13] server passed: backend startup (http://127.0.0.1:43789)
+[15:27:13] server passed: frontend startup (http://127.0.0.1:43792)
+[15:27:13] api http://127.0.0.1:43789 / web http://127.0.0.1:43792
+  navigation: 0.5s
+  empty_state: 0.0s
+  field_controls: 1.4s
+  typed_values: 0.0s
+  crud: 1.1s
+  relationships: 0.5s
+  datetime_local: 0.0s
+  reliability: 14.6s
+  responsive: 0.4s
+  datetime_timezone: 0.0s
+[15:27:34] llm:f20-learning: PASS (with skips) (pass 62, fail 0, skip 4, error 0) -> f20_audit\browser_results\llm-f20-learning.json
+
+=== summary
+  f20:restaurant: PASS (with skips) (pass 77, fail 0, skip 2, error 0)
+  f20:inventory: PASS (with skips) (pass 64, fail 0, skip 1, error 0)
+  f20:appointment: PASS (with skips) (pass 77, fail 0, skip 2, error 0)
+  f20:expense: PASS (with skips) (pass 59, fail 0, skip 4, error 0)
+  f20:library: PASS (with skips) (pass 77, fail 0, skip 1, error 0)
+  llm:f20-project: PASS (with skips) (pass 71, fail 0, skip 2, error 0)
+  llm:f20-learning: PASS (with skips) (pass 62, fail 0, skip 4, error 0)

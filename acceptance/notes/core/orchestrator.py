@@ -9,6 +9,8 @@ from agents.domain_generator import DomainTemplateGeneratorAgent
 from agents.file_writer import FileWriterAgent
 from agents.fixer import FixerAgent
 from agents.frontend_generator import FrontendGeneratorAgent
+from agents.frontend_runtime import app_source as render_app_source
+from agents.frontend_shell import canonical_shell_errors
 from agents.manager import ManagerAgent
 from agents.planner import PlannerAgent
 from agents.template_generator import TemplateGeneratorAgent
@@ -26,6 +28,47 @@ from core.requirements import normalize_requirements
 from core.smoke import SmokeTester
 
 IGNORED_ARTIFACTS = {"node_modules", "__pycache__", "dist", ".venv", "venv"}
+
+NAVIGATION_CALL = re.compile(r"on(?:Click|Change)=\{[^}]*setActive\(")
+
+
+def shell_replacement_reason(source, contract):
+    """Why a model-authored App shell must be replaced, or ``""`` if it may stay.
+
+    F20: reachability alone is not enough. A shell that stacks every page in one
+    column, or that draws its own root and navigation instead of the shared
+    ``main.app`` / ``nav.tabs`` shell, is replaced by the deterministic shell.
+    ``agents.frontend_shell`` states the contract and detects every violation;
+    the browser cases in ``f19_browser`` remain the authority on whether the
+    rendered shell actually switches pages.
+    """
+    if len(getattr(contract, "resources", []) or []) < 2:
+        # A single-resource app cannot hide a page behind a tab, and the shared
+        # single-page template is the contract there.
+        return ""
+    problems = canonical_shell_errors(source, contract)
+    if not problems:
+        return ""
+    return problems[0] if len(problems) == 1 else f"{problems[0]} (+{len(problems) - 1} more)"
+
+
+def app_reaches_every_page(source, contract):
+    """Whether a hand-written App shell can *show* every generated page.
+
+    A shell that keeps an `active` resource but never changes it from a control
+    renders one page and hides the rest: the app is generated, validated and
+    still unusable. This predicate only answers the reachability question; the
+    replacement policy also requires the canonical shell structure, see
+    :func:`shell_replacement_reason`.
+    """
+    if len(contract.resources) < 2:
+        return True
+    if not all(f"<{resource.page_name}" in source for resource in contract.resources):
+        return False
+    if "setActive" not in source:
+        # Every page is rendered at once, so nothing is hidden.
+        return True
+    return bool(NAVIGATION_CALL.search(source))
 
 
 class Orchestrator:
@@ -59,6 +102,8 @@ class Orchestrator:
         if scope == "contract":
             if "api.js" in body:
                 return "frontend/src/api.js"
+            if "appConfig.js" in body:
+                return "frontend/src/appConfig.js"
             if "App.jsx" in body:
                 return "frontend/src/App.jsx"
             return None
@@ -116,6 +161,16 @@ class Orchestrator:
             if error_class in {"DEPENDENCY_ERROR", "PACKAGE_JSON_ERROR", "MIGRATION_ERROR"}:
                 print(f"No safe model repair for {error_class}.")
                 return False
+            if target_path == "frontend/src/App.jsx" and self._contract is not None:
+                # The shell is never model-repaired: a repair that re-invents
+                # the root or the tab row is exactly what F20 forbids. Write
+                # the deterministic shell and let validation judge it.
+                shell = render_app_source(self._contract)
+                if not self.writer.write(workspace, "frontend/src/App.jsx", shell):
+                    return False
+                print("Repaired the App shell with the deterministic canonical shell.")
+                context.update("frontend/src/App.jsx", shell)
+                continue
             fix = self.fixer.fix(error, project_description, context.get_context(target_path or ""), target_path=target_path)
             if not fix or not self.writer.write(workspace, fix["path"], fix["content"]):
                 print("Fixer could not produce a safe repair.")
@@ -311,6 +366,16 @@ class Orchestrator:
                     break
                 context.update(result["path"], result["content"])
                 self.memory.save_file(result["path"], result["content"])
+                if result.get("path") == "frontend/src/App.jsx":
+                    reason = shell_replacement_reason(result["content"], contract)
+                    if reason:
+                        # A non-canonical shell is not repairable by another
+                        # model attempt: the deterministic shell is the contract.
+                        shell = render_app_source(contract)
+                        if self.writer.write(workspace, "frontend/src/App.jsx", shell):
+                            print(f"The generated App shell is not canonical ({reason}); using the deterministic shell.")
+                            context.update("frontend/src/App.jsx", shell)
+                            self.memory.save_file("frontend/src/App.jsx", shell)
             targets = ("backend",) if stage.startswith("backend") else ("frontend",)
             targets = self._contract_targets(targets)
             print(f"Starting validation after {stage}: {', '.join(sorted(targets))}...")

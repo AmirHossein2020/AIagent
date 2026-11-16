@@ -1,0 +1,55 @@
+Project type: full_stack (resources: product, supplier, stock_movement)
+Django domain scaffold written: product, supplier, stock_movement (3 app(s))
+React template copied.
+React domain scaffold written: ProductPage, SupplierPage, StockMovementPage
+Starting frontend validation...
+Frontend directory: output\F17 Inventory Management\frontend
+Checking frontend dependencies: npm install
+Validation failure [PACKAGE_JSON_ERROR]: [frontend/dependencies] Command: C:\Program Files\nodejs\npm.CMD install --no-audit --no-fund --prefer-offline
+Exit code: 1
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, open 'C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f18_audit\outputs\inventory\output\F17 Inventory Management\frontend\node_modules\caniuse-lite\data\features\unhandledrejection.js'
+npm error A complete log of this run can be found in: C:\Users\Lenovo\AppData\Local\npm-cache\_logs\2026-11-14T16_08_51_264Z-debug-0.log
+No safe model repair for PACKAGE_JSON_ERROR.
+Frontend template failed validation: [frontend/dependencies] Command: C:\Program Files\nodejs\npm.CMD install --no-audit --no-fund --prefer-offline
+Exit code: 1
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, open 'C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f18_audit\outputs\inventory\output\F17 Inventory Management\frontend\node_modules\caniuse-lite\data\features\unhandledrejection.js'
+npm error A complete log of this run can be found in: C:\Users\Lenovo\AppData\Local\npm-cache\_logs\2026-11-14T16_08_51_264Z-debug-0.log
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f17_audit\run_domain.py", line 103, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f17_audit\run_domain.py", line 97, in main
+    Path("scenario_trace.json").write_text(json.dumps(trace, indent=2), encoding="utf-8")
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1078, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+OSError: [Errno 28] No space left on device

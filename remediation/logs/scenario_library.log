@@ -36,7 +36,7 @@ Runtime integration checks:
   [passed] contract (member): 3 field(s) match the approved plan
   [passed] contract (loan): 5 field(s) match the approved plan
   [passed] backend migrate (isolated db): temporary sqlite database
-  [passed] backend startup: http://127.0.0.1:49323
+  [passed] backend startup: http://127.0.0.1:47261
   [passed] api list (author): 0 record(s)
   [passed] api create (author): id=1, fields=id, name, bio, created_at
   [passed] api retrieve (author): id=1
@@ -79,7 +79,7 @@ Runtime integration checks:
   [passed] relationship loan.book invalid reference: invalid reference rejected with 400
   [passed] relationship loan.member: valid member reference accepted
   [passed] relationship loan.member invalid reference: invalid reference rejected with 400
-  [passed] frontend startup: http://127.0.0.1:49378
+  [passed] frontend startup: http://127.0.0.1:47312
   [passed] frontend page: index.html served
   [passed] api proxy list (author): 1 record(s) through the dev proxy
   [passed] api proxy list (book): 1 record(s) through the dev proxy

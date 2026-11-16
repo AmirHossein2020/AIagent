@@ -69,11 +69,36 @@ class PlannerAgent:
                 if wants_backend:
                     # The API client is the shared contract with the backend.
                     frontend_files.append("frontend/src/api.js")
+            # F20: the application shell is never a generation task. There is
+            # exactly one shell (agents.frontend_runtime.app_source) and both
+            # the deterministic and the model-driven path render it, so the
+            # plan's prose can no longer produce a second shell that a browser
+            # then has to disprove. Pages, components and the shared API client
+            # come from the approved contract.
+            #
+            # A multi-resource project gives the model one bounded frontend
+            # file instead: the page copy the shell reads (labels, subtitle).
+            # The single-resource template path keeps its own composed App.
+            if crud and wants_backend:
+                frontend_files.append("frontend/src/appConfig.js")
             blueprint.frontend_files = frontend_files
-            # Infrastructure and shared components come from the stable
-            # deterministic scaffold. The model only implements the composition.
             if plan.get("frontend_tasks"):
-                tasks.append(
-                    Task("frontend", "frontend/src/App.jsx", "Implement the planned frontend interface", "frontend_app")
-                )
+                if crud and wants_backend:
+                    tasks.append(
+                        Task(
+                            "frontend",
+                            "frontend/src/appConfig.js",
+                            "Write the application page copy",
+                            "frontend_config",
+                        )
+                    )
+                else:
+                    tasks.append(
+                        Task(
+                            "frontend",
+                            "frontend/src/App.jsx",
+                            "Implement the planned frontend interface",
+                            "frontend_app",
+                        )
+                    )
         return blueprint, tasks

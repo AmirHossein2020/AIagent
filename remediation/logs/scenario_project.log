@@ -36,7 +36,7 @@ Runtime integration checks:
   [passed] contract (task): 5 field(s) match the approved plan
   [passed] contract (task_assignment): 3 field(s) match the approved plan
   [passed] backend migrate (isolated db): temporary sqlite database
-  [passed] backend startup: http://127.0.0.1:64192
+  [passed] backend startup: http://127.0.0.1:25354
   [passed] api list (project): 0 record(s)
   [passed] api create (project): id=1, fields=id, name, description, status, created_at, tasks
   [passed] api retrieve (project): id=1
@@ -79,7 +79,7 @@ Runtime integration checks:
   [passed] relationship task_assignment.task invalid reference: invalid reference rejected with 400
   [passed] relationship task_assignment.team_member: valid team_member reference accepted
   [passed] relationship task_assignment.team_member invalid reference: invalid reference rejected with 400
-  [passed] frontend startup: http://127.0.0.1:64242
+  [passed] frontend startup: http://127.0.0.1:25404
   [passed] frontend page: index.html served
   [passed] api proxy list (project): 1 record(s) through the dev proxy
   [passed] api proxy list (team_member): 1 record(s) through the dev proxy

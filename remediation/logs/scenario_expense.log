@@ -35,7 +35,7 @@ Runtime integration checks:
   [passed] contract (payment_method): 2 field(s) match the approved plan
   [passed] contract (expense): 5 field(s) match the approved plan
   [passed] backend migrate (isolated db): temporary sqlite database
-  [passed] backend startup: http://127.0.0.1:59038
+  [passed] backend startup: http://127.0.0.1:50878
   [passed] api list (category): 0 record(s)
   [passed] api create (category): id=1, fields=id, name, created_at, expenses
   [passed] api retrieve (category): id=1
@@ -67,7 +67,7 @@ Runtime integration checks:
   [passed] relationship expense.category invalid reference: invalid reference rejected with 400
   [passed] relationship expense.payment_method: valid payment_method reference accepted
   [passed] relationship expense.payment_method invalid reference: invalid reference rejected with 400
-  [passed] frontend startup: http://127.0.0.1:59077
+  [passed] frontend startup: http://127.0.0.1:50918
   [passed] frontend page: index.html served
   [passed] api proxy list (category): 1 record(s) through the dev proxy
   [passed] api proxy list (payment_method): 1 record(s) through the dev proxy

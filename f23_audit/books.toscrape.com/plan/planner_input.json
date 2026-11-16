@@ -1,0 +1,1387 @@
+{
+  "project_name": "All products Books to Scrape - Sandbox",
+  "description": "Reconstruct All products Books to Scrape - Sandbox as a frontend_only application from a validated website specification. 8 page(s): /catalogue/category/books_1/index.html, /catalogue/category/books/classics_6/index.html, /catalogue/category/books/historical-fiction_4/index.html, /catalogue/category/books/mystery_3/index.html, /catalogue/category/books/sequential-art_5/index.html, /catalogue/category/books/travel_2/index.html, and 2 more. no database resources: every declared page is static content. Pages, routes, navigation, forms and design tokens come from the specification; behaviour that was not exercised during inspection stays unimplemented.",
+  "project_type": "frontend_only",
+  "resource": "",
+  "resources": [],
+  "domain_planned": false,
+  "dropped_scope": [],
+  "scaffold": "static",
+  "backend_tasks": [],
+  "frontend_tasks": [
+    "Render 8 declared page route(s)"
+  ],
+  "website": {
+    "planner_version": "1.0",
+    "plan_version": "1.0",
+    "plan_id": "wplan-0aece51ec876",
+    "reconstruction_id": "rec-a38d8a7dfa90",
+    "source_url": "https://books.toscrape.com/",
+    "project_type_basis": {
+      "value": "frontend_only",
+      "basis": "inferred",
+      "confidence": 0.7,
+      "note": "no data surface with write evidence was observed, so no backend is planned"
+    },
+    "pages": [
+      {
+        "id": "page-catalogue-category-books-1-index-html",
+        "route": "/catalogue/category/books_1/index.html",
+        "url": "https://books.toscrape.com/catalogue/category/books_1/index.html",
+        "title": "Books | Books to Scrape - Sandbox",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-root",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-header"
+        ],
+        "form_count": 6,
+        "section_roles": [
+          "header",
+          "content",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-catalogue-category-books-classics-6-index-html",
+        "route": "/catalogue/category/books/classics_6/index.html",
+        "url": "https://books.toscrape.com/catalogue/category/books/classics_6/index.html",
+        "title": "Classics | Books to Scrape - Sandbox",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-root",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-header"
+        ],
+        "form_count": 6,
+        "section_roles": [
+          "header",
+          "content",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-catalogue-category-books-historical-fiction-4-in",
+        "route": "/catalogue/category/books/historical-fiction_4/index.html",
+        "url": "https://books.toscrape.com/catalogue/category/books/historical-fiction_4/index.html",
+        "title": "Historical Fiction | Books to Scrape - Sandbox",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-root",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-header"
+        ],
+        "form_count": 6,
+        "section_roles": [
+          "header",
+          "content",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-catalogue-category-books-mystery-3-index-html",
+        "route": "/catalogue/category/books/mystery_3/index.html",
+        "url": "https://books.toscrape.com/catalogue/category/books/mystery_3/index.html",
+        "title": "Mystery | Books to Scrape - Sandbox",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-root",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-header"
+        ],
+        "form_count": 6,
+        "section_roles": [
+          "header",
+          "content",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-catalogue-category-books-sequential-art-5-index",
+        "route": "/catalogue/category/books/sequential-art_5/index.html",
+        "url": "https://books.toscrape.com/catalogue/category/books/sequential-art_5/index.html",
+        "title": "Sequential Art | Books to Scrape - Sandbox",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-root",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-header"
+        ],
+        "form_count": 6,
+        "section_roles": [
+          "header",
+          "content",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-catalogue-category-books-travel-2-index-html",
+        "route": "/catalogue/category/books/travel_2/index.html",
+        "url": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+        "title": "Travel | Books to Scrape - Sandbox",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-root",
+        "components": [
+          "nav-primary-1",
+          "section-footer",
+          "section-header"
+        ],
+        "form_count": 6,
+        "section_roles": [
+          "header",
+          "content",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-index-html",
+        "route": "/index.html",
+        "url": "https://books.toscrape.com/index.html",
+        "title": "All products | Books to Scrape - Sandbox",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "page-root",
+        "components": [
+          "nav-primary-1",
+          "section-content-h1-all-products",
+          "section-footer",
+          "section-header"
+        ],
+        "form_count": 6,
+        "section_roles": [
+          "header",
+          "content",
+          "footer"
+        ]
+      },
+      {
+        "id": "page-root",
+        "route": "/",
+        "url": "https://books.toscrape.com/",
+        "title": "All products | Books to Scrape - Sandbox",
+        "purpose": "listing",
+        "purpose_basis": "inferred",
+        "parent_id": "",
+        "components": [
+          "nav-primary-1",
+          "section-content-h1-all-products",
+          "section-footer",
+          "section-header"
+        ],
+        "form_count": 6,
+        "section_roles": [
+          "header",
+          "content",
+          "footer"
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "path": "/",
+        "page_id": "page-root"
+      },
+      {
+        "path": "/catalogue/category/books/classics_6/index.html",
+        "page_id": "page-catalogue-category-books-classics-6-index-html"
+      },
+      {
+        "path": "/catalogue/category/books/historical-fiction_4/index.html",
+        "page_id": "page-catalogue-category-books-historical-fiction-4-in"
+      },
+      {
+        "path": "/catalogue/category/books/mystery_3/index.html",
+        "page_id": "page-catalogue-category-books-mystery-3-index-html"
+      },
+      {
+        "path": "/catalogue/category/books/sequential-art_5/index.html",
+        "page_id": "page-catalogue-category-books-sequential-art-5-index"
+      },
+      {
+        "path": "/catalogue/category/books/travel_2/index.html",
+        "page_id": "page-catalogue-category-books-travel-2-index-html"
+      },
+      {
+        "path": "/catalogue/category/books_1/index.html",
+        "page_id": "page-catalogue-category-books-1-index-html"
+      },
+      {
+        "path": "/index.html",
+        "page_id": "page-index-html"
+      }
+    ],
+    "navigation": {
+      "primary": [
+        {
+          "label": "Books to Scrape",
+          "target": "/index.html",
+          "route": "/index.html",
+          "page_id": "page-index-html",
+          "resolved": true
+        }
+      ],
+      "footer": [],
+      "unresolved": [],
+      "parents": {
+        "page-catalogue-category-books-1-index-html": "None",
+        "page-catalogue-category-books-classics-6-index-html": "None",
+        "page-catalogue-category-books-historical-fiction-4-in": "None",
+        "page-catalogue-category-books-mystery-3-index-html": "None",
+        "page-catalogue-category-books-sequential-art-5-index": "None",
+        "page-catalogue-category-books-travel-2-index-html": "None",
+        "page-index-html": "None",
+        "page-root": "None"
+      }
+    },
+    "resource_names": [],
+    "unknowns": [
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/philosophy_7/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/romance_8/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/womens-fiction_9/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fiction_10/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/childrens_11/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/religion_12/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/nonfiction_13/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/music_14/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/default_15/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/new-adult_20/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/young-adult_21/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science_22/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/poetry_23/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/paranormal_24/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/art_25/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/psychology_26/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/autobiography_27/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/parenting_28/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/adult-fiction_29/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/humor_30/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/horror_31/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/history_32/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/food-and-drink_33/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/christian-fiction_34/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/business_35/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/biography_36/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/thriller_37/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/contemporary_38/index.html",
+        "reason": "page_limit"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/philosophy_7/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/romance_8/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/womens-fiction_9/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fiction_10/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/childrens_11/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/religion_12/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/nonfiction_13/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/music_14/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/default_15/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/new-adult_20/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/young-adult_21/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science_22/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/poetry_23/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/paranormal_24/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/art_25/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/psychology_26/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/autobiography_27/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/parenting_28/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/adult-fiction_29/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/humor_30/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/horror_31/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/history_32/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/food-and-drink_33/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/christian-fiction_34/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/business_35/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/biography_36/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/thriller_37/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/contemporary_38/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/philosophy_7/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/romance_8/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/womens-fiction_9/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fiction_10/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/childrens_11/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/religion_12/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/nonfiction_13/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/music_14/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/default_15/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/new-adult_20/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/young-adult_21/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science_22/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/poetry_23/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/paranormal_24/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/art_25/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/psychology_26/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/autobiography_27/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/parenting_28/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/adult-fiction_29/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/humor_30/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/horror_31/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/history_32/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/food-and-drink_33/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/christian-fiction_34/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/business_35/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/biography_36/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/thriller_37/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/contemporary_38/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/philosophy_7/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/romance_8/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/womens-fiction_9/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fiction_10/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/childrens_11/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/religion_12/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/nonfiction_13/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/music_14/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/default_15/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/new-adult_20/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/young-adult_21/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science_22/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/poetry_23/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/paranormal_24/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/art_25/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/psychology_26/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/autobiography_27/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/parenting_28/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/adult-fiction_29/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/humor_30/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/horror_31/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/history_32/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/food-and-drink_33/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/christian-fiction_34/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/business_35/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/biography_36/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/thriller_37/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/philosophy_7/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/romance_8/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/womens-fiction_9/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fiction_10/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/childrens_11/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/religion_12/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/nonfiction_13/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/music_14/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/default_15/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/new-adult_20/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/young-adult_21/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science_22/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/poetry_23/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/paranormal_24/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/art_25/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/psychology_26/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/autobiography_27/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/parenting_28/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/adult-fiction_29/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/humor_30/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/horror_31/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/history_32/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/food-and-drink_33/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/christian-fiction_34/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/business_35/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/biography_36/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/thriller_37/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/philosophy_7/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/romance_8/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/womens-fiction_9/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fiction_10/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/childrens_11/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/religion_12/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/nonfiction_13/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/music_14/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/default_15/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/new-adult_20/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/young-adult_21/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science_22/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/poetry_23/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/paranormal_24/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/art_25/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/psychology_26/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/autobiography_27/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/parenting_28/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/adult-fiction_29/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/humor_30/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/horror_31/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/history_32/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/food-and-drink_33/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/christian-fiction_34/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/business_35/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/biography_36/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/thriller_37/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/philosophy_7/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/romance_8/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/womens-fiction_9/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fiction_10/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/childrens_11/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/religion_12/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/nonfiction_13/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/music_14/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/default_15/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/new-adult_20/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/young-adult_21/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science_22/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/poetry_23/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/paranormal_24/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/art_25/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/psychology_26/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/autobiography_27/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/parenting_28/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/adult-fiction_29/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/humor_30/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/horror_31/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/history_32/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/food-and-drink_33/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/christian-fiction_34/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/business_35/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/biography_36/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/thriller_37/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/philosophy_7/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/romance_8/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/womens-fiction_9/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fiction_10/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/childrens_11/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/religion_12/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/nonfiction_13/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/music_14/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/default_15/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/new-adult_20/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/young-adult_21/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/science_22/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/poetry_23/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/paranormal_24/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/art_25/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/psychology_26/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/autobiography_27/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/parenting_28/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/adult-fiction_29/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/humor_30/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/horror_31/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/history_32/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/food-and-drink_33/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/christian-fiction_34/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/business_35/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/biography_36/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "https://books.toscrape.com/catalogue/category/books/thriller_37/index.html",
+        "reason": "depth"
+      },
+      {
+        "scope": "page-root:identity.meta_description",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-root:identity.canonical_url",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-root:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-classics-6-index-html:identity.meta_description",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-classics-6-index-html:identity.canonical_url",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-classics-6-index-html:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-historical-fiction-4-in:identity.meta_description",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-historical-fiction-4-in:identity.canonical_url",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-historical-fiction-4-in:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-mystery-3-index-html:identity.meta_description",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-mystery-3-index-html:identity.canonical_url",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-mystery-3-index-html:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-sequential-art-5-index:identity.meta_description",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-sequential-art-5-index:identity.canonical_url",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-sequential-art-5-index:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-travel-2-index-html:identity.meta_description",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-travel-2-index-html:identity.canonical_url",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-travel-2-index-html:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-1-index-html:identity.meta_description",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-1-index-html:identity.canonical_url",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-catalogue-category-books-1-index-html:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-index-html:identity.meta_description",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-index-html:identity.canonical_url",
+        "reason": "absent"
+      },
+      {
+        "scope": "page-index-html:structure.landmarks.main",
+        "reason": "absent"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      },
+      {
+        "scope": "interaction",
+        "reason": "unobserved"
+      }
+    ],
+    "capabilities": {
+      "page_count": 8,
+      "resource_count": 0,
+      "requires_page_router": true,
+      "current_shell_support": {
+        "supported": false,
+        "basis": "inferred",
+        "confidence": 0.5,
+        "reason": "the F20 shell renders one tab per domain resource and cannot render a plan with none",
+        "limitation": "tabs are resources, not routes: declared routes are not rendered by the current shell"
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+// Generated field metadata: forms and inline editors both render from this list.
+import {
+  listCustomers,
+  listServices,
+  listStaffMembers,
+} from "./api.js";
+
+export const RESOURCE_LABELS = {
+  customer: "customers",
+  service: "services",
+  staff_member: "staff members",
+  appointment: "appointments",
+};
+
+export const FIELDS = {
+  customer: [
+    {
+      name: "name",
+      type: "str",
+      label: "Name",
+      required: true,
+      choices: [],
+      relation: "",
+      relatedTo: "",
+      default: null,
+    },
+    {
+      name: "email",
+      type: "str",
+      label: "Email",
+      required: false,
+      choices: [],
+      relation: "",
+      relatedTo: "",
+      default: null,
+    },
+    {
+      name: "phone",
+      type: "str",
+      label: "Phone",
+      required: false,
+      choices: [],
+      relation: "",
+      relatedTo: "",
+      default: null,
+    },
+  ],
+  service: [
+    {
+      name: "name",
+      type: "str",
+      label: "Name",
+      required: true,
+      choices: [],
+      relation: "",
+      relatedTo: "",
+      default: null,
+    },
+    {
+      name: "duration_minutes",
+      type: "int",
+      label: "Duration minutes",
+      required: false,
+      choices: [],
+      relation: "",
+      relatedTo: "",
+      default: 30,
+    },
+    {
+      name: "price",
+      type: "decimal",
+      label: "Price",
+      required: false,
+      choices: [],
+      relation: "",
+      relatedTo: "",
+      default: null,
+    },
+  ],
+  staff_member: [
+    {
+      name: "name",
+      type: "str",
+      label: "Name",
+      required: true,
+      choices: [],
+      relation: "",
+      relatedTo: "",
+      default: null,
+    },
+    {
+      name: "email",
+      type: "str",
+      label: "Email",
+      required: false,
+      choices: [],
+      relation: "",
+      relatedTo: "",
+      default: null,
+    },
+  ],
+  appointment: [
+    {
+      name: "customer",
+      type: "int",
+      label: "Customer",
+      required: true,
+      choices: [],
+      relation: "fk",
+      relatedTo: "customer",
+      default: null,
+    },
+    {
+      name: "service",
+      type: "int",
+      label: "Service",
+      required: true,
+      choices: [],
+      relation: "fk",
+      relatedTo: "service",
+      default: null,
+    },
+    {
+      name: "staff_member",
+      type: "int",
+      label: "Staff member",
+      required: true,
+      choices: [],
+      relation: "fk",
+      relatedTo: "staff_member",
+      default: null,
+    },
+    {
+      name: "starts_at",
+      type: "datetime",
+      label: "Starts at",
+      required: true,
+      choices: [],
+      relation: "",
+      relatedTo: "",
+      default: null,
+    },
+    {
+      name: "ends_at",
+      type: "datetime",
+      label: "Ends at",
+      required: true,
+      choices: [],
+      relation: "",
+      relatedTo: "",
+      default: null,
+    },
+    {
+      name: "status",
+      type: "str",
+      label: "Status",
+      required: false,
+      choices: ["scheduled", "completed", "cancelled"],
+      relation: "",
+      relatedTo: "",
+      default: "scheduled",
+    },
+    {
+      name: "notes",
+      type: "text",
+      label: "Notes",
+      required: false,
+      choices: [],
+      relation: "",
+      relatedTo: "",
+      default: null,
+    },
+  ],
+};
+
+// Deterministic label resolution: the related resource's own readable
+// fields, never a guessed display field.
+export const LABELS = {
+  customer: ["name", "email"],
+  service: ["name"],
+  staff_member: ["name", "email"],
+};
+
+export const RELATED_API = {
+  customer: listCustomers,
+  service: listServices,
+  staff_member: listStaffMembers,
+};

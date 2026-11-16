@@ -1,0 +1,886 @@
+{
+  "probe_url": "https://www.python.org/",
+  "user_agent": "AIDeveloper-Reconstruction-Probe/0.1 (+audit; 2 requests; obeys robots.txt)",
+  "max_pages": 2,
+  "robots": {
+    "url": "https://www.python.org/robots.txt",
+    "status": 200,
+    "crawl_delay": "",
+    "can_fetch_root": true,
+    "can_fetch_paths": {
+      "/": true,
+      "/webstats/": false,
+      "/~guido/orlijn/": false,
+      "/docs/": true
+    },
+    "rules": [
+      "User-agent: HTTrack",
+      "User-agent: puf",
+      "User-agent: MSIECrawler",
+      "Disallow: /",
+      "User-agent: Krugle",
+      "Allow: /",
+      "Disallow: /~guido/orlijn/",
+      "Disallow: /webstats/",
+      "User-agent: Nutch",
+      "Disallow: /"
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://www.python.org/",
+      "title": "Welcome to Python.org",
+      "lang": "en",
+      "meta_description": "The official home of the Python Programming Language",
+      "landmarks": {
+        "header": 1,
+        "nav": 2,
+        "main": 0,
+        "footer": 1,
+        "section": 1,
+        "aside": 0
+      },
+      "samples": {
+        "header": {
+          "tag": "header",
+          "text": "Donate Search This Site GO Socialize About Downloads Documentation Community Suc",
+          "style": {
+            "font_family": "SourceSansProRegular, Arial, sans-serif",
+            "font_size": "16px",
+            "font_weight": "400",
+            "color": "rgb(68, 68, 68)",
+            "background": "rgb(43, 91, 132)",
+            "width": 1280,
+            "height": 562,
+            "radius": "0px",
+            "display": "block"
+          }
+        },
+        "nav": {
+          "tag": "nav",
+          "text": "Skip to content Python PSF Docs PyPI Jobs Community",
+          "style": {
+            "font_family": "SourceSansProRegular, Arial, sans-serif",
+            "font_size": "16px",
+            "font_weight": "400",
+            "color": "rgb(187, 187, 187)",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": 1200,
+            "height": 45,
+            "radius": "0px",
+            "display": "block"
+          }
+        },
+        "main": null,
+        "h1": {
+          "tag": "h1",
+          "text": "Functions Defined",
+          "style": {
+            "font_family": "SourceSansProBold, Arial, sans-serif",
+            "font_size": "21px",
+            "font_weight": "400",
+            "color": "rgb(255, 211, 67)",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": 410,
+            "height": 21,
+            "radius": "0px",
+            "display": "block"
+          }
+        },
+        "h2": {
+          "tag": "h2",
+          "text": "Get Started",
+          "style": {
+            "font_family": "Flux-Regular, SourceSansProRegular, Arial, sans-serif",
+            "font_size": "24.1501px",
+            "font_weight": "400",
+            "color": "rgb(68, 68, 68)",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": 230,
+            "height": 30,
+            "radius": "0px",
+            "display": "block"
+          }
+        },
+        "p": {
+          "tag": "p",
+          "text": "Notice: This page displays a fallback because interactive scripts did not run. P",
+          "style": {
+            "font_family": "SourceSansProRegular, Arial, sans-serif",
+            "font_size": "16px",
+            "font_weight": "700",
+            "color": "rgb(230, 230, 230)",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": 0,
+            "height": 0,
+            "radius": "0px",
+            "display": "block"
+          }
+        },
+        "a": {
+          "tag": "a",
+          "text": "Skip to content",
+          "style": {
+            "font_family": "SourceSansProRegular, Arial, sans-serif",
+            "font_size": "16px",
+            "font_weight": "400",
+            "color": "rgb(153, 153, 153)",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": 24,
+            "height": 98,
+            "radius": "0px",
+            "display": "block"
+          }
+        },
+        "button": {
+          "tag": "button",
+          "text": "GO",
+          "style": {
+            "font_family": "SourceSansProRegular, Arial, sans-serif",
+            "font_size": "16px",
+            "font_weight": "400",
+            "color": "rgb(230, 232, 234)",
+            "background": "rgb(43, 91, 132)",
+            "width": 51,
+            "height": 40,
+            "radius": "6px",
+            "display": "inline-block"
+          }
+        },
+        "card": {
+          "tag": "li",
+          "text": "Python",
+          "style": {
+            "font_family": "SourceSansProRegular, Arial, sans-serif",
+            "font_size": "16px",
+            "font_weight": "400",
+            "color": "rgb(187, 187, 187)",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": 200,
+            "height": 45,
+            "radius": "0px",
+            "display": "list-item"
+          }
+        }
+      },
+      "headings": [
+        "h1: Functions Defined",
+        "h1: All the Flow You\u2019d Expect",
+        "h1: Compound Data Types",
+        "h1: Intuitive Interpretation",
+        "h1: Quick & Easy to Learn",
+        "h2: Get Started",
+        "h2: Download",
+        "h2: Docs",
+        "h2: Jobs",
+        "h2: Latest News",
+        "h2: Upcoming Events",
+        "h2: Success Stories"
+      ],
+      "nav_links": [
+        {
+          "text": "Skip to content",
+          "href": "https://www.python.org/#content"
+        },
+        {
+          "text": "\u25bc Close",
+          "href": "https://www.python.org/#python-network"
+        },
+        {
+          "text": "Python",
+          "href": "https://www.python.org/"
+        },
+        {
+          "text": "PSF",
+          "href": "https://www.python.org/psf/"
+        },
+        {
+          "text": "Docs",
+          "href": "https://docs.python.org/"
+        },
+        {
+          "text": "PyPI",
+          "href": "https://pypi.org/"
+        },
+        {
+          "text": "Jobs",
+          "href": "https://www.python.org/jobs/"
+        },
+        {
+          "text": "Community",
+          "href": "https://www.python.org/community/"
+        },
+        {
+          "text": "\u25b2 The Python Network",
+          "href": "https://www.python.org/#top"
+        },
+        {
+          "text": "About",
+          "href": "https://www.python.org/about/"
+        },
+        {
+          "text": "Applications",
+          "href": "https://www.python.org/about/apps/"
+        },
+        {
+          "text": "Quotes",
+          "href": "https://www.python.org/about/quotes/"
+        },
+        {
+          "text": "Getting Started",
+          "href": "https://www.python.org/about/gettingstarted/"
+        },
+        {
+          "text": "Help",
+          "href": "https://www.python.org/about/help/"
+        },
+        {
+          "text": "Downloads",
+          "href": "https://www.python.org/downloads/"
+        },
+        {
+          "text": "All releases",
+          "href": "https://www.python.org/downloads/"
+        },
+        {
+          "text": "Source code",
+          "href": "https://www.python.org/downloads/source/"
+        },
+        {
+          "text": "Windows",
+          "href": "https://www.python.org/downloads/windows/"
+        },
+        {
+          "text": "macOS",
+          "href": "https://www.python.org/downloads/macos/"
+        },
+        {
+          "text": "Android",
+          "href": "https://www.python.org/downloads/android/"
+        },
+        {
+          "text": "iOS",
+          "href": "https://www.python.org/downloads/ios/"
+        },
+        {
+          "text": "Other Platforms",
+          "href": "https://www.python.org/download/other/"
+        },
+        {
+          "text": "License",
+          "href": "https://docs.python.org/3/license.html"
+        },
+        {
+          "text": "Alternative Implementations",
+          "href": "https://www.python.org/download/alternatives"
+        },
+        {
+          "text": "Documentation",
+          "href": "https://www.python.org/doc/"
+        }
+      ],
+      "links": {
+        "total": 215,
+        "internal": 134,
+        "external_hosts": [
+          "docs.python.org",
+          "pypi.org",
+          "donate.python.org",
+          "www.linkedin.com",
+          "fosstodon.org",
+          "twitter.com",
+          "wiki.python.org",
+          "translations.python.org",
+          "peps.python.org",
+          "pyfound.blogspot.com"
+        ]
+      },
+      "forms": [
+        {
+          "action": "/search/",
+          "method": "GET",
+          "controls": [
+            {
+              "tag": "fieldset",
+              "type": "fieldset",
+              "name": "",
+              "label": "",
+              "required": false
+            },
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Search This Site",
+              "required": false
+            },
+            {
+              "tag": "button",
+              "type": "submit",
+              "name": "submit",
+              "label": "",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "interactive": {
+        "buttons": 1,
+        "inputs": 1,
+        "details_or_summary": 0,
+        "aria_expanded": 0,
+        "anchors_with_hash": 8
+      },
+      "tables": {
+        "count": 1,
+        "rows": 1,
+        "headers": []
+      },
+      "lists": {
+        "ul": 28,
+        "ol": 1,
+        "li": 170
+      },
+      "images": {
+        "count": 1,
+        "with_alt": 1,
+        "sources": [
+          {
+            "src": "https://www.python.org/static/img/python-logo.png",
+            "alt": "python\u2122",
+            "w": 580,
+            "h": 164
+          }
+        ]
+      },
+      "stylesheets": [
+        "https://www.python.org/static/stylesheets/style.6cb9f297dd80.css",
+        "https://www.python.org/static/stylesheets/mq.ab4b4ea88926.css",
+        "https://www.python.org/static/stylesheets/font-awesome.bf0c425cdb73.css",
+        "https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css"
+      ],
+      "element_counts": {
+        "span": 230,
+        "a": 220,
+        "li": 170,
+        "div": 48,
+        "ul": 28,
+        "p": 23,
+        "code": 14,
+        "time": 10,
+        "h2": 9,
+        "script": 7,
+        "b": 6,
+        "pre": 5,
+        "h1": 5,
+        "strong": 3,
+        "nav": 2
+      },
+      "palette": [
+        {
+          "value": "rgb(102, 102, 102)",
+          "uses": 91
+        },
+        {
+          "value": "rgba(51, 51, 51, 0.9)",
+          "uses": 52
+        },
+        {
+          "value": "rgb(230, 232, 234)",
+          "uses": 48
+        },
+        {
+          "value": "rgb(55, 118, 171)",
+          "uses": 23
+        },
+        {
+          "value": "rgb(68, 68, 68)",
+          "uses": 22
+        },
+        {
+          "value": "rgb(255, 211, 67)",
+          "uses": 19
+        },
+        {
+          "value": "rgb(153, 153, 153)",
+          "uses": 12
+        },
+        {
+          "value": "rgb(43, 91, 132)",
+          "uses": 7
+        },
+        {
+          "value": "rgb(202, 204, 206)",
+          "uses": 7
+        },
+        {
+          "value": "rgb(85, 85, 85)",
+          "uses": 6
+        }
+      ],
+      "typography": [
+        {
+          "family": "SourceSansProRegular, Arial, sans-serif",
+          "uses": 231
+        },
+        {
+          "family": "Flux-Bold, SourceSansProBold, Arial, sans-serif",
+          "uses": 12
+        },
+        {
+          "family": "Flux-Regular, SourceSansProRegular, Arial, sans-serif",
+          "uses": 11
+        },
+        {
+          "family": "SourceSansProBold, Arial, sans-serif",
+          "uses": 5
+        },
+        {
+          "family": "Georgia, serif",
+          "uses": 1
+        }
+      ],
+      "overflow": {
+        "scroll": 1280,
+        "client": 1280
+      },
+      "status": 200,
+      "seconds": 3.52,
+      "screenshot": "C:/Users/Lenovo/tutorial/Python/Python_app/AIagent/f21_audit/probe/shots/page1.png",
+      "mobile": {
+        "scroll": 390,
+        "client": 390
+      }
+    },
+    {
+      "url": "https://www.python.org/#content",
+      "title": "Welcome to Python.org",
+      "lang": "en",
+      "meta_description": "The official home of the Python Programming Language",
+      "landmarks": {
+        "header": 1,
+        "nav": 2,
+        "main": 0,
+        "footer": 1,
+        "section": 1,
+        "aside": 0
+      },
+      "samples": {
+        "header": {
+          "tag": "header",
+          "text": "Donate Search This Site GO Socialize About Downloads Documentation Community Suc",
+          "style": {
+            "font_family": "SourceSansProRegular, Arial, sans-serif",
+            "font_size": "16px",
+            "font_weight": "400",
+            "color": "rgb(68, 68, 68)",
+            "background": "rgb(43, 91, 132)",
+            "width": 1280,
+            "height": 561,
+            "radius": "0px",
+            "display": "block"
+          }
+        },
+        "nav": {
+          "tag": "nav",
+          "text": "Skip to content Python PSF Docs PyPI Jobs Community",
+          "style": {
+            "font_family": "SourceSansProRegular, Arial, sans-serif",
+            "font_size": "16px",
+            "font_weight": "400",
+            "color": "rgb(187, 187, 187)",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": 1200,
+            "height": 45,
+            "radius": "0px",
+            "display": "block"
+          }
+        },
+        "main": null,
+        "h1": {
+          "tag": "h1",
+          "text": "Functions Defined",
+          "style": {
+            "font_family": "SourceSansProBold, Arial, sans-serif",
+            "font_size": "21px",
+            "font_weight": "400",
+            "color": "rgb(255, 211, 67)",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": 410,
+            "height": 21,
+            "radius": "0px",
+            "display": "block"
+          }
+        },
+        "h2": {
+          "tag": "h2",
+          "text": "Get Started",
+          "style": {
+            "font_family": "Flux-Regular, SourceSansProRegular, Arial, sans-serif",
+            "font_size": "24.1501px",
+            "font_weight": "400",
+            "color": "rgb(68, 68, 68)",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": 230,
+            "height": 31,
+            "radius": "0px",
+            "display": "block"
+          }
+        },
+        "p": {
+          "tag": "p",
+          "text": "Notice: This page displays a fallback because interactive scripts did not run. P",
+          "style": {
+            "font_family": "SourceSansProRegular, Arial, sans-serif",
+            "font_size": "16px",
+            "font_weight": "700",
+            "color": "rgb(230, 230, 230)",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": 0,
+            "height": 0,
+            "radius": "0px",
+            "display": "block"
+          }
+        },
+        "a": {
+          "tag": "a",
+          "text": "Skip to content",
+          "style": {
+            "font_family": "SourceSansProRegular, Arial, sans-serif",
+            "font_size": "16px",
+            "font_weight": "400",
+            "color": "rgb(153, 153, 153)",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": 24,
+            "height": 98,
+            "radius": "0px",
+            "display": "block"
+          }
+        },
+        "button": {
+          "tag": "button",
+          "text": "GO",
+          "style": {
+            "font_family": "SourceSansProRegular, Arial, sans-serif",
+            "font_size": "16px",
+            "font_weight": "400",
+            "color": "rgb(230, 232, 234)",
+            "background": "rgb(43, 91, 132)",
+            "width": 46,
+            "height": 40,
+            "radius": "6px",
+            "display": "inline-block"
+          }
+        },
+        "card": {
+          "tag": "li",
+          "text": "Python",
+          "style": {
+            "font_family": "SourceSansProRegular, Arial, sans-serif",
+            "font_size": "16px",
+            "font_weight": "400",
+            "color": "rgb(187, 187, 187)",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": 200,
+            "height": 45,
+            "radius": "0px",
+            "display": "list-item"
+          }
+        }
+      },
+      "headings": [
+        "h3: Python Source",
+        "h1: Functions Defined",
+        "h1: All the Flow You\u2019d Expect",
+        "h1: Compound Data Types",
+        "h1: Intuitive Interpretation",
+        "h1: Quick & Easy to Learn",
+        "h2: Get Started",
+        "h2: Download",
+        "h2: Docs",
+        "h2: Jobs",
+        "h2: Latest News",
+        "h2: Upcoming Events"
+      ],
+      "nav_links": [
+        {
+          "text": "Skip to content",
+          "href": "https://www.python.org/#content"
+        },
+        {
+          "text": "\u25bc Close",
+          "href": "https://www.python.org/#python-network"
+        },
+        {
+          "text": "Python",
+          "href": "https://www.python.org/"
+        },
+        {
+          "text": "PSF",
+          "href": "https://www.python.org/psf/"
+        },
+        {
+          "text": "Docs",
+          "href": "https://docs.python.org/"
+        },
+        {
+          "text": "PyPI",
+          "href": "https://pypi.org/"
+        },
+        {
+          "text": "Jobs",
+          "href": "https://www.python.org/jobs/"
+        },
+        {
+          "text": "Community",
+          "href": "https://www.python.org/community/"
+        },
+        {
+          "text": "\u25b2 The Python Network",
+          "href": "https://www.python.org/#top"
+        },
+        {
+          "text": "About",
+          "href": "https://www.python.org/about/"
+        },
+        {
+          "text": "Applications",
+          "href": "https://www.python.org/about/apps/"
+        },
+        {
+          "text": "Quotes",
+          "href": "https://www.python.org/about/quotes/"
+        },
+        {
+          "text": "Getting Started",
+          "href": "https://www.python.org/about/gettingstarted/"
+        },
+        {
+          "text": "Help",
+          "href": "https://www.python.org/about/help/"
+        },
+        {
+          "text": "Learn more about Python",
+          "href": "https://www.python.org/about"
+        },
+        {
+          "text": "Downloads",
+          "href": "https://www.python.org/downloads/"
+        },
+        {
+          "text": "All releases",
+          "href": "https://www.python.org/downloads/"
+        },
+        {
+          "text": "Source code",
+          "href": "https://www.python.org/downloads/source/"
+        },
+        {
+          "text": "Windows",
+          "href": "https://www.python.org/downloads/windows/"
+        },
+        {
+          "text": "macOS",
+          "href": "https://www.python.org/downloads/macos/"
+        },
+        {
+          "text": "Android",
+          "href": "https://www.python.org/downloads/android/"
+        },
+        {
+          "text": "iOS",
+          "href": "https://www.python.org/downloads/ios/"
+        },
+        {
+          "text": "Other Platforms",
+          "href": "https://www.python.org/download/other/"
+        },
+        {
+          "text": "License",
+          "href": "https://docs.python.org/3/license.html"
+        },
+        {
+          "text": "Alternative Implementations",
+          "href": "https://www.python.org/download/alternatives"
+        }
+      ],
+      "links": {
+        "total": 230,
+        "internal": 147,
+        "external_hosts": [
+          "docs.python.org",
+          "pypi.org",
+          "donate.python.org",
+          "www.linkedin.com",
+          "fosstodon.org",
+          "twitter.com",
+          "wiki.python.org",
+          "translations.python.org",
+          "peps.python.org",
+          "www.arm.com"
+        ]
+      },
+      "forms": [
+        {
+          "action": "/search/",
+          "method": "GET",
+          "controls": [
+            {
+              "tag": "fieldset",
+              "type": "fieldset",
+              "name": "",
+              "label": "",
+              "required": false
+            },
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "q",
+              "label": "Search This Site",
+              "required": false
+            },
+            {
+              "tag": "button",
+              "type": "submit",
+              "name": "submit",
+              "label": "",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "interactive": {
+        "buttons": 1,
+        "inputs": 1,
+        "details_or_summary": 0,
+        "aria_expanded": 0,
+        "anchors_with_hash": 8
+      },
+      "tables": {
+        "count": 1,
+        "rows": 1,
+        "headers": []
+      },
+      "lists": {
+        "ul": 30,
+        "ol": 1,
+        "li": 179
+      },
+      "images": {
+        "count": 1,
+        "with_alt": 1,
+        "sources": [
+          {
+            "src": "https://www.python.org/static/img/python-logo.png",
+            "alt": "python\u2122",
+            "w": 580,
+            "h": 164
+          }
+        ]
+      },
+      "stylesheets": [
+        "https://www.python.org/static/stylesheets/style.6cb9f297dd80.css",
+        "https://www.python.org/static/stylesheets/mq.ab4b4ea88926.css",
+        "https://www.python.org/static/stylesheets/font-awesome.bf0c425cdb73.css",
+        "https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css"
+      ],
+      "element_counts": {
+        "a": 235,
+        "span": 230,
+        "li": 179,
+        "div": 53,
+        "p": 37,
+        "ul": 30,
+        "code": 14,
+        "time": 10,
+        "h2": 9,
+        "script": 7,
+        "h4": 6,
+        "b": 6,
+        "pre": 5,
+        "h1": 5,
+        "strong": 3
+      },
+      "palette": [
+        {
+          "value": "rgb(102, 102, 102)",
+          "uses": 104
+        },
+        {
+          "value": "rgba(51, 51, 51, 0.9)",
+          "uses": 52
+        },
+        {
+          "value": "rgb(230, 232, 234)",
+          "uses": 48
+        },
+        {
+          "value": "rgb(55, 118, 171)",
+          "uses": 30
+        },
+        {
+          "value": "rgb(68, 68, 68)",
+          "uses": 22
+        },
+        {
+          "value": "rgb(255, 211, 67)",
+          "uses": 19
+        },
+        {
+          "value": "rgb(153, 153, 153)",
+          "uses": 12
+        },
+        {
+          "value": "rgb(77, 77, 77)",
+          "uses": 10
+        },
+        {
+          "value": "rgb(85, 85, 85)",
+          "uses": 8
+        },
+        {
+          "value": "rgb(43, 91, 132)",
+          "uses": 7
+        }
+      ],
+      "typography": [
+        {
+          "family": "SourceSansProRegular, Arial, sans-serif",
+          "uses": 260
+        },
+        {
+          "family": "Flux-Bold, SourceSansProBold, Arial, sans-serif",
+          "uses": 12
+        },
+        {
+          "family": "Flux-Regular, SourceSansProRegular, Arial, sans-serif",
+          "uses": 11
+        },
+        {
+          "family": "SourceSansProBold, Arial, sans-serif",
+          "uses": 5
+        },
+        {
+          "family": "Georgia, serif",
+          "uses": 1
+        }
+      ],
+      "overflow": {
+        "scroll": 1280,
+        "client": 1280
+      },
+      "status": 0,
+      "seconds": 0.03,
+      "screenshot": "C:/Users/Lenovo/tutorial/Python/Python_app/AIagent/f21_audit/probe/shots/page2.png"
+    }
+  ],
+  "seconds": 10.7,
+  "extracted": {
+    "pages": 2,
+    "headings": 24,
+    "forms": 2,
+    "internal_links": 281,
+    "images": 2,
+    "palette_entries": 20
+  }
+}

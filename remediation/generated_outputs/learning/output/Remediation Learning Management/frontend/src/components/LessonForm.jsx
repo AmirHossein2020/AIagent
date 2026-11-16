@@ -9,17 +9,19 @@ export default function LessonForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const payload = {
-        course: course === "" ? null : Number(course),
-        title: title,
-        position: position,
-    };
-    setSaving(true);
     setError("");
       if (!String(title).trim()) {
         setError("A title is required.");
         return;
       }
+    const payload = {
+        course: course === "" ? null : Number(course),
+        title: title,
+        position: position,
+    };
+    // Validation returns early, so `saving` is only raised once the payload is
+    // actually submitted; otherwise the Add button disabled itself forever.
+    setSaving(true);
     try {
       await onCreate(payload);
       setTitle("");
@@ -40,11 +42,11 @@ export default function LessonForm({ onCreate }) {
         </label>
         <label className="field">
           <span>Title</span>
-          <input type="text" value={title} onChange={(event) => setTitle(value)} />
+          <input type="text" value={title} onChange={(event) => setTitle(event.target.value)} />
         </label>
         <label className="field">
           <span>Position</span>
-          <input type="number" value={position} onChange={(event) => setPosition(Number(value))} />
+          <input type="number" value={position} onChange={(event) => setPosition(Number(event.target.value))} />
         </label>
       </div>
       <button type="submit" className="button button--primary" disabled={saving}>

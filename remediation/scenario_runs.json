@@ -1,11 +1,430 @@
 [
   {
+    "scenario": "appointment",
+    "title": "Appointment Booking",
+    "request": "Create an appointment booking application with a Django REST API and a React frontend where customers book services with staff members at a specific start and end time, and every appointment has a status.",
+    "exit_code": 0,
+    "seconds": 116.1,
+    "output": "remediation\\generated_outputs\\appointment\\output\\Remediation Appointment Booking",
+    "domain_checks": [
+      {
+        "check": "backend present",
+        "status": "PASS",
+        "detail": "4 app(s): appointment, customer, service, staff_member"
+      },
+      {
+        "check": "resource customer",
+        "status": "PASS",
+        "detail": "matched app 'customer'"
+      },
+      {
+        "check": "resource service",
+        "status": "PASS",
+        "detail": "matched app 'service'"
+      },
+      {
+        "check": "resource staff_member",
+        "status": "PASS",
+        "detail": "matched app 'staff_member'"
+      },
+      {
+        "check": "resource appointment",
+        "status": "PASS",
+        "detail": "matched app 'appointment'"
+      },
+      {
+        "check": "appointment.starts_at",
+        "status": "PASS",
+        "detail": "field 'starts_at' (DateTimeField)"
+      },
+      {
+        "check": "appointment.ends_at",
+        "status": "PASS",
+        "detail": "field 'ends_at' (DateTimeField)"
+      },
+      {
+        "check": "appointment.status",
+        "status": "PASS",
+        "detail": "field 'status' (CharField)"
+      },
+      {
+        "check": "appointment -> customer",
+        "status": "PASS",
+        "detail": "customer -> ForeignKey"
+      },
+      {
+        "check": "appointment -> service",
+        "status": "PASS",
+        "detail": "service -> ForeignKey"
+      },
+      {
+        "check": "appointment -> staff_member",
+        "status": "PASS",
+        "detail": "staff_member -> ForeignKey"
+      },
+      {
+        "check": "no todo 'completed' field",
+        "status": "PASS",
+        "detail": "none (enum values ignored)"
+      },
+      {
+        "check": "no unrequested auth resources",
+        "status": "PASS",
+        "detail": "none"
+      },
+      {
+        "check": "page for customer",
+        "status": "PASS",
+        "detail": "CustomerPage.jsx"
+      },
+      {
+        "check": "customer page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "customer API path",
+        "status": "PASS",
+        "detail": "/customers/"
+      },
+      {
+        "check": "page for service",
+        "status": "PASS",
+        "detail": "ServicePage.jsx"
+      },
+      {
+        "check": "service page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "service API path",
+        "status": "PASS",
+        "detail": "/services/"
+      },
+      {
+        "check": "page for staff_member",
+        "status": "PASS",
+        "detail": "StaffMemberPage.jsx"
+      },
+      {
+        "check": "staff_member page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "staff_member API path",
+        "status": "PASS",
+        "detail": "/staff_members/"
+      },
+      {
+        "check": "page for appointment",
+        "status": "PASS",
+        "detail": "AppointmentPage.jsx"
+      },
+      {
+        "check": "appointment page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "appointment API path",
+        "status": "PASS",
+        "detail": "/appointments/"
+      },
+      {
+        "check": "App.jsx uses the shared client",
+        "status": "PASS",
+        "detail": "./api.js"
+      },
+      {
+        "check": "App.jsx imports only real exports",
+        "status": "PASS",
+        "detail": "imports resolve"
+      }
+    ],
+    "domain_passed": 27,
+    "domain_total": 27,
+    "log": "remediation\\logs\\scenario_appointment.log"
+  },
+  {
+    "scenario": "expense",
+    "title": "Expense Management",
+    "request": "Create an expense management application with a Django REST API and a React frontend where expenses record an amount, the date they were spent, a category and the payment method used.",
+    "exit_code": 0,
+    "seconds": 106.5,
+    "output": "remediation\\generated_outputs\\expense\\output\\Remediation Expense Management",
+    "domain_checks": [
+      {
+        "check": "backend present",
+        "status": "PASS",
+        "detail": "3 app(s): category, expense, payment_method"
+      },
+      {
+        "check": "resource category",
+        "status": "PASS",
+        "detail": "matched app 'category'"
+      },
+      {
+        "check": "resource payment_method",
+        "status": "PASS",
+        "detail": "matched app 'payment_method'"
+      },
+      {
+        "check": "resource expense",
+        "status": "PASS",
+        "detail": "matched app 'expense'"
+      },
+      {
+        "check": "expense.amount",
+        "status": "PASS",
+        "detail": "field 'amount' (DecimalField)"
+      },
+      {
+        "check": "expense.spent_on",
+        "status": "PASS",
+        "detail": "field 'spent_on' (DateField)"
+      },
+      {
+        "check": "expense.category",
+        "status": "PASS",
+        "detail": "field 'category' (ForeignKey)"
+      },
+      {
+        "check": "expense.payment_method",
+        "status": "PASS",
+        "detail": "field 'payment_method' (ForeignKey)"
+      },
+      {
+        "check": "expense -> category",
+        "status": "PASS",
+        "detail": "category -> ForeignKey"
+      },
+      {
+        "check": "expense -> payment_method",
+        "status": "PASS",
+        "detail": "payment_method -> ForeignKey"
+      },
+      {
+        "check": "no todo 'completed' field",
+        "status": "PASS",
+        "detail": "none (enum values ignored)"
+      },
+      {
+        "check": "no unrequested auth resources",
+        "status": "PASS",
+        "detail": "none"
+      },
+      {
+        "check": "page for category",
+        "status": "PASS",
+        "detail": "CategoryPage.jsx"
+      },
+      {
+        "check": "category page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "category API path",
+        "status": "PASS",
+        "detail": "/categories/"
+      },
+      {
+        "check": "page for payment_method",
+        "status": "PASS",
+        "detail": "PaymentMethodPage.jsx"
+      },
+      {
+        "check": "payment_method page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "payment_method API path",
+        "status": "PASS",
+        "detail": "/payment_methods/"
+      },
+      {
+        "check": "page for expense",
+        "status": "PASS",
+        "detail": "ExpensePage.jsx"
+      },
+      {
+        "check": "expense page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "expense API path",
+        "status": "PASS",
+        "detail": "/expenses/"
+      },
+      {
+        "check": "App.jsx uses the shared client",
+        "status": "PASS",
+        "detail": "./api.js"
+      },
+      {
+        "check": "App.jsx imports only real exports",
+        "status": "PASS",
+        "detail": "imports resolve"
+      }
+    ],
+    "domain_passed": 23,
+    "domain_total": 23,
+    "log": "remediation\\logs\\scenario_expense.log"
+  },
+  {
+    "scenario": "library",
+    "title": "Library Management",
+    "request": "Create a library management application with a Django REST API and a React frontend where books have authors, members borrow books through loans, and every loan records its due date and return date.",
+    "exit_code": 0,
+    "seconds": 115.8,
+    "output": "remediation\\generated_outputs\\library\\output\\Remediation Library Management",
+    "domain_checks": [
+      {
+        "check": "backend present",
+        "status": "PASS",
+        "detail": "4 app(s): author, book, loan, member"
+      },
+      {
+        "check": "resource author",
+        "status": "PASS",
+        "detail": "matched app 'author'"
+      },
+      {
+        "check": "resource book",
+        "status": "PASS",
+        "detail": "matched app 'book'"
+      },
+      {
+        "check": "resource member",
+        "status": "PASS",
+        "detail": "matched app 'member'"
+      },
+      {
+        "check": "resource loan",
+        "status": "PASS",
+        "detail": "matched app 'loan'"
+      },
+      {
+        "check": "loan.due_at",
+        "status": "PASS",
+        "detail": "field 'due_at' (DateTimeField)"
+      },
+      {
+        "check": "loan.returned_at",
+        "status": "PASS",
+        "detail": "field 'returned_at' (DateTimeField)"
+      },
+      {
+        "check": "loan -> book",
+        "status": "PASS",
+        "detail": "book -> ForeignKey"
+      },
+      {
+        "check": "loan -> member",
+        "status": "PASS",
+        "detail": "member -> ForeignKey"
+      },
+      {
+        "check": "book <-> author (M2M)",
+        "status": "PASS",
+        "detail": "authors(\"author.Author\", related_name=\"books\", b)"
+      },
+      {
+        "check": "no todo 'completed' field",
+        "status": "PASS",
+        "detail": "none (enum values ignored)"
+      },
+      {
+        "check": "no unrequested auth resources",
+        "status": "PASS",
+        "detail": "none"
+      },
+      {
+        "check": "page for author",
+        "status": "PASS",
+        "detail": "AuthorPage.jsx"
+      },
+      {
+        "check": "author page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "author API path",
+        "status": "PASS",
+        "detail": "/authors/"
+      },
+      {
+        "check": "page for book",
+        "status": "PASS",
+        "detail": "BookPage.jsx"
+      },
+      {
+        "check": "book page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "book API path",
+        "status": "PASS",
+        "detail": "/books/"
+      },
+      {
+        "check": "page for member",
+        "status": "PASS",
+        "detail": "MemberPage.jsx"
+      },
+      {
+        "check": "member page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "member API path",
+        "status": "PASS",
+        "detail": "/members/"
+      },
+      {
+        "check": "page for loan",
+        "status": "PASS",
+        "detail": "LoanPage.jsx"
+      },
+      {
+        "check": "loan page rendered",
+        "status": "PASS",
+        "detail": "referenced in App.jsx"
+      },
+      {
+        "check": "loan API path",
+        "status": "PASS",
+        "detail": "/loans/"
+      },
+      {
+        "check": "App.jsx uses the shared client",
+        "status": "PASS",
+        "detail": "./api.js"
+      },
+      {
+        "check": "App.jsx imports only real exports",
+        "status": "PASS",
+        "detail": "imports resolve"
+      }
+    ],
+    "domain_passed": 26,
+    "domain_total": 26,
+    "log": "remediation\\logs\\scenario_library.log"
+  },
+  {
     "scenario": "project",
     "title": "Project and Team Management",
     "request": "Create a project and team management application with a Django REST API and a React frontend where projects contain tasks, team members receive task assignments, tasks have a priority and a due date, and projects have a status.",
     "exit_code": 0,
-    "seconds": 167.6,
-    "output": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\remediation\\generated_outputs\\project\\output\\Remediation Project and Team Management",
+    "seconds": 114.1,
+    "output": "remediation\\generated_outputs\\project\\output\\Remediation Project and Team Management",
     "domain_checks": [
       {
         "check": "backend present",
@@ -150,15 +569,15 @@
     ],
     "domain_passed": 28,
     "domain_total": 28,
-    "log": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\remediation\\logs\\scenario_project.log"
+    "log": "remediation\\logs\\scenario_project.log"
   },
   {
     "scenario": "learning",
     "title": "Learning Management",
     "request": "Create a learning management application with a Django REST API and a React frontend where courses contain lessons, students enrol in courses, and each enrolment has a status.",
     "exit_code": 0,
-    "seconds": 116.2,
-    "output": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\remediation\\generated_outputs\\learning\\output\\Remediation Learning Management",
+    "seconds": 106.3,
+    "output": "remediation\\generated_outputs\\learning\\output\\Remediation Learning Management",
     "domain_checks": [
       {
         "check": "backend present",
@@ -283,15 +702,15 @@
     ],
     "domain_passed": 24,
     "domain_total": 24,
-    "log": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\remediation\\logs\\scenario_learning.log"
+    "log": "remediation\\logs\\scenario_learning.log"
   },
   {
     "scenario": "restaurant",
     "title": "Restaurant Ordering",
     "request": "Create a restaurant ordering application with a Django REST API and a React frontend where menu items belong to categories, customers place orders, and each order contains items with a quantity and a unit price, with an order status.",
     "exit_code": 0,
-    "seconds": 119.9,
-    "output": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\remediation\\generated_outputs\\restaurant\\output\\Remediation Restaurant Ordering",
+    "seconds": 92.8,
+    "output": "remediation\\generated_outputs\\restaurant\\output\\Remediation Restaurant Ordering",
     "domain_checks": [
       {
         "check": "backend present",
@@ -451,6 +870,6 @@
     ],
     "domain_passed": 31,
     "domain_total": 31,
-    "log": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\remediation\\logs\\scenario_restaurant.log"
+    "log": "remediation\\logs\\scenario_restaurant.log"
   }
 ]

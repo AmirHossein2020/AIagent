@@ -1,0 +1,99 @@
+Project type: full_stack (resources: author, book, member, loan)
+Django domain scaffold written: author, book, member, loan (4 app(s))
+React template copied.
+React domain scaffold written: AuthorPage, BookPage, MemberPage, LoanPage
+Starting frontend validation...
+Frontend directory: output\F17 Library Management\frontend
+Checking frontend dependencies: npm install
+Frontend dependency installation passed.
+Running frontend build: npm run build
+Frontend build exit code: 0
+Frontend validation passed.
+Planned generation tasks: 1
+
+Starting generation stage: frontend_app (1 task(s))
+Calling frontend generator for frontend/src/App.jsx...
+frontend generator returned no result.
+Generation failed safely for frontend/src/App.jsx; keeping the deterministic scaffold.
+Restored the validated deterministic scaffold.
+Starting validation after frontend_app: backend, frontend...
+Frontend directory: output\F17 Library Management\frontend
+Frontend dependencies already available.
+Running frontend build: npm run build
+Frontend build exit code: 0
+Frontend validation passed.
+Starting final project validation...
+Frontend directory: output\F17 Library Management\frontend
+Frontend dependencies already available.
+Running frontend build: npm run build
+Frontend build exit code: 0
+Frontend validation passed.
+Static validation and plan conformance passed.
+Starting runtime integration smoke test...
+Runtime integration checks:
+  [passed] contract (author): 2 field(s) match the approved plan
+  [passed] contract (book): 4 field(s) match the approved plan
+  [passed] contract (member): 3 field(s) match the approved plan
+  [passed] contract (loan): 5 field(s) match the approved plan
+  [passed] backend migrate (isolated db): temporary sqlite database
+  [passed] backend startup: http://127.0.0.1:1963
+  [passed] api list (author): 0 record(s)
+  [passed] api create (author): id=1, fields=id, name, bio, created_at
+  [passed] api retrieve (author): id=1
+  [passed] api partial update (author): name updated
+  [passed] api replace update (author): id=1
+  [passed] api delete (author): id=1 deleted
+  [passed] api delete verification (author): deleted record returns 404
+  [passed] api invalid input (author): missing required fields rejected with 400
+  [passed] api missing resource (author): unknown id returns 404
+  [passed] api list (book): 0 record(s)
+  [passed] api create (book): id=1, fields=id, title, isbn, published_year, authors, created_at, loans
+  [passed] api retrieve (book): id=1
+  [passed] api partial update (book): title updated
+  [passed] api replace update (book): id=1
+  [passed] api delete (book): id=1 deleted
+  [passed] api delete verification (book): deleted record returns 404
+  [passed] api invalid input (book): missing required fields rejected with 400
+  [passed] api missing resource (book): unknown id returns 404
+  [passed] relationship book.authors: valid author reference accepted
+  [passed] relationship book.authors invalid reference: invalid reference rejected with 400
+  [passed] api list (member): 0 record(s)
+  [passed] api create (member): id=1, fields=id, name, email, joined_on, created_at, loans
+  [passed] api retrieve (member): id=1
+  [passed] api partial update (member): name updated
+  [passed] api replace update (member): id=1
+  [passed] api delete (member): id=1 deleted
+  [passed] api delete verification (member): deleted record returns 404
+  [passed] api invalid input (member): missing required fields rejected with 400
+  [passed] api missing resource (member): unknown id returns 404
+  [passed] api list (loan): 0 record(s)
+  [passed] api create (loan): id=1, fields=id, book, member, borrowed_at, due_at, returned_at, created_at
+  [passed] api retrieve (loan): id=1
+  [skipped] api partial update (loan): contract has no writable field to change
+  [passed] api replace update (loan): id=1
+  [passed] api delete (loan): id=1 deleted
+  [passed] api delete verification (loan): deleted record returns 404
+  [passed] api invalid input (loan): missing required fields rejected with 400
+  [passed] api missing resource (loan): unknown id returns 404
+  [passed] relationship loan.book: valid book reference accepted
+  [passed] relationship loan.book invalid reference: invalid reference rejected with 400
+  [passed] relationship loan.member: valid member reference accepted
+  [passed] relationship loan.member invalid reference: invalid reference rejected with 400
+  [passed] frontend startup: http://127.0.0.1:2013
+  [passed] frontend page: index.html served
+  [passed] api proxy list (author): 1 record(s) through the dev proxy
+  [passed] api proxy list (book): 1 record(s) through the dev proxy
+  [passed] api proxy list (member): 1 record(s) through the dev proxy
+  [passed] api proxy list (loan): 0 record(s) through the dev proxy
+  [passed] api proxy create (author): id=3
+  [passed] api proxy delete (author): id=3 deleted
+Integration result: PASSED (55 checks)
+Skipped checks: api partial update (loan) (contract has no writable field to change)
+Project generation completed successfully (READY).
+Plan conformance: passed (4 resource(s), 14 field(s))
+Project type: full_stack
+Domain contract: author, book, member, loan
+Static validation: backend passed, frontend passed
+Runtime integration: PASSED (55 checks)
+Output: C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f18_audit\outputs\library\output\F17 Library Management
+F17 DETERMINISTIC RESULT: library=True

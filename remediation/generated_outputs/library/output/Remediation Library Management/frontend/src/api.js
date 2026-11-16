@@ -28,6 +28,16 @@ async function request(url, options = {}) {
   return data;
 }
 
+function targetOf(idOrRecord, payload) {
+  if (idOrRecord && typeof idOrRecord === "object") {
+    return {
+      id: idOrRecord.id,
+      payload: payload === undefined ? idOrRecord : payload,
+    };
+  }
+  return { id: idOrRecord, payload };
+}
+
 const AUTHOR_URL = `${API_BASE}/authors/`;
 const BOOK_URL = `${API_BASE}/books/`;
 const MEMBER_URL = `${API_BASE}/members/`;
@@ -42,11 +52,12 @@ export function createAuthor(payload) {
 }
 
 export function updateAuthor(id, payload) {
-  return request(`${AUTHOR_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${AUTHOR_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteAuthor(id) {
-  return request(`${AUTHOR_URL}${id}/`, { method: "DELETE" });
+  return request(`${AUTHOR_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listBooks() {
@@ -58,11 +69,12 @@ export function createBook(payload) {
 }
 
 export function updateBook(id, payload) {
-  return request(`${BOOK_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${BOOK_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteBook(id) {
-  return request(`${BOOK_URL}${id}/`, { method: "DELETE" });
+  return request(`${BOOK_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listMembers() {
@@ -74,11 +86,12 @@ export function createMember(payload) {
 }
 
 export function updateMember(id, payload) {
-  return request(`${MEMBER_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${MEMBER_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteMember(id) {
-  return request(`${MEMBER_URL}${id}/`, { method: "DELETE" });
+  return request(`${MEMBER_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }
 
 export function listLoans() {
@@ -90,9 +103,10 @@ export function createLoan(payload) {
 }
 
 export function updateLoan(id, payload) {
-  return request(`${LOAN_URL}${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+  const target = targetOf(id, payload);
+  return request(`${LOAN_URL}${target.id}/`, { method: "PATCH", body: JSON.stringify(target.payload) });
 }
 
 export function deleteLoan(id) {
-  return request(`${LOAN_URL}${id}/`, { method: "DELETE" });
+  return request(`${LOAN_URL}${targetOf(id).id}/`, { method: "DELETE" });
 }

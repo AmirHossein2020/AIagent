@@ -7,10 +7,25 @@ There is no domain knowledge in this module beyond field types and relations.
 """
 
 from pathlib import Path
+import html
+import json
+import re
 import shutil
 
 from core.domain import class_name, plural_name
 from core.project_contract import api_names
+from agents.frontend_fields_runtime import (
+    FIELD_VALUES_SOURCE,
+    FIELDS_CONTROL_SOURCE,
+    RELATION_STORE_SOURCE,
+    RESOURCE_STATUS_SOURCE,
+)
+from agents.frontend_runtime import (
+    app_source as render_app_source,
+    crud_source,
+    record_identity_source,
+)
+from agents.frontend_shell import default_app_config
 
 SCALAR_MODEL = {
     "text": "TextField",
@@ -37,15 +52,18 @@ PY_LITERAL = {
     "datetime": lambda spec: '"2024-01-01T00:00:00Z"',
 }
 
+# The cast is emitted verbatim inside `onChange={(event) => setField(<cast>)}`,
+# so it must read the event: a bare `value` is an undefined identifier, which
+# left every text input unable to update state and threw on numeric ones.
 JS_INPUT = {
-    "int": ("number", "Number(value)"),
-    "float": ("number", "Number(value)"),
-    "decimal": ("number", "Number(value)"),
-    "bool": ("checkbox", "value"),
-    "date": ("date", "value"),
-    "datetime": ("datetime-local", "value"),
-    "text": ("textarea", "value"),
-    "str": ("text", "value"),
+    "int": ("number", "Number(event.target.value)"),
+    "float": ("number", "Number(event.target.value)"),
+    "decimal": ("number", "Number(event.target.value)"),
+    "bool": ("checkbox", "event.target.checked"),
+    "date": ("date", "event.target.value"),
+    "datetime": ("datetime-local", "event.target.value"),
+    "text": ("textarea", "event.target.value"),
+    "str": ("text", "event.target.value"),
 }
 
 
@@ -199,6 +217,26 @@ class {resource.model}Config(AppConfig):
         lines += ["", "    class Meta:", '        ordering = ["-created_at"]', ""]
         return "\n".join(lines)
 
+    @staticmethod
+    def _choices_arg(field):
+        """A Django ``choices=`` argument for this field.
+
+        The contract keeps every choice as a string; an ``IntegerField`` needs
+        integer keys, or Django validates the posted value against string keys
+        and the record can never be saved with a choice.
+        """
+        pairs = []
+        for choice in field.choices:
+            if field.type == "int":
+                try:
+                    key = int(choice)
+                except (TypeError, ValueError):
+                    key = choice
+            else:
+                key = str(choice)
+            pairs.append((key, str(choice)))
+        return "choices=" + repr(pairs).replace("'", '"')
+
     def _model_field_lines(self, resource, contract):
         lines = []
         for field in resource.fields:
@@ -259,6 +297,8 @@ class {resource.model}Config(AppConfig):
             args = []
             if not field.required:
                 args += ["null=True", "blank=True"]
+            if field.choices:
+                args.append(self._choices_arg(field))
             if field.default is not None:
                 args.append(f"default={field.default!r}")
             lines.append(f"    {field.name} = models.{model_name}({', '.join(args)})")
@@ -388,6 +428,8 @@ urlpatterns = router.urls
             args = []
             if not field.required:
                 args += ["blank=True", "null=True"]
+            if field.choices:
+                args.append(self._choices_arg(field))
             if field.default is not None:
                 args.append(f"default={field.default!r}")
             lines.append(f'                ("{field.name}", models.{model_name}({", ".join(args)})),')
@@ -551,9 +593,24 @@ class {resource.model}ApiTests(TestCase):
         self._copy("react", destination)
         files = {
             "src/api.js": self._api_source(contract),
+            "src/crud.js": self._crud_source(),
+            "src/recordIdentity.js": self._record_identity_source(),
+            # F18: one field metadata definition and one control renderer for
+            # every form and inline editor in the application.
+            "src/fieldSchema.js": self._field_schema_source(contract),
+            "src/fieldValues.js": FIELD_VALUES_SOURCE,
+            "src/fields.jsx": FIELDS_CONTROL_SOURCE,
+            "src/relationStore.js": RELATION_STORE_SOURCE,
+            "src/resourceStatus.js": RESOURCE_STATUS_SOURCE,
             "src/App.jsx": self._app_source(contract),
+            # F20: page copy lives next to the shell, so the model can adjust
+            # labels without being able to change the shell itself.
+            "src/appConfig.js": default_app_config(contract),
             "src/App.css": self._css_source(),
             "vite.config.js": self._vite_source(contract),
+            # The copied template still says "Todo App"; the document title is
+            # part of what the user sees, so it comes from the contract.
+            "index.html": self._index_source(contract),
         }
         for resource in contract.resources:
             # component_names is [Form, List, Item]: keep the role binding
@@ -600,8 +657,28 @@ class {resource.model}ApiTests(TestCase):
                 problems.append(f"{item}.jsx renders a list; a row component must not map items")
             if f"export default function {form}(" not in form_source or "onCreate" not in form_source:
                 problems.append(f"{form}.jsx is not a form component (needs an onCreate prop)")
+            for handler in re.findall(r"onChange=\{[^\n]*\}", form_source):
+                if "event.target" not in handler:
+                    problems.append(f"{form}.jsx has an onChange handler that ignores the event")
+            if -1 < form_source.find("setSaving(true)") < form_source.find("is required."):
+                problems.append(f"{form}.jsx starts saving before its required-field validation")
         if problems:
             raise ValueError("React component role check failed: " + "; ".join(problems))
+
+    @staticmethod
+    def _index_source(contract):
+        title = html.escape(str(contract.project_name or "App"), quote=True)
+        return (
+            "<!doctype html>\n"
+            '<html lang="en">\n'
+            "  <head>\n"
+            '    <meta charset="UTF-8" />\n'
+            '    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n'
+            f"    <title>{title}</title>\n"
+            "  </head>\n"
+            '  <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>\n'
+            "</html>\n"
+        )
 
     @staticmethod
     def _vite_source(contract):
@@ -640,10 +717,11 @@ export default defineConfig({
   return request({resource.name.upper()}_URL, {{ method: "POST", body: JSON.stringify(payload) }});
 }}''',
                 f'''export function {functions["update"]}(id, payload) {{
-  return request(`${{{resource.name.upper()}_URL}}${{id}}/`, {{ method: "PATCH", body: JSON.stringify(payload) }});
+  const target = targetOf(id, payload);
+  return request(`${{{resource.name.upper()}_URL}}${{target.id}}/`, {{ method: "PATCH", body: JSON.stringify(target.payload) }});
 }}''',
                 f'''export function {functions["delete"]}(id) {{
-  return request(`${{{resource.name.upper()}_URL}}${{id}}/`, {{ method: "DELETE" }});
+  return request(`${{{resource.name.upper()}_URL}}${{targetOf(id).id}}/`, {{ method: "DELETE" }});
 }}''',
             ]
         header = '''const API_BASE = (import.meta.env.VITE_API_BASE ?? "/api").replace(/\\/$/, "");
@@ -660,6 +738,25 @@ function formatError(data) {
     .join("\\n");
 }
 
+// Field-scoped messages, so a rejected value can be shown under its own input
+// instead of only in one global alert.
+function fieldErrors(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return {};
+  }
+  const errors = {};
+  for (const [field, messages] of Object.entries(data)) {
+    if (field === "detail" || field === "non_field_errors") {
+      continue;
+    }
+    const text = Array.isArray(messages) ? messages.join(" ") : String(messages);
+    if (text) {
+      errors[field] = text;
+    }
+  }
+  return errors;
+}
+
 async function request(url, options = {}) {
   const response = await fetch(url, {
     headers: { "Content-Type": "application/json" },
@@ -671,9 +768,22 @@ async function request(url, options = {}) {
   const data = await response.json().catch(() => null);
   if (!response.ok) {
     const detail = formatError(data);
-    throw new Error(detail || `Request failed with status ${response.status}`);
+    const error = new Error(detail || `Request failed with status ${response.status}`);
+    error.status = response.status;
+    error.fieldErrors = fieldErrors(data);
+    throw error;
   }
   return data;
+}
+
+function targetOf(idOrRecord, payload) {
+  if (idOrRecord && typeof idOrRecord === "object") {
+    return {
+      id: idOrRecord.id,
+      payload: payload === undefined ? idOrRecord : payload,
+    };
+  }
+  return { id: idOrRecord, payload };
 }
 '''
         return "\n".join([header] + blocks + ["", "\n\n".join(exports), ""])
@@ -682,266 +792,424 @@ async function request(url, options = {}) {
     def _field_label(field):
         return field.name.replace("_", " ").capitalize()
 
-    def _form_source(self, resource, contract, component):
-        form = resource.component_names[0]
-        fields = resource.fields
-        state_lines = []
-        inputs = []
-        payload_fields = []
-        for field in fields:
-            if field.relation == "fk":
-                related = contract.get(field.related_to)
-                state_lines.append(f'  const [{field.name}, set{field.name.capitalize()}] = useState("");')
-                inputs.append(
-                    f'''        <label className="field">
-          <span>{self._field_label(field)} ({related.model} id)</span>
-          <input type="number" value={{{field.name}}} placeholder="ID of an existing {related.name}" onChange={{(event) => set{field.name.capitalize()}(event.target.value)}} />
-        </label>'''
-                )
-                payload_fields.append(f'{field.name}: {field.name} === "" ? null : Number({field.name})')
-                continue
-            if field.relation == "m2m":
-                related = contract.get(field.related_to)
-                state_lines.append(f'  const [{field.name}, set{field.name.capitalize()}] = useState("");')
-                inputs.append(
-                    f'''        <label className="field">
-          <span>{self._field_label(field)} ({related.model} ids, comma separated)</span>
-          <input type="text" value={{{field.name}}} onChange={{(event) => set{field.name.capitalize()}(event.target.value)}} />
-        </label>'''
-                )
-                payload_fields.append(
-                    f'{field.name}: {field.name}.split(",").map((entry) => Number(entry.trim())).filter((entry) => !Number.isNaN(entry))'
-                )
-                continue
-            input_type, cast = JS_INPUT[field.type]
-            state_lines.append(
-                f'  const [{field.name}, set{field.name.capitalize()}] = useState({self._js_initial(field)});'
+    def _field_schema_source(self, contract):
+        """One metadata definition per field, shared by every form and editor.
+
+        The control renderer reads this list, so a field cannot be rendered one
+        way in the create form and another way in the inline editor.
+        """
+        relations = []
+        for resource in contract.resources:
+            for field in resource.fields:
+                if field.relation in {"fk", "m2m"} and field.related_to not in relations:
+                    relations.append(field.related_to)
+        import_block = ""
+        loader_names = sorted({api_names(name)["list"] for name in relations})
+        if loader_names:
+            import_block = (
+                "import {\n" + "".join(f"  {name},\n" for name in loader_names) + '} from "./api.js";\n\n'
             )
-            if field.choices:
-                options = "".join(
-                    f'\n            <option key="{choice}" value="{choice}">{choice}</option>'
-                    for choice in field.choices
+        resource_labels = {
+            resource.name: plural_name(resource.name).replace("_", " ")
+            for resource in contract.resources
+        }
+        label_fields = {name: self._label_fields(contract.get(name)) for name in relations}
+        blocks = []
+        for resource in contract.resources:
+            entries = []
+            for field in resource.fields:
+                entries.append(
+                    "    {\n"
+                    f'      name: "{field.name}",\n'
+                    f'      type: "{field.type}",\n'
+                    f'      label: "{self._field_label(field)}",\n'
+                    f'      required: {"true" if field.required else "false"},\n'
+                    f"      choices: {json.dumps([str(choice) for choice in field.choices])},\n"
+                    f'      relation: "{field.relation}",\n'
+                    f'      relatedTo: "{field.related_to}",\n'
+                    f"      default: {json.dumps(field.default)},\n"
+                    "    },"
                 )
-                inputs.append(
-                    f'''        <label className="field">
-          <span>{self._field_label(field)}</span>
-          <select value={{{field.name}}} onChange={{(event) => set{field.name.capitalize()}(event.target.value)}}>{options}
-          </select>
-        </label>'''
-                )
-            elif field.type == "text":
-                inputs.append(
-                    f'''        <label className="field">
-          <span>{self._field_label(field)}</span>
-          <textarea value={{{field.name}}} onChange={{(event) => set{field.name.capitalize()}(event.target.value)}} />
-        </label>'''
-                )
-            elif field.type == "bool":
-                inputs.append(
-                    f'''        <label className="field field--inline">
-          <span>{self._field_label(field)}</span>
-          <input type="checkbox" checked={{{field.name}}} onChange={{(event) => set{field.name.capitalize()}(event.target.checked)}} />
-        </label>'''
-                )
-            else:
-                inputs.append(
-                    f'''        <label className="field">
-          <span>{self._field_label(field)}</span>
-          <input type="{input_type}" value={{{field.name}}} onChange={{(event) => set{field.name.capitalize()}({cast})}} />
-        </label>'''
-                )
-            payload_fields.append(f"{field.name}: {field.name}")
-        required = [field for field in fields if field.required and field.relation != "m2m"]
-        validation = "".join(
-            f'\n      if (!String({field.name}).trim()) {{\n        setError("A {field.name.replace("_", " ")} is required.");\n        return;\n      }}'
-            for field in required
-            if field.relation != "fk"
+            blocks.append(f"  {resource.name}: [\n" + "\n".join(entries) + "\n  ],")
+        return (
+            "// Generated field metadata: forms and inline editors both render from this list.\n"
+            + import_block
+            + "export const RESOURCE_LABELS = {\n"
+            + "".join(f'  {name}: "{label}",\n' for name, label in resource_labels.items())
+            + "};\n\n"
+            + "export const FIELDS = {\n"
+            + "\n".join(blocks)
+            + "\n};\n\n"
+            + "// Deterministic label resolution: the related resource's own readable\n"
+            + "// fields, never a guessed display field.\n"
+            + "export const LABELS = {\n"
+            + "".join(f"  {name}: {json.dumps(fields)},\n" for name, fields in label_fields.items())
+            + "};\n\n"
+            + "export const RELATED_API = {\n"
+            + "".join(f"  {name}: {api_names(name)['list']},\n" for name in relations)
+            + "};\n"
         )
-        resets = "".join(
-            f'\n      set{field.name.capitalize()}({self._js_initial(field)});'
-            for field in fields
-            if field.relation not in {"fk", "m2m"}
-        )
-        payload_lines = ",\n        ".join(payload_fields)
-        setup = "\n".join(state_lines)
-        inputs_block = "\n".join(inputs)
-        return f'''import {{ useState }} from "react";
-
-export default function {component}({{ onCreate }}) {{
-{setup}
-  const [error, setError] = useState("");
-  const [saving, setSaving] = useState(false);
-
-  async function handleSubmit(event) {{
-    event.preventDefault();
-    const payload = {{
-        {payload_lines},
-    }};
-    setSaving(true);
-    setError("");{validation}
-    try {{
-      await onCreate(payload);{resets}
-    }} catch (submitError) {{
-      setError(submitError.message || "Could not save the record.");
-    }} finally {{
-      setSaving(false);
-    }}
-  }}
-
-  return (
-    <form className="item-form" onSubmit={{handleSubmit}}>
-      <div className="item-form__fields">
-{inputs_block}
-      </div>
-      <button type="submit" className="button button--primary" disabled={{saving}}>
-        {{saving ? "Saving..." : "Add"}}
-      </button>
-      {{error ? <p className="form-error" role="alert">{{error}}</p> : null}}
-    </form>
-  );
-}}
-'''
 
     @staticmethod
-    def _js_initial(field):
-        if field.relation == "m2m":
-            return '""'
-        if field.choices:
-            return repr(str(field.choices[0]))
-        if field.type == "bool":
-            return "true" if field.default else "false"
-        if field.type in {"int", "float", "decimal"}:
-            return "0" if field.default is None else str(field.default)
-        if field.default is not None:
-            return repr(str(field.default))
-        return '""'
+    def _label_fields(resource):
+        named = [f.name for f in resource.fields if f.relation == "" and f.type == "str"]
+        if named:
+            return named[:2]
+        return [f.name for f in resource.fields if f.relation == "" and f.type == "text"][:1]
 
-    def _display_fields(self, resource):
-        return [field for field in resource.fields if field.relation != "m2m"]
+    def _form_source(self, resource, contract, component):
+        """A create form rendered from the shared field metadata."""
+        return (
+            '''import { useRef, useState } from "react";
+
+import { FIELDS } from "../fieldSchema.js";
+import { FieldControl } from "../fields.jsx";
+import {
+  errorsFrom,
+  initialValues,
+  toPayload,
+  validateValues,
+} from "../fieldValues.js";
+
+const fields = FIELDS.__RESOURCE__;
+
+export default function __COMPONENT__({ onCreate }) {
+  const [values, setValues] = useState(() => initialValues(fields));
+  const [errors, setErrors] = useState({});
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  // A synchronous lock: state updates are asynchronous, so a second click can
+  // otherwise start a second POST before `saving` renders.
+  const submitting = useRef(false);
+
+  function update(name, value) {
+    setValues((current) => ({ ...current, [name]: value }));
+    setErrors((current) => {
+      if (!current[name]) {
+        return current;
+      }
+      const next = { ...current };
+      delete next[name];
+      return next;
+    });
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (submitting.current) {
+      return;
+    }
+    const found = validateValues(fields, values);
+    setErrors(found);
+    setError("");
+    if (Object.keys(found).length > 0) {
+      return;
+    }
+    submitting.current = true;
+    setSaving(true);
+    try {
+      await onCreate(toPayload(fields, values));
+      // Reset every field, relations included, so the next record never
+      // inherits the previous record's links.
+      setValues(initialValues(fields));
+      setErrors({});
+    } catch (submitError) {
+      const fieldErrors = errorsFrom(submitError);
+      setErrors(fieldErrors);
+      setError(
+        Object.keys(fieldErrors).length
+          ? ""
+          : submitError.message || "Could not save the record."
+      );
+    } finally {
+      submitting.current = false;
+      setSaving(false);
+    }
+  }
+
+  return (
+    <form className="item-form" onSubmit={handleSubmit}>
+      <div className="item-form__fields">
+        {fields.map((field) => (
+          <FieldControl
+            key={field.name}
+            field={field}
+            value={values[field.name]}
+            onValue={(next) => update(field.name, next)}
+            error={errors[field.name]}
+            idPrefix="__RESOURCE__-new"
+          />
+        ))}
+      </div>
+      <button type="submit" className="button button--primary" disabled={saving}>
+        {saving ? "Saving..." : "Add"}
+      </button>
+      {error ? <p className="form-error" role="alert">{error}</p> : null}
+    </form>
+  );
+}
+'''.replace("__RESOURCE__", resource.name).replace("__COMPONENT__", component)
+        )
 
     def _item_source(self, resource, contract, component):
+        """A row with an inline editor built from the same field metadata."""
         fields = resource.fields
-        display = "".join(
-            f'\n          <p className="item__description">{self._field_label(field)}: {{item.{field.name if field.relation != "fk" else field.name}}}</p>'
-            for field in self._display_fields(resource)
-            if field.type not in {"str"} or field.name != "title"
+        # A readable row title: a plain string field first, then a relation
+        # (rendered through its label), then any field. Never a raw id unless
+        # the resource has nothing else.
+        preferred = (
+            ("str", ""),
+            ("fk", ""),
+            ("", "m2m"),
         )
-        title_field = next((field for field in fields if field.type == "str"), None)
-        title_expr = "{item." + (title_field.name if title_field else "id") + "}"
-        bool_field = next((field for field in fields if field.type == "bool" and field.relation == ""), None)
+        title_index = 0
+        for wanted_type, wanted_relation in preferred:
+            match = next(
+                (
+                    index
+                    for index, field in enumerate(fields)
+                    if (not wanted_type or field.type == wanted_type)
+                    and field.relation == wanted_relation
+                ),
+                None,
+            )
+            if match is not None:
+                title_index = match
+                break
+        bool_field = next(
+            (field for field in fields if field.type == "bool" and not field.relation),
+            None,
+        )
         toggle_block = ""
-        if bool_field:
-            toggle_block = f'''
+        if bool_field is not None:
+            toggle_block = '''
           <label className="item__check">
             <input
               type="checkbox"
-              checked={{Boolean(item.{bool_field.name})}}
-              disabled={{busy}}
-              onChange={{() => run(() => onToggle(item))}}
-              aria-label={{`Toggle {bool_field.name} for ${{item.{title_field.name if title_field else "id"}}}`}}
+              checked={Boolean(item.__BOOL__)}
+              disabled={busy}
+              onChange={() => run(() => onToggle(item))}
+              aria-label={"Toggle __BOOL__ for " + item.__TITLE__}
             />
-          </label>'''
-        defaults = ", ".join(
-            f'{field.name}: item.{field.name} ?? {self._js_initial(field)}'
-            for field in fields
-            if field.relation != "m2m"
-        )
-        edit_inputs = []
-        for field in fields:
-            if field.relation == "m2m":
-                continue
-            if field.type == "bool":
-                edit_inputs.append(
-                    f'\n            <label className="field field--inline"><span>{self._field_label(field)}</span>'
-                    f'<input type="checkbox" checked={{Boolean(edit.{field.name})}} onChange={{(event) => setEdit({{...edit, {field.name}: event.target.checked}})}} /></label>'
-                )
-            else:
-                input_type = "number" if field.type in {"int", "float", "decimal"} or field.relation == "fk" else ("date" if field.type == "date" else "text")
-                edit_inputs.append(
-                    f'\n            <label className="field"><span>{self._field_label(field)}</span>'
-                    f'<input type="{input_type}" value={{edit.{field.name} ?? ""}} onChange={{(event) => setEdit({{...edit, {field.name}: event.target.value}})}} /></label>'
-                )
-        edit_block = "\n".join(edit_inputs)
-        return f'''import {{ useState }} from "react";
+          </label>'''.replace("__BOOL__", bool_field.name).replace(
+                "__TITLE__", fields[title_index].name
+            )
+        return (
+            '''import { useRef, useState } from "react";
 
-export default function {component}({{ item, onToggle, onUpdate, onDelete }}) {{
+import { FIELDS } from "../fieldSchema.js";
+import { FieldControl, FieldValue } from "../fields.jsx";
+import {
+  errorsFrom,
+  fromRecord,
+  toPayload,
+  validateValues,
+} from "../fieldValues.js";
+
+const fields = FIELDS.__RESOURCE__;
+const titleField = fields[__TITLE_INDEX__];
+const otherFields = fields.filter((field) => field !== titleField);
+
+export default function __COMPONENT__({ item, onToggle, onUpdate, onDelete }) {
   const [editing, setEditing] = useState(false);
-  const [edit, setEdit] = useState({{{defaults}}});
+  const [values, setValues] = useState(() => fromRecord(fields, item));
+  const [errors, setErrors] = useState({});
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const acting = useRef(false);
 
-  async function run(action) {{
+  async function run(action) {
+    if (acting.current) {
+      return;
+    }
+    acting.current = true;
     setBusy(true);
     setError("");
-    try {{
+    try {
       await action();
-    }} catch (actionError) {{
-      setError(actionError.message || "The action failed.");
-    }} finally {{
+    } catch (actionError) {
+      const fieldErrors = errorsFrom(actionError);
+      setErrors(fieldErrors);
+      setError(
+        Object.keys(fieldErrors).length
+          ? ""
+          : actionError.message || "The action failed."
+      );
+    } finally {
+      acting.current = false;
       setBusy(false);
-    }}
-  }}
+    }
+  }
 
-  async function handleSave(event) {{
+  function update(name, value) {
+    setValues((current) => ({ ...current, [name]: value }));
+    setErrors((current) => {
+      if (!current[name]) {
+        return current;
+      }
+      const next = { ...current };
+      delete next[name];
+      return next;
+    });
+  }
+
+  function startEdit() {
+    setValues(fromRecord(fields, item));
+    setErrors({});
+    setError("");
+    setEditing(true);
+  }
+
+  async function handleSave(event) {
     event.preventDefault();
-    await run(async () => {{
-      await onUpdate(item, edit);
+    const found = validateValues(fields, values);
+    setErrors(found);
+    setError("");
+    if (Object.keys(found).length > 0) {
+      return;
+    }
+    await run(async () => {
+      await onUpdate(item, toPayload(fields, values));
       setEditing(false);
-    }});
-  }}
+    });
+  }
 
   return (
     <li className="item">
-      {{editing ? (
-        <form className="item__edit" onSubmit={{handleSave}}>
-{edit_block}
+      {editing ? (
+        <form className="item__edit" onSubmit={handleSave}>
+          {fields.map((field) => (
+            <FieldControl
+              key={field.name}
+              field={field}
+              value={values[field.name]}
+              onValue={(next) => update(field.name, next)}
+              error={errors[field.name]}
+              idPrefix={"__RESOURCE__-" + item.id}
+            />
+          ))}
           <div className="item__actions">
-            <button type="submit" className="button button--primary" disabled={{busy}}>Save</button>
-            <button type="button" className="button" onClick={{() => setEditing(false)}} disabled={{busy}}>Cancel</button>
+            <button type="submit" className="button button--primary" disabled={busy}>
+              Save
+            </button>
+            <button type="button" className="button" onClick={() => setEditing(false)} disabled={busy}>
+              Cancel
+            </button>
           </div>
         </form>
       ) : (
-        <div className="item__body">{toggle_block}
+        <div className="item__body">__TOGGLE__
           <div className="item__text">
-            <p className="item__title">{title_expr}</p>{display}
+            <p className="item__title">
+              {titleField.relation || titleField.type !== "str" ? `${titleField.label}: ` : null}
+              <FieldValue field={titleField} value={item[titleField.name]} />
+            </p>
+            {otherFields.map((field) => (
+              <p className="item__description" key={field.name}>
+                {field.label}: <FieldValue field={field} value={item[field.name]} />
+              </p>
+            ))}
           </div>
           <div className="item__actions">
-            <button type="button" className="button" onClick={{() => setEditing(true)}} disabled={{busy}}>Edit</button>
-            <button type="button" className="button button--danger" onClick={{() => run(() => onDelete(item))}} disabled={{busy}}>
+            <button type="button" className="button" onClick={startEdit} disabled={busy}>
+              Edit
+            </button>
+            <button
+              type="button"
+              className="button button--danger"
+              onClick={() => run(() => onDelete(item))}
+              disabled={busy}
+            >
               Delete
             </button>
           </div>
         </div>
-      )}}
-      {{error ? <p className="form-error" role="alert">{{error}}</p> : null}}
+      )}
+      {error ? <p className="form-error" role="alert">{error}</p> : null}
     </li>
   );
-}}
-'''
+}
+'''.replace("__RESOURCE__", resource.name)
+            .replace("__COMPONENT__", component)
+            .replace("__TITLE_INDEX__", str(title_index))
+            .replace("__TOGGLE__", toggle_block)
+        )
 
     @staticmethod
     def _list_source(resource, listing, item):
-        return f'''import {item} from "./{item}.jsx";
+        return '''import { useState } from "react";
 
-export default function {listing}({{ items, onToggle, onUpdate, onDelete }}) {{
-  if (!items.length) {{
+import __ITEM__ from "./__ITEM__.jsx";
+import { useResourceStatus } from "../resourceStatus.js";
+
+// A page size that never hides records: every page is reachable from the pager.
+const PAGE_SIZE = 50;
+
+export default function __LIST__({ items = [], onToggle, onUpdate, onDelete }) {
+  const [page, setPage] = useState(0);
+  const status = useResourceStatus("__RESOURCE__");
+  const total = items.length;
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const current = Math.min(page, pages - 1);
+  const visible = items.slice(current * PAGE_SIZE, current * PAGE_SIZE + PAGE_SIZE);
+
+  if (status.status === "loading" && total === 0) {
+    return (
+      <p className="empty-state" role="status">
+        Loading records...
+      </p>
+    );
+  }
+  if (status.status === "error" && total === 0) {
+    return (
+      <p className="form-error" role="alert">
+        {status.message || "Could not load records."}
+      </p>
+    );
+  }
+  if (total === 0) {
     return <p className="empty-state">No records yet. Add the first one above.</p>;
-  }}
+  }
   return (
-    <ul className="item-list">
-      {{items.map((item) => (
-        <{item}
-          key={{item.id}}
-          item={{item}}
-          onToggle={{onToggle}}
-          onUpdate={{onUpdate}}
-          onDelete={{onDelete}}
-        />
-      ))}}
-    </ul>
+    <>
+      <ul className="item-list">
+        {visible.map((item) => (
+          <__ITEM__
+            key={item.id}
+            item={item}
+            onToggle={onToggle}
+            onUpdate={onUpdate}
+            onDelete={onDelete}
+          />
+        ))}
+      </ul>
+      {pages > 1 ? (
+        <nav className="pager" aria-label="Pagination">
+          <button
+            type="button"
+            className="button"
+            disabled={current === 0}
+            onClick={() => setPage(current - 1)}
+          >
+            Previous
+          </button>
+          <span className="pager__status">
+            Page {current + 1} of {pages} - {total} records
+          </span>
+          <button
+            type="button"
+            className="button"
+            disabled={current >= pages - 1}
+            onClick={() => setPage(current + 1)}
+          >
+            Next
+          </button>
+        </nav>
+      ) : null}
+    </>
   );
-}}
-'''
+}
+'''.replace("__ITEM__", item).replace("__LIST__", listing).replace("__RESOURCE__", resource.name)
 
     def _page_source(self, resource, contract):
         form, listing, _ = resource.component_names
@@ -962,167 +1230,16 @@ export default function {resource.page_name}({{ items, onCreate, onUpdate, onDel
 '''
 
     def _app_source(self, contract):
-        imports = []
-        loaders, creators, updaters, deleters = [], [], [], []
-        for resource in contract.resources:
-            name = resource.model
-            names_ = api_names(resource.name)
-            imports.append(f'import {resource.page_name} from "./pages/{resource.page_name}.jsx";')
-            loaders.append(
-                f'  {resource.name}: {names_["list"]},'
-            )
-            creators.append(f'  {resource.name}: {names_["create"]},')
-            updaters.append(f'  {resource.name}: {names_["update"]},')
-            deleters.append(f'  {resource.name}: {names_["delete"]},')
-        api_imports = []
-        for resource in contract.resources:
-            names_ = api_names(resource.name)
-            api_imports.append(
-                f"  {names_['list']},\n  {names_['create']},\n  {names_['update']},\n  {names_['delete']},"
-            )
-        first = contract.resources[0]
-        names = ", ".join(f'"{resource.name}"' for resource in contract.resources)
-        initial_state = ", ".join(f"{resource.name}: []" for resource in contract.resources)
-        bool_fields = {
-            resource.name: next((field for field in resource.fields if field.type == "bool" and not field.relation), None)
-            for resource in contract.resources
-        }
-        toggle_impls = []
-        for resource in contract.resources:
-            bool_field = bool_fields[resource.name]
-            if not bool_field:
-                continue
-            toggle_impls.append(
-                f'''  async function handleToggle{resource.model}(record) {{
-    await handleUpdate("{resource.name}", record, {{ {bool_field.name}: !record.{bool_field.name} }});
-  }}'''
-            )
-        pages = []
-        for resource in contract.resources:
-            toggle = f' onToggle={{handleToggle{resource.model}}}' if bool_fields[resource.name] else ""
-            pages.append(
-                f'''        {{active === "{resource.name}" ? (
-          <{resource.page_name}
-            items={{items.{resource.name}}}
-            onCreate={{(payload) => handleCreate("{resource.name}", payload)}}
-            onUpdate={{(record, payload) => handleUpdate("{resource.name}", record, payload)}}
-            onDelete={{(record) => handleDelete("{resource.name}", record)}}{toggle}
-          />
-        ) : null}}'''
-            )
-        tabs = "\n".join(
-            f'''          <button
-            key="{resource.name}"
-            type="button"
-            className={{`tab ${{active === "{resource.name}" ? "tab--active" : ""}}`}}
-            onClick={{() => setActive("{resource.name}")}}
-          >
-            {plural_name(resource.model).capitalize()}
-          </button>'''
-            for resource in contract.resources
-        )
-        api_block = "\n".join(api_imports)
-        page_block = "\n".join(pages)
-        toggle_block = "\n\n".join(toggle_impls)
-        loader_block = "\n".join(loaders)
-        creator_block = "\n".join(creators)
-        updater_block = "\n".join(updaters)
-        deleter_block = "\n".join(deleters)
-        return f'''import {{ useEffect, useState }} from "react";
+        """The App shell only composes pages and wires them to the controller."""
+        return render_app_source(contract)
 
-import "./App.css";
-import {{
-{api_block}
-}} from "./api.js";
-{chr(10).join(imports)}
+    @staticmethod
+    def _record_identity_source():
+        return record_identity_source()
 
-const loaders = {{
-{loader_block}
-}};
-
-const creators = {{
-{creator_block}
-}};
-
-const updaters = {{
-{updater_block}
-}};
-
-const deleters = {{
-{deleter_block}
-}};
-
-const resourceNames = [{names}];
-
-export default function App() {{
-  const [active, setActive] = useState("{first.name}");
-  const [items, setItems] = useState({{ {initial_state} }});
-  const [error, setError] = useState("");
-
-  useEffect(() => {{
-    let alive = true;
-    Promise.all(
-      resourceNames.map((name) =>
-        loaders[name]().then((data) => [name, Array.isArray(data) ? data : data.results ?? []])
-      )
-    )
-      .then((entries) => {{
-        if (alive) {{
-          setItems((current) => ({{ ...current, ...Object.fromEntries(entries) }}));
-        }}
-      }})
-      .catch((loadError) => {{
-        if (alive) {{
-          setError(loadError.message || "Could not load records from the API.");
-        }}
-      }});
-    return () => {{
-      alive = false;
-    }};
-  }}, []);
-
-  async function handleCreate(resource, payload) {{
-    const created = await creators[resource](payload);
-    setItems((current) => ({{ ...current, [resource]: [created, ...current[resource]] }}));
-  }}
-
-  async function handleUpdate(resource, record, payload) {{
-    const updated = await updaters[resource](record.id, payload);
-    setItems((current) => ({{
-      ...current,
-      [resource]: current[resource].map((entry) => (entry.id === updated.id ? updated : entry)),
-    }}));
-  }}
-
-  async function handleDelete(resource, record) {{
-    await deleters[resource](record.id);
-    setItems((current) => ({{
-      ...current,
-      [resource]: current[resource].filter((entry) => entry.id !== record.id),
-    }}));
-  }}
-
-{toggle_block}
-
-  return (
-    <main className="app">
-      <header className="app__header">
-        <h1>{contract.project_name}</h1>
-        <p className="app__subtitle">Manage {", ".join(resource.name.replace("_", " ") for resource in contract.resources)} in one place.</p>
-        <nav className="tabs">
-{tabs}
-        </nav>
-      </header>
-      {{error ? (
-        <p className="form-error" role="alert">
-          {{error}}
-        </p>
-      ) : null}}
-{page_block}
-    </main>
-  );
-}}
-'''
+    @staticmethod
+    def _crud_source():
+        return crud_source()
 
     @staticmethod
     def _css_source():
@@ -1172,7 +1289,8 @@ body {
   cursor: pointer;
 }
 
-.tab--active {
+.tab--active,
+.tab[aria-current="page"] {
   background: #3f6ad8;
   border-color: #3f6ad8;
   color: #ffffff;
@@ -1322,6 +1440,63 @@ body {
   margin: 2rem 0;
   text-align: center;
   color: #7b8794;
+}
+
+.field > label,
+.field__label {
+  font-weight: 500;
+  color: #3e4c59;
+}
+
+.field__error {
+  margin: 0.15rem 0 0;
+  color: #b42318;
+  font-size: 0.8rem;
+}
+
+.field__hint {
+  margin: 0.15rem 0 0;
+  color: #7b8794;
+  font-size: 0.8rem;
+}
+
+.field__hint--error {
+  color: #b42318;
+}
+
+.field__options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-height: 9rem;
+  overflow-y: auto;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  padding: 0.4rem 0.5rem;
+  background: #fff;
+}
+
+.field__option {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: #323f4b;
+}
+
+.button--small {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #52606d;
 }
 '''
 

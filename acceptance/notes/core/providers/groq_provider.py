@@ -69,13 +69,26 @@ class GroqProvider(BaseProvider):
                     temperature=0.1,
 
                     # A five-resource plan with explicit field metadata exceeds
-                    # 2000 tokens and used to be cut off mid-JSON.
-                    max_tokens=4096
+                    # 2000 tokens, and even 4096 was cut off mid-JSON. Truncated
+                    # JSON is not a schema error the planner can self-correct,
+                    # so the budget has to be generous and truncation retried.
+                    max_tokens=8192
 
                 )
 
+                choice = response.choices[0]
 
-                return response.choices[0].message.content
+                if getattr(choice, "finish_reason", None) == "length":
+
+                    print(
+                        "Groq response was truncated at max_tokens="
+                        f"{8192}; retrying."
+                    )
+
+                    continue
+
+
+                return choice.message.content
 
 
 

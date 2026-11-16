@@ -1,0 +1,77 @@
+.........................
+----------------------------------------------------------------------
+Ran 25 tests in 107.359s
+
+OK
+Generation failed at stage 'architect' [RuntimeError]: All AI providers failed
+Project generation did NOT complete successfully.
+Skipped empty file: backend/apps/x/views.py
+Invalid JSON blocked: frontend/package.json
+Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+Blocked invalid path: ../outside.py
+Blocked invalid path: backend/../../outside.py
+Blocked invalid path: /etc/passwd
+Blocked invalid path: C:/Windows/x.py
+Written: D:\Temp\tmp8bii_aup\backend\apps\x\models.py
+The model returned an incomplete component; keeping the scaffold.
+
+========== AI RAW RESPONSE ==========
+not json at all
+=====================================
+
+No JSON found in response
+Planner output rejected: the response contained no parsable JSON (truncated?)
+
+========== AI RAW RESPONSE ==========
+not json at all
+=====================================
+
+No JSON found in response
+Planner output rejected: the response contained no parsable JSON (truncated?)
+
+========== AI RAW RESPONSE ==========
+not json at all
+=====================================
+
+No JSON found in response
+Planner output rejected: the response contained no parsable JSON (truncated?)
+
+========== AI RAW RESPONSE ==========
+{"project_name": "Audit Reliability", "project_type": "full_stack", "description": "Create a restaurant ordering application with Django and React.", "resources": [{"name": "category", "fields": [{"name": "name", "type": "str", "required": true}]}], "backend_tasks": ["Implement the REST API"], "frontend_tasks": ["Implement the interface"]}
+=====================================
+
+
+========== AI RAW RESPONSE ==========
+{"project_name": "../escape", "project_type": "full_stack", "description": "Create a restaurant ordering application with Django and React.", "resources": [{"name": "category", "fields": [{"name": "name", "type": "str", "required": true}]}], "backend_tasks": ["Implement the REST API"], "frontend_tasks": ["Implement the interface"]}
+=====================================
+
+Planner output rejected: Planner returned an invalid project_name
+
+========== AI RAW RESPONSE ==========
+{"project_name": "../escape", "project_type": "full_stack", "description": "Create a restaurant ordering application with Django and React.", "resources": [{"name": "category", "fields": [{"name": "name", "type": "str", "required": true}]}], "backend_tasks": ["Implement the REST API"], "frontend_tasks": ["Implement the interface"]}
+=====================================
+
+No JSON found in response
+Domain contract rejected: Architecture must be a JSON object
+Project generation did NOT complete successfully.
+Validation failure [VALIDATION_ERROR]: [contract] broken
+Fixer could not produce a safe repair.
+Domain contract rejected: Architecture must be a JSON object
+Project generation did NOT complete successfully.
+No source file is attributable to this runtime failure; no repair attempted.
+planner using a (a-model)
+a failed [timeout]: timed out
+planner using b (b-model)
+b failed [timeout]: timed out
+planner using primary (primary-model)
+primary returned empty
+planner using backup (backup-model)
+backup returned empty
+planner using primary (primary-model)
+primary failed [unknown]: 500 INTERNAL
+planner using backup (backup-model)
+backup success
+planner using primary (primary-model)
+primary failed [rate_limit]: 429 Too Many Requests
+planner using backup (backup-model)
+backup success

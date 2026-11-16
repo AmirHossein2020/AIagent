@@ -156,7 +156,9 @@ class DomainContract:
 
     @property
     def resource(self):
-        return self.resources[0].name
+        # A reconstructed website can have zero database resources; only the
+        # website path builds such a contract (see contract_from_plan).
+        return self.resources[0].name if self.resources else ""
 
     def get(self, name):
         wanted = snake(name)
@@ -373,11 +375,18 @@ def contract_from_plan(plan):
     if not isinstance(plan, dict):
         raise DomainContractError("plan must be a dictionary")
     raw = plan.get("resources")
+    project_type = plan.get("project_type", "full_stack")
     if raw:
         resources = validate_resources(raw, plan.get("description", ""))
+    elif project_type == "frontend_only" and plan.get("scaffold") == "static":
+        # A WebsitePlan describes a site whose pages are content, not records, so
+        # a frontend-only reconstruction may legitimately declare no resource.
+        # The opt-in is explicit (``scaffold == "static"``), which the prose
+        # planner never emits: its plans either carry resources or are labelled
+        # "crud"/"minimal". Natural-language generation is therefore unchanged.
+        resources = []
     else:
         resources = default_resources(plan.get("description", ""), plan.get("resource", "item"))
-    project_type = plan.get("project_type", "full_stack")
     if project_type == "api_only":
         resources = [
             ResourceSpec(

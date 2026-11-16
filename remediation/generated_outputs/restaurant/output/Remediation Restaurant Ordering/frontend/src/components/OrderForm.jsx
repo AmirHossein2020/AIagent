@@ -9,13 +9,15 @@ export default function OrderForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    setError("");
     const payload = {
         customer: customer === "" ? null : Number(customer),
         status: status,
         placed_at: placed_at,
     };
+    // Validation returns early, so `saving` is only raised once the payload is
+    // actually submitted; otherwise the Add button disabled itself forever.
     setSaving(true);
-    setError("");
     try {
       await onCreate(payload);
       setStatus('open');
@@ -45,7 +47,7 @@ export default function OrderForm({ onCreate }) {
         </label>
         <label className="field">
           <span>Placed at</span>
-          <input type="datetime-local" value={placed_at} onChange={(event) => setPlaced_at(value)} />
+          <input type="datetime-local" value={placed_at} onChange={(event) => setPlaced_at(event.target.value)} />
         </label>
       </div>
       <button type="submit" className="button button--primary" disabled={saving}>

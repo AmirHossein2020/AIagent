@@ -451,19 +451,42 @@ class PlanProvenance(unittest.TestCase):
         self.assertEqual(result["frontend_tasks"], [])
         self.assertTrue(result["dropped_scope"])
 
-    def test_plan_that_misses_required_resources_is_not_detected(self):
-        """Conformance is measured against the plan, so a thin plan passes.
+    def test_plan_that_misses_required_resources_is_rejected(self):
+        """A plan missing core resources of the request cannot be accepted.
 
-        The audit brief requires that a plan missing core resources of the
-        request cannot produce a READY project. Nothing compares the plan with
-        the request, so this test asserts the required coverage and fails.
+        This test failed during the audit: conformance was measured against the
+        plan, so a thin plan produced a READY project that ignored most of the
+        request. `validate_plan` now compares the plan with the request and the
+        test asserts the required behaviour, not the old behaviour.
         """
-        thin = plan(
-            [{"name": "book", "fields": [{"name": "title", "type": "str", "required": True}]}],
+        with self.assertRaises(ValueError) as caught:
+            plan(
+                [{"name": "book", "fields": [{"name": "title", "type": "str", "required": True}]}],
+                "Create a library system with books, authors, members and loans.",
+            )
+        self.assertIn("does not cover entities", str(caught.exception))
+
+    def test_plan_covering_the_request_is_accepted(self):
+        """The same check must not reject a plan that does cover the request."""
+        covered = plan(
+            [
+                {"name": "book", "fields": [{"name": "title", "type": "str", "required": True}]},
+                {"name": "author", "fields": [{"name": "name", "type": "str", "required": True}]},
+                {"name": "member", "fields": [{"name": "name", "type": "str", "required": True}]},
+                {
+                    "name": "loan",
+                    "fields": [
+                        {"name": "book", "type": "fk", "related_to": "book", "required": True},
+                        {"name": "member", "type": "fk", "related_to": "member", "required": True},
+                    ],
+                },
+            ],
             "Create a library system with books, authors, members and loans.",
         )
-        declared = {item["name"] for item in thin["resources"]}
-        self.assertTrue({"book", "author", "member", "loan"}.issubset(declared))
+        self.assertEqual(
+            [item["name"] for item in covered["resources"]],
+            ["book", "author", "member", "loan"],
+        )
 
 
 class GenerationPreservesContract(unittest.TestCase):
