@@ -1,0 +1,259 @@
+{
+  "project": "Foxglove Books",
+  "base_url": "http://127.0.0.1:18351",
+  "ok": true,
+  "summary": "41 passed, 1 skipped",
+  "checks": [
+    {
+      "name": "route / renders home",
+      "status": "passed",
+      "detail": "h1 = 'Nine books on the shelf. Each one read by us.', <title> = 'Foxglove Books — Find the next book you will press on a friend.'"
+    },
+    {
+      "name": "route /catalogue/ renders catalogue",
+      "status": "passed",
+      "detail": "h1 = 'The shelves', <title> = 'The shelves'"
+    },
+    {
+      "name": "route /about/ renders about",
+      "status": "passed",
+      "detail": "h1 = 'About the shop', <title> = 'About the shop'"
+    },
+    {
+      "name": "route /contact/ renders contact",
+      "status": "passed",
+      "detail": "h1 = 'Contact', <title> = 'Contact'"
+    },
+    {
+      "name": "all declared routes rendered",
+      "status": "passed",
+      "detail": "4/4 routes rendered: ['about', 'catalogue', 'contact', 'home']"
+    },
+    {
+      "name": "shared layout renders",
+      "status": "passed",
+      "detail": "{'header': 1, 'nav': 1, 'footer': 1, 'main': 1}"
+    },
+    {
+      "name": "navigation link /catalogue/",
+      "status": "passed",
+      "detail": "clicked /catalogue/, hash is '/catalogue/'"
+    },
+    {
+      "name": "navigation link /about/",
+      "status": "passed",
+      "detail": "clicked /about/, hash is '/about/'"
+    },
+    {
+      "name": "navigation link /contact/",
+      "status": "passed",
+      "detail": "clicked /contact/, hash is '/contact/'"
+    },
+    {
+      "name": "header navigation works",
+      "status": "passed",
+      "detail": "3 destination(s) reached by clicking: ['/catalogue/', '/about/', '/contact/']"
+    },
+    {
+      "name": "unknown route",
+      "status": "passed",
+      "detail": "the app answered an unknown route with its own not-found page"
+    },
+    {
+      "name": "catalogue shows every title",
+      "status": "passed",
+      "detail": "9 of 9 titles listed before filtering"
+    },
+    {
+      "name": "catalogue search filters its own data",
+      "status": "passed",
+      "detail": "query 'Haddad': expected 1 title(s), page shows 1 (['book-1'])"
+    },
+    {
+      "name": "catalogue search explains an empty result",
+      "status": "passed",
+      "detail": "empty state present: True, results: 0"
+    },
+    {
+      "name": "catalogue empty state can be cleared",
+      "status": "passed",
+      "detail": "9 of 9 titles after clearing"
+    },
+    {
+      "name": "catalogue filter narrows to one shelf",
+      "status": "passed",
+      "detail": "shelf 'Cooking': expected 1, page shows 1 with shelves ['Cooking']"
+    },
+    {
+      "name": "catalogue sorting reorders by price",
+      "status": "passed",
+      "detail": "cheapest is book-6 (11.99), first card is book-6"
+    },
+    {
+      "name": "bag counts added items",
+      "status": "passed",
+      "detail": "count after one add: 1, after two: 2"
+    },
+    {
+      "name": "bag totals the items",
+      "status": "passed",
+      "detail": "summary '2 items · £52.00', expected '£52.00'"
+    },
+    {
+      "name": "bag quantity can be reduced",
+      "status": "passed",
+      "detail": "count after stepping one item down: 1"
+    },
+    {
+      "name": "bag can be emptied",
+      "status": "passed",
+      "detail": "count after emptying: 0"
+    },
+    {
+      "name": "archive lists its own stories",
+      "status": "skipped",
+      "detail": "this site has no editorial listing"
+    },
+    {
+      "name": "questions expand",
+      "status": "passed",
+      "detail": "first question open: True, answer text present: True"
+    },
+    {
+      "name": "contact form validates before sending",
+      "status": "passed",
+      "detail": "3 field error(s) for 3 required field(s); success shown: False"
+    },
+    {
+      "name": "contact form rejects a malformed email",
+      "status": "passed",
+      "detail": "email error shown: True"
+    },
+    {
+      "name": "contact form confirms a valid message",
+      "status": "passed",
+      "detail": "confirmation panel rendered after a valid submit"
+    },
+    {
+      "name": "brand is rendered",
+      "status": "passed",
+      "detail": "brand 'Foxglove Books' in header: True, in <title>: True"
+    },
+    {
+      "name": "logo mark is the generated monogram",
+      "status": "passed",
+      "detail": "header mark reads 'FB', brief says 'FB'"
+    },
+    {
+      "name": "design tokens are the ones the brief derived",
+      "status": "passed",
+      "detail": "brand mark background 'rgb(64, 96, 201)', brief accent 'rgb(64, 96, 201)'"
+    },
+    {
+      "name": "body type is not the reference's font",
+      "status": "passed",
+      "detail": "body font 'Inter, \"Segoe UI\", system-ui, -apple-system, Helvetica, Arial, sans-serif' vs reference first family 'Helvetica Neue'"
+    },
+    {
+      "name": "accent hue is shifted from the reference",
+      "status": "passed",
+      "detail": "new accent rgb(64, 96, 201) is 18° from reference rgb(66, 139, 202)"
+    },
+    {
+      "name": "no reference heading is reused as text",
+      "status": "passed",
+      "detail": "; 8 reference phrases checked"
+    },
+    {
+      "name": "mobile layout has no horizontal overflow",
+      "status": "passed",
+      "detail": "document width exceeds the 390px viewport by 0px"
+    },
+    {
+      "name": "mobile menu control is visible",
+      "status": "passed",
+      "detail": "menu toggle visible at 390px: True"
+    },
+    {
+      "name": "mobile navigation is collapsed by default",
+      "status": "passed",
+      "detail": "nav list visible before opening: False"
+    },
+    {
+      "name": "mobile menu opens",
+      "status": "passed",
+      "detail": "aria-expanded=true, a nav link is visible: True"
+    },
+    {
+      "name": "mobile menu navigates and closes",
+      "status": "passed",
+      "detail": "arrived at /catalogue/: True, menu closed: True"
+    },
+    {
+      "name": "desktop navigation is inline",
+      "status": "passed",
+      "detail": "nav list visible and the menu toggle hidden at 1280px"
+    },
+    {
+      "name": "nothing embeds the reference",
+      "status": "passed",
+      "detail": "0 iframe(s)"
+    },
+    {
+      "name": "no runtime request reaches the reference site",
+      "status": "passed",
+      "detail": "requested hosts: ['none beyond the local server']"
+    },
+    {
+      "name": "inspiration is attributed as text",
+      "status": "passed",
+      "detail": "footer attribution element present: True"
+    },
+    {
+      "name": "no browser console errors",
+      "status": "passed",
+      "detail": "0 error(s)"
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "page_id": "home",
+      "document_title": "Foxglove Books — Find the next book you will press on a friend.",
+      "heading": "Nine books on the shelf. Each one read by us.",
+      "desktop": "f23_audit/books.toscrape.com/verification/screenshots/home-desktop.png",
+      "mobile": "f23_audit/books.toscrape.com/verification/screenshots/home-mobile.png"
+    },
+    {
+      "route": "/catalogue/",
+      "page_id": "catalogue",
+      "document_title": "The shelves",
+      "heading": "The shelves",
+      "desktop": "f23_audit/books.toscrape.com/verification/screenshots/catalogue-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/about/",
+      "page_id": "about",
+      "document_title": "About the shop",
+      "heading": "About the shop",
+      "desktop": "f23_audit/books.toscrape.com/verification/screenshots/about-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/contact/",
+      "page_id": "contact",
+      "document_title": "Contact",
+      "heading": "Contact",
+      "desktop": "f23_audit/books.toscrape.com/verification/screenshots/contact-desktop.png",
+      "mobile": ""
+    }
+  ],
+  "screenshots": [
+    "f23_audit/books.toscrape.com/verification/screenshots/home-desktop.png",
+    "f23_audit/books.toscrape.com/verification/screenshots/catalogue-desktop.png",
+    "f23_audit/books.toscrape.com/verification/screenshots/about-desktop.png",
+    "f23_audit/books.toscrape.com/verification/screenshots/contact-desktop.png",
+    "f23_audit/books.toscrape.com/verification/screenshots/home-mobile.png"
+  ]
+}

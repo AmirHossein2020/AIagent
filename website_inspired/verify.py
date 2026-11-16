@@ -247,6 +247,209 @@ def _go(page, base, route, page_id=None):
 
 
 # -------------------------------------------------------------- check groups
+def _page_with_kind(brief, kind, layout=None):
+    for page in brief["site"]["pages"]:
+        if layout and page.get("layout") != layout:
+            continue
+        for section in page.get("sections") or []:
+            if section.get("kind") == kind:
+                return page, section
+    return None, None
+
+
+def check_editorial(page, base, brief, report, screenshots):
+    """An editorial site is a publication: listing -> story -> related story."""
+    target, article = _page_with_kind(brief, "article", "editorial")
+    if not target or not article:
+        report.add("story renders as an article", SKIPPED, "this site is not editorial")
+        return
+    _go(page, base, target["route"], target["id"])
+    h1 = page.eval_on_selector_all("h1", "nodes => nodes.map((n) => n.textContent.trim())")
+    meta = page.query_selector("[data-article-meta]")
+    sample = page.query_selector("[data-sample-note]")
+    report.add(
+        "story renders as an article",
+        PASSED if h1 and h1[0] == article["title"] else FAILED,
+        f"h1 = {h1[:1]}, brief title = {article['title']!r}",
+    )
+    report.add(
+        "article carries sample-labelled metadata",
+        PASSED if meta and sample else FAILED,
+        f"meta: {meta is not None}, sample label: {sample is not None}",
+    )
+    blocks = page.eval_on_selector_all(
+        ".article-body__content > *", "nodes => nodes.map((n) => n.className)"
+    )
+    report.add(
+        "article body renders its structured blocks",
+        PASSED if len(blocks) >= len(article["blocks"]) else FAILED,
+        f"{len(blocks)} rendered block(s) for {len(article['blocks'])} in the brief",
+    )
+
+    related = page.query_selector("[data-related-link]")
+    if related:
+        destination = related.get_attribute("data-related-link")
+        related.click()
+        page.wait_for_timeout(250)
+        route_now = page.evaluate("() => window.location.hash.replace(/^#/, '')")
+        report.add(
+            "related story links navigate",
+            PASSED if route_now == destination else FAILED,
+            f"clicked {destination!r}, hash is {route_now!r}",
+        )
+    else:
+        report.add("related story links navigate", SKIPPED, "this story has no related section")
+
+    # Listing -> detail is the core editorial journey.
+    listing = next(
+        (entry for entry in brief["site"]["pages"] if entry.get("layout") == "editorial" and entry["id"] == "stories"),
+        None,
+    )
+    link = page.query_selector("[data-story-link]") if not listing else None
+    if listing:
+        _go(page, base, listing["route"], listing["id"])
+        link = page.query_selector("[data-story-link]")
+    if link:
+        destination = link.get_attribute("data-story-link")
+        expected = next(
+            (item["route"] for page_ in brief["site"]["pages"]
+             for section in page_.get("sections") or [] if section.get("kind") == "articles"
+             for item in section.get("items") or [] if item.get("id") == destination),
+            "",
+        )
+        link.click()
+        page.wait_for_timeout(250)
+        route_now = page.evaluate("() => window.location.hash.replace(/^#/, '')")
+        report.add(
+            "listing opens a story",
+            PASSED if expected and route_now == expected else FAILED,
+            f"story {destination!r} expected at {expected!r}, hash is {route_now!r}",
+        )
+    else:
+        report.add("listing opens a story", SKIPPED, "no story listing on this site")
+
+    topic_link = None
+    topics_page = next(
+        (entry for entry in brief["site"]["pages"] if any(s.get("kind") == "topics" for s in entry.get("sections") or [])),
+        None,
+    )
+    if topics_page:
+        _go(page, base, topics_page["route"], topics_page["id"])
+        topic_link = page.query_selector("[data-topic-link]")
+    if topic_link:
+        destination = topic_link.get_attribute("data-topic-link")
+        topic_link.click()
+        page.wait_for_timeout(250)
+        route_now = page.evaluate("() => window.location.hash.replace(/^#/, '')")
+        count = int(page.get_attribute("[data-results-count]", "data-results-count") or 0)
+        report.add(
+            "topic navigation reaches a category listing",
+            PASSED if route_now == destination and count > 0 else FAILED,
+            f"clicked {destination!r}, hash {route_now!r}, {count} story(ies) listed",
+        )
+    else:
+        report.add("topic navigation reaches a category listing", SKIPPED, "this site has no topic index")
+
+
+def check_docs(page, base, brief, report):
+    """A documentation site is a tree: sidebar, active state, code, pager."""
+    target, _section = _page_with_kind(brief, "article", "docs")
+    if not target:
+        report.add("documentation sidebar navigates", SKIPPED, "this site is not documentation")
+        return
+    _go(page, base, target["route"], target["id"])
+    links = page.eval_on_selector_all("[data-docs-link]", "nodes => nodes.map((n) => n.getAttribute('data-docs-link'))")
+    report.add(
+        "documentation sidebar lists the tree",
+        PASSED if len(links) >= 4 else FAILED,
+        f"{len(links)} sidebar links: {links[:6]}",
+    )
+    active = page.eval_on_selector_all(
+        ".docs-nav__link--active", "nodes => nodes.map((n) => n.getAttribute('data-docs-link'))"
+    )
+    report.add(
+        "sidebar marks the active page",
+        PASSED if active == [target["id"]] else FAILED,
+        f"active sidebar item(s): {active}, current page {target['id']!r}",
+    )
+
+    other = next((entry for entry in links if entry != target["id"]), "")
+    if other:
+        destination = next(
+            entry["route"] for entry in brief["site"]["pages"] if entry["id"] == other
+        )
+        page.click(f'[data-docs-link="{other}"]')
+        page.wait_for_timeout(250)
+        route_now = page.evaluate("() => window.location.hash.replace(/^#/, '')")
+        active_now = page.eval_on_selector_all(
+            ".docs-nav__link--active", "nodes => nodes.map((n) => n.getAttribute('data-docs-link'))"
+        )
+        report.add(
+            "sidebar link navigates and moves the active state",
+            PASSED if route_now == destination and active_now == [other] else FAILED,
+            f"clicked {other!r} -> {route_now!r}, active {active_now}",
+        )
+
+    _go(page, base, target["route"], target["id"])
+    copy = page.query_selector("[data-copy-code]")
+    if copy:
+        before = copy.text_content().strip()
+        copy.click()
+        page.wait_for_timeout(150)
+        after = page.text_content("[data-copy-code]").strip()
+        report.add(
+            "code block copies its contents",
+            PASSED if after != before and after else FAILED,
+            f"button label {before!r} -> {after!r}",
+        )
+        code_text = page.text_content("[data-code-language]")
+        report.add(
+            "code block carries readable code",
+            PASSED if code_text and len(code_text) > 20 else FAILED,
+            f"{len(code_text or '')} characters of code rendered",
+        )
+    else:
+        report.add("code block copies its contents", FAILED, "no code block with a copy control on the docs page")
+
+    _go(page, base, target["route"], target["id"])
+    pager = page.query_selector('[data-pager="next"]')
+    if pager:
+        href = pager.get_attribute("href")
+        pager.click()
+        page.wait_for_timeout(250)
+        route_now = page.evaluate("() => window.location.hash.replace(/^#/, '')")
+        report.add(
+            "previous/next pager navigates",
+            PASSED if href and route_now == href.lstrip("#") else FAILED,
+            f"next href {href!r}, hash {route_now!r}",
+        )
+    else:
+        report.add("previous/next pager navigates", SKIPPED, "this page has no next link")
+
+
+def check_internal_links(page, base, brief, report):
+    """Every internal link the site renders must resolve to a declared route."""
+    declared = {entry["route"] for entry in brief["site"]["pages"]}
+    broken = []
+    checked = 0
+    for entry in brief["site"]["pages"]:
+        _go(page, base, entry["route"], entry["id"])
+        hrefs = page.eval_on_selector_all(
+            "a[href^='#/']",
+            "nodes => nodes.map((n) => n.getAttribute('href'))",
+        )
+        for href in hrefs:
+            route = href.lstrip("#")
+            checked += 1
+            if route not in declared:
+                broken.append((entry["route"], href))
+    report.add(
+        "no broken internal links",
+        PASSED if not broken else FAILED,
+        f"{checked} internal link(s) checked; broken: {broken[:4]}",
+    )
+
+
 def check_routes(page, base, brief, report, screenshots):
     routes = {page_["route"]: page_["id"] for page_ in brief["site"]["pages"]}
     rendered = {}
@@ -835,6 +1038,9 @@ def verify_project(project, plan=None, screenshots_dir=None, headless=True, use_
             check_faq(page, base, brief, report)
             check_contact(page, base, brief, report)
             check_newsletter(page, base, brief, report)
+            check_editorial(page, base, brief, report, screenshots)
+            check_docs(page, base, brief, report)
+            check_internal_links(page, base, brief, report)
             check_identity(page, base, brief, reference_phrases(plan), report)
             check_mobile(page, base, brief, report, screenshots)
             check_independence(page, base, brief, report, requests)

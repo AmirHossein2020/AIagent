@@ -114,10 +114,10 @@ export const SITE = {
         {
           "kind": "hero",
           "eyebrow": "Small grants, long relationships.",
-          "headline": "Money, time and introductions for the people already doing the work.",
-          "body": "Wellspring Foundation funds neighbourhood projects with small grants, staff hours and the kind of introduction that saves a year.",
+          "headline": "The web is a commons. We fund the people who treat it like one.",
+          "body": "Wellspring Foundation pays for maintenance, privacy engineering and the unglamorous standards work that keeps public-interest software alive.",
           "primary": {
-            "label": "See the programmes",
+            "label": "See the funding",
             "route": "/programmes/"
           },
           "secondary": {
@@ -125,52 +125,52 @@ export const SITE = {
             "route": "/about/"
           },
           "highlights": [
-            "Decisions in three weeks",
-            "No attachments",
-            "A named contact"
+            "Maintenance is fundable",
+            "No claim on your code",
+            "Six weeks to a decision"
           ]
         },
         {
           "kind": "stats",
           "items": [
             {
-              "value": "£1.4m",
-              "label": "granted since 2019"
+              "value": "£2.1m",
+              "label": "committed since 2021"
             },
             {
-              "value": "86",
-              "label": "projects funded"
+              "value": "38",
+              "label": "projects backed"
             },
             {
-              "value": "3",
+              "value": "61",
+              "label": "maintainer months funded"
+            },
+            {
+              "value": "6",
               "label": "weeks to a decision"
-            },
-            {
-              "value": "4",
-              "label": "staff who answer the phone"
             }
           ]
         },
         {
           "kind": "features",
-          "title": "What we fund",
-          "intro": "Four things the money is for.",
+          "title": "Where the money goes",
+          "intro": "Four kinds of work that rarely find a budget line.",
           "items": [
             {
-              "title": "Grants that arrive quickly",
-              "body": "A short application, a decision in three weeks, money in the bank in five."
+              "title": "Maintenance nobody funds",
+              "body": "Retainers for the maintainer who answers the issue tracker at midnight, so the project survives its own success."
             },
             {
-              "title": "Local knowledge first",
-              "body": "Programmes are designed with the people already doing the work."
+              "title": "Privacy as a default",
+              "body": "Threat models, data-flow reviews and the slow work of removing a tracker without breaking the product."
             },
             {
-              "title": "Money plus time",
-              "body": "Staff hours and introductions come with every grant."
+              "title": "Open standards that ship",
+              "body": "Editing time, travel and engineering hours for people who write the specification and then implement it."
             },
             {
-              "title": "Reported plainly",
-              "body": "What worked, what did not and what it cost, published every quarter."
+              "title": "Tools for public institutions",
+              "body": "Small, boring, reliable software for libraries, clinics and local authorities that cannot buy enterprise licences."
             }
           ]
         },
@@ -180,21 +180,21 @@ export const SITE = {
           "disclaimer": "Sample content written for this demo site. Not real customer statements.",
           "items": [
             {
-              "quote": "They funded the boring part — the coordinator's hours — and that is why it worked.",
-              "attribution": "A partner organisation"
+              "quote": "They funded the unglamorous part: six months of a maintainer's time. The project is still here because of it.",
+              "attribution": "A grantee, a calendar project"
             },
             {
-              "quote": "The application took an afternoon. The decision took three weeks, as promised.",
-              "attribution": "A grantee, youth music project"
+              "quote": "The proposal took an hour. The questions were technical, which was a relief.",
+              "attribution": "A grantee, a privacy tool"
             }
           ]
         },
         {
           "kind": "cta",
-          "headline": "Applying should not cost a weekend",
-          "body": "Eight questions, plain language, a decision in three weeks.",
+          "headline": "A proposal should take an hour",
+          "body": "Six questions, a budget and a named person who reads it.",
           "cta": {
-            "label": "Start an application",
+            "label": "Read the funding brief",
             "route": "/programmes/"
           }
         }
@@ -203,48 +203,48 @@ export const SITE = {
     {
       "id": "programmes",
       "route": "/programmes/",
-      "navLabel": "Programmes",
-      "title": "Programmes",
-      "summary": "What we fund, who it is for and how to apply.",
+      "navLabel": "Funding",
+      "title": "Funding",
+      "summary": "The funds open now, what they pay for and how to apply.",
       "sections": [
         {
           "kind": "steps",
-          "title": "How a grant works",
+          "title": "How funding works",
           "items": [
             {
-              "title": "Report back simply",
-              "body": "A one-page update each quarter, with receipts summarised."
+              "title": "Read the brief",
+              "body": "Two pages: what we fund, what we do not, and the size of a typical grant."
             },
             {
-              "title": "Read the criteria",
-              "body": "Programmes, amounts and deadlines are published in full, in plain language."
+              "title": "Send a proposal",
+              "body": "Six questions and a budget. A person replies within a week, with questions rather than a score."
             },
             {
-              "title": "Apply in one sitting",
-              "body": "Eight questions, no attachments, a named person to call."
+              "title": "Work in the open",
+              "body": "A short update every quarter. Code stays yours; we publish what the money paid for."
             }
           ]
         },
         {
           "kind": "features",
-          "title": "Programmes open now",
-          "intro": "Each one has a person attached to it.",
+          "title": "Funds open now",
+          "intro": "Each fund names the work, the amount and the person who reads the proposal.",
           "items": [
             {
-              "title": "Reported plainly",
-              "body": "What worked, what did not and what it cost, published every quarter."
+              "title": "Maintenance nobody funds",
+              "body": "Retainers for the maintainer who answers the issue tracker at midnight, so the project survives its own success."
             },
             {
-              "title": "Grants that arrive quickly",
-              "body": "A short application, a decision in three weeks, money in the bank in five."
+              "title": "Privacy as a default",
+              "body": "Threat models, data-flow reviews and the slow work of removing a tracker without breaking the product."
             },
             {
-              "title": "Local knowledge first",
-              "body": "Programmes are designed with the people already doing the work."
+              "title": "Open standards that ship",
+              "body": "Editing time, travel and engineering hours for people who write the specification and then implement it."
             },
             {
-              "title": "Money plus time",
-              "body": "Staff hours and introductions come with every grant."
+              "title": "Tools for public institutions",
+              "body": "Small, boring, reliable software for libraries, clinics and local authorities that cannot buy enterprise licences."
             }
           ]
         },
@@ -253,23 +253,23 @@ export const SITE = {
           "title": "Questions people actually ask",
           "items": [
             {
-              "question": "What do you not fund?",
-              "answer": "Capital building work, retrospective costs and anything with a political campaign purpose."
+              "question": "Do you take equity or intellectual property?",
+              "answer": "No. Grants are grants. Your code, your licence and your project stay yours."
             },
             {
-              "question": "How long is a decision?",
-              "answer": "Three weeks from the closing date, with a named contact throughout."
+              "question": "Can you fund maintenance only?",
+              "answer": "Yes, and that is deliberate. A retainer for an existing maintainer is often the most useful grant we make."
             },
             {
-              "question": "Who can apply?",
-              "answer": "Any constituted group working in the region with an annual income under £250,000."
+              "question": "Who decides?",
+              "answer": "Three trustees and one part-time programme lead, all of whom have shipped software. Decisions are minuted and published."
             }
           ]
         },
         {
           "kind": "cta",
-          "headline": "Talk to a person before you apply",
-          "body": "Ten minutes on the phone saves most applicants an afternoon.",
+          "headline": "Ask before you write",
+          "body": "A short call is enough to know whether your work fits the fund.",
           "cta": {
             "label": "Arrange a call",
             "route": "/contact/"
@@ -286,37 +286,37 @@ export const SITE = {
       "sections": [
         {
           "kind": "split",
-          "title": "Why a small foundation, on purpose",
-          "body": "Wellspring Foundation was set up with an endowment and a suspicion of process. We keep the paperwork short so the money moves while the project still needs it.",
+          "title": "Why a small funder, on purpose",
+          "body": "Wellspring Foundation exists because the useful layer of the web is maintained by a handful of people on short contracts. We pay those contracts, keep the decisions public and refuse to own what we fund.",
           "bullets": [
-            "Grants between £500 and £25,000.",
-            "A decision in three weeks, with a named contact.",
-            "Quarterly reporting on one page.",
-            "Everything we fund is published, including what did not work."
+            "Grants between £5,000 and £60,000.",
+            "Maintenance retainers funded for six to twelve months.",
+            "No equity, no IP assignment, no board seat.",
+            "Every grant and every declined proposal is summarised in the annual report."
           ],
           "aside": {
-            "title": "Where the money goes",
-            "body": "Local advice services, youth music, food projects and the coordinator hours that hold them together."
+            "title": "What we do not fund",
+            "body": "Growth marketing, closed-source licensing work and anything that needs a permanent sales team to survive."
           }
         },
         {
           "kind": "stats",
           "items": [
             {
-              "value": "2019",
+              "value": "2021",
               "label": "first grants made"
             },
             {
-              "value": "86",
-              "label": "projects funded"
+              "value": "38",
+              "label": "projects backed"
             },
             {
-              "value": "£1.4m",
-              "label": "granted"
+              "value": "£2.1m",
+              "label": "committed"
             },
             {
               "value": "0",
-              "label": "consultants employed"
+              "label": "equity taken"
             }
           ]
         },
@@ -325,16 +325,16 @@ export const SITE = {
           "title": "Questions people actually ask",
           "items": [
             {
-              "question": "How long is a decision?",
-              "answer": "Three weeks from the closing date, with a named contact throughout."
+              "question": "Do you take equity or intellectual property?",
+              "answer": "No. Grants are grants. Your code, your licence and your project stay yours."
             },
             {
-              "question": "Who can apply?",
-              "answer": "Any constituted group working in the region with an annual income under £250,000."
+              "question": "Can you fund maintenance only?",
+              "answer": "Yes, and that is deliberate. A retainer for an existing maintainer is often the most useful grant we make."
             },
             {
-              "question": "What do you not fund?",
-              "answer": "Capital building work, retrospective costs and anything with a political campaign purpose."
+              "question": "Who decides?",
+              "answer": "Three trustees and one part-time programme lead, all of whom have shipped software. Decisions are minuted and published."
             }
           ]
         }
@@ -345,15 +345,15 @@ export const SITE = {
       "route": "/contact/",
       "navLabel": "Contact",
       "title": "Contact",
-      "summary": "Talk to a person about a programme or an application.",
+      "summary": "Questions about a fund, a budget or an application in progress.",
       "sections": [
         {
           "kind": "contact",
           "title": "Send a message",
           "body": "A person reads every message. We answer within two working days.",
           "subjects": [
-            "A programme",
-            "An application",
+            "A fund",
+            "A proposal",
             "Something else"
           ],
           "fields": [
@@ -398,7 +398,7 @@ export const SITE = {
       "route": "/"
     },
     {
-      "label": "Programmes",
+      "label": "Funding",
       "route": "/programmes/"
     },
     {
@@ -417,7 +417,7 @@ export const SITE = {
     "statement": "An independent demo site inspired by the structure of this reference. Not affiliated with it, and it shares no content, branding or assets with it."
   },
   "disclaimers": {
-    "sample": "Catalogue entries, prices and reader quotes are sample content for a demonstration site.",
+    "sample": "Programmes, figures and quotes are sample content for a demonstration site.",
     "bag": "The bag is kept in this browser tab; no order is placed and no payment is taken.",
     "form": "Forms validate in the browser and keep their input on the page; no server is connected."
   }

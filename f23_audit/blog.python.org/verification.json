@@ -1,0 +1,362 @@
+{
+  "project": "Longform & Co.",
+  "base_url": "http://127.0.0.1:31094",
+  "ok": true,
+  "summary": "48 passed, 2 skipped",
+  "checks": [
+    {
+      "name": "route / renders home",
+      "status": "passed",
+      "detail": "h1 = 'Reporting on the systems people actually live inside.', <title> = 'Longform & Co. — Fewer stories, told properly.'"
+    },
+    {
+      "name": "route /stories/ renders stories",
+      "status": "passed",
+      "detail": "h1 = 'All stories', <title> = 'All stories'"
+    },
+    {
+      "name": "route /topics/ renders topics",
+      "status": "passed",
+      "detail": "h1 = 'Topics', <title> = 'Topics'"
+    },
+    {
+      "name": "route /about/ renders about",
+      "status": "passed",
+      "detail": "h1 = 'About', <title> = 'About'"
+    },
+    {
+      "name": "route /stories/last-mile-delivery-app/ renders article-last-mile-delivery-app",
+      "status": "passed",
+      "detail": "h1 = 'The last mile of the delivery app', <title> = 'The last mile of the delivery app'"
+    },
+    {
+      "name": "route /stories/library-that-lent-tools/ renders article-library-that-lent-tools",
+      "status": "passed",
+      "detail": "h1 = 'A library that lent tools, then trust', <title> = 'A library that lent tools, then trust'"
+    },
+    {
+      "name": "route /stories/power-cut-and-uptime/ renders article-power-cut-and-uptime",
+      "status": "passed",
+      "detail": "h1 = 'What a power cut teaches about uptime', <title> = 'What a power cut teaches about uptime'"
+    },
+    {
+      "name": "route /stories/rewrite-the-terms/ renders article-rewrite-the-terms",
+      "status": "passed",
+      "detail": "h1 = 'Nobody reads the terms, so rewrite them', <title> = 'Nobody reads the terms, so rewrite them'"
+    },
+    {
+      "name": "route /topics/cities/ renders topic-cities",
+      "status": "passed",
+      "detail": "h1 = 'Cities', <title> = 'Cities'"
+    },
+    {
+      "name": "route /topics/communities/ renders topic-communities",
+      "status": "passed",
+      "detail": "h1 = 'Communities', <title> = 'Communities'"
+    },
+    {
+      "name": "route /topics/infrastructure/ renders topic-infrastructure",
+      "status": "passed",
+      "detail": "h1 = 'Infrastructure', <title> = 'Infrastructure'"
+    },
+    {
+      "name": "all declared routes rendered",
+      "status": "passed",
+      "detail": "11/11 routes rendered: ['about', 'article-last-mile-delivery-app', 'article-library-that-lent-tools', 'article-power-cut-and-uptime', 'article-rewrite-the-terms', 'home', 'stories', 'topic-cities', 'topic-communities', 'topic-infrastructure', 'topics']"
+    },
+    {
+      "name": "shared layout renders",
+      "status": "passed",
+      "detail": "{'header': 1, 'nav': 1, 'footer': 1, 'main': 1}"
+    },
+    {
+      "name": "navigation link /stories/",
+      "status": "passed",
+      "detail": "clicked /stories/, hash is '/stories/'"
+    },
+    {
+      "name": "navigation link /topics/",
+      "status": "passed",
+      "detail": "clicked /topics/, hash is '/topics/'"
+    },
+    {
+      "name": "navigation link /about/",
+      "status": "passed",
+      "detail": "clicked /about/, hash is '/about/'"
+    },
+    {
+      "name": "header navigation works",
+      "status": "passed",
+      "detail": "3 destination(s) reached by clicking: ['/stories/', '/topics/', '/about/']"
+    },
+    {
+      "name": "unknown route",
+      "status": "passed",
+      "detail": "the app answered an unknown route with its own not-found page"
+    },
+    {
+      "name": "catalogue lists every title",
+      "status": "skipped",
+      "detail": "this site has no catalogue"
+    },
+    {
+      "name": "archive search filters its own stories",
+      "status": "passed",
+      "detail": "query 'Couriers': expected 1, page shows 1"
+    },
+    {
+      "name": "archive search explains an empty result",
+      "status": "passed",
+      "detail": "empty state present: True, results: 0"
+    },
+    {
+      "name": "archive filter narrows to one subject",
+      "status": "passed",
+      "detail": "subject 'Cities': expected 1, page shows 1 with subjects ['Cities']"
+    },
+    {
+      "name": "reading list saves a story",
+      "status": "passed",
+      "detail": "saved count 1, list text 'The last mile of the delivery app'"
+    },
+    {
+      "name": "reading list can be emptied",
+      "status": "passed",
+      "detail": "saved count after toggling off: 0"
+    },
+    {
+      "name": "newsletter rejects a bad address",
+      "status": "passed",
+      "detail": "error shown: True"
+    },
+    {
+      "name": "newsletter confirms a valid address",
+      "status": "passed",
+      "detail": "confirmation shown: True"
+    },
+    {
+      "name": "story renders as an article",
+      "status": "passed",
+      "detail": "h1 = ['The last mile of the delivery app'], brief title = 'The last mile of the delivery app'"
+    },
+    {
+      "name": "article carries sample-labelled metadata",
+      "status": "passed",
+      "detail": "meta: True, sample label: True"
+    },
+    {
+      "name": "article body renders its structured blocks",
+      "status": "passed",
+      "detail": "10 rendered block(s) for 10 in the brief"
+    },
+    {
+      "name": "related story links navigate",
+      "status": "passed",
+      "detail": "clicked '/stories/library-that-lent-tools/', hash is '/stories/library-that-lent-tools/'"
+    },
+    {
+      "name": "listing opens a story",
+      "status": "passed",
+      "detail": "story 'last-mile-delivery-app' expected at '/stories/last-mile-delivery-app/', hash is '/stories/last-mile-delivery-app/'"
+    },
+    {
+      "name": "topic navigation reaches a category listing",
+      "status": "passed",
+      "detail": "clicked '/topics/cities/', hash '/topics/cities/', 1 story(ies) listed"
+    },
+    {
+      "name": "documentation sidebar navigates",
+      "status": "skipped",
+      "detail": "this site is not documentation"
+    },
+    {
+      "name": "no broken internal links",
+      "status": "passed",
+      "detail": "288 internal link(s) checked; broken: []"
+    },
+    {
+      "name": "brand is rendered",
+      "status": "passed",
+      "detail": "brand 'Longform & Co.' in header: True, in <title>: True"
+    },
+    {
+      "name": "logo mark is the generated monogram",
+      "status": "passed",
+      "detail": "header mark reads 'L&Co', brief says 'L&Co'"
+    },
+    {
+      "name": "design tokens are the ones the brief derived",
+      "status": "passed",
+      "detail": "brand mark background 'rgb(77, 45, 118)', brief accent 'rgb(77, 45, 118)'"
+    },
+    {
+      "name": "body type is not the reference's font",
+      "status": "passed",
+      "detail": "body font '\"Segoe UI\", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif' vs reference first family 'Inter'"
+    },
+    {
+      "name": "accent hue is shifted from the reference",
+      "status": "passed",
+      "detail": "new accent rgb(77, 45, 118) is 26° from reference rgb(26, 26, 46)"
+    },
+    {
+      "name": "no reference heading is reused as text",
+      "status": "passed",
+      "detail": "; 10 reference phrases checked"
+    },
+    {
+      "name": "mobile layout has no horizontal overflow",
+      "status": "passed",
+      "detail": "document width exceeds the 390px viewport by 0px"
+    },
+    {
+      "name": "mobile menu control is visible",
+      "status": "passed",
+      "detail": "menu toggle visible at 390px: True"
+    },
+    {
+      "name": "mobile navigation is collapsed by default",
+      "status": "passed",
+      "detail": "nav list visible before opening: False"
+    },
+    {
+      "name": "mobile menu opens",
+      "status": "passed",
+      "detail": "aria-expanded=true, a nav link is visible: True"
+    },
+    {
+      "name": "mobile menu navigates and closes",
+      "status": "passed",
+      "detail": "arrived at /stories/: True, menu closed: True"
+    },
+    {
+      "name": "desktop navigation is inline",
+      "status": "passed",
+      "detail": "nav list visible and the menu toggle hidden at 1280px"
+    },
+    {
+      "name": "nothing embeds the reference",
+      "status": "passed",
+      "detail": "0 iframe(s)"
+    },
+    {
+      "name": "no runtime request reaches the reference site",
+      "status": "passed",
+      "detail": "requested hosts: ['none beyond the local server']"
+    },
+    {
+      "name": "inspiration is attributed as text",
+      "status": "passed",
+      "detail": "footer attribution element present: True"
+    },
+    {
+      "name": "no browser console errors",
+      "status": "passed",
+      "detail": "0 error(s)"
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "page_id": "home",
+      "document_title": "Longform & Co. — Fewer stories, told properly.",
+      "heading": "Reporting on the systems people actually live inside.",
+      "desktop": "D:/p7/blog.python.org/screenshots/home-desktop.png",
+      "mobile": "D:/p7/blog.python.org/screenshots/home-mobile.png"
+    },
+    {
+      "route": "/stories/",
+      "page_id": "stories",
+      "document_title": "All stories",
+      "heading": "All stories",
+      "desktop": "D:/p7/blog.python.org/screenshots/stories-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/topics/",
+      "page_id": "topics",
+      "document_title": "Topics",
+      "heading": "Topics",
+      "desktop": "D:/p7/blog.python.org/screenshots/topics-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/about/",
+      "page_id": "about",
+      "document_title": "About",
+      "heading": "About",
+      "desktop": "D:/p7/blog.python.org/screenshots/about-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/stories/last-mile-delivery-app/",
+      "page_id": "article-last-mile-delivery-app",
+      "document_title": "The last mile of the delivery app",
+      "heading": "The last mile of the delivery app",
+      "desktop": "D:/p7/blog.python.org/screenshots/article-last-mile-delivery-app-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/stories/library-that-lent-tools/",
+      "page_id": "article-library-that-lent-tools",
+      "document_title": "A library that lent tools, then trust",
+      "heading": "A library that lent tools, then trust",
+      "desktop": "D:/p7/blog.python.org/screenshots/article-library-that-lent-tools-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/stories/power-cut-and-uptime/",
+      "page_id": "article-power-cut-and-uptime",
+      "document_title": "What a power cut teaches about uptime",
+      "heading": "What a power cut teaches about uptime",
+      "desktop": "D:/p7/blog.python.org/screenshots/article-power-cut-and-uptime-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/stories/rewrite-the-terms/",
+      "page_id": "article-rewrite-the-terms",
+      "document_title": "Nobody reads the terms, so rewrite them",
+      "heading": "Nobody reads the terms, so rewrite them",
+      "desktop": "D:/p7/blog.python.org/screenshots/article-rewrite-the-terms-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/topics/cities/",
+      "page_id": "topic-cities",
+      "document_title": "Cities",
+      "heading": "Cities",
+      "desktop": "D:/p7/blog.python.org/screenshots/topic-cities-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/topics/communities/",
+      "page_id": "topic-communities",
+      "document_title": "Communities",
+      "heading": "Communities",
+      "desktop": "D:/p7/blog.python.org/screenshots/topic-communities-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/topics/infrastructure/",
+      "page_id": "topic-infrastructure",
+      "document_title": "Infrastructure",
+      "heading": "Infrastructure",
+      "desktop": "D:/p7/blog.python.org/screenshots/topic-infrastructure-desktop.png",
+      "mobile": ""
+    }
+  ],
+  "screenshots": [
+    "D:/p7/blog.python.org/screenshots/home-desktop.png",
+    "D:/p7/blog.python.org/screenshots/stories-desktop.png",
+    "D:/p7/blog.python.org/screenshots/topics-desktop.png",
+    "D:/p7/blog.python.org/screenshots/about-desktop.png",
+    "D:/p7/blog.python.org/screenshots/article-last-mile-delivery-app-desktop.png",
+    "D:/p7/blog.python.org/screenshots/article-library-that-lent-tools-desktop.png",
+    "D:/p7/blog.python.org/screenshots/article-power-cut-and-uptime-desktop.png",
+    "D:/p7/blog.python.org/screenshots/article-rewrite-the-terms-desktop.png",
+    "D:/p7/blog.python.org/screenshots/topic-cities-desktop.png",
+    "D:/p7/blog.python.org/screenshots/topic-communities-desktop.png",
+    "D:/p7/blog.python.org/screenshots/topic-infrastructure-desktop.png",
+    "D:/p7/blog.python.org/screenshots/home-mobile.png"
+  ]
+}

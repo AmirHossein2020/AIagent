@@ -55,7 +55,7 @@ SIGNALS = {
     ECOMMERCE: (
         ("interaction label names a basket or checkout", r"add to (basket|cart|bag)|buy now|checkout|add to bag", 5),
         ("form submits an item to a basket", r"add to (basket|cart|bag)|add to bag", 5),
-        ("priced catalogue routes", r"(catalogue|catalog|category|collections?|shop|store)(/|\b)", 3),
+        ("storefront routes", r"(catalogue|catalog|collections?|shop|store)(/|\b)", 2),
         ("price or stock wording", r"price|£|\$|€|in stock|out of stock|rrp", 2),
         ("long uniform listings", r"long uniform listing", 2),
         ("product routes", r"\bproducts?\b", 1),
@@ -282,6 +282,118 @@ def _evidence_strings(plan):
     }
 
 
+def structural_signals(plan):
+    """Signals that come from page shape, not from words.
+
+    Each entry is (category, name, weight, evidence). They exist because a category
+    name in a URL is not evidence of a storefront, and the word "docs" in a tag is not
+    evidence of documentation. What distinguishes the categories is repetition,
+    nesting and the metadata a page actually carries.
+    """
+    pages = _pages(plan)
+    routes = [str(page.get("route") or "") for page in pages]
+    dated = [route for route in routes if re.match(r"^/\d{4}/\d{1,2}(/|$)", route)]
+    dated_recent = [route for route in routes if re.search(r"/20\d\d/", route)]
+    out = []
+
+    if dated:
+        out.append(
+            (
+                EDITORIAL,
+                "articles are published at dated routes",
+                4,
+                f"{len(dated)} route(s) follow /YYYY/MM/: {dated[:4]}",
+            )
+        )
+    if len(dated_recent) >= 2:
+        out.append(
+            (
+                EDITORIAL,
+                "multiple articles share one dated template",
+                2,
+                f"{len(dated_recent)} dated article routes: {dated_recent[:4]}",
+            )
+        )
+
+    # Article metadata in headings: bylines, dates, reading times.
+    headings = [
+        str(item.get("text") or "")
+        for page in pages
+        for item in (((page.get("heading_outline") or {}).get("items")) or [])
+        if isinstance(item, dict)
+    ]
+    for page in pages:
+        for section in page.get("sections") or []:
+            raw = section.get("heading")
+            value = raw.get("value") if isinstance(raw, dict) else raw
+            if value:
+                headings.append(str(value))
+    blob = " | ".join(headings)
+    metadata_hits = len(
+        re.findall(
+            r"\b(by [a-z]|published|posted|updated|min read|minutes read|\d{1,2} (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))",
+            blob,
+            re.IGNORECASE,
+        )
+    )
+    if metadata_hits >= 3:
+        out.append(
+            (
+                EDITORIAL,
+                "pages carry publication metadata",
+                2,
+                f"{metadata_hits} byline/date/reading-time heading match(es)",
+            )
+        )
+
+    # A documentation tree has sibling routes nested under a shared prefix.
+    families = {}
+    for route in routes:
+        parts = [part for part in route.strip("/").split("/") if part]
+        if len(parts) >= 2:
+            families.setdefault(parts[0], []).append(route)
+    deep_family = max(families.values(), key=len) if families else []
+    if len(deep_family) >= 3:
+        out.append(
+            (
+                DOCUMENTATION,
+                "a nested route family shares one section prefix",
+                2,
+                f"{len(deep_family)} routes under /{deep_family[0].strip('/').split('/')[0]}/: {deep_family[:4]}",
+            )
+        )
+
+    # Sidebar, previous/next and section navigation are documentation affordances.
+    labels = " ".join(_navigation_labels(plan)).lower()
+    component_labels = " ".join(
+        str((component.get("labels") or [""])[0])
+        for component in plan.get("components") or []
+        if component.get("kind") in {"navigation", "sidebar", "footer-navigation"}
+    ).lower()
+    affordances = []
+    if "previous" in labels or "previous" in component_labels:
+        affordances.append("previous/next pager")
+    if any(component.get("kind") == "sidebar" for component in plan.get("components") or []):
+        affordances.append("sidebar navigation")
+    section_nav = [
+        component
+        for component in plan.get("components") or []
+        if component.get("kind") == "navigation" and len(component.get("page_ids") or []) >= 3
+    ]
+    if len(section_nav) >= 2:
+        affordances.append(f"{len(section_nav)} section-navigation blocks")
+    if affordances:
+        out.append(
+            (
+                DOCUMENTATION,
+                "the page exposes documentation navigation affordances",
+                3,
+                "; ".join(affordances),
+            )
+        )
+    return out
+
+
 def classify(plan):
     """Which kind of website the reference is, with the signals that decided it.
 
@@ -314,8 +426,18 @@ def classify(plan):
             )
         scores[category] = total
 
-    # Two structural signals cannot be expressed as a pattern over strings.
-    if long_listings and len(long_listings) >= max(1, len(rows) // 2):
+    # Structural signals: shape, repetition and affordances rather than words.
+    structural = structural_signals(plan)
+    for category, name, weight, evidence in structural:
+        scores[category] += weight
+        detected[category].append(
+            {"signal": name, "weight": weight, "matched": evidence, "basis": BASIS_OBSERVED}
+        )
+    editorial_structure = any(category == EDITORIAL for category, _n, _w, _e in structural)
+
+    # A long uniform listing is evidence of a catalogue only when nothing indicates
+    # articles; a news index and an archive are also uniform lists.
+    if long_listings and len(long_listings) >= max(1, len(rows) // 2) and not editorial_structure:
         scores[ECOMMERCE] += 2
         detected[ECOMMERCE].append(
             {
@@ -666,6 +788,12 @@ def analyse(plan, category=None):
     project = plan.get("project") or {}
     source = plan.get("source") or {}
     audience_label, audience_why = AUDIENCE[value]
+    focus = None
+    if value == content.MARKETING:
+        focus = content.marketing_focus({"navigation": _navigation_model(plan), "pages": _page_roles(plan)})
+        theme = content.MARKETING_THEMES[focus["value"]]
+        audience_label = theme["audience"]
+        audience_why = focus["evidence"][0]
     unknowns = plan.get("unknowns") or []
     unobserved = plan.get("unobserved_behaviour") or []
     return {
@@ -690,6 +818,7 @@ def analyse(plan, category=None):
             "evidence": [audience_why],
             "note": "inferred from the site category and its page roles; the reference never states its audience",
         },
+        "focus": focus,
         "pages": _page_roles(plan),
         "navigation": _navigation_model(plan),
         "design_language": _design_language(plan),
@@ -713,11 +842,55 @@ def analyse(plan, category=None):
 
 
 # ------------------------------------------------------------------- composition
+def _disclaimers(category):
+    """Sample-content wording that matches what the new site actually shows."""
+    sample = {
+        content.DOCUMENTATION: "Guides, module names and release notes are sample content for a demonstration site.",
+        content.ECOMMERCE: "Catalogue entries, prices and reader quotes are sample content for a demonstration site.",
+        content.EDITORIAL: "Stories, bylines and reader letters are sample content for a demonstration site.",
+        content.MARKETING: "Programmes, figures and quotes are sample content for a demonstration site.",
+    }[category]
+    return {
+        "sample": sample,
+        "bag": "The bag is kept in this browser tab; no order is placed and no payment is taken.",
+        "form": "Forms validate in the browser and keep their input on the page; no server is connected.",
+    }
+
+
+def _docs_navigation(pages):
+    """A nested sidebar for documentation pages, derived from their routes."""
+    docs = [page for page in pages if page.get("layout") == "docs"]
+    if not docs:
+        return []
+    groups = {}
+    for page in docs:
+        parts = [part for part in page["route"].strip("/").split("/") if part]
+        key = parts[1] if len(parts) >= 2 and parts[0] == "docs" else "start"
+        groups.setdefault(key, []).append(page)
+    order = ["start", "guides", "reference", "changelog"]
+    label = {"start": "Start", "guides": "Guides", "reference": "Reference", "changelog": "Releases"}
+    out = []
+    for key in order + [name for name in groups if name not in order]:
+        members = groups.get(key)
+        if not members:
+            continue
+        out.append(
+            {
+                "label": label.get(key, key.replace("-", " ").title()),
+                "items": [
+                    {"label": page["nav_label"], "route": page["route"], "page_id": page["id"]}
+                    for page in members
+                ],
+            }
+        )
+    return out
+
+
 def _new_navigation(pages):
     return [{"label": page["nav_label"], "route": page["route"]} for page in pages]
 
 
-def _decisions(plan, category, design, pages):
+def _decisions(plan, category, design, pages, focus=None):
     """New design decisions, each naming the reference signal that inspired it."""
     navigation = plan.get("navigation") or {}
     decisions = list(design.get("decisions") or [])
@@ -739,6 +912,17 @@ def _decisions(plan, category, design, pages):
             "why": "the reference's words and product claims are its own; the new site has to be able to stand alone.",
         }
     )
+    if focus:
+        decisions.append(
+            {
+                "area": "content focus",
+                "decision": f"An independent {content.MARKETING_THEMES[focus['value']]['label']} site, with its own programmes, "
+                "figures and questions.",
+                "inspired_by": focus["evidence"][0],
+                "why": "the reference's subject was inferred from its own vocabulary, not copied; its programmes, "
+                "figures and wording are replaced with a new organisation's.",
+            }
+        )
     decisions.append(
         {
             "area": "interaction",
@@ -797,6 +981,7 @@ def build_brief(plan, category=None, brand=None):
             "language": language,
             "home_route": pages[0]["route"],
             "nav": _new_navigation(pages),
+            "docs_nav": _docs_navigation(pages),
             "pages": pages,
             "category": category_value,
             "category_label": content.CATEGORY_LABEL[category_value],
@@ -807,15 +992,11 @@ def build_brief(plan, category=None, brand=None):
                 "statement": "An independent demo site inspired by the structure of this reference. Not affiliated "
                 "with it, and it shares no content, branding or assets with it.",
             },
-            "disclaimers": {
-                "sample": "Catalogue entries, prices and reader quotes are sample content for a demonstration site.",
-                "bag": "The bag is kept in this browser tab; no order is placed and no payment is taken.",
-                "form": "Forms validate in the browser and keep their input on the page; no server is connected.",
-            },
+            "disclaimers": _disclaimers(category_value),
         },
         "reference": reference,
         "structure_map": _structure_map(plan, category_value, pages),
-        "decisions": _decisions(plan, category_value, design, pages),
+        "decisions": _decisions(plan, category_value, design, pages, reference.get("focus")),
         "assumptions": _assumptions(category_value),
         "unknowns": [
             "The reference's server behaviour, data model and analytics are outside what an inspection can observe.",
@@ -879,6 +1060,12 @@ def validate_brief(brief, plan=None):
     if float(contrast.get("on_accent_on_accent") or 0) < 4.5:
         problems.append("button text does not reach 4.5:1 on the accent colour")
     reference = brief.get("reference") or {}
+    focus = reference.get("focus")
+    if focus:
+        if focus.get("value") not in content.MARKETING_THEMES:
+            problems.append(f"focus {focus.get('value')!r} has no content theme")
+        if not focus.get("evidence"):
+            problems.append("the reference focus carries no evidence")
     if plan is not None:
         expected = str((plan.get("source") or {}).get("url", ""))
         if expected and reference.get("url") != expected:
@@ -897,6 +1084,10 @@ def validate_brief(brief, plan=None):
 
 
 SECTION_KINDS = {
+    "article",
+    "topics",
+    "code",
+    "pager",
     "hero",
     "stats",
     "features",
@@ -917,10 +1108,13 @@ SECTION_KINDS = {
 def _section_routes(section):
     """Every internal route a section offers, so a dead CTA is a validation error."""
     routes = []
-    for key in ("cta", "primary", "secondary"):
+    for key in ("cta", "primary", "secondary", "prev", "next"):
         value = section.get(key)
         if isinstance(value, dict) and value.get("route"):
             routes.append(value["route"])
+    for item in section.get("related") or []:
+        if isinstance(item, dict) and item.get("route"):
+            routes.append(item["route"])
     for item in section.get("items") or []:
         if isinstance(item, dict) and item.get("route"):
             routes.append(item["route"])
@@ -952,6 +1146,12 @@ def to_markdown(brief):
         lines.append(
             f"| {signal['signal']} | {signal['weight']} | `{signal['matched'][:60]}` | {signal['basis']} |"
         )
+    focus = reference.get("focus")
+    if focus:
+        lines += [
+            "",
+            f"Inferred focus: **{focus['value']}** ({focus['basis']}, confidence {focus['confidence']}) — {focus['evidence'][0]}",
+        ]
     lines += ["", "## Reference design language (measured)", ""]
     language = reference.get("design_language") or {}
     lines += [

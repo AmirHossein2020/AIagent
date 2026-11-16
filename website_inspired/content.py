@@ -283,6 +283,226 @@ PAGE_INTRO = {
     },
 }
 
+# ------------------------------------------------- organisation focus and themes
+# An organisation website can be about very different things. The new site still
+# needs one coherent subject, so the focus is *inferred from the reference's own
+# navigation, page titles and section headings* and recorded with its evidence.
+# Both themes below are written from scratch for an invented brand.
+FOCUS_TERMS = {
+    "technology": (
+        "privacy", "product", "security", "browser", "internet", "web", "software",
+        "develop", "doc", "api", "platform", "data", "engineer", "code",
+    ),
+    "community": (
+        "community", "job", "career", "foundation", "educat", "event", "member",
+        "donat", "local", "volunteer", "grant", "people",
+    ),
+}
+
+MARKETING_THEMES = {
+    "community": {
+        "label": "community grants",
+        "audience": "neighbourhood groups and the coordinators who run them",
+        "hero_headline": "Money, time and introductions for the people already doing the work.",
+        "hero_body": "{brand} funds neighbourhood projects with small grants, staff hours and the kind of introduction that saves a year.",
+        "hero_highlights": ("Decisions in three weeks", "No attachments", "A named contact"),
+        "stats": (("£1.4m", "granted since 2019"), ("86", "projects funded"), ("3", "weeks to a decision"), ("4", "staff who answer the phone")),
+        "features_title": "What we fund",
+        "features_intro": "Four things the money is for.",
+        "features": FEATURE_COPY[MARKETING],
+        "steps_title": "How a grant works",
+        "steps": STEPS[MARKETING],
+        "questions": FAQ[MARKETING],
+        "quotes": QUOTES[MARKETING],
+        "programmes_title": "Programmes open now",
+        "programmes_intro": "Each one has a person attached to it.",
+        "about_title": "Why a small foundation, on purpose",
+        "about_body": "{brand} was set up with an endowment and a suspicion of process. We keep the paperwork short so the money moves while the project still needs it.",
+        "about_bullets": (
+            "Grants between £500 and £25,000.",
+            "A decision in three weeks, with a named contact.",
+            "Quarterly reporting on one page.",
+            "Everything we fund is published, including what did not work.",
+        ),
+        "aside_title": "Where the money goes",
+        "aside_body": "Local advice services, youth music, food projects and the coordinator hours that hold them together.",
+        "about_stats": (("2019", "first grants made"), ("86", "projects funded"), ("£1.4m", "granted"), ("0", "consultants employed")),
+        "cta_home": ("Applying should not cost a weekend", "Eight questions, plain language, a decision in three weeks.", "Start an application"),
+        "cta_programmes": ("Talk to a person before you apply", "Ten minutes on the phone saves most applicants an afternoon.", "Arrange a call"),
+        "subjects": ("A programme", "An application", "Something else"),
+        "page_nav": "Programmes",
+        "page_title": ("Programmes", "What we fund, who it is for and how to apply."),
+        "contact_title": ("Contact", "Talk to a person about a programme or an application."),
+    },
+    "technology": {
+        "label": "public-interest technology",
+        "audience": "maintainers, researchers and small teams building for the public web",
+        "hero_headline": "The web is a commons. We fund the people who treat it like one.",
+        "hero_body": "{brand} pays for maintenance, privacy engineering and the unglamorous standards work that keeps public-interest software alive.",
+        "hero_highlights": ("Maintenance is fundable", "No claim on your code", "Six weeks to a decision"),
+        "stats": (("£2.1m", "committed since 2021"), ("38", "projects backed"), ("61", "maintainer months funded"), ("6", "weeks to a decision")),
+        "features_title": "Where the money goes",
+        "features_intro": "Four kinds of work that rarely find a budget line.",
+        "features": (
+            ("Maintenance nobody funds", "Retainers for the maintainer who answers the issue tracker at midnight, so the project survives its own success."),
+            ("Privacy as a default", "Threat models, data-flow reviews and the slow work of removing a tracker without breaking the product."),
+            ("Open standards that ship", "Editing time, travel and engineering hours for people who write the specification and then implement it."),
+            ("Tools for public institutions", "Small, boring, reliable software for libraries, clinics and local authorities that cannot buy enterprise licences."),
+        ),
+        "steps_title": "How funding works",
+        "steps": (
+            ("Read the brief", "Two pages: what we fund, what we do not, and the size of a typical grant."),
+            ("Send a proposal", "Six questions and a budget. A person replies within a week, with questions rather than a score."),
+            ("Work in the open", "A short update every quarter. Code stays yours; we publish what the money paid for."),
+        ),
+        "questions": (
+            ("Do you take equity or intellectual property?", "No. Grants are grants. Your code, your licence and your project stay yours."),
+            ("Can you fund maintenance only?", "Yes, and that is deliberate. A retainer for an existing maintainer is often the most useful grant we make."),
+            ("Who decides?", "Three trustees and one part-time programme lead, all of whom have shipped software. Decisions are minuted and published."),
+        ),
+        "quotes": (
+            ("They funded the unglamorous part: six months of a maintainer's time. The project is still here because of it.", "A grantee, a calendar project"),
+            ("The proposal took an hour. The questions were technical, which was a relief.", "A grantee, a privacy tool"),
+        ),
+        "programmes_title": "Funds open now",
+        "programmes_intro": "Each fund names the work, the amount and the person who reads the proposal.",
+        "about_title": "Why a small funder, on purpose",
+        "about_body": "{brand} exists because the useful layer of the web is maintained by a handful of people on short contracts. We pay those contracts, keep the decisions public and refuse to own what we fund.",
+        "about_bullets": (
+            "Grants between £5,000 and £60,000.",
+            "Maintenance retainers funded for six to twelve months.",
+            "No equity, no IP assignment, no board seat.",
+            "Every grant and every declined proposal is summarised in the annual report.",
+        ),
+        "aside_title": "What we do not fund",
+        "aside_body": "Growth marketing, closed-source licensing work and anything that needs a permanent sales team to survive.",
+        "about_stats": (("2021", "first grants made"), ("38", "projects backed"), ("£2.1m", "committed"), ("0", "equity taken")),
+        "cta_home": ("A proposal should take an hour", "Six questions, a budget and a named person who reads it.", "Read the funding brief"),
+        "cta_programmes": ("Ask before you write", "A short call is enough to know whether your work fits the fund.", "Arrange a call"),
+        "subjects": ("A fund", "A proposal", "Something else"),
+        "page_nav": "Funding",
+        "page_title": ("Funding", "The funds open now, what they pay for and how to apply."),
+        "contact_title": ("Contact", "Questions about a fund, a budget or an application in progress."),
+    },
+}
+
+
+def marketing_focus(reference):
+    """Infer what an organisation site is about, from its own observed vocabulary."""
+    reference = reference or {}
+    vocabulary = []
+    for item in (reference.get("navigation") or {}).get("items") or []:
+        vocabulary.append(str(item.get("label") or ""))
+    for page in reference.get("pages") or []:
+        vocabulary.append(str(page.get("title") or ""))
+        for section in page.get("sections") or []:
+            vocabulary.append(str(section.get("heading") or ""))
+    blob = " ".join(vocabulary).lower()
+    scores, matched = {}, {}
+    for name, terms in FOCUS_TERMS.items():
+        hits = [term for term in terms if term in blob]
+        scores[name] = len(hits)
+        matched[name] = hits[:5]
+    ranked = sorted(scores, key=lambda name: (-scores[name], name))
+    value = ranked[0] if scores[ranked[0]] else "community"
+    runner = ranked[1] if len(ranked) > 1 else ""
+    confidence = 0.2
+    if scores[value]:
+        confidence = 0.75 if scores[value] >= 2 * (scores.get(runner, 0) + 1) else 0.55
+    evidence = [
+        f"{scores[name]} vocabulary match(es) for {name}: {matched[name]}"
+        for name in ranked
+        if scores[name]
+    ]
+    if not evidence:
+        evidence = ["no focus vocabulary matched, so the community theme is the safe default"]
+    return {
+        "value": value,
+        "basis": "inferred" if scores[value] else "unknown",
+        "confidence": confidence,
+        "evidence": evidence,
+        "scores": scores,
+        "note": "inferred from navigation labels, page titles and section headings; the reference never states its own subject",
+    }
+
+
+# Original essays for the editorial site. Authors and dates are invented sample
+# metadata; every sentence below was written for this demonstration, not sampled from
+# the reference or any other publication.
+EDITORIAL_ARTICLES = [
+    {
+        "slug": "last-mile-delivery-app",
+        "title": "The last mile of the delivery app",
+        "dek": "Couriers still call each other instead of using the app they were given. Three dispatchers explain why the gap is the interesting part.",
+        "author": "Ada Okonjo", "date": "September 2026", "minutes": 14, "tag": "Cities",
+        "blocks": [
+            {"type": "p", "text": "At half past six the depot is already loud. Riders queue for batteries, dispatchers pin paper maps to a board, and a phone rings on a desk that has no computer on it. The app that coordinates all of this is open on four screens, and none of the four people in the room trusts it completely."},
+            {"type": "p", "text": "The official route planner is good at the middle of the problem: it knows how long a street takes and how many drops fit in a bag. It is bad at the edges, where a building has two entrances, a customer does not answer, or a road is closed for a market that was not on any calendar. So couriers built a second system: a group chat, a shared list of doors that need a code, and a habit of calling the person who was there last week."},
+            {"type": "h2", "text": "The work the software leaves out"},
+            {"type": "p", "text": "Every delivery platform sells speed. The people doing the delivery sell something else: judgement about which minute to save and which to spend. A dispatcher with eleven years in the job can look at a screen and tell you which order will fail. The screen cannot, because the reason is not in the data yet."},
+            {"type": "quote", "text": "The app tells me where the parcel is. It does not tell me who is going to open the door.", "attribution": "a dispatch supervisor"},
+            {"type": "p", "text": "That is not an argument against software. It is an argument about where to put the seams. When a system is designed around the middle of the job, the edges become invisible labour, performed by people who are already busy and who rarely get to write the requirements."},
+            {"type": "h2", "text": "What would a better handover look like"},
+            {"type": "p", "text": "Three things came up in every depot we visited. A place to write down what the map cannot hold, a way to hand that knowledge to the next shift without a phone call, and a route planner that admits when it is guessing. None of those is technically difficult. All of them require the people who built the app to spend a week in the room."},
+            {"type": "list", "items": ["Record the exceptions, not just the completed drops.", "Make the handover a first-class screen, not a chat thread.", "Show confidence on an estimate, and let a dispatcher overrule it in one tap."]},
+            {"type": "p", "text": "The useful question is not whether the last mile can be automated. It is who gets to describe the mile in the first place. Right now the answer is the people with the spreadsheet, and the people at the door are left to improvise."},
+        ],
+    },
+    {
+        "slug": "library-that-lent-tools",
+        "title": "A library that lent tools, then trust",
+        "dek": "How a shelf of drills and ladders became the busiest room on its street, and what it learned about deposits.",
+        "author": "Mireille Fontaine", "date": "September 2026", "minutes": 11, "tag": "Communities",
+        "blocks": [
+            {"type": "p", "text": "The library started with twenty-one objects, a borrowed cabinet and a rule that nobody had to explain their project. A year later it holds four hundred things, from tile cutters to cake tins, and the waiting list for a ladder is longer than the one for the meeting room."},
+            {"type": "p", "text": "What surprised the volunteers was not the demand for tools. It was the demand for advice. People arrived to borrow a drill and stayed to ask how to hang a shelf on a wall they did not understand. The library had accidentally become a place where a skilled neighbour could be found on a Saturday morning."},
+            {"type": "h2", "text": "The deposit problem"},
+            {"type": "p", "text": "Most tool libraries charge a deposit and lose members at the counter. This one tried something cheaper: a short induction, a signed note, and a rule that a first late return costs a conversation rather than a fee. Returns went up. Theft did not."},
+            {"type": "quote", "text": "We stopped designing for the person who might steal a saw and started designing for the person who has never used one.", "attribution": "a founding volunteer"},
+            {"type": "p", "text": "The lesson travels beyond tools. Institutions that lend trust tend to get it back, and the paperwork required to prevent a rare bad outcome often costs more than the outcome itself."},
+            {"type": "list", "items": ["Publish the catalogue in the same place people queue.", "Train one volunteer to answer questions, not just to scan barcodes.", "Measure returns and repeat visits, not just loans."]},
+            {"type": "p", "text": "The library now runs a repair evening once a month. The most borrowed item is still a ladder. The second most borrowed is a person who knows how to use it."},
+        ],
+    },
+    {
+        "slug": "power-cut-and-uptime",
+        "title": "What a power cut teaches about uptime",
+        "dek": "Three engineers on the difference between a dashboard that is green and a service that is actually working.",
+        "author": "Tomas Reiner", "date": "August 2026", "minutes": 18, "tag": "Infrastructure",
+        "blocks": [
+            {"type": "p", "text": "The outage lasted nine minutes. The dashboard stayed green for seven of them. By the time an alert fired, the support queue had already received forty messages, and the on-call engineer was learning about the problem from a customer rather than from a graph."},
+            {"type": "p", "text": "This is the oldest failure mode in operations: measuring the machine instead of the task. A server can be healthy while the checkout is broken, because the thing the customer needs crosses four services and two third parties that no single dashboard owns."},
+            {"type": "h2", "text": "Synthetic checks are a conversation"},
+            {"type": "p", "text": "The team that fixed this did not buy a new observability product. It wrote five synthetic journeys: search, add to basket, pay, receive a receipt, cancel. Each one runs every minute from outside the network and fails loudly if any step takes more than a threshold. The graphs still exist. They are no longer the first thing anyone looks at."},
+            {"type": "quote", "text": "We were monitoring our servers. Our customers were monitoring their evening.", "attribution": "an on-call engineer"},
+            {"type": "p", "text": "The second change was cheaper still. Every alert now names the journey it protects, the customer-visible symptom, and the runbook page. If an alert cannot be written that way, it is deleted. The pager got quieter and the service got more reliable, which is the trade most teams say they want and few actually make."},
+            {"type": "list", "items": ["Test the journey, not the host.", "Make every alert name a customer-visible symptom.", "Delete alerts nobody can act on."]},
+            {"type": "p", "text": "Nine minutes is not a triumph. But the next outage was caught in ninety seconds, by a check that failed before a single customer noticed. That is what uptime looks like from the outside."},
+        ],
+    },
+    {
+        "slug": "rewrite-the-terms",
+        "title": "Nobody reads the terms, so rewrite them",
+        "dek": "A plain-language experiment with forty thousand words of legal text, and the clauses that survived it.",
+        "author": "Sana Iqbal", "date": "July 2026", "minutes": 12, "tag": "Policy",
+        "blocks": [
+            {"type": "p", "text": "The document was forty thousand words long and had been read, in full, by nobody. That is not a scandal; it is the normal condition of terms of service. The experiment was simple: rewrite it for a reader with no legal training, then ask a lawyer to find every obligation that had been lost."},
+            {"type": "p", "text": "The first draft cut two thirds of the words and introduced three problems. It made promises the company could not keep, it removed a limitation it needed, and it turned a precise definition into a friendly one. Each of those is a good reason to keep a lawyer in the room."},
+            {"type": "h2", "text": "What survived"},
+            {"type": "p", "text": "The final version is eleven hundred words. It keeps the obligations, drops the ceremony, and adds a table that says what happens to your data in the four cases people actually ask about. The legal meaning is unchanged. The number of support tickets asking what the document means fell by half."},
+            {"type": "quote", "text": "Plain language is not shorter language. It is language that tells the reader what happens next.", "attribution": "a policy editor"},
+            {"type": "p", "text": "There is a limit to this work. Some clauses are complicated because the world is. But complexity is not the same as length, and most of the length was habit: definitions repeating definitions, paragraphs that existed to satisfy a template rather than a reader."},
+            {"type": "list", "items": ["Start with the four questions support actually receives.", "Keep every obligation; cut the ceremony around it.", "Test comprehension with readers, not with word counts."]},
+            {"type": "p", "text": "The document is still not fun. It is, for the first time, finishable. That is a modest goal, and it took six drafts and two lawyers to reach it."},
+        ],
+    },
+]
+
+EDITORIAL_TOPICS = [
+    ("Cities", "cities", "Streets, services and the systems that run underneath them."),
+    ("Communities", "communities", "The institutions people build when nobody else will."),
+    ("Infrastructure", "infrastructure", "What keeps working, and what happens when it stops."),
+]
 
 def seed_of(value):
     """A stable integer seed from any string, used for deterministic variety."""
@@ -402,8 +622,7 @@ def _newsletter(brand):
 # ------------------------------------------------------------------ page content
 def documentation_pages(brand, seed, reference):
     guides = rotated(GUIDE_TITLES, seed, 6)
-    modules = rotated(MODULES, seed, 8)
-    releases = list(RELEASES)
+    modules = rotated(MODULES, seed, 5)
     return [
         {
             "id": "home",
@@ -415,52 +634,77 @@ def documentation_pages(brand, seed, reference):
                 _hero(
                     brand,
                     "Answers that still match the version you are running.",
-                    f"{brand['name']} keeps guides, reference and release notes in one place, published from your pipeline and searchable in a way that respects how your product actually changes.",
-                    {"label": "Open the guides", "route": "/guides/"},
-                    {"label": "See the reference", "route": "/reference/"},
-                    ("Versioned by default", "Runs on your stack", "No hosted search to babysit"),
+                    f"{brand['name']} keeps guides and reference material in one searchable place, published from the pipeline that ships the product.",
+                    {"label": "Start the documentation", "route": "/docs/"},
+                    {"label": "Read the reference", "route": "/docs/reference/client/"},
+                    ("Versioned by default", "Copyable examples", "No hosted search to babysit"),
                 ),
                 _features(DOCUMENTATION, "Built for the person reading at 11pm", "Four decisions that shape every page.", seed),
-                _steps(DOCUMENTATION, "From repository to readable site", seed + 1),
-                _quotes(DOCUMENTATION, seed + 2),
-                _cta("Start with the page everyone asks about", "Import your existing docs, keep your headings, and publish a first version today.", "Read the quickstart", "/guides/"),
+                _stats((("6", "guides in this issue"), ("8", "reference entries"), ("2", "supported versions"), ("1", "search box"))),
+                _cta("Start with the page everyone asks about", "Install the client, publish a first version, and keep your headings.", "Read the quickstart", "/docs/"),
             ],
         },
         {
-            "id": "guides",
-            "route": "/guides/",
-            "nav_label": "Guides",
-            "title": PAGE_INTRO[DOCUMENTATION]["guides"][0],
-            "summary": PAGE_INTRO[DOCUMENTATION]["guides"][1],
+            "id": "docs",
+            "route": "/docs/",
+            "nav_label": "Docs",
+            "layout": "docs",
+            "title": "Getting started",
+            "summary": "Install the client and publish a first versioned page.",
             "sections": [
                 {
-                    "kind": "articles",
-                    "variant": "guide",
-                    "title": "Task-shaped guides",
-                    "intro": "Filter by level or search by what you are trying to do.",
-                    "search_label": "Search guides",
-                    "filters": sorted({item[2] for item in guides}),
-                    "filter_label": "Topic",
-                    "items": [
-                        {
-                            "id": f"guide-{index + 1}",
-                            "title": title,
-                            "summary": summary,
-                            "tag": topic,
-                            "meta": f"{level} · {minutes} min read",
-                        }
-                        for index, (title, summary, topic, level, minutes) in enumerate(guides)
+                    "kind": "article",
+                    "title": "Getting started",
+                    "dek": "A working setup in three steps, with the commands we actually run.",
+                    "tag": "Start here",
+                    "blocks": [
+                        {"type": "p", "text": "This guide takes a repository of Markdown and publishes it as a versioned documentation site. You need a Node runtime and a folder of pages; nothing else is assumed."},
+                        {"type": "h2", "text": "Install the client"},
+                        {"type": "p", "text": "The client is a single package. Pin the major version so a published site keeps building the way it did on the day it shipped."},
+                        {"type": "code", "language": "shell", "caption": "terminal", "code": "npm install @example/docs-client@1\nnpx docs-client init ./handbook"},
+                        {"type": "h2", "text": "Publish a first version"},
+                        {"type": "p", "text": "Every publish creates an immutable snapshot. Readers can cite a version; pages that move keep a redirect."},
+                        {"type": "code", "language": "javascript", "caption": "publish.mjs", "code": "import { publish } from \"@example/docs-client\";\n\nconst snapshot = await publish({\n  source: \"./handbook\",\n  version: \"1.0\",\n  redirects: true,\n});\n\nconsole.log(snapshot.url);"},
+                        {"type": "p", "text": "The command prints the snapshot URL. Open it, check the navigation, then wire the same call into your release job."},
                     ],
                 },
-                _cta("Stuck on something nobody wrote down?", "Send the question. If it takes more than a paragraph, it becomes a guide.", "Ask the team", "/contact/"),
+                {"kind": "code", "title": "Try it in a scratch folder", "language": "shell", "caption": "one command", "code": "npx docs-client preview ./handbook --port 4173", "note": "The preview server reads the same snapshot format the published site uses."},
+                {"kind": "pager", "prev": {"label": "Overview", "route": "/"}, "next": {"label": "Search and indexing", "route": "/docs/guides/search/"}},
             ],
         },
         {
-            "id": "reference",
-            "route": "/reference/",
-            "nav_label": "Reference",
-            "title": PAGE_INTRO[DOCUMENTATION]["reference"][0],
-            "summary": PAGE_INTRO[DOCUMENTATION]["reference"][1],
+            "id": "guide-search",
+            "route": "/docs/guides/search/",
+            "nav_label": "Search",
+            "layout": "docs",
+            "title": "Search and indexing",
+            "summary": "How a query reaches a ranked result, and how to keep stale anchors out of it.",
+            "sections": [
+                {
+                    "kind": "article",
+                    "title": "Search and indexing",
+                    "dek": "The index is built at publish time, so a result can never point at a page that no longer exists.",
+                    "tag": "Guide",
+                    "blocks": [
+                        {"type": "p", "text": "Search runs against a snapshot, not against the live working tree. That single decision removes the most common failure of documentation search: a result that lands on a heading somebody renamed yesterday."},
+                        {"type": "h2", "text": "Run a query"},
+                        {"type": "p", "text": "Pass the reader's version with the query. The client scopes results before ranking, so a v1 answer cannot appear on a v2 page."},
+                        {"type": "code", "language": "javascript", "caption": "search.mjs", "code": "import { search } from \"@example/docs-client\";\n\nconst hits = await search({\n  query: \"redirect rules\",\n  version: \"1.4\",\n});\n\nfor (const hit of hits) {\n  console.log(hit.page, hit.section, hit.score);\n}"},
+                        {"type": "h2", "text": "Keep anchors honest"},
+                        {"type": "p", "text": "When a heading changes, the old anchor redirects to the section that replaced it. If there is no replacement, it redirects to the page. Anything else becomes a broken link in somebody's notes."},
+                        {"type": "list", "items": ["Index sections, not only pages.", "Record the version with every hit.", "Redirect renamed anchors at publish time."]},
+                    ],
+                },
+                {"kind": "pager", "prev": {"label": "Getting started", "route": "/docs/"}, "next": {"label": "Client reference", "route": "/docs/reference/client/"}},
+            ],
+        },
+        {
+            "id": "reference-client",
+            "route": "/docs/reference/client/",
+            "nav_label": "Client reference",
+            "layout": "docs",
+            "title": "Client reference",
+            "summary": "Every call, its arguments and the version it appeared in.",
             "sections": [
                 {
                     "kind": "modules",
@@ -472,25 +716,27 @@ def documentation_pages(brand, seed, reference):
                         for name, summary, version in modules
                     ],
                 },
-                _faq(DOCUMENTATION, seed + 3),
+                {"kind": "code", "title": "A complete publish call", "language": "javascript", "caption": "publish.mjs", "code": "await publish({\n  source: \"./handbook\",\n  version: \"1.4\",\n  redirects: true,\n  search: { sections: true },\n});"},
+                {"kind": "pager", "prev": {"label": "Search and indexing", "route": "/docs/guides/search/"}, "next": {"label": "Changelog", "route": "/changelog/"}},
             ],
         },
         {
             "id": "changelog",
             "route": "/changelog/",
             "nav_label": "Changelog",
-            "title": PAGE_INTRO[DOCUMENTATION]["changelog"][0],
-            "summary": PAGE_INTRO[DOCUMENTATION]["changelog"][1],
+            "layout": "docs",
+            "title": "Changelog",
+            "summary": "What changed, when, and what to do about it.",
             "sections": [
                 {
                     "kind": "releases",
                     "title": "Releases",
                     "items": [
                         {"version": version, "date": date, "notes": list(notes)}
-                        for version, date, notes in releases
+                        for version, date, notes in RELEASES
                     ],
                 },
-                _newsletter(brand),
+                {"kind": "pager", "prev": {"label": "Client reference", "route": "/docs/reference/client/"}, "next": None},
             ],
         },
     ]
@@ -555,7 +801,7 @@ def ecommerce_pages(brand, seed):
                 {
                     "kind": "products",
                     "variant": "catalogue",
-                    "title": "The shelves",
+                    "title": "Browse the shelf",
                     "intro": "Search, filter by shelf or sort by price. The bag keeps your place.",
                     "search_label": "Search titles and authors",
                     "filters": categories,
@@ -607,9 +853,21 @@ def ecommerce_pages(brand, seed):
 
 
 def editorial_pages(brand, seed):
-    articles = rotated(ARTICLE_TITLES, seed, 6)
-    tags = sorted({article[2] for article in articles})
-    return [
+    articles = list(EDITORIAL_ARTICLES)
+
+    def listing_item(article):
+        return {
+            "id": article["slug"],
+            "title": article["title"],
+            "summary": article["dek"],
+            "tag": article["tag"],
+            "meta": f'{article["author"]} · {article["date"]} · {article["minutes"]} min read',
+            "route": f'/stories/{article["slug"]}/',
+        }
+
+    items = [listing_item(article) for article in articles]
+    tags = sorted({article["tag"] for article in articles})
+    pages = [
         {
             "id": "home",
             "route": "/",
@@ -619,74 +877,66 @@ def editorial_pages(brand, seed):
             "sections": [
                 _hero(
                     brand,
-                    "The story behind the system you use every day.",
-                    f"{brand['name']} publishes one reported piece at a time: the people, the decisions and the cost of getting it wrong.",
+                    "Reporting on the systems people actually live inside.",
+                    f"{brand['name']} publishes long-form reporting about the ordinary infrastructure of daily life: the depot, the library, the power grid and the terms nobody reads.",
                     {"label": "Read the latest", "route": "/stories/"},
-                    {"label": "How we are funded", "route": "/about/"},
-                    ("One story at a time", "Corrections in the open", "Reader-funded"),
+                    {"label": "Browse by topic", "route": "/topics/"},
+                    ("One story at a time", "Reported, not aggregated", "Published when ready"),
                 ),
                 {
                     "kind": "articles",
                     "variant": "featured",
-                    "title": "Latest story",
-                    "intro": articles[0][1],
-                    "cta": {"label": "All stories", "route": "/stories/"},
-                    "featured": {
-                        "id": "article-1",
-                        "title": articles[0][0],
-                        "summary": articles[0][1],
-                        "tag": articles[0][2],
-                        "meta": f"{articles[0][3]} · {articles[0][4]} min read · {articles[0][5]}",
-                    },
-                    "items": [],
-                },
-                {
-                    "kind": "articles",
-                    "variant": "list",
-                    "title": "From the archive",
-                    "intro": "Filter by subject or search the archive.",
-                    "search_label": "Search stories",
-                    "filters": tags,
-                    "filter_label": "Subject",
-                    "items": [
-                        {
-                            "id": f"article-{index + 1}",
-                            "title": title,
-                            "summary": summary,
-                            "tag": tag,
-                            "meta": f"{author} · {minutes} min read · {date}",
-                        }
-                        for index, (title, summary, tag, author, minutes, date) in enumerate(articles[1:])
-                    ],
+                    "title": "This week",
+                    "intro": "One lead story and two more we are reading.",
+                    "search_label": "",
+                    "filters": [],
+                    "items": items[1:4],
+                    "featured": items[0],
+                    "cta": {"label": "Open the story", "route": items[0]["route"]},
                 },
                 _newsletter(brand),
-                _cta("Tips and corrections wanted", "If you were in the room, tell us what we got wrong.", "Write to the editors", "/contact/"),
             ],
         },
         {
             "id": "stories",
             "route": "/stories/",
             "nav_label": "Stories",
-            "title": PAGE_INTRO[EDITORIAL]["articles"][0],
-            "summary": PAGE_INTRO[EDITORIAL]["articles"][1],
+            "layout": "editorial",
+            "title": "All stories",
+            "summary": "Reported pieces, published when the reporting holds.",
             "sections": [
                 {
                     "kind": "articles",
-                    "variant": "list",
-                    "title": "All stories",
-                    "intro": "Every published piece, newest first.",
+                    "variant": "archive",
+                    "title": "The archive",
+                    "intro": "Search by subject, author or phrase, or narrow to one topic.",
                     "search_label": "Search stories",
                     "filters": tags,
-                    "filter_label": "Subject",
+                    "filter_label": "Topic",
+                    "items": items,
+                },
+            ],
+        },
+        {
+            "id": "topics",
+            "route": "/topics/",
+            "nav_label": "Topics",
+            "layout": "editorial",
+            "title": "Topics",
+            "summary": "The subjects this publication keeps returning to.",
+            "sections": [
+                {
+                    "kind": "topics",
+                    "title": "Browse by subject",
+                    "intro": "Each topic collects the reporting filed under it.",
                     "items": [
                         {
-                            "id": f"article-{index + 1}",
-                            "title": title,
-                            "summary": summary,
-                            "tag": tag,
-                            "meta": f"{author} · {minutes} min read · {date}",
+                            "label": label,
+                            "blurb": blurb,
+                            "route": f"/topics/{slug}/",
+                            "count": len([entry for entry in items if entry["tag"] == label]),
                         }
-                        for index, (title, summary, tag, author, minutes, date) in enumerate(articles)
+                        for label, slug, blurb in EDITORIAL_TOPICS
                     ],
                 },
             ],
@@ -695,39 +945,112 @@ def editorial_pages(brand, seed):
             "id": "about",
             "route": "/about/",
             "nav_label": "About",
-            "title": PAGE_INTRO[EDITORIAL]["about"][0],
-            "summary": PAGE_INTRO[EDITORIAL]["about"][1],
+            "layout": "editorial",
+            "title": "About",
+            "summary": "Who writes this, and who pays for it.",
             "sections": [
                 _split(
-                    "Who writes this",
-                    f"{brand['name']} is written by a small group of reporters and edited by one person. We publish when a story is ready, which is usually weekly.",
-                    [
-                        "Reporting time is paid for by memberships, not advertising.",
-                        "Every correction is dated and explained at the foot of the story.",
-                        "Freelancers are paid on acceptance, not on publication.",
-                    ],
-                    "Independence",
-                    "No sponsored stories, no brand partnerships and no tracking scripts on this site.",
+                    "A small publication with a long attention span",
+                    f"{brand['name']} pays writers for reporting time, not for volume. There is no daily quota and no sponsored section; a story goes out when the reporting holds.",
+                    ["Every piece is reported by a named writer.", "Corrections are dated and explained, never silent.", "Readers fund the reporting through subscriptions.", "No story is written to satisfy an advertiser."],
+                    "How it is funded",
+                    "Subscriptions and single-issue sales. No programmatic advertising, no sponsored posts.",
                 ),
-                _stats([("6", "stories this year"), ("1", "editor"), ("2", "days to answer a tip"), ("0", "advertisers")]),
-                _features(EDITORIAL, "How we work", "Four rules the magazine is built on.", seed + 1),
-            ],
-        },
-        {
-            "id": "contact",
-            "route": "/contact/",
-            "nav_label": "Contact",
-            "title": PAGE_INTRO[EDITORIAL]["contact"][0],
-            "summary": PAGE_INTRO[EDITORIAL]["contact"][1],
-            "sections": [
-                _contact_form(EDITORIAL, brand),
-                _faq(EDITORIAL, seed + 2),
+                _stats((("4", "stories this issue"), ("3", "topics"), ("2", "editors"), ("0", "sponsored posts"))),
+                _newsletter(brand),
             ],
         },
     ]
 
+    for article in articles:
+        related = [entry for entry in items if entry["tag"] == article["tag"] and entry["id"] != article["slug"]][:2]
+        if len(related) < 2:
+            related = [entry for entry in items if entry["id"] != article["slug"]][:2]
+        pages.append(
+            {
+                "id": f'article-{article["slug"]}',
+                "route": f'/stories/{article["slug"]}/',
+                "nav_label": article["tag"],
+                "layout": "editorial",
+                "title": article["title"],
+                "summary": article["dek"],
+                "sections": [
+                    {
+                        "kind": "article",
+                        "title": article["title"],
+                        "dek": article["dek"],
+                        "author": article["author"],
+                        "published": article["date"],
+                        "reading_time": f'{article["minutes"]} min read',
+                        "tag": article["tag"],
+                        "sample_note": "Sample essay, author and date written for this demonstration site. Not real reporting.",
+                        "blocks": article["blocks"],
+                        "related": [{"title": entry["title"], "route": entry["route"], "tag": entry["tag"]} for entry in related],
+                    },
+                    {
+                        "kind": "pager",
+                        "prev": {"label": "All stories", "route": "/stories/"},
+                        "next": {"label": related[0]["title"], "route": related[0]["route"]} if related else None,
+                    },
+                ],
+            }
+        )
+    for label, slug, blurb in EDITORIAL_TOPICS:
+        selected = [entry for entry in items if entry["tag"] == label]
+        if not selected:
+            continue
+        pages.append(
+            {
+                "id": f"topic-{slug}",
+                "route": f"/topics/{slug}/",
+                "nav_label": label,
+                "layout": "editorial",
+                "title": label,
+                "summary": blurb,
+                "sections": [
+                    {
+                        "kind": "articles",
+                        "variant": "topic",
+                        "title": f"Filed under {label}",
+                        "intro": blurb,
+                        "search_label": "",
+                        "filters": [],
+                        "items": selected,
+                    },
+                    _cta("Read the latest issue", "New reporting every week, no daily quota.", "Browse all stories", "/stories/"),
+                ],
+            }
+        )
+    return pages
 
-def marketing_pages(brand, seed):
+
+def marketing_pages(brand, seed, reference=None):
+    focus = marketing_focus(reference)
+    theme = MARKETING_THEMES[focus["value"]]
+    features = {
+        "kind": "features",
+        "title": theme["features_title"],
+        "intro": theme["features_intro"],
+        "items": [{"title": name, "body": body} for name, body in theme["features"]],
+    }
+    steps = {
+        "kind": "steps",
+        "title": theme["steps_title"],
+        "items": [{"title": name, "body": body} for name, body in theme["steps"]],
+    }
+    questions = {
+        "kind": "faq",
+        "title": "Questions people actually ask",
+        "items": [{"question": question, "answer": answer} for question, answer in theme["questions"]],
+    }
+    quotes = {
+        "kind": "quotes",
+        "title": "What people say",
+        "disclaimer": "Sample content written for this demo site. Not real customer statements.",
+        "items": [{"quote": quote, "attribution": who} for quote, who in theme["quotes"]],
+    }
+    contact = _contact_form(MARKETING, brand)
+    contact["subjects"] = list(theme["subjects"])
     return [
         {
             "id": "home",
@@ -738,29 +1061,34 @@ def marketing_pages(brand, seed):
             "sections": [
                 _hero(
                     brand,
-                    "Money, time and introductions for the people already doing the work.",
-                    f"{brand['name']} funds neighbourhood projects with small grants, staff hours and the kind of introduction that saves a year.",
-                    {"label": "See the programmes", "route": "/programmes/"},
+                    theme["hero_headline"],
+                    theme["hero_body"].format(brand=brand["name"]),
+                    {"label": f"See the {theme['page_nav'].lower()}", "route": "/programmes/"},
                     {"label": "Read the criteria", "route": "/about/"},
-                    ("Decisions in three weeks", "No attachments", "A named contact"),
+                    theme["hero_highlights"],
                 ),
-                _stats([("£1.4m", "granted since 2019"), ("86", "projects funded"), ("3", "weeks to a decision"), ("4", "staff who answer the phone")]),
-                _features(MARKETING, "What we fund", "Four things the money is for.", seed),
-                _quotes(MARKETING, seed + 1),
-                _cta("Applying should not cost a weekend", "Eight questions, plain language, a decision in three weeks.", "Start an application", "/programmes/"),
+                _stats(theme["stats"]),
+                features,
+                quotes,
+                _cta(theme["cta_home"][0], theme["cta_home"][1], theme["cta_home"][2], "/programmes/"),
             ],
         },
         {
             "id": "programmes",
             "route": "/programmes/",
-            "nav_label": "Programmes",
-            "title": PAGE_INTRO[MARKETING]["programmes"][0],
-            "summary": PAGE_INTRO[MARKETING]["programmes"][1],
+            "nav_label": theme["page_nav"],
+            "title": theme["page_title"][0],
+            "summary": theme["page_title"][1],
             "sections": [
-                _steps(MARKETING, "How a grant works", seed + 2),
-                _features(MARKETING, "Programmes open now", "Each one has a person attached to it.", seed + 3),
-                _faq(MARKETING, seed + 4),
-                _cta("Talk to a person before you apply", "Ten minutes on the phone saves most applicants an afternoon.", "Arrange a call", "/contact/"),
+                steps,
+                {
+                    "kind": "features",
+                    "title": theme["programmes_title"],
+                    "intro": theme["programmes_intro"],
+                    "items": [{"title": name, "body": body} for name, body in theme["features"]],
+                },
+                questions,
+                _cta(theme["cta_programmes"][0], theme["cta_programmes"][1], theme["cta_programmes"][2], "/contact/"),
             ],
         },
         {
@@ -771,29 +1099,24 @@ def marketing_pages(brand, seed):
             "summary": PAGE_INTRO[MARKETING]["about"][1],
             "sections": [
                 _split(
-                    "Why a small foundation, on purpose",
-                    f"{brand['name']} was set up with an endowment and a suspicion of process. We keep the paperwork short so the money moves while the project still needs it.",
-                    [
-                        "Grants between £500 and £25,000.",
-                        "A decision in three weeks, with a named contact.",
-                        "Quarterly reporting on one page.",
-                        "Everything we fund is published, including what did not work.",
-                    ],
-                    "Where the money goes",
-                    "Local advice services, youth music, food projects and the coordinator hours that hold them together.",
+                    theme["about_title"],
+                    theme["about_body"].format(brand=brand["name"]),
+                    list(theme["about_bullets"]),
+                    theme["aside_title"],
+                    theme["aside_body"],
                 ),
-                _stats([("2019", "first grants made"), ("86", "projects funded"), ("£1.4m", "granted"), ("0", "consultants employed")]),
-                _faq(MARKETING, seed + 5),
+                _stats(theme["about_stats"]),
+                questions,
             ],
         },
         {
             "id": "contact",
             "route": "/contact/",
             "nav_label": "Contact",
-            "title": PAGE_INTRO[MARKETING]["contact"][0],
-            "summary": PAGE_INTRO[MARKETING]["contact"][1],
+            "title": theme["contact_title"][0],
+            "summary": theme["contact_title"][1],
             "sections": [
-                _contact_form(MARKETING, brand),
+                contact,
                 _newsletter(brand),
             ],
         },
@@ -810,6 +1133,6 @@ BUILDERS = {
 
 def pages_for(category, brand, seed, reference=None):
     builder = BUILDERS.get(category, marketing_pages)
-    if category == DOCUMENTATION:
+    if category in (DOCUMENTATION, MARKETING):
         return builder(brand, seed, reference or {})
     return builder(brand, seed)
