@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "error_count": 0,
+  "warning_count": 2,
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "coverage.blocked_requests",
+      "path": "$.analysis.coverage.blocked_requests",
+      "message": "4 request(s) were refused by the address policy"
+    },
+    {
+      "severity": "warning",
+      "code": "coverage.limited",
+      "path": "$.limits.limits_hit",
+      "message": "the inspection stopped at its limits: pages"
+    }
+  ],
+  "spec_version": "1.0",
+  "reconstruction_id": "rec-b09ec84fd46c"
+}

@@ -1,0 +1,55 @@
+{
+  "decision_version": "1.1",
+  "architecture": "full_stack",
+  "decision_state": "decided",
+  "executable": true,
+  "confidence": 0.85,
+  "rule_id": "R2_OBSERVED_WRITES",
+  "fired_rules": [
+    "R2_OBSERVED_WRITES"
+  ],
+  "rationale": "an authoring control was observed, so the generated product must store what it writes: member",
+  "blocking_reason": "",
+  "generation_conditions": [],
+  "required_capabilities": [
+    "cap.inventory_management"
+  ],
+  "unresolved_requirements": [],
+  "backend_scope": {
+    "bounded": true,
+    "resources": [
+      "member"
+    ],
+    "write_operations": [
+      "member.create"
+    ],
+    "explicitly_excluded": [
+      "arrange shipping (not approved; a cart approval does not authorise it)",
+      "process a payment (not approved; a cart approval does not authorise it)"
+    ],
+    "excluded_capabilities": [
+      "cap.payment_processing",
+      "cap.shipping_integration"
+    ],
+    "note": "scope is limited to approved capabilities and observed write affordances"
+  },
+  "excluded_capabilities": [
+    "cap.payment_processing",
+    "cap.shipping_integration"
+  ],
+  "assumptions": [],
+  "evidence": [
+    "ev-0001",
+    "ev-0002",
+    "ev-0003",
+    "ev-0004"
+  ],
+  "counters": [],
+  "reversal_conditions": [
+    "the plan is re-inspected and the cited evidence no longer exists"
+  ],
+  "generation_route": "full_stack_website",
+  "demo": false,
+  "analysis_version": "1.0",
+  "plan_id": "wplan-0dc3c555a632"
+}

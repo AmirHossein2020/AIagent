@@ -1,0 +1,118 @@
+{
+  "url": "https://simonwillison.net/",
+  "stages": [
+    {
+      "stage": "1_url_intake",
+      "evidence": "the intake was entered with this URL",
+      "artifacts": []
+    },
+    {
+      "stage": "2_live_fetch",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "inspection/inspection.json",
+          "bytes": 604421,
+          "sha256": "0d17aefc8637f9172c663b7a675b04a84aed4a6b99db4f0010e5c0f8ff7e1fc4"
+        }
+      ]
+    },
+    {
+      "stage": "3_page_inspection",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "inspection/inspection.json",
+          "bytes": 604421,
+          "sha256": "0d17aefc8637f9172c663b7a675b04a84aed4a6b99db4f0010e5c0f8ff7e1fc4"
+        }
+      ]
+    },
+    {
+      "stage": "4_evidence",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "inspection/inspection.json",
+          "bytes": 604421,
+          "sha256": "0d17aefc8637f9172c663b7a675b04a84aed4a6b99db4f0010e5c0f8ff7e1fc4"
+        },
+        {
+          "path": "semantics.json",
+          "bytes": 21770,
+          "sha256": "336564de150db0ed459a54fa868d1907f4913f0c26aec0c4bc34c5bba15189aa"
+        }
+      ]
+    },
+    {
+      "stage": "5_analysis",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "semantics.json",
+          "bytes": 21770,
+          "sha256": "336564de150db0ed459a54fa868d1907f4913f0c26aec0c4bc34c5bba15189aa"
+        }
+      ]
+    },
+    {
+      "stage": "6_architecture",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "decision.json",
+          "bytes": 1172,
+          "sha256": "440f8c2b0662abeaa351574c5f1810f7a492f559fa195f1ed70504117ae75267"
+        }
+      ]
+    },
+    {
+      "stage": "7_contract_draft",
+      "executed": false,
+      "artifacts": []
+    },
+    {
+      "stage": "8_validation",
+      "executed": false,
+      "artifacts": []
+    },
+    {
+      "stage": "9_approval_requests",
+      "executed": false,
+      "artifacts": []
+    }
+  ],
+  "coverage": {
+    "pages_inspected": 8,
+    "pages_failed": 0,
+    "page_urls": [
+      "https://simonwillison.net/",
+      "https://simonwillison.net/atom/everything/",
+      "https://simonwillison.net/about/",
+      "https://simonwillison.net/newsletters/",
+      "https://simonwillison.net/tags/claude/",
+      "https://simonwillison.net/tags/datasette/",
+      "https://simonwillison.net/tags/claude-mythos-fable/",
+      "https://simonwillison.net/tags/datasette-lite/"
+    ],
+    "evidence_items": 21,
+    "capabilities": [
+      "cap.browse_listing",
+      "cap.form_submission",
+      "cap.search"
+    ]
+  },
+  "architecture": {
+    "value": "frontend_only",
+    "state": "decided",
+    "rule": "R7_READ_ONLY_PRODUCT",
+    "route": "static_reconstruction",
+    "rationale": "no storage requirement was observed and none was approved, so the reconstruction is frontend-only"
+  },
+  "contract": {
+    "written": false,
+    "contract_id": "",
+    "resources": []
+  },
+  "approval_requests_written": false
+}

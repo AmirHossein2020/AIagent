@@ -1,0 +1,254 @@
+{
+  "operations_version": "1.0",
+  "plan_sha256": "fb1a335296262030901e4083028f27520dd008e21a276b5ee49dc530901b950f",
+  "records": [
+    {
+      "attempts": 1,
+      "confidence": 0.95,
+      "evidence": [],
+      "evidence_id": "ev.e3a11b5bba2aa7b4",
+      "evidence_version": "1.0",
+      "expected_effects": [],
+      "idempotency": {
+        "second_effect": "unknown",
+        "tested": false
+      },
+      "input_schema": {
+        "fields": [
+          {
+            "name": "body",
+            "required": false,
+            "type": "str"
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "type": "int"
+          },
+          {
+            "name": "title",
+            "required": true,
+            "type": "str"
+          }
+        ],
+        "reported": []
+      },
+      "inspection_environment": {
+        "authorisation_id": "",
+        "mode": "fixture",
+        "origin": "http://127.0.0.1:3445",
+        "started_at": "2026-12-05T15:21:02+00:00"
+      },
+      "limitations": [],
+      "observed_effects": [],
+      "operation_id": "post.read",
+      "operation_subject_sha256": "d0833825f63635971e82051e2d767e6b439673ad88dfd1ebe97856ee456aa81c",
+      "operation_verb": "read",
+      "plan_sha256": "fb1a335296262030901e4083028f27520dd008e21a276b5ee49dc530901b950f",
+      "preconditions": {
+        "authentication": "required",
+        "form_sha256": "",
+        "ownership": "owner"
+      },
+      "record_sha256": "e0dd157c3b6bb38673eb5dfbf7b64cc7da3623ea4ece8f5d6f8ff83dbcc8af0d",
+      "resource": {
+        "id": "res.post",
+        "identity_fields": [
+          "body",
+          "owner",
+          "title"
+        ],
+        "model": "post",
+        "name": "post"
+      },
+      "reversal": {
+        "performed": false,
+        "result": "not_applicable"
+      },
+      "status": "partial",
+      "validation": {
+        "errors": [],
+        "status": 200
+      },
+      "workflow": {
+        "from": "",
+        "to": "",
+        "transition": "",
+        "workflow_id": ""
+      }
+    },
+    {
+      "attempts": 1,
+      "confidence": 0.95,
+      "evidence": [],
+      "evidence_id": "ev.bb80c318a695add3",
+      "evidence_version": "1.0",
+      "expected_effects": [
+        "create_record"
+      ],
+      "idempotency": {
+        "second_effect": "unknown",
+        "tested": false
+      },
+      "input_schema": {
+        "fields": [
+          {
+            "name": "body",
+            "required": false,
+            "type": "str"
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "type": "int"
+          },
+          {
+            "name": "title",
+            "required": true,
+            "type": "str"
+          }
+        ],
+        "reported": [
+          "title",
+          "body"
+        ]
+      },
+      "inspection_environment": {
+        "authorisation_id": "",
+        "mode": "fixture",
+        "origin": "http://127.0.0.1:3445",
+        "started_at": "2026-12-05T15:21:02+00:00"
+      },
+      "limitations": [],
+      "observed_effects": [
+        {
+          "detail": "B2.4 fixture",
+          "identifier": "3",
+          "kind": "create_record",
+          "path": "/api/posts/"
+        }
+      ],
+      "operation_id": "post.create",
+      "operation_subject_sha256": "67bf220a1b0c92c2323fdb42c918d4e2175029d8d8493a346ed60b8cfc70f2df",
+      "operation_verb": "create",
+      "plan_sha256": "fb1a335296262030901e4083028f27520dd008e21a276b5ee49dc530901b950f",
+      "preconditions": {
+        "authentication": "required",
+        "form_sha256": "",
+        "ownership": "owner"
+      },
+      "record_sha256": "3c161add8a4fd3a6e8e057f4cc640b14141f28f8fda82fda7f96912ec05ad587",
+      "resource": {
+        "id": "res.post",
+        "identity_fields": [
+          "body",
+          "owner",
+          "title"
+        ],
+        "model": "post",
+        "name": "post"
+      },
+      "reversal": {
+        "performed": false,
+        "result": "not_applicable"
+      },
+      "status": "confirmed",
+      "validation": {
+        "errors": [],
+        "status": 201
+      },
+      "workflow": {
+        "from": "",
+        "to": "",
+        "transition": "",
+        "workflow_id": ""
+      }
+    },
+    {
+      "attempts": 1,
+      "confidence": 0.95,
+      "evidence": [],
+      "evidence_id": "ev.e52c6b888ae964cb",
+      "evidence_version": "1.0",
+      "expected_effects": [
+        "update_status"
+      ],
+      "idempotency": {
+        "second_effect": "unknown",
+        "tested": false
+      },
+      "input_schema": {
+        "fields": [
+          {
+            "name": "body",
+            "required": false,
+            "type": "str"
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "type": "int"
+          },
+          {
+            "name": "title",
+            "required": true,
+            "type": "str"
+          }
+        ],
+        "reported": [
+          "title"
+        ]
+      },
+      "inspection_environment": {
+        "authorisation_id": "",
+        "mode": "fixture",
+        "origin": "http://127.0.0.1:3445",
+        "started_at": "2026-12-05T15:21:02+00:00"
+      },
+      "limitations": [],
+      "observed_effects": [
+        {
+          "detail": "B2.4 fixture",
+          "identifier": "3",
+          "kind": "update_status",
+          "path": "/api/posts/3/"
+        }
+      ],
+      "operation_id": "post.update",
+      "operation_subject_sha256": "3959554b777983699a1bfdd45a3b68059c449d1eba59eadd5badfc3362127997",
+      "operation_verb": "update",
+      "plan_sha256": "fb1a335296262030901e4083028f27520dd008e21a276b5ee49dc530901b950f",
+      "preconditions": {
+        "authentication": "required",
+        "form_sha256": "",
+        "ownership": "owner"
+      },
+      "record_sha256": "d7e566031840721de25d4495eb77c03a161e13ce62614af9962e5d648203b16e",
+      "resource": {
+        "id": "res.post",
+        "identity_fields": [
+          "body",
+          "owner",
+          "title"
+        ],
+        "model": "post",
+        "name": "post"
+      },
+      "reversal": {
+        "performed": false,
+        "result": "not_applicable"
+      },
+      "status": "confirmed",
+      "validation": {
+        "errors": [],
+        "status": 200
+      },
+      "workflow": {
+        "from": "",
+        "to": "",
+        "transition": "",
+        "workflow_id": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "approval_version": "2.1",
+  "approvals": [
+    {
+      "approval_id": "apr-b235-architecture",
+      "approval_version": "2.1",
+      "approved_at": "2026-11-30T12:00:00+00:00",
+      "approved_by": "owner@example.test",
+      "capability_ids": [],
+      "explicit_approval": true,
+      "field_paths": [],
+      "operation_confirmations": {},
+      "operation_ids": [],
+      "payload_sha256": "250679871028076eeb98df32bd877f76bcddadbf0d2e230555b1253f1b1cbf31",
+      "plan_sha256": "4e4b1965b7fab44bf560e75cd3a20b996c3d56ac32e3fff2b5b55e6b8528287e",
+      "resource_ids": [],
+      "scope": "the controlled fixture contract",
+      "site": "http://127.0.0.1:60948",
+      "statement": "Approved exactly as described (B2.3.6 delivery owner).",
+      "subject_hashes": {},
+      "type": "architecture",
+      "workflow_ids": []
+    },
+    {
+      "approval_id": "apr-b235-authentication",
+      "approval_version": "2.1",
+      "approved_at": "2026-11-30T12:00:00+00:00",
+      "approved_by": "owner@example.test",
+      "capability_ids": [],
+      "explicit_approval": true,
+      "field_paths": [],
+      "operation_confirmations": {},
+      "operation_ids": [],
+      "payload_sha256": "250679871028076eeb98df32bd877f76bcddadbf0d2e230555b1253f1b1cbf31",
+      "plan_sha256": "4e4b1965b7fab44bf560e75cd3a20b996c3d56ac32e3fff2b5b55e6b8528287e",
+      "resource_ids": [],
+      "scope": "the controlled fixture contract",
+      "site": "http://127.0.0.1:60948",
+      "statement": "Approved exactly as described (B2.3.6 delivery owner).",
+      "subject_hashes": {
+        "access_sha256": "10c51b7049ac2eb3d92bfe431e29dfb94ad39894a08a50595f99a85a3dd3c74b"
+      },
+      "type": "authentication",
+      "workflow_ids": []
+    },
+    {
+      "approval_id": "apr-b235-schema",
+      "approval_version": "2.1",
+      "approved_at": "2026-11-30T12:00:00+00:00",
+      "approved_by": "owner@example.test",
+      "capability_ids": [],
+      "explicit_approval": true,
+      "field_paths": [],
+      "operation_confirmations": {
+        "post.create": "00a085a9751408d6ff95d68aacfe38e89721b3683c024b8d49e7b2e93fedbc6e",
+        "post.transition": "8b77db1482aceaee737ff2e032f450834a6232fe022da827cd47766b59febfad",
+        "post.update": "41a16166d70e1bd63d1341212e537cae927d31fccca458fc2ce8fc6d0650d41b"
+      },
+      "operation_ids": [
+        "post.create",
+        "post.transition",
+        "post.update"
+      ],
+      "payload_sha256": "250679871028076eeb98df32bd877f76bcddadbf0d2e230555b1253f1b1cbf31",
+      "plan_sha256": "4e4b1965b7fab44bf560e75cd3a20b996c3d56ac32e3fff2b5b55e6b8528287e",
+      "resource_ids": [
+        "res.post"
+      ],
+      "scope": "the controlled fixture contract",
+      "site": "http://127.0.0.1:60948",
+      "statement": "Approved exactly as described (B2.3.6 delivery owner).",
+      "subject_hashes": {
+        "schema_sha256": "232cfaf1ac772ea53448e5cd79ed9a398aca4b1da4e7e86c4859a9720a32e32f"
+      },
+      "type": "schema",
+      "workflow_ids": []
+    },
+    {
+      "approval_id": "apr-b235-workflow",
+      "approval_version": "2.1",
+      "approved_at": "2026-11-30T12:00:00+00:00",
+      "approved_by": "owner@example.test",
+      "capability_ids": [],
+      "explicit_approval": true,
+      "field_paths": [],
+      "operation_confirmations": {},
+      "operation_ids": [],
+      "payload_sha256": "250679871028076eeb98df32bd877f76bcddadbf0d2e230555b1253f1b1cbf31",
+      "plan_sha256": "4e4b1965b7fab44bf560e75cd3a20b996c3d56ac32e3fff2b5b55e6b8528287e",
+      "resource_ids": [],
+      "scope": "the controlled fixture contract",
+      "site": "http://127.0.0.1:60948",
+      "statement": "Approved exactly as described (B2.3.6 delivery owner).",
+      "subject_hashes": {
+        "workflow_sha256": "6b2fdbd657b3fa6f81a8f23143becb258b9c80489eca601df14cfd6e9d439358"
+      },
+      "type": "workflow",
+      "workflow_ids": [
+        "wf.publish"
+      ]
+    }
+  ]
+}

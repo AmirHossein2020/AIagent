@@ -124,7 +124,13 @@ export default function Articles({ section }) {
                   <p className="article__tag">{item.tag}</p>
                   <p className="article__meta">{item.meta}</p>
                 </div>
-                <h3 className="article__title">{item.title}</h3>
+                <h3 className="article__title">
+                  {item.route ? (
+                    <a href={href(item.route)} data-story-link={item.id}>{item.title}</a>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
                 <p className="article__summary">{item.summary}</p>
                 <button
                   type="button"

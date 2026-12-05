@@ -76,12 +76,57 @@ export function hueOf(text) {
 }
 """
 
+BAG_CONTEXT_TEMPLATE = """import { createContext, useContext, useMemo, useState } from "react";
+
+const BagContext = createContext(null);
+
+// A single in-memory bag shared by every storefront surface. Nothing is persisted
+// and nothing is ordered; the drawer and the header read the same state.
+export function BagProvider({ children }) {
+  const [entries, setEntries] = useState([]);
+
+  function add(item, quantity = 1) {
+    setEntries((current) => {
+      const existing = current.find((entry) => entry.id === item.id);
+      if (existing) {
+        return current.map((entry) =>
+          entry.id === item.id ? { ...entry, count: entry.count + quantity } : entry
+        );
+      }
+      return [...current, { id: item.id, name: item.name, price: item.price, count: quantity }];
+    });
+  }
+
+  function step(itemId, delta) {
+    setEntries((current) =>
+      current
+        .map((entry) => (entry.id === itemId ? { ...entry, count: entry.count + delta } : entry))
+        .filter((entry) => entry.count > 0)
+    );
+  }
+
+  const value = useMemo(() => {
+    const count = entries.reduce((total, entry) => total + entry.count, 0);
+    const total = entries.reduce((sum, entry) => sum + entry.price * entry.count, 0);
+    return { entries, count, total, add, step, clear: () => setEntries([]) };
+  }, [entries]);
+
+  return <BagContext.Provider value={value}>{children}</BagContext.Provider>;
+}
+
+export function useBag() {
+  return useContext(BagContext);
+}
+"""
+
+
 APP_TEMPLATE = """import { useEffect, useState } from "react";
 import "./App.css";
 import { SITE, pageForRoute } from "./site.js";
 import { currentRoute } from "./router.js";
 import SiteHeader from "./components/SiteHeader.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
+import { BagProvider } from "./components/BagContext.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 __IMPORTS__
 
@@ -111,6 +156,7 @@ export default function App() {
   }, [route]);
 
   return (
+    <BagProvider>
     <div className="site" data-brief-id={SITE.briefId} data-category={SITE.category}>
       <a className="skip-link" href="#content" onClick={(event) => {
         event.preventDefault();
@@ -128,6 +174,7 @@ export default function App() {
       </main>
       <SiteFooter />
     </div>
+    </BagProvider>
   );
 }
 """
@@ -153,10 +200,12 @@ export const HOME_ROUTE = __HOME__;
 HEADER_TEMPLATE = """import { useEffect, useState } from "react";
 import { SITE } from "../site.js";
 import { href } from "../router.js";
+import { useBag } from "./BagContext.jsx";
 
 export default function SiteHeader({ route }) {
   const [open, setOpen] = useState(false);
   const current = SITE.pages.find((page) => page.route === route);
+  const { count } = useBag();
 
   // A navigation click is also a route change; the menu has to close or the new
   // page arrives behind an open panel on a phone.
@@ -204,6 +253,12 @@ export default function SiteHeader({ route }) {
             })}
           </ul>
         </nav>
+        {SITE.commerce ? (
+          <a className="header-bag" href={href("/catalogue/")} data-bag-link="true" aria-label={"Bag, " + count + (count === 1 ? " item" : " items")}>
+            <span className="header-bag__label">Bag</span>
+            <span className="header-bag__count" data-bag-header-count={count}>{count}</span>
+          </a>
+        ) : null}
       </div>
       {current ? <span className="site-header__progress" aria-hidden="true" /> : null}
     </header>
@@ -264,7 +319,7 @@ export default function PageLayout({ page }) {
     return null;
   }
   const first = page.sections[0];
-  const firstIsLead = first && (first.kind === "hero" || first.kind === "article");
+  const firstIsLead = first && (first.kind === "hero" || first.kind === "article" || first.kind === "product");
   const body = (
     <>
       {firstIsLead ? null : (
@@ -315,6 +370,8 @@ import Article from "./Article.jsx";
 import Topics from "./Topics.jsx";
 import CodeBlock from "./CodeBlock.jsx";
 import Pager from "./Pager.jsx";
+import Collections from "./Collections.jsx";
+import ProductDetail from "./ProductDetail.jsx";
 
 // Every content kind the brief can emit has exactly one renderer. A kind without a
 // renderer fails generation, so this table is the contract between the two stages.
@@ -337,6 +394,8 @@ const RENDERERS = {
   topics: Topics,
   code: CodeBlock,
   pager: Pager,
+  collections: Collections,
+  product: ProductDetail,
 };
 
 export default function Section({ section, index }) {
@@ -350,6 +409,7 @@ export default function Section({ section, index }) {
 
 HERO_TEMPLATE = """import { href } from "../router.js";
 import { SITE } from "../site.js";
+import Cover from "./Cover.jsx";
 
 export default function Hero({ section, index }) {
   const Heading = index === 0 ? "h1" : "h2";
@@ -375,12 +435,23 @@ export default function Hero({ section, index }) {
           </ul>
         ) : null}
       </div>
-      <div className="hero__art" aria-hidden="true">
-        <span className="hero__art-mark">{SITE.brand.monogram}</span>
-        <span className="hero__art-orbit hero__art-orbit--one" />
-        <span className="hero__art-orbit hero__art-orbit--two" />
-        <span className="hero__art-grid" />
-      </div>
+      {section.lookbook && section.lookbook.length ? (
+        <div className="hero__lookbook" aria-label="A few pieces from the collection">
+          {section.lookbook.map((item, index) => (
+            <a className={"hero__lookbook-card hero__lookbook-card--" + index} href={href(item.route)} key={item.id}>
+              <Cover label={item.name} seed={item.id} motif={item.motif} />
+              <span className="hero__lookbook-name">{item.name}</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div className="hero__art" aria-hidden="true">
+          <span className="hero__art-mark">{SITE.brand.monogram}</span>
+          <span className="hero__art-orbit hero__art-orbit--one" />
+          <span className="hero__art-orbit hero__art-orbit--two" />
+          <span className="hero__art-grid" />
+        </div>
+      )}
     </section>
   );
 }
@@ -523,26 +594,72 @@ STATS_TEMPLATE = """export default function Stats({ section }) {
 }
 """
 
-COVER_TEMPLATE = """import { hueOf, initialOf } from "../search.js";
+COVER_TEMPLATE = """import { hueOf } from "../search.js";
 
-// Cover art is generated, not fetched: a deterministic hue per title plus its
-// initials. The site ships with no photography and requests nothing from the
-// reference, so the grid still looks composed.
-export default function Cover({ label, seed }) {
+// Original cover art, generated rather than fetched: a deterministic palette per
+// product and an abstract motif for its kind. No photography, no remote request.
+export default function Cover({ label, seed, motif = "book", large = false }) {
   const hue = hueOf(seed || label);
   return (
-    <div className="cover" style={{ "--cover-hue": hue }} aria-hidden="true">
-      <span className="cover__rules" />
-      <span className="cover__initials">{initialOf(label)}</span>
+    <div
+      className={"cover cover--" + motif + (large ? " cover--large" : "")}
+      style={{ "--cover-hue": hue }}
+      role="img"
+      aria-label={label + " — illustrated product art"}
+    >
+      <span className="cover__wash" />
+      <span className="cover__shape cover__shape--a" />
+      <span className="cover__shape cover__shape--b" />
+      <span className="cover__shape cover__shape--c" />
+      <span className="cover__stitch" />
+      <span className="cover__label">{label}</span>
     </div>
   );
 }
 """
 
+COLLECTIONS_TEMPLATE = """import { href } from "../router.js";
+
+export default function Collections({ section }) {
+  return (
+    <section className="section section--collections" data-section-kind="collections">
+      <header className="section__header">
+        <h2 className="section__title">{section.title}</h2>
+        {section.intro ? <p className="section__intro">{section.intro}</p> : null}
+      </header>
+      <div className="collection-grid">
+        {(section.items || []).map((item, index) => (
+          <a
+            className={"collection-card collection-card--" + (item.art || "default")}
+            href={href(item.route)}
+            key={item.route}
+            data-collection={item.art || index}
+          >
+            <span className="collection-card__art" aria-hidden="true">
+              <span className="collection-card__orb" />
+              <span className="collection-card__line" />
+            </span>
+            <span className="collection-card__body">
+              <span className="collection-card__index">{String(index + 1).padStart(2, "0")}</span>
+              <span className="collection-card__title">{item.label}</span>
+              <span className="collection-card__blurb">{item.blurb}</span>
+              <span className="collection-card__link">Explore →</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+"""
+
+
 PRODUCTS_TEMPLATE = """import { useMemo, useState } from "react";
 import { matches } from "../search.js";
 import Cover from "./Cover.jsx";
 import { SITE } from "../site.js";
+import { href } from "../router.js";
+import { useBag } from "./BagContext.jsx";
 
 const SORT_LABELS = {
   curated: "Curated order",
@@ -555,7 +672,7 @@ export default function Products({ section }) {
   const [query, setQuery] = useState("");
   const [shelf, setShelf] = useState("");
   const [sort, setSort] = useState("curated");
-  const [bag, setBag] = useState([]);
+  const { entries: bag, count, total, add: addToBag, step, clear: clearBag } = useBag();
   const currency = section.currency || "£";
   const shelves = section.filters || [];
 
@@ -575,29 +692,6 @@ export default function Products({ section }) {
     return copy;
   }, [section.items, query, shelf, sort]);
 
-  const count = bag.reduce((total, entry) => total + entry.count, 0);
-  const total = bag.reduce((sum, entry) => sum + entry.price * entry.count, 0);
-
-  function addToBag(item) {
-    setBag((current) => {
-      const existing = current.find((entry) => entry.id === item.id);
-      if (existing) {
-        return current.map((entry) =>
-          entry.id === item.id ? { ...entry, count: entry.count + 1 } : entry
-        );
-      }
-      return [...current, { id: item.id, name: item.name, price: item.price, count: 1 }];
-    });
-  }
-
-  function step(itemId, delta) {
-    setBag((current) =>
-      current
-        .map((entry) => (entry.id === itemId ? { ...entry, count: entry.count + delta } : entry))
-        .filter((entry) => entry.count > 0)
-    );
-  }
-
   function reset() {
     setQuery("");
     setShelf("");
@@ -606,10 +700,12 @@ export default function Products({ section }) {
 
   return (
     <section className="section section--products" data-section-kind="products">
-      <header className="section__header">
-        <h2 className="section__title">{section.title}</h2>
-        {section.intro ? <p className="section__intro">{section.intro}</p> : null}
-      </header>
+      {section.title ? (
+        <header className="section__header">
+          <h2 className="section__title">{section.title}</h2>
+          {section.intro ? <p className="section__intro">{section.intro}</p> : null}
+        </header>
+      ) : null}
 
       <div className="catalogue-tools">
         {section.search_label ? (
@@ -619,7 +715,7 @@ export default function Products({ section }) {
               type="search"
               value={query}
               data-search="products"
-              placeholder="Try a title, an author or a shelf"
+              placeholder="Try a name, a maker or a collection"
               onChange={(event) => setQuery(event.target.value)}
             />
           </label>
@@ -633,7 +729,7 @@ export default function Products({ section }) {
               data-shelf=""
               onClick={() => setShelf("")}
             >
-              All shelves
+              {section.filter_all_label || "All"}
             </button>
             {shelves.map((entry) => (
               <button
@@ -662,25 +758,27 @@ export default function Products({ section }) {
       </div>
 
       <p className="results-line" data-results-count={results.length}>
-        {results.length} of {(section.items || []).length} titles
-        {shelf ? " on " + shelf : ""}
+        {results.length} of {(section.items || []).length} {section.item_noun || "pieces"}
+        {shelf ? " in " + shelf : ""}
         {query ? " matching “" + query + "”" : ""}
       </p>
 
       {results.length === 0 ? (
         <div className="empty-state" data-empty-state="products">
-          <p>Nothing on this shelf matches that search.</p>
+          <p>Nothing here matches that search.</p>
           <button type="button" className="button button--ghost" onClick={reset}>Clear the search</button>
         </div>
       ) : (
         <div className="product-grid" data-product-count={results.length}>
           {results.map((item) => (
             <article className="product" key={item.id} data-product-id={item.id} data-product-shelf={item.category}>
-              <Cover label={item.name} seed={item.id} />
+              <a className="product__art-link" href={href(item.route)} data-product-link={item.id} aria-label={"View " + item.name}>
+                <Cover label={item.name} seed={item.id} motif={item.motif} />
+              </a>
               <div className="product__body">
                 <p className="product__shelf">{item.category}</p>
-                <h3 className="product__title">{item.name}</h3>
-                <p className="product__author">{item.author}</p>
+                <h3 className="product__title"><a href={href(item.route)} data-product-link={item.id}>{item.name}</a></h3>
+                <p className="product__author">{item.maker || item.author}</p>
                 <p className="product__blurb">{item.blurb}</p>
                 <p className="product__meta">
                   <span className="product__price" data-price={item.price}>
@@ -707,7 +805,7 @@ export default function Products({ section }) {
       )}
 
       {section.cart ? (
-        <aside className="bag" aria-label="Bag">
+        <aside className="bag" id="bag" aria-label="Bag">
           <div className="bag__header">
             <h3 className="bag__title">Your bag</h3>
             <p className="bag__summary" data-bag-count={count}>
@@ -715,7 +813,7 @@ export default function Products({ section }) {
             </p>
           </div>
           {count === 0 ? (
-            <p className="bag__empty">Titles you add appear here. Nothing is ordered and nothing is charged.</p>
+            <p className="bag__empty">Items you add appear here. Nothing is ordered and nothing is charged.</p>
           ) : (
             <>
               <ul className="bag__list">
@@ -731,7 +829,7 @@ export default function Products({ section }) {
                   </li>
                 ))}
               </ul>
-              <button type="button" className="button button--ghost button--small" data-bag-clear="true" onClick={() => setBag([])}>
+              <button type="button" className="button button--ghost button--small" data-bag-clear="true" onClick={clearBag}>
                 Empty the bag
               </button>
             </>
@@ -742,6 +840,93 @@ export default function Products({ section }) {
 
       <p className="disclaimer">{SITE.disclaimers.sample}</p>
     </section>
+  );
+}
+"""
+
+PRODUCT_DETAIL_TEMPLATE = """import { useState } from "react";
+import Cover from "./Cover.jsx";
+import { useBag } from "./BagContext.jsx";
+import { href } from "../router.js";
+import { SITE } from "../site.js";
+
+export default function ProductDetail({ section }) {
+  const item = section.product;
+  const currency = section.currency || "£";
+  const [quantity, setQuantity] = useState(1);
+  const [added, setAdded] = useState(false);
+  const { add, count } = useBag();
+  const related = section.related || [];
+
+  function addToBag() {
+    add(item, quantity);
+    setAdded(true);
+  }
+
+  return (
+    <article className="product-detail" data-product-detail={item.id} data-product-shelf={item.category}>
+      <nav className="breadcrumb" aria-label="Breadcrumb">
+        <a href={href("/")}>Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={href("/catalogue/")}>Shop</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{item.name}</span>
+      </nav>
+
+      <div className="product-detail__grid">
+        <div className="product-detail__gallery">
+          <Cover label={item.name} seed={item.id} motif={item.motif} large />
+          <p className="product-detail__art-note">Original illustrated artwork. Every piece is finished by hand, so small variations are part of it.</p>
+        </div>
+        <div className="product-detail__info">
+          <p className="product-detail__eyebrow">{item.category}</p>
+          <h1 className="product-detail__title">{item.name}</h1>
+          <p className="product-detail__maker">Made by {item.maker || item.author}</p>
+          <p className="product-detail__price" data-price={item.price}>{currency}{item.price.toFixed(2)}</p>
+          <p className="product-detail__blurb">{item.blurb}</p>
+          <ul className="product-detail__details">
+            {(section.details || []).map((detail) => <li key={detail}>{detail}</li>)}
+          </ul>
+          <div className="product-detail__buy">
+            <div className="quantity" role="group" aria-label="Quantity">
+              <button type="button" data-quantity="down" aria-label="One fewer" onClick={() => setQuantity((value) => Math.max(1, value - 1))}>−</button>
+              <span data-quantity-value={quantity}>{quantity}</span>
+              <button type="button" data-quantity="up" aria-label="One more" onClick={() => setQuantity((value) => Math.min(9, value + 1))}>+</button>
+            </div>
+            <button type="button" className="button button--large" data-add-id={item.id} onClick={addToBag}>Add to bag</button>
+          </div>
+          {added ? (
+            <p className="product-detail__added" data-added-status={item.id}>
+              Added to your bag. <a href={href("/catalogue/") + "#bag"}>View the bag ({count})</a>
+            </p>
+          ) : null}
+          <p className="product-detail__note">{SITE.disclaimers.bag}</p>
+        </div>
+      </div>
+
+      {related.length ? (
+        <section className="product-detail__related">
+          <header className="section__header">
+            <h2 className="section__title">Goes well with</h2>
+            <p className="section__intro">More pieces from the same small collection.</p>
+          </header>
+          <div className="product-grid">
+            {related.map((entry) => (
+              <article className="product" key={entry.id} data-related-id={entry.id}>
+                <a className="product__art-link" href={href(entry.route)} aria-label={"View " + entry.name}>
+                  <Cover label={entry.name} seed={entry.id} motif={entry.motif} />
+                </a>
+                <div className="product__body">
+                  <p className="product__shelf">{entry.category}</p>
+                  <h3 className="product__title"><a href={href(entry.route)}>{entry.name}</a></h3>
+                  <p className="product__price">{currency}{entry.price.toFixed(2)}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </article>
   );
 }
 """
@@ -1407,6 +1592,7 @@ def site_payload(brief):
         "briefId": brief.get("brief_id", ""),
         "category": site.get("category", ""),
         "categoryLabel": site.get("category_label", ""),
+        "commerce": site.get("category") == "ecommerce",
         "language": site.get("language", "en"),
         "brand": {
             "name": brand.get("name", ""),
@@ -3190,6 +3376,247 @@ code {
   }
 }
 
+/* Storefront surfaces ------------------------------------------------------ */
+.hero__lookbook {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--color-raised), var(--color-sunken));
+}
+
+.hero__lookbook-card {
+  display: grid;
+  gap: 0.45rem;
+  color: inherit;
+  text-decoration: none;
+  transform: rotate(-1.4deg);
+}
+
+.hero__lookbook-card--1 { transform: translateY(-0.6rem) rotate(0.8deg); }
+.hero__lookbook-card--2 { transform: rotate(1.8deg); }
+.hero__lookbook-card:hover { transform: translateY(-0.35rem) rotate(0deg); }
+
+.hero__lookbook-name {
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.header-bag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-ink);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.header-bag:hover { border-color: var(--color-accent); }
+
+.header-bag__count {
+  min-width: 1.35rem;
+  height: 1.35rem;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.68rem;
+}
+
+.cover {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(155deg, hsl(var(--cover-hue) 62% 93%), hsl(var(--cover-hue) 45% 80%));
+  border: 1px solid hsl(var(--cover-hue) 28% 76% / 0.7);
+}
+
+.cover--large { aspect-ratio: 1 / 1; }
+
+.cover__wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 28% 18%, hsl(var(--cover-hue) 90% 97% / 0.9), transparent 52%);
+}
+
+.cover__shape, .cover__stitch, .cover__label { position: absolute; }
+
+.cover__stitch {
+  inset: 0.55rem;
+  border: 1px dashed hsl(var(--cover-hue) 35% 42% / 0.34);
+  border-radius: calc(var(--radius-sm) / 1.7);
+}
+
+.cover__label {
+  left: 0.8rem;
+  right: 0.8rem;
+  bottom: 0.75rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: hsl(var(--cover-hue) 48% 24%);
+  line-height: 1.3;
+}
+
+.cover--doll .cover__shape--a {
+  width: 38%; aspect-ratio: 1; border-radius: 50%; left: 31%; top: 24%;
+  background: hsl(var(--cover-hue) 55% 92%);
+  box-shadow: 0 0 0 2px hsl(var(--cover-hue) 45% 30% / 0.28);
+}
+.cover--doll .cover__shape--a::after {
+  content: ""; position: absolute; left: 28%; right: 28%; top: 38%; height: 38%;
+  border-radius: 0 0 46% 46%; background: hsl(var(--cover-hue) 45% 32%);
+}
+.cover--doll .cover__shape--b, .cover--doll .cover__shape--c {
+  width: 17%; aspect-ratio: 1; border-radius: 50%; top: 28%; background: hsl(var(--cover-hue) 50% 34%);
+}
+.cover--doll .cover__shape--b { left: 17%; }
+.cover--doll .cover__shape--c { right: 17%; }
+
+.cover--box .cover__shape--a {
+  width: 58%; height: 43%; left: 21%; bottom: 22%; border-radius: 0.35rem;
+  background: hsl(var(--cover-hue) 45% 86%);
+  box-shadow: 0 -0.55rem 0 -0.08rem hsl(var(--cover-hue) 45% 74%);
+}
+.cover--box .cover__shape--b { width: 8%; height: 43%; left: 46%; bottom: 22%; background: hsl(var(--cover-hue) 58% 42% / 0.9); }
+.cover--box .cover__shape--c { width: 30%; height: 10%; left: 35%; bottom: 48%; background: hsl(var(--cover-hue) 58% 42% / 0.9); }
+
+.cover--dress .cover__shape--a {
+  width: 38%; aspect-ratio: 1 / 0.75; left: 31%; top: 25%; border-radius: 45% 45% 8% 8%;
+  background: hsl(var(--cover-hue) 45% 90%);
+}
+.cover--dress .cover__shape--b {
+  width: 62%; aspect-ratio: 1 / 0.9; left: 19%; bottom: 18%;
+  clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%); background: hsl(var(--cover-hue) 52% 52% / 0.85);
+}
+.cover--dress .cover__shape--c { width: 54%; height: 2px; left: 23%; top: 39%; background: hsl(var(--cover-hue) 50% 30% / 0.55); }
+
+.cover--star .cover__shape--a {
+  width: 34%; aspect-ratio: 1; left: 33%; top: 28%; background: hsl(var(--cover-hue) 72% 99% / 0.9);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 94%, 50% 71%, 21% 94%, 32% 57%, 2% 35%, 39% 35%);
+}
+.cover--star .cover__shape--b, .cover--star .cover__shape--c {
+  width: 10%; aspect-ratio: 1; border-radius: 50%; background: hsl(var(--cover-hue) 55% 40%);
+}
+.cover--star .cover__shape--b { left: 20%; top: 22%; }
+.cover--star .cover__shape--c { right: 18%; bottom: 30%; }
+
+.cover--book .cover__shape--a {
+  inset: 8% 12% 8% 18%; background: hsl(var(--cover-hue) 55% 94%);
+  border-left: 0.45rem solid hsl(var(--cover-hue) 55% 42%);
+}
+.cover--book .cover__shape--b { width: 52%; height: 2px; left: 28%; top: 42%; background: hsl(var(--cover-hue) 40% 40% / 0.55); }
+.cover--book .cover__shape--c { width: 34%; height: 2px; left: 28%; top: 48%; background: hsl(var(--cover-hue) 40% 40% / 0.35); }
+
+.product__art-link { display: block; text-decoration: none; }
+
+.product__title a { color: inherit; text-decoration: none; }
+.product__title a:hover { color: var(--color-accent-text); }
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.collection-card {
+  display: grid;
+  grid-template-rows: 11rem auto;
+  --card-hue: 330;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-raised);
+  color: inherit;
+  text-decoration: none;
+}
+
+.collection-card:hover { border-color: var(--color-accent); }
+
+.collection-card__art {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, hsl(var(--card-hue) 55% 95%), hsl(var(--card-hue) 40% 88%));
+}
+
+.collection-card--dolls { --card-hue: 330; }
+.collection-card--wardrobe { --card-hue: 155; }
+.collection-card--keepsake-boxes { --card-hue: 38; }
+
+.collection-card__orb {
+  position: absolute;
+  width: 11rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 30%, hsl(var(--card-hue) 70% 97%), hsl(var(--card-hue) 45% 68%));
+  opacity: 0.85;
+}
+
+.collection-card__line {
+  position: absolute;
+  inset: 18% 22%;
+  border: 1px solid var(--color-accent-text);
+  border-color: hsl(var(--card-hue) 40% 32%);
+  border-radius: 45% 45% 8% 8%;
+  opacity: 0.45;
+}
+
+.collection-card--dolls .collection-card__orb { border-radius: 50% 50% 44% 44%; }
+.collection-card--wardrobe .collection-card__orb { border-radius: 8% 8% 42% 42%; }
+.collection-card--keepsake-boxes .collection-card__orb { border-radius: 0.6rem; }
+
+.collection-card__body { display: grid; gap: 0.45rem; padding: var(--space-md); align-content: start; }
+.collection-card__index { font-size: var(--text-xs); letter-spacing: 0.16em; color: var(--color-accent-text); font-weight: 700; }
+.collection-card__title { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; }
+.collection-card__blurb { color: var(--color-muted); font-size: var(--text-sm); }
+.collection-card__link { margin-top: 0.3rem; font-weight: 700; font-size: var(--text-sm); color: var(--color-accent-text); }
+
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-lg); }
+.breadcrumb a { color: var(--color-muted); }
+
+.product-detail__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.product-detail__gallery { display: grid; gap: var(--space-sm); }
+.product-detail__art-note { font-size: var(--text-xs); color: var(--color-muted); max-width: 34rem; }
+.product-detail__info { display: grid; gap: var(--space-sm); align-content: start; }
+.product-detail__eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--text-xs); color: var(--color-accent-text); font-weight: 700; }
+.product-detail__title { font-size: clamp(var(--text-xl), 5vw, var(--text-2xl)); }
+.product-detail__maker { color: var(--color-muted); font-size: var(--text-sm); }
+.product-detail__price { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; }
+.product-detail__blurb { font-size: var(--text-md); max-width: 38rem; }
+.product-detail__details { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; color: var(--color-muted); font-size: var(--text-sm); }
+.product-detail__buy { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin-top: var(--space-xs); }
+.product-detail__added { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 600; }
+.product-detail__note { font-size: var(--text-xs); color: var(--color-muted); }
+
+.quantity { display: inline-flex; align-items: center; border: 1px solid var(--color-border); border-radius: 999px; overflow: hidden; }
+.quantity button { width: 2.5rem; height: 2.9rem; border: 0; background: transparent; color: var(--color-ink); font-size: 1.1rem; cursor: pointer; }
+.quantity span { min-width: 2rem; text-align: center; font-weight: 700; }
+.button--large { padding: 0.9rem 1.6rem; }
+
+.product-detail__related { margin-top: var(--space-2xl); display: grid; gap: var(--space-lg); }
+
 @media (max-width: __TABLET__px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -3293,6 +3720,40 @@ code {
     grid-column: 1 / -1;
     color: var(--color-muted);
   }
+
+  .product-detail__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__lookbook {
+    gap: 0.4rem;
+    padding: 0.55rem;
+  }
+
+  .hero__lookbook-name {
+    display: none;
+  }
+
+  .collection-card {
+    grid-template-columns: 7.5rem 1fr;
+    grid-template-rows: auto;
+  }
+
+  .collection-card__art {
+    min-height: 9rem;
+  }
+
+  .product-detail__related {
+    margin-top: var(--space-xl);
+  }
+
+  .header-bag__label {
+    display: none;
+  }
 }
 """
 
@@ -3322,6 +3783,9 @@ def frontend_files(brief):
         "frontend/src/components/Stats.jsx": STATS_TEMPLATE,
         "frontend/src/components/Cover.jsx": COVER_TEMPLATE,
         "frontend/src/components/Products.jsx": PRODUCTS_TEMPLATE,
+        "frontend/src/components/ProductDetail.jsx": PRODUCT_DETAIL_TEMPLATE,
+        "frontend/src/components/Collections.jsx": COLLECTIONS_TEMPLATE,
+        "frontend/src/components/BagContext.jsx": BAG_CONTEXT_TEMPLATE,
         "frontend/src/components/Articles.jsx": ARTICLES_TEMPLATE,
         "frontend/src/components/Modules.jsx": MODULES_TEMPLATE,
         "frontend/src/components/Releases.jsx": RELEASES_TEMPLATE,

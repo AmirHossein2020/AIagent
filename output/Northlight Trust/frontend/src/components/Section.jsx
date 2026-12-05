@@ -12,6 +12,12 @@ import Modules from "./Modules.jsx";
 import Releases from "./Releases.jsx";
 import ContactForm from "./ContactForm.jsx";
 import Newsletter from "./Newsletter.jsx";
+import Article from "./Article.jsx";
+import Topics from "./Topics.jsx";
+import CodeBlock from "./CodeBlock.jsx";
+import Pager from "./Pager.jsx";
+import Collections from "./Collections.jsx";
+import ProductDetail from "./ProductDetail.jsx";
 
 // Every content kind the brief can emit has exactly one renderer. A kind without a
 // renderer fails generation, so this table is the contract between the two stages.
@@ -30,6 +36,12 @@ const RENDERERS = {
   releases: Releases,
   contact: ContactForm,
   newsletter: Newsletter,
+  article: Article,
+  topics: Topics,
+  code: CodeBlock,
+  pager: Pager,
+  collections: Collections,
+  product: ProductDetail,
 };
 
 export default function Section({ section, index }) {

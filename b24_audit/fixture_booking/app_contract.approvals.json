@@ -1,0 +1,103 @@
+{
+  "approval_version": "2.1",
+  "approvals": [
+    {
+      "approval_id": "apr-b24-architecture",
+      "approval_version": "2.1",
+      "approved_at": "2026-12-02T12:00:00+00:00",
+      "approved_by": "owner@b24.test",
+      "capability_ids": [],
+      "explicit_approval": true,
+      "field_paths": [],
+      "operation_confirmations": {},
+      "operation_ids": [],
+      "payload_sha256": "961507341ebd2451ff009e70f5c90276baa08bbc94a81abd47deb28215ea6de9",
+      "plan_sha256": "f31f09152517672b4cfe5408af910c2b998a69d7dc7b081dc5de4cda1dbb0138",
+      "resource_ids": [],
+      "scope": "the controlled B2.4 fixture contract",
+      "site": "http://127.0.0.1:14235",
+      "statement": "Approved exactly as described in this record (B2.4 test owner).",
+      "subject_hashes": {},
+      "type": "architecture",
+      "workflow_ids": []
+    },
+    {
+      "approval_id": "apr-b24-authentication",
+      "approval_version": "2.1",
+      "approved_at": "2026-12-02T12:00:00+00:00",
+      "approved_by": "owner@b24.test",
+      "capability_ids": [],
+      "explicit_approval": true,
+      "field_paths": [],
+      "operation_confirmations": {},
+      "operation_ids": [],
+      "payload_sha256": "961507341ebd2451ff009e70f5c90276baa08bbc94a81abd47deb28215ea6de9",
+      "plan_sha256": "f31f09152517672b4cfe5408af910c2b998a69d7dc7b081dc5de4cda1dbb0138",
+      "resource_ids": [],
+      "scope": "the controlled B2.4 fixture contract",
+      "site": "http://127.0.0.1:14235",
+      "statement": "Approved exactly as described in this record (B2.4 test owner).",
+      "subject_hashes": {
+        "access_sha256": "91a8b3e9293102ad0eef6f0bf93dfd7b81bdb3f6e1990e172833acebdf03fbb1"
+      },
+      "type": "authentication",
+      "workflow_ids": []
+    },
+    {
+      "approval_id": "apr-b24-schema",
+      "approval_version": "2.1",
+      "approved_at": "2026-12-02T12:00:00+00:00",
+      "approved_by": "owner@b24.test",
+      "capability_ids": [],
+      "explicit_approval": true,
+      "field_paths": [],
+      "operation_confirmations": {
+        "booking.create": "70a6d1d82aad18ba7eccd767afdd61c813eb74d26736b42e890b61c3aea432b9",
+        "booking.transition": "78caa0d6befbba5208e97c6609f6b4fcbcecbb7952079dce7c5f171251fef6c1",
+        "booking.update": "493ee4e2f4d4cfb17230ceba2f98a2a1d13f2e4c4d3adbd51de80792b870eaeb"
+      },
+      "operation_ids": [
+        "booking.create",
+        "booking.transition",
+        "booking.update"
+      ],
+      "payload_sha256": "961507341ebd2451ff009e70f5c90276baa08bbc94a81abd47deb28215ea6de9",
+      "plan_sha256": "f31f09152517672b4cfe5408af910c2b998a69d7dc7b081dc5de4cda1dbb0138",
+      "resource_ids": [
+        "res.booking"
+      ],
+      "scope": "the controlled B2.4 fixture contract",
+      "site": "http://127.0.0.1:14235",
+      "statement": "Approved exactly as described in this record (B2.4 test owner).",
+      "subject_hashes": {
+        "schema_sha256": "7cde1e83a7c8837b391bad3a752536e8b68ec3ae56ce5f354dded59fe08005b3"
+      },
+      "type": "schema",
+      "workflow_ids": []
+    },
+    {
+      "approval_id": "apr-b24-workflow",
+      "approval_version": "2.1",
+      "approved_at": "2026-12-02T12:00:00+00:00",
+      "approved_by": "owner@b24.test",
+      "capability_ids": [],
+      "explicit_approval": true,
+      "field_paths": [],
+      "operation_confirmations": {},
+      "operation_ids": [],
+      "payload_sha256": "961507341ebd2451ff009e70f5c90276baa08bbc94a81abd47deb28215ea6de9",
+      "plan_sha256": "f31f09152517672b4cfe5408af910c2b998a69d7dc7b081dc5de4cda1dbb0138",
+      "resource_ids": [],
+      "scope": "the controlled B2.4 fixture contract",
+      "site": "http://127.0.0.1:14235",
+      "statement": "Approved exactly as described in this record (B2.4 test owner).",
+      "subject_hashes": {
+        "workflow_sha256": "c5fe8ef81131449d2ab4464ca764d98ab2f4eeee44dacc04d60a1740069085f0"
+      },
+      "type": "workflow",
+      "workflow_ids": [
+        "wf.booking"
+      ]
+    }
+  ]
+}

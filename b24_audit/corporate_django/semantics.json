@@ -1,0 +1,767 @@
+{
+  "semantics_version": "1.0",
+  "analyzer": "site_semantics/1.0",
+  "source": {
+    "plan_id": "wplan-90b59a811603",
+    "reconstruction_id": "rec-543bc46e18a1",
+    "url": "https://www.djangoproject.com/",
+    "origin": "https://www.djangoproject.com",
+    "plan_version": "1.0",
+    "spec_version": "1.0",
+    "project_name": "The web framework for perfectionists with deadlines Django"
+  },
+  "inspection_sufficiency": {
+    "status": "partial",
+    "pages_visited": 8,
+    "pages_skipped": 169,
+    "limits_hit": [],
+    "skip_reasons": [
+      "binary",
+      "cross_origin",
+      "depth",
+      "nofollow",
+      "page_limit"
+    ],
+    "coverage_ratio": 0.045,
+    "negative_conclusion_allowed": false,
+    "reasons": [
+      "169 discovered destination(s) were not inspected (binary, cross_origin, depth, nofollow, page_limit)"
+    ]
+  },
+  "intent": {
+    "commerce": false,
+    "cart_affordance": false,
+    "booking": false,
+    "editorial": false
+  },
+  "evidence_index": {
+    "ev-0001": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/community/",
+      "page_id": "page-community",
+      "excerpt": "Search q search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0002": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/download/",
+      "page_id": "page-download",
+      "excerpt": "Search q search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0003": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/foundation/",
+      "page_id": "page-foundation",
+      "excerpt": "Search q search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0004": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/fundraising/",
+      "page_id": "page-fundraising",
+      "excerpt": "Search q search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0005": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/",
+      "page_id": "page-root",
+      "excerpt": "Search q search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0006": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/sponsor/",
+      "page_id": "page-sponsor",
+      "excerpt": "Search q search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0007": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/start/overview/",
+      "page_id": "page-start-overview",
+      "excerpt": "Search q search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0008": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/weblog/",
+      "page_id": "page-weblog",
+      "excerpt": "Search q search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0009": {
+      "kind": "selector",
+      "ref": "html > body > header > div > div > search > form > button",
+      "page": "https://www.djangoproject.com/community/",
+      "page_id": "page-community",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0010": {
+      "kind": "selector",
+      "ref": "html > body > header > div > div > search > form > button",
+      "page": "https://www.djangoproject.com/download/",
+      "page_id": "page-download",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0011": {
+      "kind": "selector",
+      "ref": "html > body > header > div > div > search > form > button",
+      "page": "https://www.djangoproject.com/foundation/",
+      "page_id": "page-foundation",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0012": {
+      "kind": "selector",
+      "ref": "html > body > header > div > div > search > form > button",
+      "page": "https://www.djangoproject.com/fundraising/",
+      "page_id": "page-fundraising",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0013": {
+      "kind": "selector",
+      "ref": "html > body > header > div > div > search > form > button",
+      "page": "https://www.djangoproject.com/",
+      "page_id": "page-root",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0014": {
+      "kind": "selector",
+      "ref": "html > body > header > div > div > search > form > button",
+      "page": "https://www.djangoproject.com/sponsor/",
+      "page_id": "page-sponsor",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0015": {
+      "kind": "selector",
+      "ref": "html > body > header > div > div > search > form > button",
+      "page": "https://www.djangoproject.com/start/overview/",
+      "page_id": "page-start-overview",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0016": {
+      "kind": "selector",
+      "ref": "html > body > header > div > div > search > form > button",
+      "page": "https://www.djangoproject.com/weblog/",
+      "page_id": "page-weblog",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0017": {
+      "kind": "page",
+      "ref": "https://www.djangoproject.com/community/",
+      "page": "https://www.djangoproject.com/community/",
+      "page_id": "page-community",
+      "excerpt": "/community/",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    },
+    "ev-0018": {
+      "kind": "page",
+      "ref": "https://www.djangoproject.com/download/",
+      "page": "https://www.djangoproject.com/download/",
+      "page_id": "page-download",
+      "excerpt": "/download/",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    },
+    "ev-0019": {
+      "kind": "page",
+      "ref": "https://www.djangoproject.com/foundation/",
+      "page": "https://www.djangoproject.com/foundation/",
+      "page_id": "page-foundation",
+      "excerpt": "/foundation/",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    },
+    "ev-0020": {
+      "kind": "page",
+      "ref": "https://www.djangoproject.com/fundraising/",
+      "page": "https://www.djangoproject.com/fundraising/",
+      "page_id": "page-fundraising",
+      "excerpt": "/fundraising/",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    },
+    "ev-0021": {
+      "kind": "page",
+      "ref": "https://www.djangoproject.com/",
+      "page": "https://www.djangoproject.com/",
+      "page_id": "page-root",
+      "excerpt": "/",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    },
+    "ev-0022": {
+      "kind": "page",
+      "ref": "https://www.djangoproject.com/sponsor/",
+      "page": "https://www.djangoproject.com/sponsor/",
+      "page_id": "page-sponsor",
+      "excerpt": "/sponsor/",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    },
+    "ev-0023": {
+      "kind": "page",
+      "ref": "https://www.djangoproject.com/start/overview/",
+      "page": "https://www.djangoproject.com/start/overview/",
+      "page_id": "page-start-overview",
+      "excerpt": "/start/overview/",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    },
+    "ev-0024": {
+      "kind": "page",
+      "ref": "https://www.djangoproject.com/weblog/",
+      "page": "https://www.djangoproject.com/weblog/",
+      "page_id": "page-weblog",
+      "excerpt": "/weblog/",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    },
+    "ev-0025": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/community/",
+      "page_id": "page-community",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_FORM",
+      "group": "search"
+    },
+    "ev-0026": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/download/",
+      "page_id": "page-download",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_FORM",
+      "group": "search"
+    },
+    "ev-0027": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/foundation/",
+      "page_id": "page-foundation",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_FORM",
+      "group": "search"
+    },
+    "ev-0028": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/fundraising/",
+      "page_id": "page-fundraising",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_FORM",
+      "group": "search"
+    },
+    "ev-0029": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/",
+      "page_id": "page-root",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_FORM",
+      "group": "search"
+    },
+    "ev-0030": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/sponsor/",
+      "page_id": "page-sponsor",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_FORM",
+      "group": "search"
+    },
+    "ev-0031": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/start/overview/",
+      "page_id": "page-start-overview",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_FORM",
+      "group": "search"
+    },
+    "ev-0032": {
+      "kind": "form",
+      "ref": "https://docs.djangoproject.com/en/6.1/search/",
+      "page": "https://www.djangoproject.com/weblog/",
+      "page_id": "page-weblog",
+      "excerpt": "Search",
+      "signal": "S_SEARCH_FORM",
+      "group": "search"
+    }
+  },
+  "entities": [],
+  "relationships": [],
+  "capabilities": [
+    {
+      "id": "cap.browse_listing",
+      "name": "browse_listing",
+      "label": "browse a listing",
+      "kind": "affordance",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "signal_groups": [
+        "listing_shape"
+      ],
+      "evidence": [
+        "ev-0017",
+        "ev-0018",
+        "ev-0019",
+        "ev-0020",
+        "ev-0021",
+        "ev-0022",
+        "ev-0023",
+        "ev-0024"
+      ],
+      "page_ids": [
+        "page-community",
+        "page-download",
+        "page-foundation",
+        "page-fundraising",
+        "page-root",
+        "page-sponsor",
+        "page-start-overview",
+        "page-weblog"
+      ],
+      "signals": [
+        {
+          "signal": "S_UNIFORM_LISTING",
+          "group": "listing_shape",
+          "weight": 3,
+          "matches": [
+            "10 items",
+            "21 items",
+            "13 items",
+            "10 items",
+            "10 items",
+            "10 items",
+            "10 items",
+            "10 items"
+          ],
+          "evidence": [
+            "ev-0017",
+            "ev-0018",
+            "ev-0019",
+            "ev-0020",
+            "ev-0021",
+            "ev-0022",
+            "ev-0023",
+            "ev-0024"
+          ],
+          "page_ids": [
+            "page-community",
+            "page-download",
+            "page-foundation",
+            "page-fundraising",
+            "page-root",
+            "page-sponsor",
+            "page-start-overview",
+            "page-weblog"
+          ],
+          "element_level": false
+        }
+      ],
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported",
+      "counters": []
+    },
+    {
+      "id": "cap.form_submission",
+      "name": "form_submission",
+      "label": "submit a form",
+      "kind": "requirement",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "signal_groups": [],
+      "evidence": [],
+      "page_ids": [],
+      "signals": [],
+      "explanation": "forms were described from the DOM and never submitted, so validation behaviour and any server effect are unknown",
+      "requires_assumption": false,
+      "assumption_id": "",
+      "assumption_status": "unsupported",
+      "permitted_resources": [],
+      "counters": []
+    },
+    {
+      "id": "cap.search",
+      "name": "search",
+      "label": "search",
+      "kind": "affordance",
+      "classification": "OBSERVED",
+      "basis": "observed",
+      "confidence": 1.0,
+      "signal_groups": [
+        "search"
+      ],
+      "evidence": [
+        "ev-0001",
+        "ev-0009",
+        "ev-0002",
+        "ev-0010",
+        "ev-0003",
+        "ev-0011",
+        "ev-0004",
+        "ev-0012",
+        "ev-0005",
+        "ev-0013",
+        "ev-0006",
+        "ev-0014",
+        "ev-0007",
+        "ev-0015",
+        "ev-0008",
+        "ev-0016",
+        "ev-0025",
+        "ev-0026",
+        "ev-0027",
+        "ev-0028",
+        "ev-0029",
+        "ev-0030",
+        "ev-0031",
+        "ev-0032"
+      ],
+      "page_ids": [
+        "page-community",
+        "page-download",
+        "page-foundation",
+        "page-fundraising",
+        "page-root",
+        "page-sponsor",
+        "page-start-overview",
+        "page-weblog"
+      ],
+      "signals": [
+        {
+          "signal": "S_SEARCH_CONTROL",
+          "group": "search",
+          "weight": 3,
+          "matches": [
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search"
+          ],
+          "evidence": [
+            "ev-0001",
+            "ev-0009",
+            "ev-0002",
+            "ev-0010",
+            "ev-0003",
+            "ev-0011",
+            "ev-0004",
+            "ev-0012",
+            "ev-0005",
+            "ev-0013",
+            "ev-0006",
+            "ev-0014",
+            "ev-0007",
+            "ev-0015",
+            "ev-0008",
+            "ev-0016"
+          ],
+          "page_ids": [
+            "page-community",
+            "page-download",
+            "page-foundation",
+            "page-fundraising",
+            "page-root",
+            "page-sponsor",
+            "page-start-overview",
+            "page-weblog"
+          ],
+          "element_level": true
+        },
+        {
+          "signal": "S_SEARCH_FORM",
+          "group": "search",
+          "weight": 3,
+          "matches": [
+            "https://docs.djangoproject.com/en/6.1/search/",
+            "https://docs.djangoproject.com/en/6.1/search/",
+            "https://docs.djangoproject.com/en/6.1/search/",
+            "https://docs.djangoproject.com/en/6.1/search/",
+            "https://docs.djangoproject.com/en/6.1/search/",
+            "https://docs.djangoproject.com/en/6.1/search/",
+            "https://docs.djangoproject.com/en/6.1/search/",
+            "https://docs.djangoproject.com/en/6.1/search/"
+          ],
+          "evidence": [
+            "ev-0025",
+            "ev-0026",
+            "ev-0027",
+            "ev-0028",
+            "ev-0029",
+            "ev-0030",
+            "ev-0031",
+            "ev-0032"
+          ],
+          "page_ids": [
+            "page-community",
+            "page-download",
+            "page-foundation",
+            "page-fundraising",
+            "page-root",
+            "page-sponsor",
+            "page-start-overview",
+            "page-weblog"
+          ],
+          "element_level": true
+        }
+      ],
+      "explanation": "a control or form was recorded by the inspection; its effect was not exercised",
+      "counters": []
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf.browse_listing",
+      "name": "browse a listing",
+      "kind": "workflow_candidate",
+      "classification": "OBSERVED",
+      "basis": "observed",
+      "confidence": 1.0,
+      "status": "complete",
+      "steps": [
+        {
+          "order": 1,
+          "kind": "listing",
+          "route": "/community/",
+          "page_id": "page-community",
+          "observed": true,
+          "classification": "OBSERVED",
+          "explanation": ""
+        }
+      ],
+      "evidence": [
+        "ev-0017"
+      ],
+      "explanation": "a page renders a long, repeated list of items",
+      "derived_from": [
+        "cap.browse_listing",
+        "cap.form_submission",
+        "cap.search"
+      ]
+    },
+    {
+      "id": "wf.search",
+      "name": "search the site",
+      "kind": "workflow_candidate",
+      "classification": "OBSERVED",
+      "basis": "observed",
+      "confidence": 1.0,
+      "status": "complete",
+      "steps": [
+        {
+          "order": 1,
+          "kind": "search",
+          "route": "https://docs.djangoproject.com/en/6.1/search/",
+          "page_id": "page-community",
+          "observed": true,
+          "classification": "OBSERVED",
+          "explanation": "a search control was observed"
+        }
+      ],
+      "evidence": [
+        "ev-0001",
+        "ev-0009",
+        "ev-0002",
+        "ev-0010",
+        "ev-0003",
+        "ev-0011",
+        "ev-0004",
+        "ev-0012",
+        "ev-0005",
+        "ev-0013",
+        "ev-0006",
+        "ev-0014",
+        "ev-0007",
+        "ev-0015",
+        "ev-0008",
+        "ev-0016",
+        "ev-0025",
+        "ev-0026",
+        "ev-0027",
+        "ev-0028",
+        "ev-0029",
+        "ev-0030",
+        "ev-0031",
+        "ev-0032"
+      ],
+      "explanation": "a search affordance is present",
+      "derived_from": [
+        "cap.browse_listing",
+        "cap.form_submission",
+        "cap.search"
+      ]
+    }
+  ],
+  "unknown_ledger": [
+    {
+      "scope": "affordance",
+      "capability": "cap.account_authentication",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'sign in' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.add_to_cart",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'add an item to a basket' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.availability_query",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'ask about availability' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.browse_listing",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "evidence": [
+        "ev-0017",
+        "ev-0018",
+        "ev-0019",
+        "ev-0020",
+        "ev-0021",
+        "ev-0022",
+        "ev-0023",
+        "ev-0024"
+      ]
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.cms_authoring",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'author content' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.contact_form",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'send a contact message' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.newsletter_signup",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'subscribe to a newsletter' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.user_content_write",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'submit visitor content' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "intent",
+      "capability": "cap.availability_query",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "no availability or reservation affordance was observed Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "intent",
+      "capability": "cap.commerce_entry",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "no purchase journey was observed Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "requirement",
+      "capability": "cap.form_submission",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "forms were described from the DOM and never submitted, so validation behaviour and any server effect are unknown Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "evidence": []
+    }
+  ],
+  "assumptions": {
+    "ledger_version": "1.0",
+    "approved": [],
+    "rejected": []
+  },
+  "counters": [],
+  "methods": {
+    "evidence": "every finding cites recorded inspection evidence; element evidence is confidence 1.0",
+    "inference": "two independent signal groups are required; one group stays unsupported",
+    "requirements": "unobserved behaviour is a product requirement and needs explicit approval",
+    "absence": "absence is concluded only when inspection sufficiency allows it",
+    "vision": "roles are deterministic; no model was consulted"
+  },
+  "provenance_summary": {
+    "findings": 5,
+    "observed": 3,
+    "strongly_inferred": 0,
+    "essential_requirements": 0,
+    "unsupported": 2,
+    "evidence_citations": 32,
+    "evidence_entries": 32,
+    "unknowns": 11,
+    "conclusive_absences": 0
+  }
+}

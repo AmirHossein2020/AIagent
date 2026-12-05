@@ -1,5 +1,6 @@
 import { href } from "../router.js";
 import { SITE } from "../site.js";
+import Cover from "./Cover.jsx";
 
 export default function Hero({ section, index }) {
   const Heading = index === 0 ? "h1" : "h2";
@@ -25,12 +26,23 @@ export default function Hero({ section, index }) {
           </ul>
         ) : null}
       </div>
-      <div className="hero__art" aria-hidden="true">
-        <span className="hero__art-mark">{SITE.brand.monogram}</span>
-        <span className="hero__art-orbit hero__art-orbit--one" />
-        <span className="hero__art-orbit hero__art-orbit--two" />
-        <span className="hero__art-grid" />
-      </div>
+      {section.lookbook && section.lookbook.length ? (
+        <div className="hero__lookbook" aria-label="A few pieces from the collection">
+          {section.lookbook.map((item, index) => (
+            <a className={"hero__lookbook-card hero__lookbook-card--" + index} href={href(item.route)} key={item.id}>
+              <Cover label={item.name} seed={item.id} motif={item.motif} />
+              <span className="hero__lookbook-name">{item.name}</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div className="hero__art" aria-hidden="true">
+          <span className="hero__art-mark">{SITE.brand.monogram}</span>
+          <span className="hero__art-orbit hero__art-orbit--one" />
+          <span className="hero__art-orbit hero__art-orbit--two" />
+          <span className="hero__art-grid" />
+        </div>
+      )}
     </section>
   );
 }

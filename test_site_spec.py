@@ -670,5 +670,82 @@ class HostileInputTests(unittest.TestCase):
         self.assertEqual(spec["design"]["type_scale"][0]["weight"], "")
 
 
+class WriteAffordanceTests(unittest.TestCase):
+    """A POST to a JSON API is a write affordance, whatever its noun.
+
+    The authoring-label rule only knew content vocabulary, so an order, booking or
+    member form was invisible and its family could never carry fields. That made
+    the backend path unreachable for every non-CMS site (B2.4, scenarios C-F).
+    """
+
+    def _spec(self, form):
+        base = "https://orders.example.test/"
+        return build_spec(
+            fx.inspection(
+                [
+                    fx.page(
+                        base + "orders/",
+                        title="Orders",
+                        canonical="/orders/",
+                        sections=[fx.section("main .orders", heading="h1: Orders", index=0)],
+                        lists=[fx.item_list(css="main ul.orders", item_count=8)],
+                    ),
+                    fx.page(
+                        base + "orders/new/",
+                        title="New order",
+                        canonical="/orders/new/",
+                        depth=1,
+                        discovered_on=base + "orders/",
+                        sections=[fx.section("main form", heading="h1: New order", index=0)],
+                        forms=[form],
+                    ),
+                ],
+                origin="https://orders.example.test",
+                requested_url=base,
+                entry_url=base,
+            )
+        )
+
+    def test_a_post_to_a_json_api_carries_the_form_fields(self):
+        spec = self._spec(
+            fx.form(
+                action="/api/orders/",
+                method="POST",
+                submit_label="Create order",
+                controls=[
+                    fx.control(name="product", label="Product", required=True),
+                    fx.control(name="quantity", type="number", label="Quantity"),
+                ],
+            )
+        )
+        order = next(entity for entity in spec["entities"] if entity["name"] == "order")
+        self.assertEqual([field["name"] for field in order["fields"]], ["product", "quantity"])
+        self.assertTrue(order["write_affordance"]["observed"])
+
+    def test_a_get_search_form_is_not_a_write(self):
+        spec = self._spec(
+            fx.form(action="/search", method="GET", submit_label="Search", controls=[fx.control(name="q")])
+        )
+        order = next(entity for entity in spec["entities"] if entity["name"] == "order")
+        self.assertEqual(order["fields"], [])
+        self.assertFalse(order["write_affordance"]["observed"])
+
+    def test_a_password_post_is_a_sign_in_not_a_write(self):
+        spec = self._spec(
+            fx.form(
+                action="/api/login/",
+                method="POST",
+                submit_label="Sign in",
+                controls=[
+                    fx.control(name="username", label="Username"),
+                    fx.control(name="password", type="password", label="Password"),
+                ],
+            )
+        )
+        order = next(entity for entity in spec["entities"] if entity["name"] == "order")
+        self.assertEqual(order["fields"], [])
+        self.assertFalse(order["write_affordance"]["observed"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,10 @@
+{
+  "process": 0,
+  "returncode": 0,
+  "result": {
+    "status": "ok",
+    "code": "ok.published",
+    "project_path": "f23_audit\\b222\\20261126T123048Z-concurrency\\output\\Northlight Trust"
+  },
+  "stderr_tail": ""
+}

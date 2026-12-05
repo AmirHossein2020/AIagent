@@ -1,0 +1,5141 @@
+{
+  "plan_version": "1.0",
+  "adapter": "website_plan/1.0",
+  "source": {
+    "spec_version": "1.0",
+    "reconstruction_id": "rec-babaab59c77e",
+    "url": "https://dukadoll.com/",
+    "final_url": "https://dukadoll.com/",
+    "origin": "https://dukadoll.com",
+    "authorized_by": "user",
+    "inspection_artifacts": [
+      "f23_audit\\dukadoll.com\\inspection\\inspection.json"
+    ],
+    "spec_provenance": {
+      "observed_fields": 40,
+      "inferred_fields": 104,
+      "unknown_fields": 7,
+      "fields_with_evidence": 40,
+      "evidence_ratio": 1.0,
+      "inferred_ratio": 0.689
+    },
+    "plan_id": "wplan-08d17fbbf9cc"
+  },
+  "project": {
+    "name": "dukadoll com",
+    "project_type": "frontend_only",
+    "type_basis": {
+      "value": "frontend_only",
+      "basis": "inferred",
+      "confidence": 0.7,
+      "note": "no data surface with write evidence was observed, so no backend is planned"
+    },
+    "title": {
+      "value": "خرید عروسک دست‌ساز و باکس هدیه | عروسک‌های دوکا",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/",
+          "page": "https://dukadoll.com/",
+          "excerpt": "خرید عروسک دست‌ساز و باکس هدیه | عروسک‌های دوکا"
+        }
+      ]
+    },
+    "purpose": {
+      "value": "content_site",
+      "basis": "inferred",
+      "confidence": 0.4,
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/",
+          "page": "https://dukadoll.com/"
+        },
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/blog",
+          "page": "https://dukadoll.com/blog"
+        },
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/customize",
+          "page": "https://dukadoll.com/customize"
+        }
+      ],
+      "note": "3 of 8 pages classified as content by structural signals"
+    },
+    "language": {
+      "value": "fa",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/",
+          "page": "https://dukadoll.com/",
+          "excerpt": "<html lang>"
+        }
+      ]
+    },
+    "audience": {
+      "value": "",
+      "basis": "unknown",
+      "note": "no semantic model in Phase 3; audience inference belongs to Phase 4's analyst"
+    },
+    "scope": {
+      "pages": 8,
+      "resources": 0,
+      "forms": 0,
+      "components": 2,
+      "has_backend_evidence": false
+    }
+  },
+  "pages": [
+    {
+      "id": "page-blog",
+      "route": "/blog",
+      "url": "https://dukadoll.com/blog",
+      "title": {
+        "value": "مجله دوکا | راهنمای انتخاب عروسک و هدیه",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://dukadoll.com/blog",
+            "page": "https://dukadoll.com/blog",
+            "excerpt": "مجله دوکا | راهنمای انتخاب عروسک و هدیه"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "content",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://dukadoll.com/blog",
+            "page": "https://dukadoll.com/blog",
+            "excerpt": "1592 characters of section text"
+          }
+        ],
+        "note": "long body text"
+      },
+      "parent_id": "page-root",
+      "depth": 1,
+      "layout": {
+        "value": "hero -> collection",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > div > div:nth-of-type(1)",
+            "page": "https://dukadoll.com/blog"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > div > div:nth-of-type(2)",
+            "page": "https://dukadoll.com/blog"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "hero",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > div > div:nth-of-type(1)",
+                "page": "https://dukadoll.com/blog"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: مقاله‌ها و راهنماهای دوکا",
+          "component_id": "",
+          "text_length": 120,
+          "link_count": 0
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "collection",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > div > div:nth-of-type(2)",
+                "page": "https://dukadoll.com/blog"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h2: کادو برای دختر بچه چی بخریم؟ ۳۰ ایده هدیه از ۳ تا ۱۰ سالگی",
+          "component_id": "",
+          "text_length": 1472,
+          "link_count": 7
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "nav-primary-2"
+      ],
+      "forms": [],
+      "collections": [],
+      "assets": {
+        "images": [
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://trustseal.enamad.ir/logo.aspx?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1788000462399-9ead9c84-b073-4509-8bcb-59a3ea815efc.jpg&w=520&q=90",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787999736366-0cbd0ec9-8333-444a-9ec6-62a26df475b8.jpg&w=520&q=90",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787413987862-61557603-5e11-4deb-96ea-2a750cf67072.jpg&w=520&q=90",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787413549506-0ccc3b93-e1d6-461b-b89f-b2f301099b79.jpg&w=520&q=90",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787056075847-f22734b4-3062-4aba-bb06-18d4423d57b5.jpg&w=520&q=90",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fblog%2F1785237150613-a0c57757-839c-4b97-ac7d-b7f4d17398c6.jpg&w=520&q=90",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787055867856-c4cd6d8f-e366-4681-9613-c5a44ac356f6.jpg&w=520&q=90"
+        ],
+        "stylesheets": [
+          "https://dukadoll.com/_next/static/css/3d1856645d3f32d3.css"
+        ],
+        "icons": [
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 2,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 0,
+          "contenteditable": 0,
+          "hash_anchors": 0,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "button",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/blog",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "×",
+            "css": "html > body > aside > div:nth-of-type(1) > button",
+            "visible": true,
+            "effect": {
+              "value": "toggle_or_filter",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > aside > div:nth-of-type(1) > button",
+                  "page": "https://dukadoll.com/blog",
+                  "excerpt": "×"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/blog",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 0,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/dukadoll.com/inspection/dukadoll.com-blog-d1.png"
+    },
+    {
+      "id": "page-customize",
+      "route": "/customize",
+      "url": "https://dukadoll.com/customize",
+      "title": {
+        "value": "باکستو بچین | عروسک و لوازم دوکا",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://dukadoll.com/customize",
+            "page": "https://dukadoll.com/customize",
+            "excerpt": "باکستو بچین | عروسک و لوازم دوکا"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "unknown",
+        "basis": "unknown",
+        "note": "no structural signal in this inspection"
+      },
+      "parent_id": "page-root",
+      "depth": 1,
+      "layout": {
+        "value": "content -> cards -> cards",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > div > section:nth-of-type(1)",
+            "page": "https://dukadoll.com/customize"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > div > section:nth-of-type(2)",
+            "page": "https://dukadoll.com/customize"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > div > section:nth-of-type(3)",
+            "page": "https://dukadoll.com/customize"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > div > section:nth-of-type(1)",
+                "page": "https://dukadoll.com/customize"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "",
+          "text_length": 50,
+          "link_count": 0
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "cards",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > div > section:nth-of-type(2)",
+                "page": "https://dukadoll.com/customize"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: انتخاب عروسک",
+          "component_id": "",
+          "text_length": 633,
+          "link_count": 9
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "cards",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > div > section:nth-of-type(3)",
+                "page": "https://dukadoll.com/customize"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h2: ‌نمایش انتخاب‌ها",
+          "component_id": "",
+          "text_length": 125,
+          "link_count": 0
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "nav-primary-2"
+      ],
+      "forms": [],
+      "collections": [],
+      "assets": {
+        "images": [
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://trustseal.enamad.ir/logo.aspx?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307002218-82f8eb45-79c6-4acd-952e-b8fea547663a.jpg&w=180&q=80",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307041947-b525c841-cb78-4ecf-8bd6-9d4445fd0a0a.jpg&w=180&q=80",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307764241-03e20ac6-d811-4a41-8e36-ab4ee9a3e7f4.jpg&w=180&q=80",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307806900-4cea9de8-df4f-4af0-9bae-13b5184e480d.jpg&w=180&q=80",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307860324-8c3f10e6-b055-43ed-9dd6-869824c7efc4.jpg&w=180&q=80",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786356568734-ed027ac7-32a1-478b-8c6d-605c847b3ed3.jpg&w=180&q=80",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307967942-45229da6-4bde-435b-b46e-964e56cf4ac1.jpg&w=180&q=80",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784308243362-59693934-ec1e-402f-baf7-fdf2a54e68b2.jpg&w=180&q=80",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784404048431-4514eacf-7009-4b8a-bb8a-092fece1493c.jpg&w=180&q=80"
+        ],
+        "stylesheets": [
+          "https://dukadoll.com/_next/static/css/3d1856645d3f32d3.css"
+        ],
+        "icons": [
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 28,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 0,
+          "contenteditable": 0,
+          "hash_anchors": 0,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "button",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/customize",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "×",
+            "css": "html > body > aside > div:nth-of-type(1) > button",
+            "visible": true,
+            "effect": {
+              "value": "toggle_or_filter",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > aside > div:nth-of-type(1) > button",
+                  "page": "https://dukadoll.com/customize",
+                  "excerpt": "×"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "عروسک",
+            "css": "html > body > main > section > div > section:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > main > section > div > section:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
+                  "page": "https://dukadoll.com/customize",
+                  "excerpt": "عروسک"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "لباس",
+            "css": "html > body > main > section > div > section:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(2)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > main > section > div > section:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(2)",
+                  "page": "https://dukadoll.com/customize",
+                  "excerpt": "لباس"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "سرویس خواب",
+            "css": "html > body > main > section > div > section:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(3)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > main > section > div > section:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(3)",
+                  "page": "https://dukadoll.com/customize",
+                  "excerpt": "سرویس خواب"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "role=button",
+            "label": "عروسک ماهرخ زیتونی (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب ",
+            "css": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(1)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(1)",
+                  "page": "https://dukadoll.com/customize",
+                  "excerpt": "عروسک ماهرخ زیتونی (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب "
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "role=button",
+            "label": "عروسک آنا (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب جزئیات",
+            "css": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(2)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(2)",
+                  "page": "https://dukadoll.com/customize",
+                  "excerpt": "عروسک آنا (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب جزئیات"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "role=button",
+            "label": "عروسک گلی (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب جزئیات",
+            "css": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(3)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(3)",
+                  "page": "https://dukadoll.com/customize",
+                  "excerpt": "عروسک گلی (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب جزئیات"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "role=button",
+            "label": "عروسک کمند (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب جزئیات",
+            "css": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(4)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(4)",
+                  "page": "https://dukadoll.com/customize",
+                  "excerpt": "عروسک کمند (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب جزئیات"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "role=button",
+            "label": "عروسک عسل (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب جزئیات",
+            "css": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(5)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(5)",
+                  "page": "https://dukadoll.com/customize",
+                  "excerpt": "عروسک عسل (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب جزئیات"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/customize",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 0,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/dukadoll.com/inspection/dukadoll.com-customize-d1.png"
+    },
+    {
+      "id": "page-duka-game",
+      "route": "/duka-game",
+      "url": "https://dukadoll.com/duka-game",
+      "title": {
+        "value": "دوکا بازی | پرو لباس و چیدن باکس عروسک",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://dukadoll.com/duka-game",
+            "page": "https://dukadoll.com/duka-game",
+            "excerpt": "دوکا بازی | پرو لباس و چیدن باکس عروسک"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "unknown",
+        "basis": "unknown",
+        "note": "no structural signal in this inspection"
+      },
+      "parent_id": "page-root",
+      "depth": 1,
+      "layout": {
+        "value": "content -> content -> content",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > div",
+            "page": "https://dukadoll.com/duka-game"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > iframe",
+            "page": "https://dukadoll.com/duka-game"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > next-route-announcer",
+            "page": "https://dukadoll.com/duka-game"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > div",
+                "page": "https://dukadoll.com/duka-game"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "",
+          "text_length": 0,
+          "link_count": 0
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > iframe",
+                "page": "https://dukadoll.com/duka-game"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "",
+          "text_length": 0,
+          "link_count": 0
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > next-route-announcer",
+                "page": "https://dukadoll.com/duka-game"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "",
+          "text_length": 0,
+          "link_count": 0
+        }
+      ],
+      "components": [],
+      "forms": [],
+      "collections": [],
+      "assets": {
+        "images": [],
+        "stylesheets": [
+          "https://dukadoll.com/_next/static/css/3d1856645d3f32d3.css"
+        ],
+        "icons": [
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 0,
+          "aria_controls": 0,
+          "contenteditable": 0,
+          "hash_anchors": 0,
+          "dialog_like": 0
+        },
+        "candidates": []
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 0,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/dukadoll.com/inspection/dukadoll.com-duka-game-d1.png"
+    },
+    {
+      "id": "page-products-doll-bedding",
+      "route": "/products/doll-bedding",
+      "url": "https://dukadoll.com/products/doll-bedding",
+      "title": {
+        "value": "سرویس خواب عروسک | تشک و رختخواب عروسک دوکا",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://dukadoll.com/products/doll-bedding",
+            "page": "https://dukadoll.com/products/doll-bedding",
+            "excerpt": "سرویس خواب عروسک | تشک و رختخواب عروسک دوکا"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "unknown",
+        "basis": "unknown",
+        "note": "no structural signal in this inspection"
+      },
+      "parent_id": "page-root",
+      "depth": 1,
+      "layout": {
+        "value": "header -> content -> cta",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > header",
+            "page": "https://dukadoll.com/products/doll-bedding"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > section:nth-of-type(1)",
+            "page": "https://dukadoll.com/products/doll-bedding"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > section:nth-of-type(2)",
+            "page": "https://dukadoll.com/products/doll-bedding"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "header",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > header",
+                "page": "https://dukadoll.com/products/doll-bedding"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: سرویس خواب و رختخواب عروسک دوکا",
+          "component_id": "",
+          "text_length": 293,
+          "link_count": 1
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > section:nth-of-type(1)",
+                "page": "https://dukadoll.com/products/doll-bedding"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h2: سرویس‌های خواب عروسک",
+          "component_id": "",
+          "text_length": 824,
+          "link_count": 48
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "cta",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > section:nth-of-type(2)",
+                "page": "https://dukadoll.com/products/doll-bedding"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h2: انتخاب سرویس خواب عروسک",
+          "component_id": "",
+          "text_length": 157,
+          "link_count": 1
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "nav-primary-2"
+      ],
+      "forms": [],
+      "collections": [
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 4,
+          "in_nav": true
+        }
+      ],
+      "assets": {
+        "images": [
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://trustseal.enamad.ir/logo.aspx?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786153585494-fe8f571c-63cf-4f3f-8c9e-2fb6634e8c45.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784404140326-45f282f9-e80d-4fdf-8568-9c61c122f79a.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306630456-0fd289f6-0eab-429e-ae56-d0d51fccb44a.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306650124-fed8bac4-aa7d-474c-875d-f5c6fa5f27fa.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306667740-f84a9f3c-e8da-48b5-a191-56781e94ed4e.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306695617-b0b92013-4466-44f4-8010-66d8ce4992fb.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306711127-6d1c0a0b-01e4-4cb9-be7d-a5fb0ee5cce9.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306731323-6ea4fd01-a033-4cf3-a035-a2614d05501d.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306765180-11d7920c-fbba-4f73-966d-df89b0a97667.jpg&w=420&q=82"
+        ],
+        "stylesheets": [
+          "https://dukadoll.com/_next/static/css/3d1856645d3f32d3.css"
+        ],
+        "icons": [
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 2,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 0,
+          "contenteditable": 0,
+          "hash_anchors": 0,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "button",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/products/doll-bedding",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "×",
+            "css": "html > body > aside > div:nth-of-type(1) > button",
+            "visible": true,
+            "effect": {
+              "value": "toggle_or_filter",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > aside > div:nth-of-type(1) > button",
+                  "page": "https://dukadoll.com/products/doll-bedding",
+                  "excerpt": "×"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/products/doll-bedding",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 0,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/dukadoll.com/inspection/dukadoll.com-products-doll-bedding-d1.png"
+    },
+    {
+      "id": "page-products-doll-clothes",
+      "route": "/products/doll-clothes",
+      "url": "https://dukadoll.com/products/doll-clothes",
+      "title": {
+        "value": "خرید لباس عروسک؛ پیراهن، بیلر و پالتو | دوکا",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://dukadoll.com/products/doll-clothes",
+            "page": "https://dukadoll.com/products/doll-clothes",
+            "excerpt": "خرید لباس عروسک؛ پیراهن، بیلر و پالتو | دوکا"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "content",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://dukadoll.com/products/doll-clothes",
+            "page": "https://dukadoll.com/products/doll-clothes",
+            "excerpt": "2201 characters of section text"
+          }
+        ],
+        "note": "long body text"
+      },
+      "parent_id": "page-root",
+      "depth": 1,
+      "layout": {
+        "value": "header -> content -> cta",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > header",
+            "page": "https://dukadoll.com/products/doll-clothes"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > section:nth-of-type(1)",
+            "page": "https://dukadoll.com/products/doll-clothes"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > section:nth-of-type(2)",
+            "page": "https://dukadoll.com/products/doll-clothes"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "header",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > header",
+                "page": "https://dukadoll.com/products/doll-clothes"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: لباس عروسک دوکا",
+          "component_id": "",
+          "text_length": 281,
+          "link_count": 1
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > section:nth-of-type(1)",
+                "page": "https://dukadoll.com/products/doll-clothes"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h2: لباس‌های عروسک دوکا",
+          "component_id": "",
+          "text_length": 1775,
+          "link_count": 117
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "cta",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > section:nth-of-type(2)",
+                "page": "https://dukadoll.com/products/doll-clothes"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h2: انتخاب لباس عروسک",
+          "component_id": "",
+          "text_length": 145,
+          "link_count": 1
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "nav-primary-2"
+      ],
+      "forms": [],
+      "collections": [
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 4,
+          "in_nav": true
+        }
+      ],
+      "assets": {
+        "images": [
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://trustseal.enamad.ir/logo.aspx?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786361155940-cd8edb53-1e0b-4de2-b7ac-cd1e4bf2f8f7.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786361042069-f2330af2-5050-467c-aba8-66c8b6b3947e.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786153340771-d424413f-9fe8-4e86-8679-314110fb7698.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784499218653-95b2d6ee-dd3b-4a5d-9d98-c09dc00a85fa.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786360517806-455336b3-0936-4176-b3f2-343f81b35e0f.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784405892402-2831ce5c-33fa-4162-86ea-5a0484ba6ae2.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784472648470-b7ce83d3-756f-4753-83c6-fc1a8e42906c.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784406437260-79143892-0f89-40fd-bb68-b9520afd472a.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784406481569-e0d4d69a-1028-42da-b249-8ac7de13301c.jpg&w=420&q=82"
+        ],
+        "stylesheets": [
+          "https://dukadoll.com/_next/static/css/3d1856645d3f32d3.css"
+        ],
+        "icons": [
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 2,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 0,
+          "contenteditable": 0,
+          "hash_anchors": 0,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "button",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/products/doll-clothes",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "×",
+            "css": "html > body > aside > div:nth-of-type(1) > button",
+            "visible": true,
+            "effect": {
+              "value": "toggle_or_filter",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > aside > div:nth-of-type(1) > button",
+                  "page": "https://dukadoll.com/products/doll-clothes",
+                  "excerpt": "×"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/products/doll-clothes",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 0,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/dukadoll.com/inspection/dukadoll.com-products-doll-clothes-d1.png"
+    },
+    {
+      "id": "page-products-dolls",
+      "route": "/products/dolls",
+      "url": "https://dukadoll.com/products/dolls",
+      "title": {
+        "value": "خرید عروسک دست‌ساز ایرانی؛ مدل‌ها و قیمت | دوکا",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://dukadoll.com/products/dolls",
+            "page": "https://dukadoll.com/products/dolls",
+            "excerpt": "خرید عروسک دست‌ساز ایرانی؛ مدل‌ها و قیمت | دوکا"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "unknown",
+        "basis": "unknown",
+        "note": "no structural signal in this inspection"
+      },
+      "parent_id": "page-root",
+      "depth": 1,
+      "layout": {
+        "value": "header -> content -> cta",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > header",
+            "page": "https://dukadoll.com/products/dolls"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > section:nth-of-type(1)",
+            "page": "https://dukadoll.com/products/dolls"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > section:nth-of-type(2)",
+            "page": "https://dukadoll.com/products/dolls"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "header",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > header",
+                "page": "https://dukadoll.com/products/dolls"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: عروسک دست ساز ایرانی دوکا",
+          "component_id": "",
+          "text_length": 309,
+          "link_count": 1
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > section:nth-of-type(1)",
+                "page": "https://dukadoll.com/products/dolls"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h2: مدل‌های عروسک دوکا",
+          "component_id": "",
+          "text_length": 582,
+          "link_count": 27
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "cta",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > section:nth-of-type(2)",
+                "page": "https://dukadoll.com/products/dolls"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h2: انتخاب عروسک و ساخت باکس",
+          "component_id": "",
+          "text_length": 159,
+          "link_count": 1
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "nav-primary-2"
+      ],
+      "forms": [],
+      "collections": [
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 4,
+          "in_nav": true
+        }
+      ],
+      "assets": {
+        "images": [
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://trustseal.enamad.ir/logo.aspx?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307002218-82f8eb45-79c6-4acd-952e-b8fea547663a.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307041947-b525c841-cb78-4ecf-8bd6-9d4445fd0a0a.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307764241-03e20ac6-d811-4a41-8e36-ab4ee9a3e7f4.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307806900-4cea9de8-df4f-4af0-9bae-13b5184e480d.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307860324-8c3f10e6-b055-43ed-9dd6-869824c7efc4.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786356568734-ed027ac7-32a1-478b-8c6d-605c847b3ed3.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307967942-45229da6-4bde-435b-b46e-964e56cf4ac1.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784308243362-59693934-ec1e-402f-baf7-fdf2a54e68b2.jpg&w=420&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784404048431-4514eacf-7009-4b8a-bb8a-092fece1493c.jpg&w=420&q=82"
+        ],
+        "stylesheets": [
+          "https://dukadoll.com/_next/static/css/3d1856645d3f32d3.css"
+        ],
+        "icons": [
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 2,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 0,
+          "contenteditable": 0,
+          "hash_anchors": 0,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "button",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/products/dolls",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "×",
+            "css": "html > body > aside > div:nth-of-type(1) > button",
+            "visible": true,
+            "effect": {
+              "value": "toggle_or_filter",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > aside > div:nth-of-type(1) > button",
+                  "page": "https://dukadoll.com/products/dolls",
+                  "excerpt": "×"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/products/dolls",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 0,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/dukadoll.com/inspection/dukadoll.com-products-dolls-d1.png"
+    },
+    {
+      "id": "page-ready-boxes",
+      "route": "/ready-boxes",
+      "url": "https://dukadoll.com/ready-boxes",
+      "title": {
+        "value": "خرید باکس هدیه عروسک؛ مدل‌های آماده و قیمت | دوکا",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://dukadoll.com/ready-boxes",
+            "page": "https://dukadoll.com/ready-boxes",
+            "excerpt": "خرید باکس هدیه عروسک؛ مدل‌های آماده و قیمت | دوکا"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "content",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://dukadoll.com/ready-boxes",
+            "page": "https://dukadoll.com/ready-boxes",
+            "excerpt": "3042 characters of section text"
+          }
+        ],
+        "note": "long body text"
+      },
+      "parent_id": "page-root",
+      "depth": 1,
+      "layout": {
+        "value": "content -> content -> collection -> content -> content",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > div > section:nth-of-type(1)",
+            "page": "https://dukadoll.com/ready-boxes"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > div > div:nth-of-type(1)",
+            "page": "https://dukadoll.com/ready-boxes"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > div > div:nth-of-type(2)",
+            "page": "https://dukadoll.com/ready-boxes"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section > div > section:nth-of-type(2)",
+            "page": "https://dukadoll.com/ready-boxes"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > div > section:nth-of-type(1)",
+                "page": "https://dukadoll.com/ready-boxes"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "",
+          "text_length": 11,
+          "link_count": 8
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > div > div:nth-of-type(1)",
+                "page": "https://dukadoll.com/ready-boxes"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: باکس آمادهٔ عروسک دوکا؛ هدیه‌ای به سلیقهٔ شما",
+          "component_id": "",
+          "text_length": 76,
+          "link_count": 0
+        },
+        {
+          "order": 2,
+          "role": {
+            "value": "collection",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > div > div:nth-of-type(2)",
+                "page": "https://dukadoll.com/ready-boxes"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h2: باکس یلدایی",
+          "component_id": "",
+          "text_length": 2845,
+          "link_count": 102
+        },
+        {
+          "order": 3,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > div > section:nth-of-type(2)",
+                "page": "https://dukadoll.com/ready-boxes"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "",
+          "text_length": 91,
+          "link_count": 1
+        },
+        {
+          "order": 4,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section > div > a",
+                "page": "https://dukadoll.com/ready-boxes"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "",
+          "component_id": "",
+          "text_length": 19,
+          "link_count": 0
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "nav-primary-2"
+      ],
+      "forms": [],
+      "collections": [],
+      "assets": {
+        "images": [
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://trustseal.enamad.ir/logo.aspx?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fready-boxes%2F1786138328882-ca4053c8-d11c-4343-966a-2dde76fb42ff.jpg&w=96&q=82",
+          "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fready-boxes%2F1785619560574-66ff8af9-39a3-43f6-80b5-8848b952173c.jpg&w=96&q=82",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1793714206819-fcedfae0-aaf2-4b5d-a09e-995bd3efb439.jpg&w=96&q=82",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1796297838927-5ca0b7dc-c82d-49e5-91db-547f97d005bb.jpg&w=160&q=82",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1792415014027-f952495c-b618-4ae7-b4c4-f44cbf64ecf0.jpg&w=96&q=82",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1789730319560-b937b7c0-d017-4705-a93a-3bb6effdd4c1.jpg&w=96&q=82",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1789726678963-0920ec0e-4396-45a9-8d05-b832bf45da3a.jpg&w=96&q=82",
+          "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1796297838927-5ca0b7dc-c82d-49e5-91db-547f97d005bb.jpg&w=520&q=82"
+        ],
+        "stylesheets": [
+          "https://dukadoll.com/_next/static/css/3d1856645d3f32d3.css"
+        ],
+        "icons": [
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 106,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 0,
+          "contenteditable": 0,
+          "hash_anchors": 0,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "button",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/ready-boxes",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "×",
+            "css": "html > body > aside > div:nth-of-type(1) > button",
+            "visible": true,
+            "effect": {
+              "value": "toggle_or_filter",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > aside > div:nth-of-type(1) > button",
+                  "page": "https://dukadoll.com/ready-boxes",
+                  "excerpt": "×"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "›",
+            "css": "main > section > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+            "visible": true,
+            "effect": {
+              "value": "paginate",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "main > section > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+                  "page": "https://dukadoll.com/ready-boxes",
+                  "excerpt": "›"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "‹",
+            "css": "main > section > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+            "visible": true,
+            "effect": {
+              "value": "paginate",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "main > section > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+                  "page": "https://dukadoll.com/ready-boxes",
+                  "excerpt": "‹"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "نمایش تصویر 1",
+            "css": "section > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div > button:nth-of-type(1)",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "section > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div > button:nth-of-type(1)",
+                  "page": "https://dukadoll.com/ready-boxes",
+                  "excerpt": "نمایش تصویر 1"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/ready-boxes",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 0,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/dukadoll.com/inspection/dukadoll.com-ready-boxes-d1.png"
+    },
+    {
+      "id": "page-root",
+      "route": "/",
+      "url": "https://dukadoll.com/",
+      "title": {
+        "value": "خرید عروسک دست‌ساز و باکس هدیه | عروسک‌های دوکا",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://dukadoll.com/",
+            "page": "https://dukadoll.com/",
+            "excerpt": "خرید عروسک دست‌ساز و باکس هدیه | عروسک‌های دوکا"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "unknown",
+        "basis": "unknown",
+        "note": "no structural signal in this inspection"
+      },
+      "parent_id": "",
+      "depth": 0,
+      "layout": {
+        "value": "presentation -> content",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "html > body > main > div",
+            "page": "https://dukadoll.com/"
+          },
+          {
+            "kind": "selector",
+            "ref": "html > body > main > section",
+            "page": "https://dukadoll.com/"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "presentation",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > div",
+                "page": "https://dukadoll.com/"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h2: 💕 قسطی بخر یا ۱۰٪ تخفیف بگیر!",
+          "component_id": "",
+          "text_length": 387,
+          "link_count": 0
+        },
+        {
+          "order": 1,
+          "role": {
+            "value": "content",
+            "basis": "inferred",
+            "confidence": 0.5,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "html > body > main > section",
+                "page": "https://dukadoll.com/"
+              }
+            ],
+            "note": "class/id/tag heuristic; not a semantic observation"
+          },
+          "heading": "h1: عروسک‌های دست‌ساز دوکا و باکس هدیهٔ اختصاصی",
+          "component_id": "",
+          "text_length": 283,
+          "link_count": 10
+        }
+      ],
+      "components": [
+        "nav-primary-1",
+        "nav-primary-2"
+      ],
+      "forms": [],
+      "collections": [],
+      "assets": {
+        "images": [
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+          "https://trustseal.enamad.ir/logo.aspx?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+          "https://dukadoll.com/api/home-hero?key=home%2F1790498222778-850632e4-4230-451d-960c-52692de000e0-760.webp",
+          "https://dukadoll.com/_next/image?url=%2Fhome-custom-box-icon-tight.webp&w=360&q=75",
+          "https://dukadoll.com/_next/image?url=%2Fhome-ready-box-icon.webp&w=360&q=75",
+          "https://trustseal.enamad.ir/logo.aspx?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU"
+        ],
+        "stylesheets": [
+          "https://dukadoll.com/_next/static/css/3d1856645d3f32d3.css"
+        ],
+        "icons": [
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png",
+          "https://dukadoll.com/icon.png"
+        ]
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 4,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 1,
+          "aria_controls": 0,
+          "contenteditable": 0,
+          "hash_anchors": 0,
+          "dialog_like": 1
+        },
+        "candidates": [
+          {
+            "kind": "button",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "×",
+            "css": "html > body > aside > div:nth-of-type(1) > button",
+            "visible": true,
+            "effect": {
+              "value": "toggle_or_filter",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > aside > div:nth-of-type(1) > button",
+                  "page": "https://dukadoll.com/",
+                  "excerpt": "×"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "× بستن",
+            "css": "html > body > main > div > section > button",
+            "visible": true,
+            "effect": {
+              "value": "toggle_or_filter",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > main > div > section > button",
+                  "page": "https://dukadoll.com/",
+                  "excerpt": "× بستن"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "button",
+            "label": "بریم برای خرید 💕",
+            "css": "html > body > main > div > section > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > main > div > section > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/",
+                  "excerpt": "بریم برای خرید 💕"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          },
+          {
+            "kind": "aria-expanded",
+            "label": "باز کردن منوی سایت",
+            "css": "html > body > header > div:nth-of-type(2) > button",
+            "visible": true,
+            "effect": {
+              "value": "expand",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > header > div:nth-of-type(2) > button",
+                  "page": "https://dukadoll.com/",
+                  "excerpt": "باز کردن منوی سایت"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll_width": 390,
+          "client_width": 390,
+          "overflow": false,
+          "hidden_links": 0,
+          "hidden_nav": 0,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "f23_audit/dukadoll.com/inspection/dukadoll.com-d0.png"
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "page_id": "page-root",
+      "url": "https://dukadoll.com/",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/",
+          "page": "https://dukadoll.com/"
+        }
+      ]
+    },
+    {
+      "path": "/blog",
+      "page_id": "page-blog",
+      "url": "https://dukadoll.com/blog",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/blog",
+          "page": "https://dukadoll.com/blog"
+        }
+      ]
+    },
+    {
+      "path": "/customize",
+      "page_id": "page-customize",
+      "url": "https://dukadoll.com/customize",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/customize",
+          "page": "https://dukadoll.com/customize"
+        }
+      ]
+    },
+    {
+      "path": "/duka-game",
+      "page_id": "page-duka-game",
+      "url": "https://dukadoll.com/duka-game",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/duka-game",
+          "page": "https://dukadoll.com/duka-game"
+        }
+      ]
+    },
+    {
+      "path": "/products/doll-bedding",
+      "page_id": "page-products-doll-bedding",
+      "url": "https://dukadoll.com/products/doll-bedding",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/products/doll-bedding",
+          "page": "https://dukadoll.com/products/doll-bedding"
+        }
+      ]
+    },
+    {
+      "path": "/products/doll-clothes",
+      "page_id": "page-products-doll-clothes",
+      "url": "https://dukadoll.com/products/doll-clothes",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/products/doll-clothes",
+          "page": "https://dukadoll.com/products/doll-clothes"
+        }
+      ]
+    },
+    {
+      "path": "/products/dolls",
+      "page_id": "page-products-dolls",
+      "url": "https://dukadoll.com/products/dolls",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/products/dolls",
+          "page": "https://dukadoll.com/products/dolls"
+        }
+      ]
+    },
+    {
+      "path": "/ready-boxes",
+      "page_id": "page-ready-boxes",
+      "url": "https://dukadoll.com/ready-boxes",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://dukadoll.com/ready-boxes",
+          "page": "https://dukadoll.com/ready-boxes"
+        }
+      ]
+    }
+  ],
+  "navigation": {
+    "primary": [
+      {
+        "label": "خانه",
+        "target": "/",
+        "route": "/",
+        "page_id": "page-root",
+        "resolved": true,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/",
+            "page": "https://dukadoll.com/blog",
+            "excerpt": "خانه"
+          }
+        ]
+      },
+      {
+        "label": "مجله دوکا",
+        "target": "/blog",
+        "route": "/blog",
+        "page_id": "page-blog",
+        "resolved": true,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/blog",
+            "page": "https://dukadoll.com/blog",
+            "excerpt": "مجله دوکا"
+          }
+        ]
+      },
+      {
+        "label": "باکس اختصاصی شما",
+        "target": "/customize",
+        "route": "/customize",
+        "page_id": "page-customize",
+        "resolved": true,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/customize",
+            "page": "https://dukadoll.com/blog",
+            "excerpt": "باکس اختصاصی شما"
+          }
+        ]
+      },
+      {
+        "label": "دوکا بازی",
+        "target": "/duka-game",
+        "route": "/duka-game",
+        "page_id": "page-duka-game",
+        "resolved": true,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/duka-game",
+            "page": "https://dukadoll.com/blog",
+            "excerpt": "دوکا بازی"
+          }
+        ]
+      },
+      {
+        "label": "سرویس خواب عروسک",
+        "target": "/products/doll-bedding",
+        "route": "/products/doll-bedding",
+        "page_id": "page-products-doll-bedding",
+        "resolved": true,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/products/doll-bedding",
+            "page": "https://dukadoll.com/blog",
+            "excerpt": "سرویس خواب عروسک"
+          }
+        ]
+      },
+      {
+        "label": "لباس عروسک",
+        "target": "/products/doll-clothes",
+        "route": "/products/doll-clothes",
+        "page_id": "page-products-doll-clothes",
+        "resolved": true,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/products/doll-clothes",
+            "page": "https://dukadoll.com/blog",
+            "excerpt": "لباس عروسک"
+          }
+        ]
+      },
+      {
+        "label": "عروسک دست‌ساز",
+        "target": "/products/dolls",
+        "route": "/products/dolls",
+        "page_id": "page-products-dolls",
+        "resolved": true,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/products/dolls",
+            "page": "https://dukadoll.com/blog",
+            "excerpt": "عروسک دست‌ساز"
+          }
+        ]
+      },
+      {
+        "label": "باکس آماده",
+        "target": "/ready-boxes",
+        "route": "/ready-boxes",
+        "page_id": "page-ready-boxes",
+        "resolved": true,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/ready-boxes",
+            "page": "https://dukadoll.com/blog",
+            "excerpt": "باکس آماده"
+          }
+        ]
+      }
+    ],
+    "footer": [
+      {
+        "label": "بلاگ",
+        "target": "/blog",
+        "route": "/blog",
+        "page_id": "page-blog",
+        "resolved": true,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/blog",
+            "page": "https://dukadoll.com/",
+            "excerpt": "بلاگ"
+          }
+        ]
+      },
+      {
+        "label": "درباره ما",
+        "target": "/about",
+        "route": "/about",
+        "page_id": "",
+        "resolved": false,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/about",
+            "page": "https://dukadoll.com/",
+            "excerpt": "درباره ما"
+          }
+        ],
+        "reason": "the route was never inspected, so its content and behaviour are unknown"
+      },
+      {
+        "label": "راهنمای خرید",
+        "target": "/buying-guide",
+        "route": "/buying-guide",
+        "page_id": "",
+        "resolved": false,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/buying-guide",
+            "page": "https://dukadoll.com/",
+            "excerpt": "راهنمای خرید"
+          }
+        ],
+        "reason": "the route was never inspected, so its content and behaviour are unknown"
+      }
+    ],
+    "unresolved": [
+      {
+        "label": "درباره ما",
+        "target": "/about",
+        "route": "/about",
+        "page_id": "",
+        "resolved": false,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/about",
+            "page": "https://dukadoll.com/",
+            "excerpt": "درباره ما"
+          }
+        ],
+        "reason": "the route was never inspected, so its content and behaviour are unknown",
+        "menu": "footer"
+      },
+      {
+        "label": "راهنمای خرید",
+        "target": "/buying-guide",
+        "route": "/buying-guide",
+        "page_id": "",
+        "resolved": false,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/buying-guide",
+            "page": "https://dukadoll.com/",
+            "excerpt": "راهنمای خرید"
+          }
+        ],
+        "reason": "the route was never inspected, so its content and behaviour are unknown",
+        "menu": "footer"
+      }
+    ],
+    "external": [
+      {
+        "label": "Telegram",
+        "target": "https://t.me/duka_doll",
+        "route": "",
+        "page_id": "",
+        "resolved": false,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "https://t.me/duka_doll",
+            "page": "https://dukadoll.com/",
+            "excerpt": "Telegram"
+          }
+        ],
+        "menu": "footer"
+      },
+      {
+        "label": "Instagram",
+        "target": "https://www.instagram.com/duka_doll?igsh=azA3b3M0NzFkeDU=",
+        "route": "",
+        "page_id": "",
+        "resolved": false,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "https://www.instagram.com/duka_doll?igsh=azA3b3M0NzFkeDU=",
+            "page": "https://dukadoll.com/",
+            "excerpt": "Instagram"
+          }
+        ],
+        "menu": "footer"
+      }
+    ],
+    "parents": {
+      "page-blog": "None",
+      "page-customize": "None",
+      "page-duka-game": "None",
+      "page-products-doll-bedding": "None",
+      "page-products-doll-clothes": "None",
+      "page-products-dolls": "None",
+      "page-ready-boxes": "None",
+      "page-root": "None"
+    },
+    "route_tree": {
+      "path": "/",
+      "page_id": "page-root",
+      "children": [
+        {
+          "path": "/blog",
+          "page_id": "page-blog",
+          "children": []
+        },
+        {
+          "path": "/customize",
+          "page_id": "page-customize",
+          "children": []
+        },
+        {
+          "path": "/duka-game",
+          "page_id": "page-duka-game",
+          "children": []
+        },
+        {
+          "path": "/products",
+          "page_id": null,
+          "children": [
+            {
+              "path": "/products/doll-bedding",
+              "page_id": "page-products-doll-bedding",
+              "children": []
+            },
+            {
+              "path": "/products/doll-clothes",
+              "page_id": "page-products-doll-clothes",
+              "children": []
+            },
+            {
+              "path": "/products/dolls",
+              "page_id": "page-products-dolls",
+              "children": []
+            }
+          ]
+        },
+        {
+          "path": "/ready-boxes",
+          "page_id": "page-ready-boxes",
+          "children": []
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "id": "nav-primary-1",
+      "kind": "navigation",
+      "page_ids": [
+        "page-blog",
+        "page-customize",
+        "page-products-doll-bedding",
+        "page-products-doll-clothes",
+        "page-products-dolls",
+        "page-ready-boxes",
+        "page-root"
+      ],
+      "labels": [
+        "باکس آماده",
+        "باکس اختصاصی شما",
+        "خانه",
+        "دوکا بازی",
+        "سرویس خواب عروسک",
+        "عروسک دست‌ساز",
+        "لباس عروسک",
+        "مجله دوکا"
+      ],
+      "link_count": 8,
+      "grouping": {
+        "value": "identical",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "html > body > aside > nav",
+            "page": "https://dukadoll.com/blog"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "link",
+          "ref": "html > body > aside > nav",
+          "page": "https://dukadoll.com/blog"
+        }
+      ]
+    },
+    {
+      "id": "nav-primary-2",
+      "kind": "navigation",
+      "page_ids": [
+        "page-blog",
+        "page-customize",
+        "page-products-doll-bedding",
+        "page-products-doll-clothes",
+        "page-products-dolls",
+        "page-ready-boxes",
+        "page-root"
+      ],
+      "labels": [
+        "دوکا dukadoll",
+        "صفحه اصلی"
+      ],
+      "link_count": 2,
+      "grouping": {
+        "value": "identical",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "html > body > header",
+            "page": "https://dukadoll.com/blog"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "link",
+          "ref": "html > body > header",
+          "page": "https://dukadoll.com/blog"
+        }
+      ]
+    }
+  ],
+  "design": {
+    "tokens": {
+      "palette_roles": {
+        "text_primary": {
+          "value": "#23152d",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body color: rgb(35, 21, 45)",
+              "page": "https://dukadoll.com/blog"
+            }
+          ]
+        },
+        "surface": {
+          "value": "#f7f5f9",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body background_color: rgb(247, 245, 249)",
+              "page": "https://dukadoll.com/blog"
+            }
+          ]
+        },
+        "accent": {
+          "value": "#23152d",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > header > div:nth-of-type(2) > a:nth-of-type(1) color: rgb(35, 21, 45)",
+              "page": "https://dukadoll.com/blog"
+            }
+          ]
+        }
+      },
+      "palette_raw": [
+        {
+          "value": "#23152d",
+          "uses": 789,
+          "page_count": 8,
+          "source_pages": [
+            "page-blog",
+            "page-customize",
+            "page-duka-game",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls",
+            "page-ready-boxes",
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(35, 21, 45)"
+          ]
+        },
+        {
+          "value": "#ffffff",
+          "uses": 381,
+          "page_count": 7,
+          "source_pages": [
+            "page-blog",
+            "page-customize",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls",
+            "page-ready-boxes",
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(255, 255, 255)"
+          ]
+        },
+        {
+          "value": "#6f4bf2",
+          "uses": 76,
+          "page_count": 4,
+          "source_pages": [
+            "page-customize",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "measured_as": [
+            "rgb(111, 75, 242)"
+          ]
+        },
+        {
+          "value": "#cf5b87",
+          "uses": 73,
+          "page_count": 4,
+          "source_pages": [
+            "page-customize",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "measured_as": [
+            "rgb(207, 91, 135)"
+          ]
+        },
+        {
+          "value": "#fff0f6",
+          "uses": 73,
+          "page_count": 4,
+          "source_pages": [
+            "page-customize",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "measured_as": [
+            "rgb(255, 240, 246)"
+          ]
+        },
+        {
+          "value": "#b98b9c",
+          "uses": 67,
+          "page_count": 1,
+          "source_pages": [
+            "page-ready-boxes"
+          ],
+          "measured_as": [
+            "rgb(185, 139, 156)"
+          ]
+        },
+        {
+          "value": "#000000",
+          "uses": 64,
+          "page_count": 1,
+          "source_pages": [
+            "page-ready-boxes"
+          ],
+          "measured_as": [
+            "rgb(0, 0, 0)"
+          ]
+        },
+        {
+          "value": "#9b96a3",
+          "uses": 64,
+          "page_count": 3,
+          "source_pages": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "measured_as": [
+            "rgb(155, 150, 163)"
+          ]
+        },
+        {
+          "value": "#fbfaff",
+          "uses": 64,
+          "page_count": 3,
+          "source_pages": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "measured_as": [
+            "rgb(251, 250, 255)"
+          ]
+        },
+        {
+          "value": "#efd3dd",
+          "uses": 51,
+          "page_count": 1,
+          "source_pages": [
+            "page-ready-boxes"
+          ],
+          "measured_as": [
+            "rgb(239, 211, 221)"
+          ]
+        },
+        {
+          "value": "#4a2d3a",
+          "uses": 48,
+          "page_count": 6,
+          "source_pages": [
+            "page-blog",
+            "page-customize",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls",
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(74, 45, 58)"
+          ]
+        },
+        {
+          "value": "#3f2632",
+          "uses": 46,
+          "page_count": 3,
+          "source_pages": [
+            "page-blog",
+            "page-customize",
+            "page-ready-boxes"
+          ],
+          "measured_as": [
+            "rgb(63, 38, 50)"
+          ]
+        },
+        {
+          "value": "#7a4258",
+          "uses": 41,
+          "page_count": 1,
+          "source_pages": [
+            "page-ready-boxes"
+          ],
+          "measured_as": [
+            "rgb(122, 66, 88)"
+          ]
+        },
+        {
+          "value": "#8a5d6d",
+          "uses": 24,
+          "page_count": 1,
+          "source_pages": [
+            "page-ready-boxes"
+          ],
+          "measured_as": [
+            "rgb(138, 93, 109)"
+          ]
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.94)",
+          "uses": 24,
+          "page_count": 1,
+          "source_pages": [
+            "page-ready-boxes"
+          ],
+          "measured_as": [
+            "rgba(255, 255, 255, 0.94)"
+          ]
+        },
+        {
+          "value": "#4b2b3a",
+          "uses": 21,
+          "page_count": 1,
+          "source_pages": [
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(75, 43, 58)"
+          ]
+        },
+        {
+          "value": "#b24d6b",
+          "uses": 17,
+          "page_count": 1,
+          "source_pages": [
+            "page-ready-boxes"
+          ],
+          "measured_as": [
+            "rgb(178, 77, 107)"
+          ]
+        },
+        {
+          "value": "#fff6f9",
+          "uses": 17,
+          "page_count": 1,
+          "source_pages": [
+            "page-ready-boxes"
+          ],
+          "measured_as": [
+            "rgb(255, 246, 249)"
+          ]
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.95)",
+          "uses": 17,
+          "page_count": 1,
+          "source_pages": [
+            "page-ready-boxes"
+          ],
+          "measured_as": [
+            "rgba(255, 255, 255, 0.95)"
+          ]
+        },
+        {
+          "value": "#f7f5f9",
+          "uses": 13,
+          "page_count": 7,
+          "source_pages": [
+            "page-blog",
+            "page-customize",
+            "page-duka-game",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls",
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(247, 245, 249)"
+          ]
+        },
+        {
+          "value": "#755c78",
+          "uses": 12,
+          "page_count": 3,
+          "source_pages": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "measured_as": [
+            "rgb(117, 92, 120)"
+          ]
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.84)",
+          "uses": 12,
+          "page_count": 3,
+          "source_pages": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "measured_as": [
+            "rgba(255, 255, 255, 0.84)"
+          ]
+        },
+        {
+          "value": "#9b5c73",
+          "uses": 10,
+          "page_count": 1,
+          "source_pages": [
+            "page-customize"
+          ],
+          "measured_as": [
+            "rgb(155, 92, 115)"
+          ]
+        },
+        {
+          "value": "#fff7f9",
+          "uses": 10,
+          "page_count": 1,
+          "source_pages": [
+            "page-customize"
+          ],
+          "measured_as": [
+            "rgb(255, 247, 249)"
+          ]
+        },
+        {
+          "value": "#fffafb",
+          "uses": 10,
+          "page_count": 5,
+          "source_pages": [
+            "page-blog",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls",
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(255, 250, 251)"
+          ]
+        },
+        {
+          "value": "#4c2a38",
+          "uses": 9,
+          "page_count": 1,
+          "source_pages": [
+            "page-customize"
+          ],
+          "measured_as": [
+            "rgb(76, 42, 56)"
+          ]
+        },
+        {
+          "value": "#a8657c",
+          "uses": 8,
+          "page_count": 1,
+          "source_pages": [
+            "page-blog"
+          ],
+          "measured_as": [
+            "rgb(168, 101, 124)"
+          ]
+        },
+        {
+          "value": "#7a5a66",
+          "uses": 7,
+          "page_count": 1,
+          "source_pages": [
+            "page-blog"
+          ],
+          "measured_as": [
+            "rgb(122, 90, 102)"
+          ]
+        },
+        {
+          "value": "#fff4f7",
+          "uses": 7,
+          "page_count": 1,
+          "source_pages": [
+            "page-blog"
+          ],
+          "measured_as": [
+            "rgb(255, 244, 247)"
+          ]
+        },
+        {
+          "value": "#5d3143",
+          "uses": 5,
+          "page_count": 1,
+          "source_pages": [
+            "page-customize"
+          ],
+          "measured_as": [
+            "rgb(93, 49, 67)"
+          ]
+        },
+        {
+          "value": "#d66f94",
+          "uses": 5,
+          "page_count": 2,
+          "source_pages": [
+            "page-blog",
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(214, 111, 148)"
+          ]
+        },
+        {
+          "value": "#7a2f4c",
+          "uses": 4,
+          "page_count": 2,
+          "source_pages": [
+            "page-blog",
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(122, 47, 76)"
+          ]
+        },
+        {
+          "value": "#dfe9e2",
+          "uses": 4,
+          "page_count": 2,
+          "source_pages": [
+            "page-blog",
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(223, 233, 226)"
+          ]
+        },
+        {
+          "value": "#9b7b86",
+          "uses": 3,
+          "page_count": 1,
+          "source_pages": [
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(155, 123, 134)"
+          ]
+        },
+        {
+          "value": "#641428",
+          "uses": 2,
+          "page_count": 1,
+          "source_pages": [
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(100, 20, 40)"
+          ]
+        },
+        {
+          "value": "#b8a6ac",
+          "uses": 2,
+          "page_count": 1,
+          "source_pages": [
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(184, 166, 172)"
+          ]
+        }
+      ],
+      "shared_colours": [
+        "#23152d",
+        "#ffffff",
+        "#6f4bf2",
+        "#cf5b87",
+        "#fff0f6",
+        "#4a2d3a",
+        "#f7f5f9",
+        "#fffafb"
+      ],
+      "page_specific_colours": [
+        "#b98b9c",
+        "#000000",
+        "#9b96a3",
+        "#fbfaff",
+        "#efd3dd",
+        "#3f2632",
+        "#7a4258",
+        "#8a5d6d",
+        "rgba(255, 255, 255, 0.94)",
+        "#4b2b3a",
+        "#b24d6b",
+        "#fff6f9",
+        "rgba(255, 255, 255, 0.95)",
+        "#755c78",
+        "rgba(255, 255, 255, 0.84)",
+        "#9b5c73",
+        "#fff7f9",
+        "#4c2a38",
+        "#a8657c",
+        "#7a5a66",
+        "#fff4f7",
+        "#5d3143",
+        "#d66f94",
+        "#7a2f4c",
+        "#dfe9e2",
+        "#9b7b86",
+        "#641428",
+        "#b8a6ac"
+      ],
+      "type_scale": [
+        {
+          "role": "body",
+          "size": "15px",
+          "weight": "400",
+          "family": "iranSansX, \"iranSansX Fallback\", Arial, Tahoma, Vazirmatn, IRANYekanX, Tahoma, Arial, sans-serif",
+          "color": "rgb(35, 21, 45)",
+          "page_count": 8,
+          "source_pages": [
+            "page-blog",
+            "page-customize",
+            "page-duka-game",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls",
+            "page-ready-boxes",
+            "page-root"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body font-size 15px weight 400",
+              "page": "https://dukadoll.com/"
+            }
+          ]
+        },
+        {
+          "role": "h1",
+          "size": "38px",
+          "weight": "950",
+          "family": "iranSansX, \"iranSansX Fallback\", Arial, Tahoma, Vazirmatn, IRANYekanX, Tahoma, Arial, sans-serif",
+          "color": "rgb(57, 40, 63)",
+          "page_count": 3,
+          "source_pages": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > main > section > header > h1 font-size 38px weight 950",
+              "page": "https://dukadoll.com/products/doll-bedding"
+            }
+          ]
+        },
+        {
+          "role": "h2",
+          "size": "21px",
+          "weight": "800",
+          "family": "iranSansX, \"iranSansX Fallback\", Arial, Tahoma, Vazirmatn, IRANYekanX, Tahoma, Arial, sans-serif",
+          "color": "rgb(57, 40, 63)",
+          "page_count": 3,
+          "source_pages": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > main > section > section:nth-of-type(1) > div:nth-of-type(1) > div > h2 font-size 21px weight 800",
+              "page": "https://dukadoll.com/products/doll-bedding"
+            }
+          ]
+        },
+        {
+          "role": "h3",
+          "size": "17px",
+          "weight": "950",
+          "family": "iranSansX, \"iranSansX Fallback\", Arial, Tahoma, Vazirmatn, IRANYekanX, Tahoma, Arial, sans-serif",
+          "color": "rgb(63, 38, 50)",
+          "page_count": 1,
+          "source_pages": [
+            "page-customize"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(1) > div > h3 font-size 17px weight 950",
+              "page": "https://dukadoll.com/customize"
+            }
+          ]
+        },
+        {
+          "role": "p",
+          "size": "13px",
+          "weight": "950",
+          "family": "iranSansX, \"iranSansX Fallback\", Arial, Tahoma, Vazirmatn, IRANYekanX, Tahoma, Arial, sans-serif",
+          "color": "rgb(176, 94, 130)",
+          "page_count": 3,
+          "source_pages": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > main > section > header > p font-size 13px weight 950",
+              "page": "https://dukadoll.com/products/doll-bedding"
+            }
+          ]
+        },
+        {
+          "role": "a",
+          "size": "15px",
+          "weight": "400",
+          "family": "iranSansX, \"iranSansX Fallback\", Arial, Tahoma, Vazirmatn, IRANYekanX, Tahoma, Arial, sans-serif",
+          "color": "rgb(35, 21, 45)",
+          "page_count": 7,
+          "source_pages": [
+            "page-blog",
+            "page-customize",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls",
+            "page-ready-boxes",
+            "page-root"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > header > div:nth-of-type(2) > a:nth-of-type(1) font-size 15px weight 400",
+              "page": "https://dukadoll.com/"
+            }
+          ]
+        },
+        {
+          "role": "button",
+          "size": "13.3333px",
+          "weight": "500",
+          "family": "iranSansX, \"iranSansX Fallback\", Arial, Tahoma, Vazirmatn, IRANYekanX, Tahoma, Arial, sans-serif",
+          "color": "rgb(0, 0, 0)",
+          "page_count": 7,
+          "source_pages": [
+            "page-blog",
+            "page-customize",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls",
+            "page-ready-boxes",
+            "page-root"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > header > div:nth-of-type(2) > button font-size 13.3333px weight 500",
+              "page": "https://dukadoll.com/"
+            }
+          ]
+        },
+        {
+          "role": "li",
+          "size": "12px",
+          "weight": "850",
+          "family": "iranSansX, \"iranSansX Fallback\", Arial, Tahoma, Vazirmatn, IRANYekanX, Tahoma, Arial, sans-serif",
+          "color": "rgb(117, 92, 120)",
+          "page_count": 3,
+          "source_pages": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "html > body > main > section > header > div > ul > li:nth-of-type(1) font-size 12px weight 850",
+              "page": "https://dukadoll.com/products/doll-bedding"
+            }
+          ]
+        }
+      ],
+      "font_stacks": [
+        {
+          "value": "iranSansX, \"iranSansX Fallback\", Arial, Tahoma, Vazirmatn, IRANYekanX, Tahoma, Arial, sans-serif",
+          "uses": 1440,
+          "page_count": 8,
+          "source_pages": [
+            "page-blog",
+            "page-customize",
+            "page-duka-game",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls",
+            "page-ready-boxes",
+            "page-root"
+          ]
+        },
+        {
+          "value": "IRANSansX, IRANSans, Tahoma, Arial, sans-serif",
+          "uses": 48,
+          "page_count": 1,
+          "source_pages": [
+            "page-blog"
+          ]
+        },
+        {
+          "value": "\"Comic Sans MS\", \"Brush Script MT\", cursive",
+          "uses": 14,
+          "page_count": 7,
+          "source_pages": [
+            "page-blog",
+            "page-customize",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls",
+            "page-ready-boxes",
+            "page-root"
+          ]
+        },
+        {
+          "value": "Arial, sans-serif",
+          "uses": 8,
+          "page_count": 7,
+          "source_pages": [
+            "page-blog",
+            "page-customize",
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls",
+            "page-ready-boxes",
+            "page-root"
+          ]
+        }
+      ],
+      "radii": [
+        {
+          "value": "999px",
+          "uses": 258
+        },
+        {
+          "value": "22px",
+          "uses": 80
+        },
+        {
+          "value": "18px",
+          "uses": 68
+        },
+        {
+          "value": "16px",
+          "uses": 63
+        },
+        {
+          "value": "50%",
+          "uses": 49
+        },
+        {
+          "value": "30px",
+          "uses": 26
+        },
+        {
+          "value": "24px",
+          "uses": 18
+        },
+        {
+          "value": "12px",
+          "uses": 7
+        },
+        {
+          "value": "28px",
+          "uses": 7
+        },
+        {
+          "value": "17px",
+          "uses": 3
+        },
+        {
+          "value": "26px",
+          "uses": 3
+        },
+        {
+          "value": "34px",
+          "uses": 2
+        },
+        {
+          "value": "20px",
+          "uses": 1
+        },
+        {
+          "value": "23px",
+          "uses": 1
+        },
+        {
+          "value": "38px",
+          "uses": 1
+        }
+      ],
+      "breakpoints": {
+        "value": [
+          "(max-width: 1050px)",
+          "(max-width: 340px)",
+          "(max-width: 360px)",
+          "(max-width: 410px)",
+          "(max-width: 430px)",
+          "(max-width: 520px)",
+          "(max-width: 560px)",
+          "(max-width: 620px)",
+          "(max-width: 760px)",
+          "(max-width: 780px)",
+          "(min-width: 760px)",
+          "(min-width: 901px)",
+          "(prefers-reduced-motion: reduce)"
+        ],
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "computed-style",
+            "ref": "CSSMediaRule conditionText: (max-width: 1050px)",
+            "page": "https://dukadoll.com/"
+          },
+          {
+            "kind": "computed-style",
+            "ref": "CSSMediaRule conditionText: (max-width: 340px)",
+            "page": "https://dukadoll.com/"
+          },
+          {
+            "kind": "computed-style",
+            "ref": "CSSMediaRule conditionText: (max-width: 360px)",
+            "page": "https://dukadoll.com/"
+          },
+          {
+            "kind": "computed-style",
+            "ref": "CSSMediaRule conditionText: (max-width: 410px)",
+            "page": "https://dukadoll.com/"
+          }
+        ],
+        "note": "media conditions read from CSSOM; layout thresholds are not inferred from them"
+      },
+      "dark_mode": {
+        "value": "",
+        "basis": "unknown",
+        "note": "color-scheme preference was not measured; Phase 2 reads rendered styles only"
+      }
+    }
+  },
+  "assets": {
+    "images": [
+      {
+        "url": "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+        "alt": "لوگو دوکا",
+        "source_pages": [
+          "page-blog",
+          "page-customize",
+          "page-products-doll-bedding",
+          "page-products-doll-clothes",
+          "page-products-dolls",
+          "page-ready-boxes",
+          "page-root"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+            "page": "https://dukadoll.com/"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+            "page": "https://dukadoll.com/"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/_next/image?url=%2Fduka-logo.webp&w=56&q=75",
+            "page": "https://dukadoll.com/blog"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/_next/image?url=%2Fhome-custom-box-icon-tight.webp&w=360&q=75",
+        "alt": "چیدن باکس مطابق با سلیقه شما",
+        "source_pages": [
+          "page-root"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/_next/image?url=%2Fhome-custom-box-icon-tight.webp&w=360&q=75",
+            "page": "https://dukadoll.com/"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/_next/image?url=%2Fhome-ready-box-icon.webp&w=360&q=75",
+        "alt": "باکس آماده دوکا",
+        "source_pages": [
+          "page-root"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/_next/image?url=%2Fhome-ready-box-icon.webp&w=360&q=75",
+            "page": "https://dukadoll.com/"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/home-hero?key=home%2F1790498222778-850632e4-4230-451d-960c-52692de000e0-760.webp",
+        "alt": "عروسک‌های دوکا",
+        "source_pages": [
+          "page-root"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/home-hero?key=home%2F1790498222778-850632e4-4230-451d-960c-52692de000e0-760.webp",
+            "page": "https://dukadoll.com/"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fblog%2F1785237150613-a0c57757-839c-4b97-ac7d-b7f4d17398c6.jpg&w=520&q=90",
+        "alt": "داستان شکل‌گیری دوکا دال از یک اتاق",
+        "source_pages": [
+          "page-blog"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fblog%2F1785237150613-a0c57757-839c-4b97-ac7d-b7f4d17398c6.jpg&w=520&q=90",
+            "page": "https://dukadoll.com/blog"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306630456-0fd289f6-0eab-429e-ae56-d0d51fccb44a.jpg&w=420&q=82",
+        "alt": "تشک سبز",
+        "source_pages": [
+          "page-products-doll-bedding"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306630456-0fd289f6-0eab-429e-ae56-d0d51fccb44a.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-bedding"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306650124-fed8bac4-aa7d-474c-875d-f5c6fa5f27fa.jpg&w=420&q=82",
+        "alt": "تشک صورتی",
+        "source_pages": [
+          "page-products-doll-bedding"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306650124-fed8bac4-aa7d-474c-875d-f5c6fa5f27fa.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-bedding"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306667740-f84a9f3c-e8da-48b5-a191-56781e94ed4e.jpg&w=420&q=82",
+        "alt": "تشک کرم",
+        "source_pages": [
+          "page-products-doll-bedding"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306667740-f84a9f3c-e8da-48b5-a191-56781e94ed4e.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-bedding"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306695617-b0b92013-4466-44f4-8010-66d8ce4992fb.jpg&w=420&q=82",
+        "alt": "تشک آبی",
+        "source_pages": [
+          "page-products-doll-bedding"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306695617-b0b92013-4466-44f4-8010-66d8ce4992fb.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-bedding"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306711127-6d1c0a0b-01e4-4cb9-be7d-a5fb0ee5cce9.jpg&w=420&q=82",
+        "alt": "تشک سرمه ای",
+        "source_pages": [
+          "page-products-doll-bedding"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306711127-6d1c0a0b-01e4-4cb9-be7d-a5fb0ee5cce9.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-bedding"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306731323-6ea4fd01-a033-4cf3-a035-a2614d05501d.jpg&w=420&q=82",
+        "alt": "تشک یاسی",
+        "source_pages": [
+          "page-products-doll-bedding"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306731323-6ea4fd01-a033-4cf3-a035-a2614d05501d.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-bedding"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306765180-11d7920c-fbba-4f73-966d-df89b0a97667.jpg&w=420&q=82",
+        "alt": "بالشت و پتو آبی گلدار",
+        "source_pages": [
+          "page-products-doll-bedding"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784306765180-11d7920c-fbba-4f73-966d-df89b0a97667.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-bedding"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307002218-82f8eb45-79c6-4acd-952e-b8fea547663a.jpg&w=180&q=80",
+        "alt": "عروسک ماهرخ زیتونی (بدون لباس و کفش)",
+        "source_pages": [
+          "page-customize"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307002218-82f8eb45-79c6-4acd-952e-b8fea547663a.jpg&w=180&q=80",
+            "page": "https://dukadoll.com/customize"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307002218-82f8eb45-79c6-4acd-952e-b8fea547663a.jpg&w=420&q=82",
+        "alt": "عروسک ماهرخ زیتونی (بدون لباس و کفش)",
+        "source_pages": [
+          "page-products-dolls"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307002218-82f8eb45-79c6-4acd-952e-b8fea547663a.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/dolls"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307041947-b525c841-cb78-4ecf-8bd6-9d4445fd0a0a.jpg&w=180&q=80",
+        "alt": "عروسک آنا (بدون لباس و کفش)",
+        "source_pages": [
+          "page-customize"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307041947-b525c841-cb78-4ecf-8bd6-9d4445fd0a0a.jpg&w=180&q=80",
+            "page": "https://dukadoll.com/customize"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307041947-b525c841-cb78-4ecf-8bd6-9d4445fd0a0a.jpg&w=420&q=82",
+        "alt": "عروسک آنا (بدون لباس و کفش)",
+        "source_pages": [
+          "page-products-dolls"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307041947-b525c841-cb78-4ecf-8bd6-9d4445fd0a0a.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/dolls"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307764241-03e20ac6-d811-4a41-8e36-ab4ee9a3e7f4.jpg&w=180&q=80",
+        "alt": "عروسک گلی (بدون لباس و کفش)",
+        "source_pages": [
+          "page-customize"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307764241-03e20ac6-d811-4a41-8e36-ab4ee9a3e7f4.jpg&w=180&q=80",
+            "page": "https://dukadoll.com/customize"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307764241-03e20ac6-d811-4a41-8e36-ab4ee9a3e7f4.jpg&w=420&q=82",
+        "alt": "عروسک گلی (بدون لباس و کفش)",
+        "source_pages": [
+          "page-products-dolls"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307764241-03e20ac6-d811-4a41-8e36-ab4ee9a3e7f4.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/dolls"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307806900-4cea9de8-df4f-4af0-9bae-13b5184e480d.jpg&w=180&q=80",
+        "alt": "عروسک کمند (بدون لباس و کفش)",
+        "source_pages": [
+          "page-customize"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307806900-4cea9de8-df4f-4af0-9bae-13b5184e480d.jpg&w=180&q=80",
+            "page": "https://dukadoll.com/customize"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307806900-4cea9de8-df4f-4af0-9bae-13b5184e480d.jpg&w=420&q=82",
+        "alt": "عروسک کمند (بدون لباس و کفش)",
+        "source_pages": [
+          "page-products-dolls"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307806900-4cea9de8-df4f-4af0-9bae-13b5184e480d.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/dolls"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307860324-8c3f10e6-b055-43ed-9dd6-869824c7efc4.jpg&w=180&q=80",
+        "alt": "عروسک عسل (بدون لباس و کفش)",
+        "source_pages": [
+          "page-customize"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307860324-8c3f10e6-b055-43ed-9dd6-869824c7efc4.jpg&w=180&q=80",
+            "page": "https://dukadoll.com/customize"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307860324-8c3f10e6-b055-43ed-9dd6-869824c7efc4.jpg&w=420&q=82",
+        "alt": "عروسک عسل (بدون لباس و کفش)",
+        "source_pages": [
+          "page-products-dolls"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307860324-8c3f10e6-b055-43ed-9dd6-869824c7efc4.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/dolls"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307967942-45229da6-4bde-435b-b46e-964e56cf4ac1.jpg&w=180&q=80",
+        "alt": "عروسک آویش (بدون لباس و کفش)",
+        "source_pages": [
+          "page-customize"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307967942-45229da6-4bde-435b-b46e-964e56cf4ac1.jpg&w=180&q=80",
+            "page": "https://dukadoll.com/customize"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307967942-45229da6-4bde-435b-b46e-964e56cf4ac1.jpg&w=420&q=82",
+        "alt": "عروسک آویش (بدون لباس و کفش)",
+        "source_pages": [
+          "page-products-dolls"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784307967942-45229da6-4bde-435b-b46e-964e56cf4ac1.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/dolls"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784308243362-59693934-ec1e-402f-baf7-fdf2a54e68b2.jpg&w=180&q=80",
+        "alt": "عروسک سرمه (بدون لباس و کفش)",
+        "source_pages": [
+          "page-customize"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784308243362-59693934-ec1e-402f-baf7-fdf2a54e68b2.jpg&w=180&q=80",
+            "page": "https://dukadoll.com/customize"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784308243362-59693934-ec1e-402f-baf7-fdf2a54e68b2.jpg&w=420&q=82",
+        "alt": "عروسک سرمه (بدون لباس و کفش)",
+        "source_pages": [
+          "page-products-dolls"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784308243362-59693934-ec1e-402f-baf7-fdf2a54e68b2.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/dolls"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784404048431-4514eacf-7009-4b8a-bb8a-092fece1493c.jpg&w=180&q=80",
+        "alt": "عروسک السا (بدون لباس و کفش)",
+        "source_pages": [
+          "page-customize"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784404048431-4514eacf-7009-4b8a-bb8a-092fece1493c.jpg&w=180&q=80",
+            "page": "https://dukadoll.com/customize"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784404048431-4514eacf-7009-4b8a-bb8a-092fece1493c.jpg&w=420&q=82",
+        "alt": "عروسک السا (بدون لباس و کفش)",
+        "source_pages": [
+          "page-products-dolls"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784404048431-4514eacf-7009-4b8a-bb8a-092fece1493c.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/dolls"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784404140326-45f282f9-e80d-4fdf-8568-9c61c122f79a.jpg&w=420&q=82",
+        "alt": "کیف خواب آبی یاسی (بدون ست خواب)",
+        "source_pages": [
+          "page-products-doll-bedding"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784404140326-45f282f9-e80d-4fdf-8568-9c61c122f79a.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-bedding"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784405892402-2831ce5c-33fa-4162-86ea-5a0484ba6ae2.jpg&w=420&q=82",
+        "alt": "پالتو تدی",
+        "source_pages": [
+          "page-products-doll-clothes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784405892402-2831ce5c-33fa-4162-86ea-5a0484ba6ae2.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-clothes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784406437260-79143892-0f89-40fd-bb68-b9520afd472a.jpg&w=420&q=82",
+        "alt": "پیراهن صورتی پرنسسی",
+        "source_pages": [
+          "page-products-doll-clothes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784406437260-79143892-0f89-40fd-bb68-b9520afd472a.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-clothes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784406481569-e0d4d69a-1028-42da-b249-8ac7de13301c.jpg&w=420&q=82",
+        "alt": "پیراهن آبی توردار",
+        "source_pages": [
+          "page-products-doll-clothes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784406481569-e0d4d69a-1028-42da-b249-8ac7de13301c.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-clothes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784472648470-b7ce83d3-756f-4753-83c6-fc1a8e42906c.jpg&w=420&q=82",
+        "alt": "پیراهن بنفش خالدار",
+        "source_pages": [
+          "page-products-doll-clothes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784472648470-b7ce83d3-756f-4753-83c6-fc1a8e42906c.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-clothes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784499218653-95b2d6ee-dd3b-4a5d-9d98-c09dc00a85fa.jpg&w=420&q=82",
+        "alt": "کلاه‌بندی",
+        "source_pages": [
+          "page-products-doll-clothes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fproducts%2F1784499218653-95b2d6ee-dd3b-4a5d-9d98-c09dc00a85fa.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-clothes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fready-boxes%2F1785619560574-66ff8af9-39a3-43f6-80b5-8848b952173c.jpg&w=96&q=82",
+        "alt": "عروسک گلی ست شکوفه گیلاس (ارسال فوری)",
+        "source_pages": [
+          "page-ready-boxes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fready-boxes%2F1785619560574-66ff8af9-39a3-43f6-80b5-8848b952173c.jpg&w=96&q=82",
+            "page": "https://dukadoll.com/ready-boxes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fready-boxes%2F1786138328882-ca4053c8-d11c-4343-966a-2dde76fb42ff.jpg&w=96&q=82",
+        "alt": "عروسک ماهرخ با ست شب‌های تابستان (ارسال فوری)",
+        "source_pages": [
+          "page-ready-boxes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=http%3A%2F%2Fimages.dukadoll.ir%2Fready-boxes%2F1786138328882-ca4053c8-d11c-4343-966a-2dde76fb42ff.jpg&w=96&q=82",
+            "page": "https://dukadoll.com/ready-boxes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787055867856-c4cd6d8f-e366-4681-9613-c5a44ac356f6.jpg&w=520&q=90",
+        "alt": "راهنمای خرید هدیه برای دخترهای نوجوان",
+        "source_pages": [
+          "page-blog"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787055867856-c4cd6d8f-e366-4681-9613-c5a44ac356f6.jpg&w=520&q=90",
+            "page": "https://dukadoll.com/blog"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787056075847-f22734b4-3062-4aba-bb06-18d4423d57b5.jpg&w=520&q=90",
+        "alt": "آداب هدیه دادن؛ چگونه یک هدیه را با حس خوب تقدیم کنیم؟",
+        "source_pages": [
+          "page-blog"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787056075847-f22734b4-3062-4aba-bb06-18d4423d57b5.jpg&w=520&q=90",
+            "page": "https://dukadoll.com/blog"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787413549506-0ccc3b93-e1d6-461b-b89f-b2f301099b79.jpg&w=520&q=90",
+        "alt": "پرورش خلاقیت کودکان؛ آیا بچه‌های امروز خلاقیت کمتری دارند؟",
+        "source_pages": [
+          "page-blog"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787413549506-0ccc3b93-e1d6-461b-b89f-b2f301099b79.jpg&w=520&q=90",
+            "page": "https://dukadoll.com/blog"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787413987862-61557603-5e11-4deb-96ea-2a750cf67072.jpg&w=520&q=90",
+        "alt": "استرس جنگ در کودکان؛ والدین در روزهای بحران چه کار کنند؟",
+        "source_pages": [
+          "page-blog"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787413987862-61557603-5e11-4deb-96ea-2a750cf67072.jpg&w=520&q=90",
+            "page": "https://dukadoll.com/blog"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787999736366-0cbd0ec9-8333-444a-9ec6-62a26df475b8.jpg&w=520&q=90",
+        "alt": "بهترین عروسک برای کودک در هر سن؛ راهنمای انتخاب از ۲ تا ۱۰ سالگی",
+        "source_pages": [
+          "page-blog"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1787999736366-0cbd0ec9-8333-444a-9ec6-62a26df475b8.jpg&w=520&q=90",
+            "page": "https://dukadoll.com/blog"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1788000462399-9ead9c84-b073-4509-8bcb-59a3ea815efc.jpg&w=520&q=90",
+        "alt": "کادو برای دختر بچه چی بخریم؟ ۳۰ ایده هدیه از ۳ تا ۱۰ سالگی",
+        "source_pages": [
+          "page-blog"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fblog%2F1788000462399-9ead9c84-b073-4509-8bcb-59a3ea815efc.jpg&w=520&q=90",
+            "page": "https://dukadoll.com/blog"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786153340771-d424413f-9fe8-4e86-8679-314110fb7698.jpg&w=420&q=82",
+        "alt": "پیراهن زرد توردار",
+        "source_pages": [
+          "page-products-doll-clothes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786153340771-d424413f-9fe8-4e86-8679-314110fb7698.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-clothes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786153585494-fe8f571c-63cf-4f3f-8c9e-2fb6634e8c45.jpg&w=420&q=82",
+        "alt": "کیف خواب صورتی خالدار (بدون ست خواب)",
+        "source_pages": [
+          "page-products-doll-bedding"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786153585494-fe8f571c-63cf-4f3f-8c9e-2fb6634e8c45.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-bedding"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786356568734-ed027ac7-32a1-478b-8c6d-605c847b3ed3.jpg&w=180&q=80",
+        "alt": "عروسک ماهرخ حنایی (بدون لباس و کفش)",
+        "source_pages": [
+          "page-customize"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786356568734-ed027ac7-32a1-478b-8c6d-605c847b3ed3.jpg&w=180&q=80",
+            "page": "https://dukadoll.com/customize"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786356568734-ed027ac7-32a1-478b-8c6d-605c847b3ed3.jpg&w=420&q=82",
+        "alt": "عروسک ماهرخ حنایی (بدون لباس و کفش)",
+        "source_pages": [
+          "page-products-dolls"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786356568734-ed027ac7-32a1-478b-8c6d-605c847b3ed3.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/dolls"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786360517806-455336b3-0936-4176-b3f2-343f81b35e0f.jpg&w=420&q=82",
+        "alt": "شال و کلاه (مناسب موی فر)",
+        "source_pages": [
+          "page-products-doll-clothes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786360517806-455336b3-0936-4176-b3f2-343f81b35e0f.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-clothes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786361042069-f2330af2-5050-467c-aba8-66c8b6b3947e.jpg&w=420&q=82",
+        "alt": "پیراهن خاتون",
+        "source_pages": [
+          "page-products-doll-clothes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786361042069-f2330af2-5050-467c-aba8-66c8b6b3947e.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-clothes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786361155940-cd8edb53-1e0b-4de2-b7ac-cd1e4bf2f8f7.jpg&w=420&q=82",
+        "alt": "پیراهن شکوفه",
+        "source_pages": [
+          "page-products-doll-clothes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fproducts%2F1786361155940-cd8edb53-1e0b-4de2-b7ac-cd1e4bf2f8f7.jpg&w=420&q=82",
+            "page": "https://dukadoll.com/products/doll-clothes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1789726678963-0920ec0e-4396-45a9-8d05-b832bf45da3a.jpg&w=96&q=82",
+        "alt": "عروسک السا با ست آبنباتی",
+        "source_pages": [
+          "page-ready-boxes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1789726678963-0920ec0e-4396-45a9-8d05-b832bf45da3a.jpg&w=96&q=82",
+            "page": "https://dukadoll.com/ready-boxes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1789730319560-b937b7c0-d017-4705-a93a-3bb6effdd4c1.jpg&w=96&q=82",
+        "alt": "عروسک ماهرخ با ست دریایی",
+        "source_pages": [
+          "page-ready-boxes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1789730319560-b937b7c0-d017-4705-a93a-3bb6effdd4c1.jpg&w=96&q=82",
+            "page": "https://dukadoll.com/ready-boxes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1792415014027-f952495c-b618-4ae7-b4c4-f44cbf64ecf0.jpg&w=96&q=82",
+        "alt": "عروسک عسل با ست شکلات",
+        "source_pages": [
+          "page-ready-boxes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1792415014027-f952495c-b618-4ae7-b4c4-f44cbf64ecf0.jpg&w=96&q=82",
+            "page": "https://dukadoll.com/ready-boxes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1793714206819-fcedfae0-aaf2-4b5d-a09e-995bd3efb439.jpg&w=96&q=82",
+        "alt": "عروسک گلی با ست ماهک",
+        "source_pages": [
+          "page-ready-boxes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1793714206819-fcedfae0-aaf2-4b5d-a09e-995bd3efb439.jpg&w=96&q=82",
+            "page": "https://dukadoll.com/ready-boxes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1796297838927-5ca0b7dc-c82d-49e5-91db-547f97d005bb.jpg&w=160&q=82",
+        "alt": "باکس یلدایی",
+        "source_pages": [
+          "page-ready-boxes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1796297838927-5ca0b7dc-c82d-49e5-91db-547f97d005bb.jpg&w=160&q=82",
+            "page": "https://dukadoll.com/ready-boxes"
+          }
+        ]
+      },
+      {
+        "url": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1796297838927-5ca0b7dc-c82d-49e5-91db-547f97d005bb.jpg&w=520&q=82",
+        "alt": "باکس یلدایی - تصویر 1",
+        "source_pages": [
+          "page-ready-boxes"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/api/image-proxy?src=https%3A%2F%2Fstorage.c2.liara.site%2Fdukadoll-images%2Fready-boxes%2F1796297838927-5ca0b7dc-c82d-49e5-91db-547f97d005bb.jpg&w=520&q=82",
+            "page": "https://dukadoll.com/ready-boxes"
+          }
+        ]
+      },
+      {
+        "url": "https://trustseal.enamad.ir/logo.aspx?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+        "alt": "",
+        "source_pages": [
+          "page-blog",
+          "page-customize",
+          "page-products-doll-bedding",
+          "page-products-doll-clothes",
+          "page-products-dolls",
+          "page-ready-boxes",
+          "page-root"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://trustseal.enamad.ir/logo.aspx?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+            "page": "https://dukadoll.com/"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://trustseal.enamad.ir/logo.aspx?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+            "page": "https://dukadoll.com/"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://trustseal.enamad.ir/logo.aspx?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+            "page": "https://dukadoll.com/blog"
+          }
+        ]
+      }
+    ],
+    "stylesheets": [
+      {
+        "url": "https://dukadoll.com/_next/static/css/3d1856645d3f32d3.css",
+        "alt": "",
+        "source_pages": [
+          "page-blog",
+          "page-customize",
+          "page-duka-game",
+          "page-products-doll-bedding",
+          "page-products-doll-clothes",
+          "page-products-dolls",
+          "page-ready-boxes",
+          "page-root"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/_next/static/css/3d1856645d3f32d3.css",
+            "page": "https://dukadoll.com/"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/_next/static/css/3d1856645d3f32d3.css",
+            "page": "https://dukadoll.com/blog"
+          },
+          {
+            "kind": "asset",
+            "ref": "https://dukadoll.com/_next/static/css/3d1856645d3f32d3.css",
+            "page": "https://dukadoll.com/customize"
+          }
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "url": "https://dukadoll.com/icon.png",
+        "alt": "",
+        "source_pages": [
+          "page-blog",
+          "page-customize",
+          "page-duka-game",
+          "page-products-doll-bedding",
+          "page-products-doll-clothes",
+          "page-products-dolls",
+          "page-ready-boxes",
+          "page-root"
+        ],
+        "evidence": []
+      }
+    ],
+    "fonts": [],
+    "font_families": [
+      "\"iranSansX Fallback\"",
+      "iranSansX"
+    ],
+    "note": "references only: no asset was downloaded in Phase 2 or Phase 3; fonts lists font files (none were measured), font_families lists the font-family stacks observed in computed styles"
+  },
+  "resources": [],
+  "resource_evidence": {},
+  "unmapped_entities": {
+    "product": {
+      "reason": "no evidence-backed field could be mapped to a supported type",
+      "fields": [],
+      "mapped_fields": []
+    }
+  },
+  "unknowns": [
+    {
+      "scope": "https://trustseal.enamad.ir/?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+      "reason": "cross_origin",
+      "detail": "https://trustseal.enamad.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://xoagency.ir/",
+      "reason": "cross_origin",
+      "detail": "https://xoagency.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://www.instagram.com/duka_doll?igsh=azA3b3M0NzFkeDU=",
+      "reason": "cross_origin",
+      "detail": "https://www.instagram.com is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://t.me/duka_doll",
+      "reason": "cross_origin",
+      "detail": "https://t.me is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://dukadoll.com/about",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://dukadoll.com/buying-guide",
+      "reason": "page_limit",
+      "detail": "max_pages 8 reached",
+      "impact": "not inspected: the page budget was reached"
+    },
+    {
+      "scope": "https://trustseal.enamad.ir/?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+      "reason": "cross_origin",
+      "detail": "https://trustseal.enamad.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://xoagency.ir/",
+      "reason": "cross_origin",
+      "detail": "https://xoagency.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://dukadoll.com/product/mahrokh-olive-doll-brown-straight-hair?from=customize&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/ana-doll-brown-straight-hair?from=customize&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/goli-doll-pink-straight-hair?from=customize&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/kamand-doll-black-straight-hair?from=customize&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/asal-doll-honey-straight-hair?from=customize&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/mahrokh-henna-doll-brown-straight-hair?from=customize&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/avish-doll-pink-silky-hair?from=customize&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/sormeh-doll-black-silky-hair?from=customize&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/elsa-doll-blond-hair?from=customize&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://trustseal.enamad.ir/?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+      "reason": "cross_origin",
+      "detail": "https://trustseal.enamad.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://xoagency.ir/",
+      "reason": "cross_origin",
+      "detail": "https://xoagency.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://dukadoll.com/ready-boxes/mahrokh-summer-nights-set",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/ready-boxes/goli-cherry-blossom",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/ready-boxes/goli-doll-mahak-set",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/ready-boxes/yalda-doll",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/ready-boxes/asal-chocolate-doll-box",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/ready-boxes/mahrokh-doll-sea-set",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/ready-boxes/elsa-doll-cotton-candy-set",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://trustseal.enamad.ir/?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+      "reason": "cross_origin",
+      "detail": "https://trustseal.enamad.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://xoagency.ir/",
+      "reason": "cross_origin",
+      "detail": "https://xoagency.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/mahrokh-olive-doll-brown-straight-hair",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjusm006suwvfvdngvrvj&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/ana-doll-brown-straight-hair",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjuw0006tuwvfo4yfrkxj&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/goli-doll-pink-straight-hair",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjv0g006uuwvfzvdvj0yb&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/kamand-doll-black-straight-hair",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjv4b006vuwvfrkpd7loz&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/asal-doll-honey-straight-hair",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjv7y006wuwvf535aod4w&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/mahrokh-henna-doll-brown-straight-hair",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjvby006xuwvfl47n60jd&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/avish-doll-pink-silky-hair",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjvfj006yuwvfznyjhyl4&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/sormeh-doll-black-silky-hair",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjvmo0070uwvfg7yx6cx7&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/elsa-doll-blond-hair",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjw1c0074uwvf5d2s5w1k&step=DOLL",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://trustseal.enamad.ir/?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+      "reason": "cross_origin",
+      "detail": "https://trustseal.enamad.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://xoagency.ir/",
+      "reason": "cross_origin",
+      "detail": "https://xoagency.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?step=DRESS",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/blossom-doll-dress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmsn5b5ma008q0io09l43w4bs&step=DRESS",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/khatoon-doll-dress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmsn58pt6008o0io0kt9v3om0&step=DRESS",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/yellow-tulle-doll-dress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cms3j6hrl002k0iphjke8v5d9&step=DRESS",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/polka-dot-doll-bonnet",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmrscrg8r000a0ilc1mazvmau&step=DRESS",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/doll-scarf-hat",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmrscf8vn00010ilca29bmphb&step=DRESS",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/teddy-doll-coat",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmrkjx52c000d0ipdi81e66px&step=DRESS",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/purple-polka-dot-doll-dress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxj6df0001uwvf2grcvbfv&step=DRESS",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/pink-princess-polka-dot-doll-dress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxj6l90003uwvfx4uzbdyw&step=DRESS",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/blue-tulle-doll-dress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxj6p50004uwvfej45bylg&step=DRESS",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://trustseal.enamad.ir/?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+      "reason": "cross_origin",
+      "detail": "https://trustseal.enamad.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://xoagency.ir/",
+      "reason": "cross_origin",
+      "detail": "https://xoagency.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?step=BEDDING",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/pink-polka-dot-doll-sleep-bag",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cms3gxtxt000q0iphir1hocj7&step=BEDDING",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/blue-doll-sleep-bag",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjavw0016uwvf8i2y3398&step=BEDDING",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/green-doll-mattress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjqg2005tuwvf4ns7v5po&step=BEDDING",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/pink-doll-mattress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjqk3005uuwvfhj8px5lw&step=BEDDING",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/cream-doll-mattress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjqnp005vuwvf4g7aui8r&step=BEDDING",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/blue-doll-mattress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjqrl005wuwvfdwbtq6ad&step=BEDDING",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/navy-doll-mattress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjqv2005xuwvftjq6erca&step=BEDDING",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/lilac-doll-mattress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjqyu005yuwvfv5uo1gl0&step=BEDDING",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/product/blue-floral-doll-pillow-blanket",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/customize?choose=cmroxjr8r0060uwvfhu8sltlc&step=BEDDING",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://trustseal.enamad.ir/?id=704670&Code=SXvpQL7jUXxuBSNW7IaX18xblQriaFCU",
+      "reason": "cross_origin",
+      "detail": "https://trustseal.enamad.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://xoagency.ir/",
+      "reason": "cross_origin",
+      "detail": "https://xoagency.ir is outside https://dukadoll.com",
+      "impact": "outside the inspected origin; recorded but never fetched"
+    },
+    {
+      "scope": "https://dukadoll.com/blog/gift-ideas-for-girls",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/blog/best-doll-by-age",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/blog/children-war-stress",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/blog/blogchild-creativity",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/blog/gift-giving-etiquette",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/blog/duka-doll-origin-story",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "https://dukadoll.com/blog/gift-guide-for-teenage-girls",
+      "reason": "depth",
+      "detail": "depth 2 exceeds max_depth 1",
+      "impact": "not inspected: beyond the configured crawl depth"
+    },
+    {
+      "scope": "page-duka-game:structure.landmarks.main",
+      "reason": "absent",
+      "detail": "no <main> element; sections were taken from the direct children of <body>",
+      "impact": "the specification records this as missing rather than guessing it"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "no control was activated: clicks, toggles and menus are counted, never exercised",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "no form was submitted, so validation behaviour and error surfaces are unobserved",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "client-side state transitions (tabs, modals, accordions) are unobserved",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "hover, focus and disabled visual states were not measured",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "sorting, filtering, search and pagination behaviour is unobserved",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "authenticated and access-controlled areas were not inspected",
+      "impact": "not measurable from the inspection"
+    }
+  ],
+  "unobserved_behaviour": [
+    "form submission: no form was submitted during inspection, so validation, error surfaces and any server-side effect are unknown",
+    "control activation: clicks, toggles, menus and tabs were counted, never exercised",
+    "client-side state: tabs, modals, accordions and client routing were not measured",
+    "authentication: access-controlled areas were not inspected",
+    "data mutation: no create, update or delete was performed, so write behaviour is unknown"
+  ],
+  "capabilities": {
+    "multi_page": true,
+    "page_count": 8,
+    "resource_count": 0,
+    "requires_page_router": true,
+    "requires_data_backend": false,
+    "current_shell_support": {
+      "supported": false,
+      "basis": "inferred",
+      "confidence": 0.5,
+      "reason": "the F20 shell renders one tab per domain resource and cannot render a plan with none",
+      "limitation": "tabs are resources, not routes: declared routes are not rendered by the current shell"
+    }
+  },
+  "provenance_summary": {
+    "observed_fields": 40,
+    "inferred_fields": 104,
+    "unknown_fields": 7,
+    "fields_with_evidence": 40,
+    "evidence_ratio": 1.0,
+    "inferred_ratio": 0.689
+  }
+}

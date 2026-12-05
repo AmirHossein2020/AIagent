@@ -1,0 +1,60 @@
+{
+  "phase": "B2.2.2",
+  "slug": "python.org",
+  "source_revision": "566a6597876c956bff02a603a3a7ae2352dbb547",
+  "source_fixture": "f22_audit\\python.org\\plan\\website_plan.json",
+  "started_utc": "2026-11-26T12:30:14.201044+00:00",
+  "finished_utc": "2026-11-26T12:30:23.113793+00:00",
+  "result": {
+    "status": "ok",
+    "code": "ok.published",
+    "exit_code": 0,
+    "project_path": "output\\Northlight Trust",
+    "route": "static_reconstruction"
+  },
+  "checks": {
+    "generation": {
+      "ok": true,
+      "detail": "41 file(s)"
+    },
+    "install": {
+      "ok": true,
+      "detail": "returncode 0 in 0.0s"
+    },
+    "build": {
+      "ok": true,
+      "detail": "returncode 0 in 1.5s"
+    },
+    "verification": {
+      "ok": true,
+      "detail": "36 passed, 5 skipped"
+    }
+  },
+  "verification_summary": "36 passed, 5 skipped",
+  "verification_skipped": [
+    {
+      "name": "catalogue lists every title",
+      "detail": "this site has no catalogue"
+    },
+    {
+      "name": "product cards open a detail page",
+      "detail": "this site has no product detail page"
+    },
+    {
+      "name": "archive lists its own stories",
+      "detail": "this site has no editorial listing"
+    },
+    {
+      "name": "story renders as an article",
+      "detail": "this site is not editorial"
+    },
+    {
+      "name": "documentation sidebar navigates",
+      "detail": "this site is not documentation"
+    }
+  ],
+  "verification_passed": 36,
+  "verification_failed": 0,
+  "pages_rendered": 4,
+  "audit_dir": "f23_audit\\b222\\20261126T123014Z-python.org"
+}

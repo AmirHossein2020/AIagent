@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiagent.local/schemas/application_contract-1.1.json",
+  "title": "ApplicationContract",
+  "description": "The authoritative application specification (B2.3.3). Version 1.1 separates access into five verbs; version 1.0 documents keep their two-key shape and are validated by the Python validator's 1.0 branch. The hashed payload is this document with every key named 'approvals', 'hashes' or 'api', and every key ending in '_sha256', removed at any depth. The approval, hash and seal sidecars live beside it, never inside it. The hashed payload is this document with every key named 'approvals', 'hashes' or 'api', and every key ending in '_sha256', removed at any depth. The approval, hash and seal sidecars live beside it, never inside it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "contract_id",
+    "created_by_phase",
+    "identity",
+    "classification",
+    "project",
+    "resources",
+    "workflows",
+    "roles",
+    "invariants",
+    "provenance",
+    "unknowns",
+    "integration"
+  ],
+  "properties": {
+    "contract_version": { "enum": ["1.0", "1.1"] },
+    "contract_id": { "type": "string", "minLength": 1 },
+    "created_by_phase": { "type": "string", "minLength": 1 },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plan_id", "plan_sha256", "reconstruction_id", "project_name", "source_url", "origin"],
+      "properties": {
+        "plan_id": { "type": "string" },
+        "plan_sha256": { "$ref": "#/$defs/sha256" },
+        "reconstruction_id": { "type": "string" },
+        "project_name": { "type": "string" },
+        "source_url": { "type": "string" },
+        "origin": { "type": "string" }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "architecture", "basis", "evidence", "confidence"],
+      "properties": {
+        "class": { "enum": [1, 2, 3, 4, 5] },
+        "architecture": { "enum": ["full_stack"] },
+        "basis": { "$ref": "#/$defs/basis" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["django_project", "apps", "settings_profile"],
+      "properties": {
+        "django_project": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+        "apps": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" } },
+        "settings_profile": { "enum": ["base", "dev", "prod"] }
+      }
+    },
+    "resources": { "type": "array", "items": { "$ref": "#/$defs/resource" } },
+    "workflows": { "type": "array", "items": { "$ref": "#/$defs/workflow" } },
+    "roles": { "type": "array", "items": { "$ref": "#/$defs/role" } },
+    "invariants": { "type": "array", "items": { "$ref": "#/$defs/invariant" } },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_index", "assumption_ledger"],
+      "properties": {
+        "evidence_index": { "type": "object" },
+        "assumption_ledger": { "type": "object" }
+      }
+    },
+    "unknowns": { "type": "array", "items": { "$ref": "#/$defs/unknown" } },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["external_services"],
+      "properties": {
+        "external_services": { "type": "array", "items": { "$ref": "#/$defs/external_service" } }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "basis": { "enum": ["observed", "inferred", "unknown"] },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "model", "app", "identity", "fields", "relations", "constraints",
+        "lifecycle", "ownership", "access", "sensitivity", "capabilities", "provenance"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+        "model": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+        "app": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+        "identity": { "type": "object" },
+        "fields": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/field" } },
+        "relations": { "type": "array", "items": { "$ref": "#/$defs/relation" } },
+        "constraints": { "type": "array" },
+        "lifecycle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status_states", "initial"],
+          "properties": {
+            "status_states": { "type": "array", "items": { "type": "string" } },
+            "initial": { "type": "string" }
+          }
+        },
+        "ownership": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "field", "tenant_field"],
+          "properties": {
+            "kind": { "enum": ["none", "owner", "tenant", "tenant_owner"] },
+            "field": { "type": "string" },
+            "tenant_field": { "type": "string" }
+          }
+        },
+        "access": {
+          "type": "object",
+          "description": "contract_version 1.1. A 1.0 document instead carries read/write; see $defs/access_legacy.",
+          "required": ["read", "create", "update", "delete", "transition"],
+          "additionalProperties": false,
+          "properties": {
+            "read": { "$ref": "#/$defs/access_mode" },
+            "create": { "$ref": "#/$defs/access_mode" },
+            "update": { "$ref": "#/$defs/access_mode" },
+            "delete": { "$ref": "#/$defs/access_mode" },
+            "transition": { "$ref": "#/$defs/access_mode" }
+          }
+        },
+        "sensitivity": { "type": "object", "additionalProperties": { "$ref": "#/$defs/sensitivity" } },
+        "capabilities": { "type": "array", "items": { "$ref": "#/$defs/capability" } },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["entity_state", "evidence", "assumption_ids"],
+          "properties": {
+            "entity_state": { "$ref": "#/$defs/entity_state" },
+            "evidence": { "type": "array", "items": { "type": "string" } },
+            "assumption_ids": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "access_mode": { "enum": ["public", "authenticated", "owner", "staff", "none"] },
+    "access_legacy": {
+      "type": "object",
+      "description": "contract_version 1.0 access, kept only so an old document still has a schema.",
+      "required": ["read", "write"],
+      "additionalProperties": false,
+      "properties": {
+        "read": { "enum": ["public_read", "authenticated", "owner", "staff", "none"] },
+        "write": { "enum": ["public_read", "authenticated", "owner", "staff", "none"] }
+      }
+    },
+    "sensitivity": { "enum": ["public", "internal", "pii", "sensitive"] },
+    "entity_state": { "enum": ["observed", "strongly_inferred", "required_unspecified", "unknown"] },
+    "field": {
+      "type": "object",
+      "required": ["name", "type", "required", "provenance"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+        "type": { "enum": ["str", "text", "int", "float", "decimal", "bool", "date", "datetime"] },
+        "required": { "type": "boolean" },
+        "provenance": {
+          "type": "object",
+          "required": ["basis"],
+          "properties": {
+            "basis": { "$ref": "#/$defs/basis" },
+            "evidence": { "type": "array", "items": { "type": "string" } },
+            "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "kind", "on_delete"],
+      "properties": {
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "kind": { "enum": ["fk", "m2m", "one_to_one"] },
+        "on_delete": { "enum": ["CASCADE", "PROTECT", "SET_NULL", "DO_NOTHING"] }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "classification", "assumption_id", "resources", "operation_ids"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^cap\\." },
+        "classification": { "enum": ["observed", "strongly_inferred", "essential_product_requirement", "unknown_unsupported"] },
+        "assumption_id": { "type": "string" },
+        "resources": { "type": "array", "items": { "type": "string" } },
+        "operation_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}\\.(create|read|update|delete|transition)$" }
+        }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "resource", "actor", "trigger", "required_approval_types", "preconditions", "transitions", "invariants"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "resource": { "type": "string" },
+        "actor": { "type": "string" },
+        "trigger": { "type": "string" },
+        "required_approval_types": { "type": "array", "items": { "$ref": "#/$defs/approval_type" } },
+        "preconditions": { "type": "array" },
+        "transitions": { "type": "array", "items": { "$ref": "#/$defs/transition" } },
+        "invariants": { "type": "array" }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "from", "to", "guard", "effects", "idempotency", "irreversible", "defaulted"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "guard": { "type": "string" },
+        "effects": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "create_record", "update_status", "snapshot_field", "increment_counter", "decrement_counter",
+              "reserve_quantity", "release_quantity", "emit_notification", "call_external_service"
+            ]
+          }
+        },
+        "idempotency": { "type": "boolean" },
+        "irreversible": { "type": "boolean" },
+        "defaulted": { "type": "boolean" }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "anonymous", "grants"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "anonymous": { "type": "boolean" },
+        "principal": { "enum": ["anonymous", "authenticated", "owner", "staff"] },
+        "grants": { "type": "array", "items": { "$ref": "#/$defs/grant" } }
+      }
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource", "operations", "scope"],
+      "properties": {
+        "resource": { "type": "string" },
+        "operations": { "type": "array", "items": { "$ref": "#/$defs/operation_verb" } },
+        "scope": { "enum": ["all", "own", "none"] }
+      }
+    },
+    "operation_verb": { "enum": ["create", "read", "update", "delete", "transition"] },
+    "invariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "statement", "enforced_by"],
+      "properties": {
+        "id": { "type": "string" },
+        "statement": { "type": "string" },
+        "enforced_by": { "enum": ["db_constraint", "service", "test"] }
+      }
+    },
+    "unknown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "capability", "conclusive", "explanation"],
+      "properties": {
+        "scope": { "type": "string" },
+        "capability": { "type": "string" },
+        "conclusive": { "type": "boolean" },
+        "explanation": { "type": "string" }
+      }
+    },
+    "external_service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "provider", "required_secrets"],
+      "properties": {
+        "kind": { "type": "string" },
+        "provider": { "type": "string" },
+        "required_secrets": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "approval_type": {
+      "enum": [
+        "architecture", "schema", "ownership", "authentication", "sensitive_data",
+        "workflow", "integration", "payment", "destructive"
+      ]
+    }
+  }
+}

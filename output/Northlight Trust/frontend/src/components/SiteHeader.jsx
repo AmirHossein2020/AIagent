@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { SITE } from "../site.js";
 import { href } from "../router.js";
+import { useBag } from "./BagContext.jsx";
 
 export default function SiteHeader({ route }) {
   const [open, setOpen] = useState(false);
   const current = SITE.pages.find((page) => page.route === route);
+  const { count } = useBag();
 
   // A navigation click is also a route change; the menu has to close or the new
   // page arrives behind an open panel on a phone.
@@ -52,6 +54,12 @@ export default function SiteHeader({ route }) {
             })}
           </ul>
         </nav>
+        {SITE.commerce ? (
+          <a className="header-bag" href={href("/catalogue/")} data-bag-link="true" aria-label={"Bag, " + count + (count === 1 ? " item" : " items")}>
+            <span className="header-bag__label">Bag</span>
+            <span className="header-bag__count" data-bag-header-count={count}>{count}</span>
+          </a>
+        ) : null}
       </div>
       {current ? <span className="site-header__progress" aria-hidden="true" /> : null}
     </header>

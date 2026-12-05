@@ -89,7 +89,7 @@ class ClassificationTests(unittest.TestCase):
         result = classify(plan("documentation"))
         self.assertEqual(result["value"], "documentation")
         self.assertIn(
-            "the page exposes documentation navigation affordances",
+            "a nested route family shares one section prefix",
             [signal["signal"] for signal in result["signals"]],
         )
 
@@ -238,6 +238,27 @@ class FrontendTests(unittest.TestCase):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_dukadoll_is_a_storefront_not_documentation(self):
+        path = ROOT / "f23_audit/dukadoll.com/website_plan.json"
+        if not path.exists():  # pragma: no cover
+            self.skipTest("the dukadoll inspection is not present")
+        plan = json.loads(path.read_text(encoding="utf-8"))
+        result = classify(plan)
+        self.assertEqual(result["value"], "ecommerce")
+        self.assertGreater(result["scores"]["ecommerce"], result["scores"]["documentation"])
+        data = build_brief(plan)
+        self.assertEqual(data["category"]["value"], "ecommerce")
+        self.assertNotIn(data["brand"]["name"], {"Paper & Pine", "Foxglove Books", "The Lantern Shelf"})
+        pages = data["site"]["pages"]
+        routes = {page["route"] for page in pages}
+        self.assertTrue(any(section["kind"] == "product" for page in pages for section in page["sections"]))
+        self.assertTrue(any(section["kind"] == "collections" for page in pages for section in page["sections"]))
+        for page in pages:
+            for section in page["sections"]:
+                if section["kind"] == "product":
+                    self.assertIn(section["product"]["route"], routes)
+        self.assertLessEqual(len(data["site"]["nav"]), 5)
+
     def test_saved_verification_reports_all_pass(self):
         for name, directory in ARTIFACTS.items():
             path = directory / "verification.json"

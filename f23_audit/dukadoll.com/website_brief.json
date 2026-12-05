@@ -1,0 +1,2214 @@
+{
+  "brief_version": "website-inspired/1.0",
+  "brief_id": "34e9b9c41430057c",
+  "seed": 62830726627605,
+  "source": {
+    "plan_id": "wplan-71a7fd4f530a",
+    "plan_version": "1.0",
+    "reconstruction_id": "rec-2f63b8515e8e",
+    "url": "https://dukadoll.com/"
+  },
+  "category": {
+    "value": "ecommerce",
+    "label": "storefront",
+    "basis": "inferred",
+    "confidence": 0.74,
+    "explanation": "Pages list uniform items and the interface offers a basket, a category refinement or a price, so the reference behaves like a storefront.",
+    "signals": [
+      {
+        "signal": "individual products are nested under a catalogue prefix",
+        "weight": 4,
+        "matched": "3 product routes: ['/products/doll-bedding', '/products/doll-clothes', '/products/dolls']",
+        "basis": "observed"
+      },
+      {
+        "signal": "a builder route lets visitors assemble a product",
+        "weight": 2,
+        "matched": "builder route(s): ['/customize']",
+        "basis": "observed"
+      },
+      {
+        "signal": "product routes",
+        "weight": 1,
+        "matched": "products",
+        "basis": "observed"
+      }
+    ],
+    "scores": {
+      "documentation": 2,
+      "ecommerce": 7,
+      "editorial": 3,
+      "marketing": 2
+    },
+    "alternatives": [
+      {
+        "value": "editorial",
+        "score": 3
+      },
+      {
+        "value": "documentation",
+        "score": 2
+      },
+      {
+        "value": "marketing",
+        "score": 2
+      }
+    ],
+    "note": ""
+  },
+  "brand": {
+    "name": "Mallow & Thread",
+    "tagline": "Small dolls, made to be kept.",
+    "voice": "warm, tactile, unhurried",
+    "description": "A small atelier making hand-finished dolls, mix-and-match wardrobes and gift-ready keepsake boxes.",
+    "monogram": "M&T",
+    "basis": "new",
+    "monogram_source": "generated from the new brand's initials"
+  },
+  "design": {
+    "palette": {
+      "ink": "#231a2c",
+      "muted": "#746e7a",
+      "surface": "#f8f6f9",
+      "raised": "#fcfbfc",
+      "sunken": "#eee8f0",
+      "accent": "#6e2d76",
+      "accent_text": "#6e2d76",
+      "accent_soft": "rgba(110, 45, 118, 0.12)",
+      "on_accent": "#ffffff",
+      "border": "rgba(95, 88, 101, 0.28)",
+      "success": "#157347",
+      "danger": "#a02828",
+      "warning": "#8c5c0a"
+    },
+    "radii": {
+      "sm": "8px",
+      "md": "18px",
+      "lg": "32px",
+      "pill": "999px"
+    },
+    "typography": {
+      "body": "Inter, \"Segoe UI\", system-ui, -apple-system, Helvetica, Arial, sans-serif",
+      "display": "Inter, \"Segoe UI\", system-ui, -apple-system, Helvetica, Arial, sans-serif",
+      "sizes": {
+        "xs": "11px",
+        "sm": "12.8px",
+        "md": "16px",
+        "lg": "20px",
+        "xl": "25px",
+        "2xl": "31.2px",
+        "3xl": "39.1px"
+      }
+    },
+    "space": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "40px",
+      "2xl": "64px"
+    },
+    "layout": {
+      "measure": "76rem",
+      "reading": "68ch",
+      "breakpoints": {
+        "mobile": 340,
+        "tablet": 1050
+      }
+    },
+    "decisions": [
+      {
+        "area": "colour",
+        "decision": "New brand accent at hue 293° (#6e2d76), shifted 18° from the reference's emphasis colour.",
+        "inspired_by": "reference accent colour",
+        "why": "Keeps the reference's colour temperature while giving the new site its own identity."
+      },
+      {
+        "area": "colour",
+        "decision": "Neutral surfaces and ink are re-derived from the new accent, not copied from the reference.",
+        "inspired_by": "reference surface colour",
+        "why": "The reference's measured pairs included white-on-white text; every pair used here is contrast checked."
+      },
+      {
+        "area": "typography",
+        "decision": "Modular type scale from a 16px body size at a 1.25 ratio, with a variable display size.",
+        "inspired_by": "reference type scale",
+        "why": "Reproduces the reference's reading comfort without reusing its font stack or sizes verbatim."
+      },
+      {
+        "area": "shape",
+        "decision": "18px corner radius, derived from the reference's corner samples.",
+        "inspired_by": "14 measured radius value(s)",
+        "why": "Keeps the reference's softness while standardising it to a usable scale."
+      }
+    ],
+    "contrast": {
+      "ink_on_surface": 15.56,
+      "muted_on_surface": 4.59,
+      "on_accent_on_accent": 9.13,
+      "accent_text_on_surface": 8.5,
+      "accent_fill_is_decorative": true
+    }
+  },
+  "site": {
+    "title": "Mallow & Thread — Small dolls, made to be kept.",
+    "language": "fa",
+    "home_route": "/",
+    "nav": [
+      {
+        "label": "Home",
+        "route": "/"
+      },
+      {
+        "label": "Shop",
+        "route": "/catalogue/"
+      },
+      {
+        "label": "Atelier",
+        "route": "/about/"
+      },
+      {
+        "label": "Contact",
+        "route": "/contact/"
+      }
+    ],
+    "docs_nav": [],
+    "pages": [
+      {
+        "id": "home",
+        "route": "/",
+        "nav_label": "Home",
+        "title": "Mallow & Thread — Small dolls, made to be kept.",
+        "summary": "A small atelier making hand-finished dolls, mix-and-match wardrobes and gift-ready keepsake boxes.",
+        "sections": [
+          {
+            "kind": "hero",
+            "eyebrow": "Small dolls, made to be kept.",
+            "headline": "A doll, a wardrobe, and a box to keep it all in.",
+            "body": "Mallow & Thread makes small, hand-finished dolls and the things that go with them: removable clothes, tiny accessories and a keepsake box for the whole world.",
+            "primary": {
+              "label": "Shop the collection",
+              "route": "/catalogue/"
+            },
+            "secondary": {
+              "label": "Meet the dolls",
+              "route": "/collections/dolls/"
+            },
+            "highlights": [
+              "Hand-finished",
+              "Removable clothes",
+              "Gift-ready boxes"
+            ],
+            "lookbook": [
+              {
+                "id": "doll-the-keepsake-box",
+                "name": "The Keepsake Box",
+                "motif": "box",
+                "route": "/catalogue/the-keepsake-box/"
+              },
+              {
+                "id": "doll-little-treasures-case",
+                "name": "Little Treasures Case",
+                "motif": "box",
+                "route": "/catalogue/little-treasures-case/"
+              },
+              {
+                "id": "doll-bow-button-set",
+                "name": "Bow & Button Set",
+                "motif": "star",
+                "route": "/catalogue/bow-button-set/"
+              }
+            ]
+          },
+          {
+            "kind": "collections",
+            "title": "Shop by part of the world",
+            "intro": "Start with a character, dress her, then give her somewhere to live.",
+            "items": [
+              {
+                "label": "Dolls",
+                "blurb": "Three small characters, each with a name, a story and a wardrobe that fits.",
+                "route": "/collections/dolls/",
+                "art": "dolls"
+              },
+              {
+                "label": "Wardrobe",
+                "blurb": "Removable clothes in cotton, linen and fine knit, made for changing your mind.",
+                "route": "/collections/wardrobe/",
+                "art": "wardrobe"
+              },
+              {
+                "label": "Keepsake boxes",
+                "blurb": "Lidded boxes and cases that keep a doll and her things together.",
+                "route": "/collections/keepsake-boxes/",
+                "art": "keepsake-boxes"
+              }
+            ]
+          },
+          {
+            "kind": "products",
+            "variant": "featured",
+            "title": "New from the atelier",
+            "intro": "Three pieces finished this week, each one slightly different.",
+            "search_label": "",
+            "filters": [],
+            "sort": false,
+            "cart": false,
+            "currency": "£",
+            "items": [
+              {
+                "id": "doll-the-keepsake-box",
+                "name": "The Keepsake Box",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 34.0,
+                "rating": 5,
+                "blurb": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+                "motif": "box",
+                "route": "/catalogue/the-keepsake-box/"
+              },
+              {
+                "id": "doll-little-treasures-case",
+                "name": "Little Treasures Case",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 29.0,
+                "rating": 4,
+                "blurb": "A compact case for the small things: shoes, letters, a spare bow.",
+                "motif": "box",
+                "route": "/catalogue/little-treasures-case/"
+              },
+              {
+                "id": "doll-bow-button-set",
+                "name": "Bow & Button Set",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Accessories",
+                "price": 16.0,
+                "rating": 4,
+                "blurb": "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.",
+                "motif": "star",
+                "route": "/catalogue/bow-button-set/"
+              }
+            ]
+          },
+          {
+            "kind": "steps",
+            "title": "How a box comes together",
+            "items": [
+              {
+                "title": "Choose a doll",
+                "body": "Pick a character, then read the small story that comes with her."
+              },
+              {
+                "title": "Dress her",
+                "body": "Add a pinafore, a cardigan or pyjamas. Everything is removable and made to be changed."
+              },
+              {
+                "title": "Keep it together",
+                "body": "Finish with a lidded box sized for the doll and her whole wardrobe."
+              }
+            ]
+          },
+          {
+            "kind": "quotes",
+            "title": "Notes from people who opened a box",
+            "disclaimer": "Sample content written for this demo site. Not real customer statements.",
+            "items": [
+              {
+                "quote": "The stitching is the kind you notice when you turn the doll over. Nothing is hidden.",
+                "attribution": "A grandparent"
+              },
+              {
+                "quote": "The box arrived with the doll's name written on the card. My daughter has not put her down since.",
+                "attribution": "A gift buyer"
+              }
+            ]
+          },
+          {
+            "kind": "split",
+            "title": "Made to be played with, not just displayed",
+            "body": "Every doll is stitched in a small batch, with a soft body, embroidered face and clothes that are meant to come off. The box is part of the gift: sturdy enough to travel, plain enough to keep on a shelf.",
+            "bullets": [
+              "Cotton and linen, with reclaimed buttons.",
+              "Clothes are removable and sold separately.",
+              "Each doll arrives with a care card and a name."
+            ],
+            "aside": {
+              "title": "From the workshop",
+              "body": "Small batches, a long table and a shelf of boxes waiting to be filled."
+            }
+          },
+          {
+            "kind": "cta",
+            "headline": "Building a gift?",
+            "body": "Tell us the occasion and we will put a doll, an outfit and a box together.",
+            "cta": {
+              "label": "Ask the atelier",
+              "route": "/contact/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "catalogue",
+        "route": "/catalogue/",
+        "nav_label": "Shop",
+        "title": "The whole collection",
+        "summary": "Dolls, wardrobe pieces and keepsake boxes, all made in small batches.",
+        "sections": [
+          {
+            "kind": "products",
+            "variant": "catalogue",
+            "title": "Everything in the atelier",
+            "intro": "Search the collection, narrow it to one part of the world, or sort by price.",
+            "search_label": "Search dolls, clothes and boxes",
+            "filters": [
+              "Dolls",
+              "Wardrobe",
+              "Keepsake boxes"
+            ],
+            "filter_label": "Collection",
+            "sort": true,
+            "cart": true,
+            "currency": "£",
+            "item_noun": "pieces",
+            "filter_all_label": "All",
+            "items": [
+              {
+                "id": "doll-the-keepsake-box",
+                "name": "The Keepsake Box",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 34.0,
+                "rating": 5,
+                "blurb": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+                "motif": "box",
+                "route": "/catalogue/the-keepsake-box/"
+              },
+              {
+                "id": "doll-little-treasures-case",
+                "name": "Little Treasures Case",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 29.0,
+                "rating": 4,
+                "blurb": "A compact case for the small things: shoes, letters, a spare bow.",
+                "motif": "box",
+                "route": "/catalogue/little-treasures-case/"
+              },
+              {
+                "id": "doll-bow-button-set",
+                "name": "Bow & Button Set",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Accessories",
+                "price": 16.0,
+                "rating": 4,
+                "blurb": "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.",
+                "motif": "star",
+                "route": "/catalogue/bow-button-set/"
+              },
+              {
+                "id": "doll-mila-in-the-meadow",
+                "name": "Mila in the Meadow",
+                "author": "Atelier Mallow",
+                "maker": "Atelier Mallow",
+                "category": "Dolls",
+                "price": 68.0,
+                "rating": 5,
+                "blurb": "A cotton doll with embroidered freckles and a removable meadow-print dress.",
+                "motif": "doll",
+                "route": "/catalogue/mila-in-the-meadow/"
+              },
+              {
+                "id": "doll-nori-the-night-owl",
+                "name": "Nori the Night Owl",
+                "author": "Atelier Mallow",
+                "maker": "Atelier Mallow",
+                "category": "Dolls",
+                "price": 72.0,
+                "rating": 5,
+                "blurb": "A soft companion in midnight blue, with a tiny felt owl tucked into her pocket.",
+                "motif": "doll",
+                "route": "/catalogue/nori-the-night-owl/"
+              },
+              {
+                "id": "doll-poppy-patchwork",
+                "name": "Poppy Patchwork",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Dolls",
+                "price": 64.0,
+                "rating": 4,
+                "blurb": "Made from eleven reclaimed fabrics, so no two Poppies are quite the same.",
+                "motif": "doll",
+                "route": "/catalogue/poppy-patchwork/"
+              },
+              {
+                "id": "doll-sunday-pinafore",
+                "name": "Sunday Pinafore",
+                "author": "Pip & Posy",
+                "maker": "Pip & Posy",
+                "category": "Wardrobe",
+                "price": 24.0,
+                "rating": 5,
+                "blurb": "A crisp pinafore with mother-of-pearl buttons and a deep, useful pocket.",
+                "motif": "dress",
+                "route": "/catalogue/sunday-pinafore/"
+              },
+              {
+                "id": "doll-ribbon-trim-cardigan",
+                "name": "Ribbon-Trim Cardigan",
+                "author": "Pip & Posy",
+                "maker": "Pip & Posy",
+                "category": "Wardrobe",
+                "price": 28.0,
+                "rating": 4,
+                "blurb": "Fine-knit cardigan with a ribboned collar, made to layer over everything.",
+                "motif": "dress",
+                "route": "/catalogue/ribbon-trim-cardigan/"
+              },
+              {
+                "id": "doll-star-print-pyjamas",
+                "name": "Star-Print Pyjamas",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Wardrobe",
+                "price": 22.0,
+                "rating": 5,
+                "blurb": "Two-piece pyjamas in brushed cotton, printed with a small hand-drawn constellation.",
+                "motif": "dress",
+                "route": "/catalogue/star-print-pyjamas/"
+              }
+            ]
+          },
+          {
+            "kind": "faq",
+            "title": "Questions people actually ask",
+            "items": [
+              {
+                "question": "What are the dolls made from?",
+                "answer": "Cotton and linen with a soft recycled filling. Faces are embroidered, not printed, so there is nothing hard to rub away."
+              },
+              {
+                "question": "Can the clothes come off?",
+                "answer": "Yes. Every outfit is removable, with real openings and fastenings, so the wardrobe can be shared between dolls."
+              },
+              {
+                "question": "Is the box really reusable?",
+                "answer": "It is. The lidded boxes are made to keep a doll and her clothes together after the wrapping paper is gone."
+              },
+              {
+                "question": "How long does delivery take?",
+                "answer": "In-stock pieces leave the atelier in two working days. Made-to-order boxes take about a week."
+              },
+              {
+                "question": "What if the gift is not right?",
+                "answer": "Return it within thirty days, unworn and in its box, and we will exchange it or refund it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "collection-dolls",
+        "route": "/collections/dolls/",
+        "nav": false,
+        "nav_label": "Dolls",
+        "title": "Dolls",
+        "summary": "Three small characters, each with a name, a story and a wardrobe that fits.",
+        "sections": [
+          {
+            "kind": "products",
+            "variant": "catalogue",
+            "title": "",
+            "intro": "",
+            "search_label": "Search this collection",
+            "filters": [],
+            "sort": true,
+            "cart": true,
+            "currency": "£",
+            "item_noun": "pieces",
+            "filter_all_label": "All",
+            "items": [
+              {
+                "id": "doll-mila-in-the-meadow",
+                "name": "Mila in the Meadow",
+                "author": "Atelier Mallow",
+                "maker": "Atelier Mallow",
+                "category": "Dolls",
+                "price": 68.0,
+                "rating": 5,
+                "blurb": "A cotton doll with embroidered freckles and a removable meadow-print dress.",
+                "motif": "doll",
+                "route": "/catalogue/mila-in-the-meadow/"
+              },
+              {
+                "id": "doll-nori-the-night-owl",
+                "name": "Nori the Night Owl",
+                "author": "Atelier Mallow",
+                "maker": "Atelier Mallow",
+                "category": "Dolls",
+                "price": 72.0,
+                "rating": 5,
+                "blurb": "A soft companion in midnight blue, with a tiny felt owl tucked into her pocket.",
+                "motif": "doll",
+                "route": "/catalogue/nori-the-night-owl/"
+              },
+              {
+                "id": "doll-poppy-patchwork",
+                "name": "Poppy Patchwork",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Dolls",
+                "price": 64.0,
+                "rating": 4,
+                "blurb": "Made from eleven reclaimed fabrics, so no two Poppies are quite the same.",
+                "motif": "doll",
+                "route": "/catalogue/poppy-patchwork/"
+              }
+            ]
+          },
+          {
+            "kind": "cta",
+            "headline": "Not sure where to start?",
+            "body": "Tell us who the doll is for and we will suggest a doll, an outfit and a box.",
+            "cta": {
+              "label": "Ask the atelier",
+              "route": "/contact/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "collection-wardrobe",
+        "route": "/collections/wardrobe/",
+        "nav": false,
+        "nav_label": "Wardrobe",
+        "title": "Wardrobe",
+        "summary": "Removable clothes in cotton, linen and fine knit, made for changing your mind.",
+        "sections": [
+          {
+            "kind": "products",
+            "variant": "catalogue",
+            "title": "",
+            "intro": "",
+            "search_label": "Search this collection",
+            "filters": [],
+            "sort": true,
+            "cart": true,
+            "currency": "£",
+            "item_noun": "pieces",
+            "filter_all_label": "All",
+            "items": [
+              {
+                "id": "doll-sunday-pinafore",
+                "name": "Sunday Pinafore",
+                "author": "Pip & Posy",
+                "maker": "Pip & Posy",
+                "category": "Wardrobe",
+                "price": 24.0,
+                "rating": 5,
+                "blurb": "A crisp pinafore with mother-of-pearl buttons and a deep, useful pocket.",
+                "motif": "dress",
+                "route": "/catalogue/sunday-pinafore/"
+              },
+              {
+                "id": "doll-ribbon-trim-cardigan",
+                "name": "Ribbon-Trim Cardigan",
+                "author": "Pip & Posy",
+                "maker": "Pip & Posy",
+                "category": "Wardrobe",
+                "price": 28.0,
+                "rating": 4,
+                "blurb": "Fine-knit cardigan with a ribboned collar, made to layer over everything.",
+                "motif": "dress",
+                "route": "/catalogue/ribbon-trim-cardigan/"
+              },
+              {
+                "id": "doll-star-print-pyjamas",
+                "name": "Star-Print Pyjamas",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Wardrobe",
+                "price": 22.0,
+                "rating": 5,
+                "blurb": "Two-piece pyjamas in brushed cotton, printed with a small hand-drawn constellation.",
+                "motif": "dress",
+                "route": "/catalogue/star-print-pyjamas/"
+              }
+            ]
+          },
+          {
+            "kind": "cta",
+            "headline": "Not sure where to start?",
+            "body": "Tell us who the doll is for and we will suggest a doll, an outfit and a box.",
+            "cta": {
+              "label": "Ask the atelier",
+              "route": "/contact/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "collection-keepsake-boxes",
+        "route": "/collections/keepsake-boxes/",
+        "nav": false,
+        "nav_label": "Keepsake boxes",
+        "title": "Keepsake boxes",
+        "summary": "Lidded boxes and cases that keep a doll and her things together.",
+        "sections": [
+          {
+            "kind": "products",
+            "variant": "catalogue",
+            "title": "",
+            "intro": "",
+            "search_label": "Search this collection",
+            "filters": [],
+            "sort": true,
+            "cart": true,
+            "currency": "£",
+            "item_noun": "pieces",
+            "filter_all_label": "All",
+            "items": [
+              {
+                "id": "doll-the-keepsake-box",
+                "name": "The Keepsake Box",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 34.0,
+                "rating": 5,
+                "blurb": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+                "motif": "box",
+                "route": "/catalogue/the-keepsake-box/"
+              },
+              {
+                "id": "doll-little-treasures-case",
+                "name": "Little Treasures Case",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 29.0,
+                "rating": 4,
+                "blurb": "A compact case for the small things: shoes, letters, a spare bow.",
+                "motif": "box",
+                "route": "/catalogue/little-treasures-case/"
+              }
+            ]
+          },
+          {
+            "kind": "cta",
+            "headline": "Not sure where to start?",
+            "body": "Tell us who the doll is for and we will suggest a doll, an outfit and a box.",
+            "cta": {
+              "label": "Ask the atelier",
+              "route": "/contact/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "product-the-keepsake-box",
+        "route": "/catalogue/the-keepsake-box/",
+        "nav": false,
+        "nav_label": "The Keepsake Box",
+        "title": "The Keepsake Box",
+        "summary": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "doll-the-keepsake-box",
+              "name": "The Keepsake Box",
+              "author": "Mallow & Thread",
+              "maker": "Mallow & Thread",
+              "category": "Keepsake boxes",
+              "price": 34.0,
+              "rating": 5,
+              "blurb": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+              "motif": "box",
+              "route": "/catalogue/the-keepsake-box/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "doll-little-treasures-case",
+                "name": "Little Treasures Case",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 29.0,
+                "rating": 4,
+                "blurb": "A compact case for the small things: shoes, letters, a spare bow.",
+                "motif": "box",
+                "route": "/catalogue/little-treasures-case/"
+              },
+              {
+                "id": "doll-bow-button-set",
+                "name": "Bow & Button Set",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Accessories",
+                "price": 16.0,
+                "rating": 4,
+                "blurb": "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.",
+                "motif": "star",
+                "route": "/catalogue/bow-button-set/"
+              },
+              {
+                "id": "doll-mila-in-the-meadow",
+                "name": "Mila in the Meadow",
+                "author": "Atelier Mallow",
+                "maker": "Atelier Mallow",
+                "category": "Dolls",
+                "price": 68.0,
+                "rating": 5,
+                "blurb": "A cotton doll with embroidered freckles and a removable meadow-print dress.",
+                "motif": "doll",
+                "route": "/catalogue/mila-in-the-meadow/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-little-treasures-case",
+        "route": "/catalogue/little-treasures-case/",
+        "nav": false,
+        "nav_label": "Little Treasures Case",
+        "title": "Little Treasures Case",
+        "summary": "A compact case for the small things: shoes, letters, a spare bow.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "doll-little-treasures-case",
+              "name": "Little Treasures Case",
+              "author": "Mallow & Thread",
+              "maker": "Mallow & Thread",
+              "category": "Keepsake boxes",
+              "price": 29.0,
+              "rating": 4,
+              "blurb": "A compact case for the small things: shoes, letters, a spare bow.",
+              "motif": "box",
+              "route": "/catalogue/little-treasures-case/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "doll-the-keepsake-box",
+                "name": "The Keepsake Box",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 34.0,
+                "rating": 5,
+                "blurb": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+                "motif": "box",
+                "route": "/catalogue/the-keepsake-box/"
+              },
+              {
+                "id": "doll-bow-button-set",
+                "name": "Bow & Button Set",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Accessories",
+                "price": 16.0,
+                "rating": 4,
+                "blurb": "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.",
+                "motif": "star",
+                "route": "/catalogue/bow-button-set/"
+              },
+              {
+                "id": "doll-mila-in-the-meadow",
+                "name": "Mila in the Meadow",
+                "author": "Atelier Mallow",
+                "maker": "Atelier Mallow",
+                "category": "Dolls",
+                "price": 68.0,
+                "rating": 5,
+                "blurb": "A cotton doll with embroidered freckles and a removable meadow-print dress.",
+                "motif": "doll",
+                "route": "/catalogue/mila-in-the-meadow/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-bow-button-set",
+        "route": "/catalogue/bow-button-set/",
+        "nav": false,
+        "nav_label": "Bow & Button Set",
+        "title": "Bow & Button Set",
+        "summary": "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "doll-bow-button-set",
+              "name": "Bow & Button Set",
+              "author": "The Button House",
+              "maker": "The Button House",
+              "category": "Accessories",
+              "price": 16.0,
+              "rating": 4,
+              "blurb": "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.",
+              "motif": "star",
+              "route": "/catalogue/bow-button-set/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "doll-the-keepsake-box",
+                "name": "The Keepsake Box",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 34.0,
+                "rating": 5,
+                "blurb": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+                "motif": "box",
+                "route": "/catalogue/the-keepsake-box/"
+              },
+              {
+                "id": "doll-little-treasures-case",
+                "name": "Little Treasures Case",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 29.0,
+                "rating": 4,
+                "blurb": "A compact case for the small things: shoes, letters, a spare bow.",
+                "motif": "box",
+                "route": "/catalogue/little-treasures-case/"
+              },
+              {
+                "id": "doll-mila-in-the-meadow",
+                "name": "Mila in the Meadow",
+                "author": "Atelier Mallow",
+                "maker": "Atelier Mallow",
+                "category": "Dolls",
+                "price": 68.0,
+                "rating": 5,
+                "blurb": "A cotton doll with embroidered freckles and a removable meadow-print dress.",
+                "motif": "doll",
+                "route": "/catalogue/mila-in-the-meadow/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-mila-in-the-meadow",
+        "route": "/catalogue/mila-in-the-meadow/",
+        "nav": false,
+        "nav_label": "Mila in the Meadow",
+        "title": "Mila in the Meadow",
+        "summary": "A cotton doll with embroidered freckles and a removable meadow-print dress.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "doll-mila-in-the-meadow",
+              "name": "Mila in the Meadow",
+              "author": "Atelier Mallow",
+              "maker": "Atelier Mallow",
+              "category": "Dolls",
+              "price": 68.0,
+              "rating": 5,
+              "blurb": "A cotton doll with embroidered freckles and a removable meadow-print dress.",
+              "motif": "doll",
+              "route": "/catalogue/mila-in-the-meadow/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "doll-the-keepsake-box",
+                "name": "The Keepsake Box",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 34.0,
+                "rating": 5,
+                "blurb": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+                "motif": "box",
+                "route": "/catalogue/the-keepsake-box/"
+              },
+              {
+                "id": "doll-little-treasures-case",
+                "name": "Little Treasures Case",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 29.0,
+                "rating": 4,
+                "blurb": "A compact case for the small things: shoes, letters, a spare bow.",
+                "motif": "box",
+                "route": "/catalogue/little-treasures-case/"
+              },
+              {
+                "id": "doll-bow-button-set",
+                "name": "Bow & Button Set",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Accessories",
+                "price": 16.0,
+                "rating": 4,
+                "blurb": "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.",
+                "motif": "star",
+                "route": "/catalogue/bow-button-set/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-nori-the-night-owl",
+        "route": "/catalogue/nori-the-night-owl/",
+        "nav": false,
+        "nav_label": "Nori the Night Owl",
+        "title": "Nori the Night Owl",
+        "summary": "A soft companion in midnight blue, with a tiny felt owl tucked into her pocket.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "doll-nori-the-night-owl",
+              "name": "Nori the Night Owl",
+              "author": "Atelier Mallow",
+              "maker": "Atelier Mallow",
+              "category": "Dolls",
+              "price": 72.0,
+              "rating": 5,
+              "blurb": "A soft companion in midnight blue, with a tiny felt owl tucked into her pocket.",
+              "motif": "doll",
+              "route": "/catalogue/nori-the-night-owl/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "doll-the-keepsake-box",
+                "name": "The Keepsake Box",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 34.0,
+                "rating": 5,
+                "blurb": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+                "motif": "box",
+                "route": "/catalogue/the-keepsake-box/"
+              },
+              {
+                "id": "doll-little-treasures-case",
+                "name": "Little Treasures Case",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 29.0,
+                "rating": 4,
+                "blurb": "A compact case for the small things: shoes, letters, a spare bow.",
+                "motif": "box",
+                "route": "/catalogue/little-treasures-case/"
+              },
+              {
+                "id": "doll-bow-button-set",
+                "name": "Bow & Button Set",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Accessories",
+                "price": 16.0,
+                "rating": 4,
+                "blurb": "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.",
+                "motif": "star",
+                "route": "/catalogue/bow-button-set/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-poppy-patchwork",
+        "route": "/catalogue/poppy-patchwork/",
+        "nav": false,
+        "nav_label": "Poppy Patchwork",
+        "title": "Poppy Patchwork",
+        "summary": "Made from eleven reclaimed fabrics, so no two Poppies are quite the same.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "doll-poppy-patchwork",
+              "name": "Poppy Patchwork",
+              "author": "The Button House",
+              "maker": "The Button House",
+              "category": "Dolls",
+              "price": 64.0,
+              "rating": 4,
+              "blurb": "Made from eleven reclaimed fabrics, so no two Poppies are quite the same.",
+              "motif": "doll",
+              "route": "/catalogue/poppy-patchwork/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "doll-the-keepsake-box",
+                "name": "The Keepsake Box",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 34.0,
+                "rating": 5,
+                "blurb": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+                "motif": "box",
+                "route": "/catalogue/the-keepsake-box/"
+              },
+              {
+                "id": "doll-little-treasures-case",
+                "name": "Little Treasures Case",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 29.0,
+                "rating": 4,
+                "blurb": "A compact case for the small things: shoes, letters, a spare bow.",
+                "motif": "box",
+                "route": "/catalogue/little-treasures-case/"
+              },
+              {
+                "id": "doll-bow-button-set",
+                "name": "Bow & Button Set",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Accessories",
+                "price": 16.0,
+                "rating": 4,
+                "blurb": "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.",
+                "motif": "star",
+                "route": "/catalogue/bow-button-set/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-sunday-pinafore",
+        "route": "/catalogue/sunday-pinafore/",
+        "nav": false,
+        "nav_label": "Sunday Pinafore",
+        "title": "Sunday Pinafore",
+        "summary": "A crisp pinafore with mother-of-pearl buttons and a deep, useful pocket.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "doll-sunday-pinafore",
+              "name": "Sunday Pinafore",
+              "author": "Pip & Posy",
+              "maker": "Pip & Posy",
+              "category": "Wardrobe",
+              "price": 24.0,
+              "rating": 5,
+              "blurb": "A crisp pinafore with mother-of-pearl buttons and a deep, useful pocket.",
+              "motif": "dress",
+              "route": "/catalogue/sunday-pinafore/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "doll-the-keepsake-box",
+                "name": "The Keepsake Box",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 34.0,
+                "rating": 5,
+                "blurb": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+                "motif": "box",
+                "route": "/catalogue/the-keepsake-box/"
+              },
+              {
+                "id": "doll-little-treasures-case",
+                "name": "Little Treasures Case",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 29.0,
+                "rating": 4,
+                "blurb": "A compact case for the small things: shoes, letters, a spare bow.",
+                "motif": "box",
+                "route": "/catalogue/little-treasures-case/"
+              },
+              {
+                "id": "doll-bow-button-set",
+                "name": "Bow & Button Set",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Accessories",
+                "price": 16.0,
+                "rating": 4,
+                "blurb": "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.",
+                "motif": "star",
+                "route": "/catalogue/bow-button-set/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-ribbon-trim-cardigan",
+        "route": "/catalogue/ribbon-trim-cardigan/",
+        "nav": false,
+        "nav_label": "Ribbon-Trim Cardigan",
+        "title": "Ribbon-Trim Cardigan",
+        "summary": "Fine-knit cardigan with a ribboned collar, made to layer over everything.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "doll-ribbon-trim-cardigan",
+              "name": "Ribbon-Trim Cardigan",
+              "author": "Pip & Posy",
+              "maker": "Pip & Posy",
+              "category": "Wardrobe",
+              "price": 28.0,
+              "rating": 4,
+              "blurb": "Fine-knit cardigan with a ribboned collar, made to layer over everything.",
+              "motif": "dress",
+              "route": "/catalogue/ribbon-trim-cardigan/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "doll-the-keepsake-box",
+                "name": "The Keepsake Box",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 34.0,
+                "rating": 5,
+                "blurb": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+                "motif": "box",
+                "route": "/catalogue/the-keepsake-box/"
+              },
+              {
+                "id": "doll-little-treasures-case",
+                "name": "Little Treasures Case",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 29.0,
+                "rating": 4,
+                "blurb": "A compact case for the small things: shoes, letters, a spare bow.",
+                "motif": "box",
+                "route": "/catalogue/little-treasures-case/"
+              },
+              {
+                "id": "doll-bow-button-set",
+                "name": "Bow & Button Set",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Accessories",
+                "price": 16.0,
+                "rating": 4,
+                "blurb": "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.",
+                "motif": "star",
+                "route": "/catalogue/bow-button-set/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-star-print-pyjamas",
+        "route": "/catalogue/star-print-pyjamas/",
+        "nav": false,
+        "nav_label": "Star-Print Pyjamas",
+        "title": "Star-Print Pyjamas",
+        "summary": "Two-piece pyjamas in brushed cotton, printed with a small hand-drawn constellation.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "doll-star-print-pyjamas",
+              "name": "Star-Print Pyjamas",
+              "author": "The Button House",
+              "maker": "The Button House",
+              "category": "Wardrobe",
+              "price": 22.0,
+              "rating": 5,
+              "blurb": "Two-piece pyjamas in brushed cotton, printed with a small hand-drawn constellation.",
+              "motif": "dress",
+              "route": "/catalogue/star-print-pyjamas/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "doll-the-keepsake-box",
+                "name": "The Keepsake Box",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 34.0,
+                "rating": 5,
+                "blurb": "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.",
+                "motif": "box",
+                "route": "/catalogue/the-keepsake-box/"
+              },
+              {
+                "id": "doll-little-treasures-case",
+                "name": "Little Treasures Case",
+                "author": "Mallow & Thread",
+                "maker": "Mallow & Thread",
+                "category": "Keepsake boxes",
+                "price": 29.0,
+                "rating": 4,
+                "blurb": "A compact case for the small things: shoes, letters, a spare bow.",
+                "motif": "box",
+                "route": "/catalogue/little-treasures-case/"
+              },
+              {
+                "id": "doll-bow-button-set",
+                "name": "Bow & Button Set",
+                "author": "The Button House",
+                "maker": "The Button House",
+                "category": "Accessories",
+                "price": 16.0,
+                "rating": 4,
+                "blurb": "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.",
+                "motif": "star",
+                "route": "/catalogue/bow-button-set/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "about",
+        "route": "/about/",
+        "nav_label": "Atelier",
+        "title": "A small workshop for small worlds",
+        "summary": "Mallow & Thread is a two-person atelier making dolls and the things that go with them.",
+        "sections": [
+          {
+            "kind": "split",
+            "title": "One table, two makers, a lot of small buttons",
+            "body": "Mallow & Thread began with a doll made for a niece and a box made because the doll needed somewhere to live. The collection is still built the same way: one doll, one outfit, one box at a time, with the seams on the inside and the name written on the card.",
+            "bullets": [
+              "Dolls are stitched and stuffed by hand.",
+              "Clothes are designed to be taken on and off.",
+              "Boxes are made to be kept, not thrown away.",
+              "Small batches, restocked when they are ready."
+            ],
+            "aside": {
+              "title": "In the atelier",
+              "body": "Bolts of cotton, a drawer of reclaimed buttons and a shelf of half-finished boxes."
+            }
+          },
+          {
+            "kind": "stats",
+            "items": [
+              {
+                "value": "3",
+                "label": "doll characters"
+              },
+              {
+                "value": "9",
+                "label": "pieces in the collection"
+              },
+              {
+                "value": "2",
+                "label": "makers at the table"
+              },
+              {
+                "value": "30",
+                "label": "days to change your mind"
+              }
+            ]
+          },
+          {
+            "kind": "features",
+            "title": "What we care about",
+            "intro": "Four things that decide how a piece is made.",
+            "items": [
+              {
+                "title": "Notes, not marketing copy",
+                "body": "Every book carries a hand-written line about who should read it."
+              },
+              {
+                "title": "Wrapped and posted by us",
+                "body": "Orders leave the shop the same day, in paper and card."
+              },
+              {
+                "title": "Returns without a form",
+                "body": "Tell us it was not for you and post it back within thirty days."
+              },
+              {
+                "title": "A shortlist, not an aisle",
+                "body": "Nine titles on the shelf at a time, each one read by somebody here."
+              }
+            ]
+          },
+          {
+            "kind": "cta",
+            "headline": "Come and see the collection",
+            "body": "Questions about a doll, a size or a gift? Write to the atelier and a maker will answer.",
+            "cta": {
+              "label": "Contact the atelier",
+              "route": "/contact/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "contact",
+        "route": "/contact/",
+        "nav_label": "Contact",
+        "title": "Write to the atelier",
+        "summary": "Ask about a doll, a gift box or an order; a maker replies within two working days.",
+        "sections": [
+          {
+            "kind": "contact",
+            "title": "Send a message",
+            "body": "A person reads every message. We answer within two working days.",
+            "subjects": [
+              "A doll",
+              "A gift box",
+              "An order"
+            ],
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email address",
+                "type": "email",
+                "required": true
+              },
+              {
+                "name": "message",
+                "label": "Message",
+                "type": "textarea",
+                "required": true,
+                "min_length": 20
+              }
+            ],
+            "submit_label": "Send message",
+            "note": "This form validates in the browser and keeps your message on the page. No server is connected.",
+            "brand": "Mallow & Thread"
+          },
+          {
+            "kind": "faq",
+            "title": "Before you write",
+            "items": [
+              {
+                "question": "What are the dolls made from?",
+                "answer": "Cotton and linen with a soft recycled filling. Faces are embroidered, not printed, so there is nothing hard to rub away."
+              },
+              {
+                "question": "Can the clothes come off?",
+                "answer": "Yes. Every outfit is removable, with real openings and fastenings, so the wardrobe can be shared between dolls."
+              },
+              {
+                "question": "Is the box really reusable?",
+                "answer": "It is. The lidded boxes are made to keep a doll and her clothes together after the wrapping paper is gone."
+              },
+              {
+                "question": "How long does delivery take?",
+                "answer": "In-stock pieces leave the atelier in two working days. Made-to-order boxes take about a week."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "category": "ecommerce",
+    "category_label": "storefront",
+    "inspired_by": {
+      "url": "https://dukadoll.com/",
+      "category": "ecommerce",
+      "category_confidence": 0.74,
+      "statement": "An independent demo site inspired by the structure of this reference. Not affiliated with it, and it shares no content, branding or assets with it."
+    },
+    "disclaimers": {
+      "sample": "Catalogue entries, prices and reader quotes are sample content for a demonstration site.",
+      "bag": "The bag is kept in this browser tab; no order is placed and no payment is taken.",
+      "form": "Forms validate in the browser and keep their input on the page; no server is connected."
+    }
+  },
+  "reference": {
+    "url": "https://dukadoll.com/",
+    "title": "خرید عروسک دست‌ساز و باکس هدیه | عروسک‌های دوکا",
+    "language": "fa",
+    "page_count": 8,
+    "category": {
+      "value": "ecommerce",
+      "label": "storefront",
+      "basis": "inferred",
+      "confidence": 0.74,
+      "explanation": "Pages list uniform items and the interface offers a basket, a category refinement or a price, so the reference behaves like a storefront.",
+      "signals": [
+        {
+          "signal": "individual products are nested under a catalogue prefix",
+          "weight": 4,
+          "matched": "3 product routes: ['/products/doll-bedding', '/products/doll-clothes', '/products/dolls']",
+          "basis": "observed"
+        },
+        {
+          "signal": "a builder route lets visitors assemble a product",
+          "weight": 2,
+          "matched": "builder route(s): ['/customize']",
+          "basis": "observed"
+        },
+        {
+          "signal": "product routes",
+          "weight": 1,
+          "matched": "products",
+          "basis": "observed"
+        }
+      ],
+      "scores": {
+        "documentation": 2,
+        "ecommerce": 7,
+        "editorial": 3,
+        "marketing": 2
+      },
+      "alternatives": [
+        {
+          "value": "editorial",
+          "score": 3
+        },
+        {
+          "value": "documentation",
+          "score": 2
+        },
+        {
+          "value": "marketing",
+          "score": 2
+        }
+      ],
+      "note": ""
+    },
+    "purpose": {
+      "value": "storefront",
+      "basis": "inferred",
+      "confidence": 0.74,
+      "evidence": [
+        "project purpose recorded as 'content_site'",
+        "Pages list uniform items and the interface offers a basket, a category refinement or a price, so the reference behaves like a storefront."
+      ]
+    },
+    "audience": {
+      "value": "people shopping a small curated catalogue",
+      "basis": "inferred",
+      "confidence": 0.5,
+      "evidence": [
+        "a short, hand-written catalogue and same-day posting suit readers who want a recommendation rather than an endless aisle"
+      ],
+      "note": "inferred from the site category and its page roles; the reference never states its audience"
+    },
+    "focus": null,
+    "pages": [
+      {
+        "page_id": "page-blog",
+        "route": "/blog",
+        "title": "مجله دوکا | راهنمای انتخاب عروسک و هدیه",
+        "role": "content",
+        "role_basis": "inferred",
+        "role_confidence": 0.45,
+        "sections": [
+          {
+            "order": 0,
+            "role": "hero",
+            "heading": "مقاله‌ها و راهنماهای دوکا",
+            "text_length": 120,
+            "links": 0
+          },
+          {
+            "order": 1,
+            "role": "collection",
+            "heading": "کادو برای دختر بچه چی بخریم؟ ۳۰ ایده هدیه از ۳ تا ۱۰ سالگی",
+            "text_length": 1472,
+            "links": 7
+          }
+        ],
+        "form_count": 0,
+        "largest_list": 0
+      },
+      {
+        "page_id": "page-customize",
+        "route": "/customize",
+        "title": "باکستو بچین | عروسک و لوازم دوکا",
+        "role": "unknown",
+        "role_basis": "unknown",
+        "role_confidence": null,
+        "sections": [
+          {
+            "order": 0,
+            "role": "content",
+            "heading": "",
+            "text_length": 50,
+            "links": 0
+          },
+          {
+            "order": 1,
+            "role": "cards",
+            "heading": "انتخاب عروسک",
+            "text_length": 633,
+            "links": 9
+          },
+          {
+            "order": 2,
+            "role": "cards",
+            "heading": "‌نمایش انتخاب‌ها",
+            "text_length": 125,
+            "links": 0
+          }
+        ],
+        "form_count": 0,
+        "largest_list": 0
+      },
+      {
+        "page_id": "page-duka-game",
+        "route": "/duka-game",
+        "title": "دوکا بازی | پرو لباس و چیدن باکس عروسک",
+        "role": "unknown",
+        "role_basis": "unknown",
+        "role_confidence": null,
+        "sections": [
+          {
+            "order": 0,
+            "role": "content",
+            "heading": "",
+            "text_length": 0,
+            "links": 0
+          },
+          {
+            "order": 1,
+            "role": "content",
+            "heading": "",
+            "text_length": 0,
+            "links": 0
+          },
+          {
+            "order": 2,
+            "role": "content",
+            "heading": "",
+            "text_length": 0,
+            "links": 0
+          }
+        ],
+        "form_count": 0,
+        "largest_list": 0
+      },
+      {
+        "page_id": "page-products-doll-bedding",
+        "route": "/products/doll-bedding",
+        "title": "سرویس خواب عروسک | تشک و رختخواب عروسک دوکا",
+        "role": "unknown",
+        "role_basis": "unknown",
+        "role_confidence": null,
+        "sections": [
+          {
+            "order": 0,
+            "role": "header",
+            "heading": "سرویس خواب و رختخواب عروسک دوکا",
+            "text_length": 293,
+            "links": 1
+          },
+          {
+            "order": 1,
+            "role": "content",
+            "heading": "سرویس‌های خواب عروسک",
+            "text_length": 884,
+            "links": 51
+          },
+          {
+            "order": 2,
+            "role": "cta",
+            "heading": "انتخاب سرویس خواب عروسک",
+            "text_length": 157,
+            "links": 1
+          }
+        ],
+        "form_count": 0,
+        "largest_list": 4
+      },
+      {
+        "page_id": "page-products-doll-clothes",
+        "route": "/products/doll-clothes",
+        "title": "خرید لباس عروسک؛ پیراهن، بیلر و پالتو | دوکا",
+        "role": "content",
+        "role_basis": "inferred",
+        "role_confidence": 0.45,
+        "sections": [
+          {
+            "order": 0,
+            "role": "header",
+            "heading": "لباس عروسک دوکا",
+            "text_length": 281,
+            "links": 1
+          },
+          {
+            "order": 1,
+            "role": "content",
+            "heading": "لباس‌های عروسک دوکا",
+            "text_length": 1872,
+            "links": 123
+          },
+          {
+            "order": 2,
+            "role": "cta",
+            "heading": "انتخاب لباس عروسک",
+            "text_length": 145,
+            "links": 1
+          }
+        ],
+        "form_count": 0,
+        "largest_list": 4
+      },
+      {
+        "page_id": "page-products-dolls",
+        "route": "/products/dolls",
+        "title": "خرید عروسک دست‌ساز ایرانی؛ مدل‌ها و قیمت | دوکا",
+        "role": "unknown",
+        "role_basis": "unknown",
+        "role_confidence": null,
+        "sections": [
+          {
+            "order": 0,
+            "role": "header",
+            "heading": "عروسک دست ساز ایرانی دوکا",
+            "text_length": 309,
+            "links": 1
+          },
+          {
+            "order": 1,
+            "role": "content",
+            "heading": "مدل‌های عروسک دوکا",
+            "text_length": 582,
+            "links": 27
+          },
+          {
+            "order": 2,
+            "role": "cta",
+            "heading": "انتخاب عروسک و ساخت باکس",
+            "text_length": 159,
+            "links": 1
+          }
+        ],
+        "form_count": 0,
+        "largest_list": 4
+      },
+      {
+        "page_id": "page-ready-boxes",
+        "route": "/ready-boxes",
+        "title": "خرید باکس هدیه عروسک؛ مدل‌های آماده و قیمت | دوکا",
+        "role": "content",
+        "role_basis": "inferred",
+        "role_confidence": 0.45,
+        "sections": [
+          {
+            "order": 0,
+            "role": "content",
+            "heading": "",
+            "text_length": 21,
+            "links": 8
+          },
+          {
+            "order": 1,
+            "role": "content",
+            "heading": "باکس آمادهٔ عروسک دوکا؛ هدیه‌ای به سلیقهٔ شما",
+            "text_length": 76,
+            "links": 0
+          },
+          {
+            "order": 2,
+            "role": "collection",
+            "heading": "عروسک عسل با ست شکلات",
+            "text_length": 2656,
+            "links": 93
+          },
+          {
+            "order": 3,
+            "role": "content",
+            "heading": "",
+            "text_length": 91,
+            "links": 1
+          },
+          {
+            "order": 4,
+            "role": "content",
+            "heading": "",
+            "text_length": 19,
+            "links": 0
+          }
+        ],
+        "form_count": 0,
+        "largest_list": 0
+      },
+      {
+        "page_id": "page-root",
+        "route": "/",
+        "title": "خرید عروسک دست‌ساز و باکس هدیه | عروسک‌های دوکا",
+        "role": "unknown",
+        "role_basis": "unknown",
+        "role_confidence": null,
+        "sections": [
+          {
+            "order": 0,
+            "role": "presentation",
+            "heading": "💕 قسطی بخر یا ۱۰٪ تخفیف بگیر!",
+            "text_length": 387,
+            "links": 0
+          },
+          {
+            "order": 1,
+            "role": "content",
+            "heading": "عروسک‌های دست‌ساز دوکا و باکس هدیهٔ اختصاصی",
+            "text_length": 283,
+            "links": 10
+          }
+        ],
+        "form_count": 0,
+        "largest_list": 0
+      }
+    ],
+    "navigation": {
+      "model": "flat primary navigation in a shared header, pages reached by link",
+      "basis": "inferred",
+      "confidence": 0.75,
+      "item_count": 8,
+      "resolved_pages": 8,
+      "unresolved_count": 2,
+      "external_count": 2,
+      "items": [
+        {
+          "label": "خانه",
+          "target": "/",
+          "resolved": true
+        },
+        {
+          "label": "مجله دوکا",
+          "target": "/blog",
+          "resolved": true
+        },
+        {
+          "label": "باکس اختصاصی شما",
+          "target": "/customize",
+          "resolved": true
+        },
+        {
+          "label": "دوکا بازی",
+          "target": "/duka-game",
+          "resolved": true
+        },
+        {
+          "label": "سرویس خواب عروسک",
+          "target": "/products/doll-bedding",
+          "resolved": true
+        },
+        {
+          "label": "لباس عروسک",
+          "target": "/products/doll-clothes",
+          "resolved": true
+        },
+        {
+          "label": "عروسک دست‌ساز",
+          "target": "/products/dolls",
+          "resolved": true
+        },
+        {
+          "label": "باکس آماده",
+          "target": "/ready-boxes",
+          "resolved": true
+        }
+      ],
+      "evidence": [
+        "8 item(s) in the primary menu, 8 resolved to inspected pages",
+        "2 destination(s) were never inspected, so they are not modelled"
+      ]
+    },
+    "design_language": {
+      "accent": {
+        "value": "#23152d",
+        "basis": "observed"
+      },
+      "surface": {
+        "value": "#f7f5f9",
+        "basis": "observed"
+      },
+      "ink": {
+        "value": "#23152d",
+        "basis": "observed"
+      },
+      "font_character": "serif",
+      "font_basis": "observed",
+      "font_evidence": [
+        "iranSansX, \"iranSansX Fallback\", Arial, Tahoma, Vazirmatn, IRANYekanX, Tahoma, Arial, sans-serif",
+        "IRANSansX, IRANSans, Tahoma, Arial, sans-serif",
+        "\"Comic Sans MS\", \"Brush Script MT\", cursive"
+      ],
+      "body_size_px": null,
+      "largest_size_px": null,
+      "radii_px": [
+        12.0,
+        16.0,
+        17.0,
+        18.0,
+        20.0
+      ],
+      "breakpoints": [
+        "(max-width: 1050px)",
+        "(max-width: 340px)",
+        "(max-width: 360px)",
+        "(max-width: 410px)",
+        "(max-width: 430px)",
+        "(max-width: 520px)"
+      ],
+      "dark_mode": {
+        "value": "",
+        "basis": "unknown",
+        "note": "color-scheme preference was not measured; Phase 2 reads rendered styles only"
+      },
+      "most_used_colours": [
+        {
+          "value": "#23152d",
+          "uses": 789
+        },
+        {
+          "value": "#ffffff",
+          "uses": 376
+        },
+        {
+          "value": "#6f4bf2",
+          "uses": 79
+        },
+        {
+          "value": "#cf5b87",
+          "uses": 76
+        },
+        {
+          "value": "#fff0f6",
+          "uses": 76
+        }
+      ],
+      "note": "measured computed styles from the inspected pages; the new site derives its own palette from them and re-checks contrast"
+    },
+    "workflows": [
+      {
+        "name": "refine_by_category",
+        "kind": "workflow",
+        "evidence": "3 sibling routes share the prefix '/products/': /products/doll-bedding, /products/doll-clothes, /products/dolls",
+        "status": "implemented",
+        "implemented_as": "filter chips that narrow the catalogue to one shelf",
+        "note": ""
+      }
+    ],
+    "unknowns": {
+      "recorded_in_plan": 111,
+      "unobserved_behaviour": [
+        "form submission: no form was submitted during inspection, so validation, error surfaces and any server-side effect are unknown",
+        "control activation: clicks, toggles, menus and tabs were counted, never exercised",
+        "client-side state: tabs, modals, accordions and client routing were not measured",
+        "authentication: access-controlled areas were not inspected",
+        "data mutation: no create, update or delete was performed, so write behaviour is unknown"
+      ],
+      "summary": [
+        "form submissions were described from the DOM and never exercised, so no response shape is known",
+        "control effects (what a button does) were recorded as unknown, so no server behaviour is assumed",
+        "destinations that were never inspected are not modelled as pages"
+      ]
+    },
+    "not_reproduced": {
+      "text": "no body copy is copied; the new site is written from scratch",
+      "brand": "names, logos and monograms are invented for the new product",
+      "assets": "no reference image, font file or stylesheet is fetched at build or runtime",
+      "code": "no generated component, class name or markup is derived from the reference"
+    }
+  },
+  "structure_map": [
+    {
+      "reference": "the reference's landing page",
+      "reference_routes": [
+        "/"
+      ],
+      "new_page": "/",
+      "rationale": "the new site opens on its own landing page in the same role"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/catalogue/",
+      "rationale": "the same role is covered by the new site's 'Shop' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/collections/dolls/",
+      "rationale": "the same role is covered by the new site's 'Dolls' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/collections/wardrobe/",
+      "rationale": "the same role is covered by the new site's 'Wardrobe' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/collections/keepsake-boxes/",
+      "rationale": "the same role is covered by the new site's 'Keepsake boxes' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/catalogue/the-keepsake-box/",
+      "rationale": "the same role is covered by the new site's 'The Keepsake Box' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/catalogue/little-treasures-case/",
+      "rationale": "the same role is covered by the new site's 'Little Treasures Case' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/catalogue/bow-button-set/",
+      "rationale": "the same role is covered by the new site's 'Bow & Button Set' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/catalogue/mila-in-the-meadow/",
+      "rationale": "the same role is covered by the new site's 'Mila in the Meadow' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/catalogue/nori-the-night-owl/",
+      "rationale": "the same role is covered by the new site's 'Nori the Night Owl' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/catalogue/poppy-patchwork/",
+      "rationale": "the same role is covered by the new site's 'Poppy Patchwork' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/catalogue/sunday-pinafore/",
+      "rationale": "the same role is covered by the new site's 'Sunday Pinafore' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/catalogue/ribbon-trim-cardigan/",
+      "rationale": "the same role is covered by the new site's 'Ribbon-Trim Cardigan' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/catalogue/star-print-pyjamas/",
+      "rationale": "the same role is covered by the new site's 'Star-Print Pyjamas' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/about/",
+      "rationale": "the same role is covered by the new site's 'Atelier' page"
+    },
+    {
+      "reference": "the reference's content and contact pages",
+      "reference_routes": [
+        "/blog",
+        "/customize",
+        "/duka-game",
+        "/products/doll-bedding"
+      ],
+      "new_page": "/contact/",
+      "rationale": "the same role is covered by the new site's 'Contact' page"
+    }
+  ],
+  "decisions": [
+    {
+      "area": "colour",
+      "decision": "New brand accent at hue 293° (#6e2d76), shifted 18° from the reference's emphasis colour.",
+      "inspired_by": "reference accent colour",
+      "why": "Keeps the reference's colour temperature while giving the new site its own identity."
+    },
+    {
+      "area": "colour",
+      "decision": "Neutral surfaces and ink are re-derived from the new accent, not copied from the reference.",
+      "inspired_by": "reference surface colour",
+      "why": "The reference's measured pairs included white-on-white text; every pair used here is contrast checked."
+    },
+    {
+      "area": "typography",
+      "decision": "Modular type scale from a 16px body size at a 1.25 ratio, with a variable display size.",
+      "inspired_by": "reference type scale",
+      "why": "Reproduces the reference's reading comfort without reusing its font stack or sizes verbatim."
+    },
+    {
+      "area": "shape",
+      "decision": "18px corner radius, derived from the reference's corner samples.",
+      "inspired_by": "14 measured radius value(s)",
+      "why": "Keeps the reference's softness while standardising it to a usable scale."
+    },
+    {
+      "area": "information architecture",
+      "decision": "16 pages with flat top-level navigation and a single shared header/footer.",
+      "inspired_by": "reference primary menu with 8 item(s) and 2 unresolved destination(s)",
+      "why": "keeps the reference's flat navigation logic without reproducing its page names or its un-inspected destinations."
+    },
+    {
+      "area": "content",
+      "decision": "Original storefront copy written for a new brand in this category.",
+      "inspired_by": "reference page roles and section order (not its text)",
+      "why": "the reference's words and product claims are its own; the new site has to be able to stand alone."
+    },
+    {
+      "area": "interaction",
+      "decision": "Search, filters, sorting, a local bag, a reading list, expandable questions and validated forms are implemented in the client against the new site's own data.",
+      "inspired_by": "observed controls and listings",
+      "why": "a generated site whose controls do nothing would not be a working website; no server is invented."
+    }
+  ],
+  "assumptions": [
+    "The reference's category, page roles and design tokens are inferred from measured structure, not from a claim the reference makes about itself.",
+    "Where the reference's backend behaviour was unobservable, the new site implements the client-side half only and says so in the interface.",
+    "All storefront catalogue data, prices, quotes and names are sample content written for this site; they describe no real product, person or transaction."
+  ],
+  "unknowns": [
+    "The reference's server behaviour, data model and analytics are outside what an inspection can observe.",
+    "Language switching, personalisation and A/B variants of the reference are not reproduced.",
+    "The new site is a demonstration: it has no database, no accounts and no payment integration."
+  ]
+}

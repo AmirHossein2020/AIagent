@@ -25,7 +25,7 @@ from site_inspection.model import (
 )
 from site_inspection.urls import UrlRejected, canonicalize
 
-from site_spec import analysis
+from site_spec import analysis, inference
 from site_spec.normalize import color_key, normalize_label, page_ids, path_of, route_key
 
 SPEC_VERSION = "1.0"
@@ -612,6 +612,11 @@ def build_spec(inspection, artifacts=()):
     if footer_group:
         footer_items = _navigation_items(footer_group, identifiers, urls, origin)
 
+    # Entity hypotheses come from the shared inference module, so the same
+    # evidence produces the same entity here and in the semantic analyser. Only
+    # supported hypotheses are published; a route family alone is not an entity.
+    entities = inference.entities(pages, list(primary_items) + list(footer_items))
+
     design = {
         "palette_raw": analysis_bundle["palette"],
         "palette_roles": {
@@ -731,8 +736,12 @@ def build_spec(inspection, artifacts=()):
                 "limits_hit": list(inspection.get("limits_hit") or []),
             },
         },
-        "entities": [],
-        "entities_note": "entity inference requires the Phase 4 analyst; this specification deliberately declares none",
+        "entities": entities,
+        "entities_note": (
+            "entities are evidence-backed hypotheses: two independent signal groups (a route family, "
+            "a repeated listing, navigation naming the family) and, for field names, an authoring "
+            "form that was recorded; no identity, ownership, permission or write operation is claimed"
+        ),
         "gaps": _gaps(inspection, identifiers, pages_in),
     }
     spec["provenance_summary"] = _provenance(spec)

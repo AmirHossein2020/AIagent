@@ -1,0 +1,164 @@
+{
+  "scenario": "admin",
+  "resource": "member",
+  "pages": [
+    "http://127.0.0.1:14285/",
+    "http://127.0.0.1:14285/members/",
+    "http://127.0.0.1:14285/members/new/",
+    "http://127.0.0.1:14285/dashboard/"
+  ],
+  "inspection_path": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\b24_audit\\fixture_admin\\inspection\\inspection.json",
+  "observations": [
+    "member.read",
+    "member.create",
+    "member.update"
+  ],
+  "draft": {
+    "status": "blocked",
+    "code": "blocked.missing_approved_schema",
+    "message": "the contract is drafted and validated; an explicit owner approval is required before anything is finalized or generated",
+    "exit_code": 2,
+    "issues": [
+      {
+        "path": "$.approvals[0].architecture",
+        "code": "approval.required",
+        "message": "build a full-stack application for this reference",
+        "severity": "error"
+      },
+      {
+        "path": "$.approvals[1].schema",
+        "code": "approval.required",
+        "message": "these resources, fields, types and constraints",
+        "severity": "error"
+      },
+      {
+        "path": "$.approvals[2].authentication",
+        "code": "approval.required",
+        "message": "these roles and this access model",
+        "severity": "error"
+      },
+      {
+        "path": "$.approvals[3].integration",
+        "code": "approval.required",
+        "message": "these external services",
+        "severity": "error"
+      }
+    ],
+    "details": {
+      "audit_dir": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\b24_audit\\fixture_admin",
+      "operations": [
+        "member.create",
+        "member.read",
+        "member.update"
+      ],
+      "requests": [
+        {
+          "question": "build a full-stack application for this reference",
+          "subject_hashes": [],
+          "type": "architecture"
+        },
+        {
+          "question": "these resources, fields, types and constraints",
+          "resource_ids": [
+            "res.member"
+          ],
+          "subject_hashes": [
+            "schema_sha256"
+          ],
+          "type": "schema"
+        },
+        {
+          "question": "these roles and this access model",
+          "subject_hashes": [
+            "access_sha256"
+          ],
+          "type": "authentication"
+        },
+        {
+          "question": "these external services",
+          "subject_hashes": [
+            "integration_sha256"
+          ],
+          "type": "integration"
+        }
+      ],
+      "state": "preview"
+    }
+  },
+  "final": {
+    "status": "ok",
+    "code": "ok.contract",
+    "message": "generated and published B24 Northwind Operations Member",
+    "exit_code": 0,
+    "issues": [],
+    "details": {
+      "attempts": 1,
+      "checks": {
+        "openapi": {
+          "ok": true,
+          "detail": "document matches the endpoint projection"
+        },
+        "makemigrations": {
+          "ok": true,
+          "detail": "Migrations for 'member':\n  apps\\member\\migrations\\0001_initial.py\n    + Create model Member\nMigrations for 'accounts':\n  apps\\accounts\\migrations\\0001_initial.py\n    + Create model User"
+        },
+        "check": {
+          "ok": true,
+          "detail": "System check identified no issues (0 silenced).\n"
+        },
+        "migrations_settled": {
+          "ok": true,
+          "detail": "No changes detected\n"
+        },
+        "migrate": {
+          "ok": true,
+          "detail": "Operations to perform:\n  Apply all migrations: accounts, admin, auth, contenttypes, member, sessions\nRunning migrations:\n  Applying contenttypes.0001_initial... OK\n  Applying contenttypes.0002_remove_content_type_name... OK\n  Applying auth.0001_initial... OK\n  Applying auth.0002_alter_permission_name_max_length... OK\n  Applying auth.0003_alter_user_email_max_length... OK\n  Applying auth.0004_alter_user_username_opts... OK\n  Applying auth.0005_alter_user_last_login_null... OK\n  Applying auth.0006_require_contenttypes_0002... OK\n  Applying auth.0007_alter_validators_add_error_messages... OK\n  Applying auth.0008_alter_user_username_max_length... OK\n  Applying auth.0009_alter_user_last_name_max_length... OK\n  Applying auth.0010_alter_group_name_max_length... OK\n  Applying auth.0011_update_proxy_permissions... OK\n  Applying auth.0012_alter_user_first_name_max_length... OK\n  Applying accounts.0001_initial... OK\n  Applying admin.0001_initial... OK\n  Applying admin.0002_logentry_remove_auto_add... OK\n  Applying admin.0003_logentry_add_action_flag_choices... OK\n  Applying member.0001_initial... OK\n  Applying sessions.0001_initial... OK\n"
+        }
+      },
+      "contract_id": "app-313bd358bace",
+      "files": 42,
+      "openapi_sha256": "78cae78ffdd9115a4b52c98c2b4c2c1ee1c4e54e74e9c3f6df0fda2000c39b9c",
+      "operations": [
+        "member.create",
+        "member.read",
+        "member.update"
+      ],
+      "payload_sha256": "de972d944e230d8d7409dd5266cbc7181da9b9f7e820fd70434bd0872c5f24ff",
+      "project_path": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\output\\b24\\B24 Northwind Operations Member",
+      "resources": [
+        "member"
+      ],
+      "staging_discarded": false
+    }
+  },
+  "contract": {
+    "contract_id": "app-313bd358bace",
+    "resources": [
+      "member"
+    ],
+    "fields": {
+      "member": [
+        "name",
+        "tenant",
+        "title"
+      ]
+    },
+    "access": {
+      "member": {
+        "create": "staff",
+        "delete": "none",
+        "read": "staff",
+        "transition": "none",
+        "update": "staff"
+      }
+    },
+    "workflows": []
+  },
+  "approval_types": [
+    "architecture",
+    "authentication",
+    "schema"
+  ],
+  "target": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\output\\b24\\B24 Northwind Operations Member",
+  "generated": true
+}

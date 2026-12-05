@@ -317,6 +317,134 @@ def inspection(
     }
 
 
+# --- B2.3.1: evidence that may (and may not) become an entity -----------
+POSTS = "https://example.test/posts/"
+
+
+def journal_regions():
+    return [
+        nav_region(
+            "header nav",
+            [link("Home", HOME, css="header nav a"), link("Posts", POSTS, css="header nav a")],
+        )
+    ]
+
+
+def authoring_form_site():
+    """A content family with a recorded editor form.
+
+    The editor's own labels say it creates a post, which is the only thing that may
+    name fields. Two independent groups support the family (two sibling routes and a
+    repeated listing), so the entity is publishable; the form itself is still only an
+    affordance, because it was never submitted.
+    """
+    editor = form(
+        controls=[
+            control(name="title", label="Title", required=True),
+            control(name="slug", label="Slug"),
+            control(name="body", label="Body"),
+        ],
+        action="/posts/new/",
+        method="POST",
+        css="main form.editor",
+        submit_label="Create post",
+    )
+    return inspection(
+        [
+            page(
+                HOME,
+                title="The Journal",
+                canonical="/",
+                sections=[section("main .hero", heading="h1: The Journal", role="hero", index=0)],
+                nav_regions=journal_regions(),
+            ),
+            page(
+                POSTS,
+                title="Posts | The Journal",
+                canonical="/posts/",
+                depth=1,
+                discovered_on=HOME,
+                sections=[section("main .posts", heading="h1: Posts", index=0)],
+                nav_regions=journal_regions(),
+                lists=[item_list(css="main ul.posts", item_count=8)],
+            ),
+            page(
+                POSTS + "new/",
+                title="New post | The Journal",
+                canonical="/posts/new/",
+                depth=2,
+                discovered_on=POSTS,
+                sections=[section("main .editor", heading="h1: New post", index=0)],
+                nav_regions=journal_regions(),
+                forms=[editor],
+            ),
+        ],
+        origin="https://example.test",
+        requested_url=HOME,
+        entry_url=HOME,
+    )
+
+
+def product_cards_site():
+    """Forty repeated product cards on one catalogue page.
+
+    A card grid shows what a record looks like; it is not a form, not a route
+    family, and not evidence of storage. Nothing here may become an entity.
+    """
+    return inspection(
+        [
+            page(
+                HOME,
+                title="Card Shop",
+                canonical="/",
+                sections=[section("main .hero", heading="h1: Card Shop", role="hero", index=0)],
+                nav_regions=[nav_region("header nav", [link("Home", HOME, css="header nav a")])],
+                lists=[item_list(css="main ul.products", item_count=40)],
+            )
+        ],
+        origin="https://example.test",
+        requested_url=HOME,
+        entry_url=HOME,
+    )
+
+
+def navigation_only_site():
+    """Menus, breadcrumbs and route links, and nothing else.
+
+    Navigation proves destinations exist. No route family, no repeated structure and
+    no authoring control means no entity.
+    """
+    targets = [
+        ("Home", HOME),
+        ("About", HOME + "about/"),
+        ("Pricing", HOME + "pricing/"),
+        ("Docs", HOME + "docs/"),
+        ("Changelog", HOME + "changelog/"),
+    ]
+    regions = [nav_region("header nav", [link(label, href, css="header nav a") for label, href in targets])]
+    menu = [nav_region("footer", [link("Privacy", HOME + "privacy/", css="footer a")], region="footer")]
+    pages = []
+    for index, (label, href) in enumerate(targets):
+        pages.append(
+            page(
+                href,
+                title=f"{label} | Link Site",
+                canonical="/" if index == 0 else href[len(HOME) - 1 :],
+                depth=0 if index == 0 else 1,
+                discovered_on="" if index == 0 else HOME,
+                sections=[section("main .body", heading=f"h1: {label}", index=0, text_length=600)],
+                nav_regions=regions + (menu if index else []),
+            )
+        )
+    return inspection(
+        pages,
+        origin="https://example.test",
+        requested_url=HOME,
+        entry_url=HOME,
+        skipped=[{"url": HOME + "privacy/", "reason": "depth", "detail": "beyond depth 2"}],
+    )
+
+
 # --- ready-made sites ----------------------------------------------------
 HOME = "https://example.test/"
 ABOUT = "https://example.test/about/"

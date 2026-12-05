@@ -1,0 +1,26 @@
+{
+  "status": "blocked",
+  "code": "blocked.needs_user_input",
+  "ok": false,
+  "exit_code": 2,
+  "message": "the reference needs an operational workflow the inspection never exercised (cap.order_creation, cap.persistent_cart); an explicit product assumption is required before anything is built",
+  "route": "",
+  "architecture": "frontend_only",
+  "decision_state": "needs_user_input",
+  "reconstruction_id": "rec-babaab59c77e",
+  "audit_dir": "f23_audit\\dukadoll.com",
+  "project_path": "",
+  "staging_discarded": false,
+  "details": {
+    "blocking_reason": "the reference needs an operational workflow the inspection never exercised (cap.order_creation, cap.persistent_cart); an explicit product assumption is required before anything is built",
+    "unresolved_requirements": [
+      "cap.order_creation",
+      "cap.persistent_cart"
+    ],
+    "generation_conditions": [
+      "an explicitly approved product assumption must permit the operational workflow, bound to this reference"
+    ]
+  },
+  "checks": {},
+  "artifacts": {}
+}

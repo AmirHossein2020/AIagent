@@ -510,8 +510,179 @@ def seed_of(value):
     return int(digest[:12], 16)
 
 
-def brand_for(category, plan_id):
+DOLL_BRANDS = [
+    {
+        "name": "Mallow & Thread",
+        "tagline": "Small dolls, made to be kept.",
+        "voice": "warm, tactile, unhurried",
+        "description": "A small atelier making hand-finished dolls, mix-and-match wardrobes and gift-ready keepsake boxes.",
+        "monogram": "M&T",
+    },
+    {
+        "name": "Pip & Posy",
+        "tagline": "A doll, a wardrobe, a little world.",
+        "voice": "playful, considerate",
+        "description": "A doll workshop for slow play: soft bodies, removable clothes and boxes designed to be opened again and again.",
+        "monogram": "P&P",
+    },
+    {
+        "name": "The Button House",
+        "tagline": "Made by hand, kept for years.",
+        "voice": "crafted, understated",
+        "description": "Hand-finished dolls and a small wardrobe of linen, wool and reclaimed buttons, packed in reusable keepsake boxes.",
+        "monogram": "BH",
+    },
+]
+
+
+DOLL_PRODUCTS = [
+    ("Mila in the Meadow", "Atelier Mallow", "Dolls", 68.0, 5, "A cotton doll with embroidered freckles and a removable meadow-print dress.", "doll"),
+    ("Nori the Night Owl", "Atelier Mallow", "Dolls", 72.0, 5, "A soft companion in midnight blue, with a tiny felt owl tucked into her pocket.", "doll"),
+    ("Poppy Patchwork", "The Button House", "Dolls", 64.0, 4, "Made from eleven reclaimed fabrics, so no two Poppies are quite the same.", "doll"),
+    ("Sunday Pinafore", "Pip & Posy", "Wardrobe", 24.0, 5, "A crisp pinafore with mother-of-pearl buttons and a deep, useful pocket.", "dress"),
+    ("Ribbon-Trim Cardigan", "Pip & Posy", "Wardrobe", 28.0, 4, "Fine-knit cardigan with a ribboned collar, made to layer over everything.", "dress"),
+    ("Star-Print Pyjamas", "The Button House", "Wardrobe", 22.0, 5, "Two-piece pyjamas in brushed cotton, printed with a small hand-drawn constellation.", "dress"),
+    ("The Keepsake Box", "Mallow & Thread", "Keepsake boxes", 34.0, 5, "A lidded box with a ribbon pull, sized for one doll and her whole wardrobe.", "box"),
+    ("Little Treasures Case", "Mallow & Thread", "Keepsake boxes", 29.0, 4, "A compact case for the small things: shoes, letters, a spare bow.", "box"),
+    ("Bow & Button Set", "The Button House", "Accessories", 16.0, 4, "Three linen bows and a tin of mismatched vintage buttons for doll-scale making.", "star"),
+]
+
+
+DOLL_COLLECTIONS = [
+    ("Dolls", "dolls", "Three small characters, each with a name, a story and a wardrobe that fits."),
+    ("Wardrobe", "wardrobe", "Removable clothes in cotton, linen and fine knit, made for changing your mind."),
+    ("Keepsake boxes", "keepsake-boxes", "Lidded boxes and cases that keep a doll and her things together."),
+]
+
+DOLL_FAQ = [
+    ("What are the dolls made from?", "Cotton and linen with a soft recycled filling. Faces are embroidered, not printed, so there is nothing hard to rub away."),
+    ("Can the clothes come off?", "Yes. Every outfit is removable, with real openings and fastenings, so the wardrobe can be shared between dolls."),
+    ("Is the box really reusable?", "It is. The lidded boxes are made to keep a doll and her clothes together after the wrapping paper is gone."),
+    ("How long does delivery take?", "In-stock pieces leave the atelier in two working days. Made-to-order boxes take about a week."),
+    ("What if the gift is not right?", "Return it within thirty days, unworn and in its box, and we will exchange it or refund it."),
+]
+
+DOLL_QUOTES = [
+    ("The box arrived with the doll's name written on the card. My daughter has not put her down since.", "A gift buyer"),
+    ("We bought one doll and two outfits, then came back for a second doll so they could share the wardrobe.", "A returning customer"),
+    ("The stitching is the kind you notice when you turn the doll over. Nothing is hidden.", "A grandparent"),
+]
+
+
+def commerce_theme(reference):
+    """The kind of things a storefront sells, read from its own routes and headings.
+
+    This is product vocabulary, not a list of allowed shops: routes such as
+    ``/products/dolls`` and a custom-box builder describe a doll atelier, while a
+    bookstore reference keeps the book catalogue. Persian and English words are both
+    read because the reference's navigation is in its own language.
+    """
+    reference = reference or {}
+    parts = []
+    for page in reference.get("pages") or []:
+        parts.append(str(page.get("route") or ""))
+        parts.append(str(page.get("title") or ""))
+        for section in page.get("sections") or []:
+            parts.append(str(section.get("heading") or ""))
+    for item in ((reference.get("navigation") or {}).get("items") or []):
+        parts.append(str(item.get("label") or ""))
+        parts.append(str(item.get("target") or ""))
+    blob = " ".join(parts).lower()
+    doll_words = ("doll", "toy", "plush", "wardrobe", "dress", "clothes", "keepsake", "customize", "bax", "عروسک", "لباس", "باکس")
+    return "dolls" if any(word in blob for word in doll_words) else "books"
+
+
+def _slug(value):
+    cleaned = "".join(character if character.isalnum() else "-" for character in str(value).lower())
+    while "--" in cleaned:
+        cleaned = cleaned.replace("--", "-")
+    return cleaned.strip("-") or "item"
+
+
+def _product_item(entry, theme):
+    name, maker, category, price, rating, blurb, motif = entry
+    return {
+        "id": f"{theme}-{_slug(name)}",
+        "name": name,
+        "author": maker,
+        "maker": maker,
+        "category": category,
+        "price": price,
+        "rating": rating,
+        "blurb": blurb,
+        "motif": motif,
+        "route": f"/catalogue/{_slug(name)}/",
+    }
+
+
+def _product_detail_pages(products, currency, brand, theme):
+    pages = []
+    for item in products:
+        related = [other for other in products if other["id"] != item["id"]][:3]
+        pages.append(
+            {
+                "id": f"product-{_slug(item['name'])}",
+                "route": item["route"],
+                "nav": False,
+                "nav_label": item["name"],
+                "title": item["name"],
+                "summary": item["blurb"],
+                "sections": [
+                    {
+                        "kind": "product",
+                        "product": item,
+                        "currency": currency,
+                        "details": [
+                            "Hand-finished in small batches; each piece varies slightly.",
+                            "Designed to be handled, dressed and played with.",
+                            "Packed in a reusable box with a care card.",
+                        ],
+                        "related": related,
+                    }
+                ],
+            }
+        )
+    return pages
+
+
+def _collection_pages(products, collections, brand, currency):
+    pages = []
+    for label, slug, blurb in collections:
+        items = [item for item in products if item["category"] == label]
+        pages.append(
+            {
+                "id": f"collection-{slug}",
+                "route": f"/collections/{slug}/",
+                "nav": False,
+                "nav_label": label,
+                "title": label,
+                "summary": blurb,
+                "sections": [
+                    {
+                        "kind": "products",
+                        "variant": "catalogue",
+                        "title": "",
+                        "intro": "",
+                        "search_label": "Search this collection",
+                        "filters": [],
+                        "sort": True,
+                        "cart": True,
+                        "currency": currency,
+                        "item_noun": "pieces",
+                        "filter_all_label": "All",
+                        "items": items,
+                    },
+                    _cta("Not sure where to start?", "Tell us who the doll is for and we will suggest a doll, an outfit and a box.", "Ask the atelier", "/contact/"),
+                ],
+            }
+        )
+    return pages
+
+
+def brand_for(category, plan_id, reference=None):
     options = BRANDS.get(category) or BRANDS[MARKETING]
+    if category == ECOMMERCE and commerce_theme(reference) == "dolls":
+        return dict(DOLL_BRANDS[seed_of(f"{plan_id}:{category}") % len(DOLL_BRANDS)])
     return dict(options[seed_of(f"{plan_id}:{category}") % len(options)])
 
 
@@ -525,7 +696,7 @@ def rotated(items, seed, count=None):
     return ordered[:count] if count else ordered
 
 
-def _hero(brand, headline, body, primary, secondary=None, highlights=()):
+def _hero(brand, headline, body, primary, secondary=None, highlights=(), lookbook=()):
     return {
         "kind": "hero",
         "eyebrow": brand["tagline"],
@@ -534,6 +705,10 @@ def _hero(brand, headline, body, primary, secondary=None, highlights=()):
         "primary": primary,
         "secondary": secondary,
         "highlights": list(highlights),
+        "lookbook": [
+            {"id": item["id"], "name": item["name"], "motif": item.get("motif", "book"), "route": item["route"]}
+            for item in lookbook
+        ],
     }
 
 
@@ -585,8 +760,8 @@ def _stats(items):
     return {"kind": "stats", "items": [{"value": value, "label": label} for value, label in items]}
 
 
-def _contact_form(category, brand):
-    subject_labels = {
+def _contact_form(category, brand, subjects=None):
+    subject_labels = subjects or {
         DOCUMENTATION: ("Search question", "Version problem", "Content correction"),
         ECOMMERCE: ("An order", "A title", "A recommendation"),
         EDITORIAL: ("A tip", "A correction", "A letter"),
@@ -742,7 +917,7 @@ def documentation_pages(brand, seed, reference):
     ]
 
 
-def ecommerce_pages(brand, seed):
+def _book_store_pages(brand, seed):
     books = rotated(BOOKS, seed, 9)
     categories = sorted({book[2] for book in books})
     products = [
@@ -750,15 +925,18 @@ def ecommerce_pages(brand, seed):
             "id": f"book-{index + 1}",
             "name": name,
             "author": author,
+            "maker": author,
             "category": category,
             "price": price,
             "rating": rating,
             "blurb": blurb,
+            "motif": "book",
+            "route": f"/catalogue/{_slug(name)}/",
         }
         for index, (name, author, category, price, rating, blurb) in enumerate(books)
     ]
     featured = products[:3]
-    return [
+    pages = [
         {
             "id": "home",
             "route": "/",
@@ -773,6 +951,7 @@ def ecommerce_pages(brand, seed):
                     {"label": "Browse the shelves", "route": "/catalogue/"},
                     {"label": "How the shop works", "route": "/about/"},
                     ("Short catalogue", "Hand-written notes", "Posted same day"),
+                    featured,
                 ),
                 {
                     "kind": "products",
@@ -809,6 +988,8 @@ def ecommerce_pages(brand, seed):
                     "sort": True,
                     "cart": True,
                     "currency": "£",
+                    "item_noun": "titles",
+                    "filter_all_label": "All shelves",
                     "items": products,
                 },
                 _faq(ECOMMERCE, seed + 3),
@@ -850,6 +1031,164 @@ def ecommerce_pages(brand, seed):
             ],
         },
     ]
+    pages.extend(_product_detail_pages(products, "£", brand, "book"))
+    return pages
+
+
+def _doll_store_pages(brand, seed):
+    products = [_product_item(entry, "doll") for entry in rotated(DOLL_PRODUCTS, seed, 9)]
+    categories = [label for label, _slug_value, _blurb in DOLL_COLLECTIONS]
+    featured = products[:3]
+    pages = [
+        {
+            "id": "home",
+            "route": "/",
+            "nav_label": "Home",
+            "title": f"{brand['name']} — {brand['tagline']}",
+            "summary": brand["description"],
+            "sections": [
+                _hero(
+                    brand,
+                    "A doll, a wardrobe, and a box to keep it all in.",
+                    f"{brand['name']} makes small, hand-finished dolls and the things that go with them: removable clothes, tiny accessories and a keepsake box for the whole world.",
+                    {"label": "Shop the collection", "route": "/catalogue/"},
+                    {"label": "Meet the dolls", "route": "/collections/dolls/"},
+                    ("Hand-finished", "Removable clothes", "Gift-ready boxes"),
+                    featured,
+                ),
+                {
+                    "kind": "collections",
+                    "title": "Shop by part of the world",
+                    "intro": "Start with a character, dress her, then give her somewhere to live.",
+                    "items": [
+                        {
+                            "label": label,
+                            "blurb": blurb,
+                            "route": f"/collections/{slug}/",
+                            "art": slug,
+                        }
+                        for label, slug, blurb in DOLL_COLLECTIONS
+                    ],
+                },
+                {
+                    "kind": "products",
+                    "variant": "featured",
+                    "title": "New from the atelier",
+                    "intro": "Three pieces finished this week, each one slightly different.",
+                    "search_label": "",
+                    "filters": [],
+                    "sort": False,
+                    "cart": False,
+                    "currency": "£",
+                    "items": featured,
+                },
+                {
+                    "kind": "steps",
+                    "title": "How a box comes together",
+                    "items": [
+                        {"title": "Choose a doll", "body": "Pick a character, then read the small story that comes with her."},
+                        {"title": "Dress her", "body": "Add a pinafore, a cardigan or pyjamas. Everything is removable and made to be changed."},
+                        {"title": "Keep it together", "body": "Finish with a lidded box sized for the doll and her whole wardrobe."},
+                    ],
+                },
+                {
+                    "kind": "quotes",
+                    "title": "Notes from people who opened a box",
+                    "disclaimer": "Sample content written for this demo site. Not real customer statements.",
+                    "items": [{"quote": quote, "attribution": who} for quote, who in rotated(DOLL_QUOTES, seed + 2, 2)],
+                },
+                _split(
+                    "Made to be played with, not just displayed",
+                    "Every doll is stitched in a small batch, with a soft body, embroidered face and clothes that are meant to come off. The box is part of the gift: sturdy enough to travel, plain enough to keep on a shelf.",
+                    [
+                        "Cotton and linen, with reclaimed buttons.",
+                        "Clothes are removable and sold separately.",
+                        "Each doll arrives with a care card and a name.",
+                    ],
+                    "From the workshop",
+                    "Small batches, a long table and a shelf of boxes waiting to be filled.",
+                ),
+                _cta("Building a gift?", "Tell us the occasion and we will put a doll, an outfit and a box together.", "Ask the atelier", "/contact/"),
+            ],
+        },
+        {
+            "id": "catalogue",
+            "route": "/catalogue/",
+            "nav_label": "Shop",
+            "title": "The whole collection",
+            "summary": "Dolls, wardrobe pieces and keepsake boxes, all made in small batches.",
+            "sections": [
+                {
+                    "kind": "products",
+                    "variant": "catalogue",
+                    "title": "Everything in the atelier",
+                    "intro": "Search the collection, narrow it to one part of the world, or sort by price.",
+                    "search_label": "Search dolls, clothes and boxes",
+                    "filters": categories,
+                    "filter_label": "Collection",
+                    "sort": True,
+                    "cart": True,
+                    "currency": "£",
+                    "item_noun": "pieces",
+                    "filter_all_label": "All",
+                    "items": products,
+                },
+                {
+                    "kind": "faq",
+                    "title": "Questions people actually ask",
+                    "items": [{"question": question, "answer": answer} for question, answer in DOLL_FAQ],
+                },
+            ],
+        },
+        *_collection_pages(products, DOLL_COLLECTIONS, brand, "£"),
+        *_product_detail_pages(products, "£", brand, "doll"),
+        {
+            "id": "about",
+            "route": "/about/",
+            "nav_label": "Atelier",
+            "title": "A small workshop for small worlds",
+            "summary": f"{brand['name']} is a two-person atelier making dolls and the things that go with them.",
+            "sections": [
+                _split(
+                    "One table, two makers, a lot of small buttons",
+                    f"{brand['name']} began with a doll made for a niece and a box made because the doll needed somewhere to live. The collection is still built the same way: one doll, one outfit, one box at a time, with the seams on the inside and the name written on the card.",
+                    [
+                        "Dolls are stitched and stuffed by hand.",
+                        "Clothes are designed to be taken on and off.",
+                        "Boxes are made to be kept, not thrown away.",
+                        "Small batches, restocked when they are ready.",
+                    ],
+                    "In the atelier",
+                    "Bolts of cotton, a drawer of reclaimed buttons and a shelf of half-finished boxes.",
+                ),
+                _stats([("3", "doll characters"), ("9", "pieces in the collection"), ("2", "makers at the table"), ("30", "days to change your mind")]),
+                _features(ECOMMERCE, "What we care about", "Four things that decide how a piece is made.", seed + 4),
+                _cta("Come and see the collection", "Questions about a doll, a size or a gift? Write to the atelier and a maker will answer.", "Contact the atelier", "/contact/"),
+            ],
+        },
+        {
+            "id": "contact",
+            "route": "/contact/",
+            "nav_label": "Contact",
+            "title": "Write to the atelier",
+            "summary": "Ask about a doll, a gift box or an order; a maker replies within two working days.",
+            "sections": [
+                _contact_form(ECOMMERCE, brand, subjects=("A doll", "A gift box", "An order")),
+                {
+                    "kind": "faq",
+                    "title": "Before you write",
+                    "items": [{"question": question, "answer": answer} for question, answer in DOLL_FAQ[:4]],
+                },
+            ],
+        },
+    ]
+    return pages
+
+
+def ecommerce_pages(brand, seed, reference=None):
+    if commerce_theme(reference) == "dolls":
+        return _doll_store_pages(brand, seed)
+    return _book_store_pages(brand, seed)
 
 
 def editorial_pages(brand, seed):
@@ -1133,6 +1472,6 @@ BUILDERS = {
 
 def pages_for(category, brand, seed, reference=None):
     builder = BUILDERS.get(category, marketing_pages)
-    if category in (DOCUMENTATION, MARKETING):
+    if category in (DOCUMENTATION, MARKETING, ECOMMERCE):
         return builder(brand, seed, reference or {})
     return builder(brand, seed)

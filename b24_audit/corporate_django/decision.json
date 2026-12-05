@@ -1,0 +1,36 @@
+{
+  "decision_version": "1.1",
+  "architecture": "frontend_only",
+  "decision_state": "decided",
+  "executable": true,
+  "confidence": 0.8,
+  "rule_id": "R7_READ_ONLY_PRODUCT",
+  "fired_rules": [
+    "R7_READ_ONLY_PRODUCT"
+  ],
+  "rationale": "no storage requirement was observed and none was approved, so the reconstruction is frontend-only",
+  "blocking_reason": "",
+  "generation_conditions": [],
+  "required_capabilities": [],
+  "unresolved_requirements": [],
+  "backend_scope": {
+    "bounded": true,
+    "resources": [],
+    "write_operations": [],
+    "explicitly_excluded": [],
+    "excluded_capabilities": [],
+    "note": "no backend is generated, so no resource or write operation is proposed"
+  },
+  "excluded_capabilities": [],
+  "assumptions": [],
+  "evidence": [],
+  "counters": [],
+  "reversal_conditions": [
+    "an evidence-backed write affordance is observed on re-inspection",
+    "the plan is re-inspected and the cited evidence no longer exists"
+  ],
+  "generation_route": "static_reconstruction",
+  "demo": false,
+  "analysis_version": "1.0",
+  "plan_id": "wplan-90b59a811603"
+}

@@ -1,0 +1,113 @@
+{
+  "url": "http://127.0.0.1:5173",
+  "checks": [
+    {
+      "name": "migrate fresh database",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "seed users",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "login screen renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wrong password is refused in the UI",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "owner signs in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "empty state is honest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "create reports saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "created row renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "created row starts as draft",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "update is reflected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "owner publish is refused in the UI",
+      "ok": true,
+      "detail": "This operation requires staff."
+    },
+    {
+      "name": "row is still draft after refusal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "staff publish succeeds in the UI",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile layout does not overflow",
+      "ok": true,
+      "detail": "0 []"
+    },
+    {
+      "name": "database persisted the published row",
+      "ok": true,
+      "detail": "[('Browser post edited', 'published', 101)]"
+    },
+    {
+      "name": "no unexpected console errors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "console": [
+    [
+      "error",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    [
+      "error",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ]
+  ],
+  "expected_refusals_logged": [
+    [
+      "error",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    [
+      "error",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ]
+  ],
+  "rows": [
+    [
+      "Browser post edited",
+      "published",
+      101
+    ]
+  ],
+  "ok": true
+}

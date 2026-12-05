@@ -21,6 +21,7 @@ from site_inspection.model import (
 )
 from site_inspection.urls import UrlRejected, canonicalize, is_binary_destination
 
+from core.domain import NAME_RE, RESERVED_FIELD_NAMES, SCALAR_TYPES
 from site_spec.normalize import path_of
 
 SUPPORTED_VERSIONS = ("1.0",)
@@ -43,6 +44,22 @@ REQUIRED_KEYS = (
 
 ERROR = "error"
 WARNING = "warning"
+
+# An entity may describe what was seen; it may not describe what the backend is
+# allowed to do. These keys are the operation/permission vocabulary of later
+# phases, and a specification that declares any of them is claiming a capability
+# no inspection can establish.
+ENTITY_CLAIM_KEYS = (
+    "operations",
+    "write_routes",
+    "api_routes",
+    "endpoints",
+    "permissions",
+    "access",
+    "access_model",
+    "capabilities",
+)
+CRUD_EVIDENCE_KEYS = ("list", "create", "edit", "delete")
 
 
 @dataclass
@@ -348,6 +365,9 @@ def validate_spec(spec):
                     f"method {form['method']!r} is unusual for a form",
                 )
 
+    # --- entities -------------------------------------------------------
+    _validate_entities(spec, report, page_ids, allowed_evidence_pages)
+
     # --- facts and evidence --------------------------------------------
     evidence_pages_seen = set()
     for raw_path, item in walk_facts(spec):
@@ -367,25 +387,7 @@ def validate_spec(spec):
                 report.error("fact.inferred_without_confidence", path, "an inferred fact must state a confidence")
             elif not isinstance(confidence, (int, float)) or not 0.0 <= float(confidence) <= 1.0:
                 report.error("fact.confidence_range", path, f"confidence {confidence!r} is outside 0..1")
-        for position, ref in enumerate(item.get("evidence") or []):
-            ref_path = f"{path}.evidence[{position}]"
-            if not isinstance(ref, dict):
-                report.error("evidence.type", ref_path, "evidence must be an object")
-                continue
-            kind = ref.get("kind")
-            if kind not in EVIDENCE_KINDS:
-                report.error("evidence.unknown_kind", f"{ref_path}.kind", f"unknown evidence kind {kind!r}")
-            if not str(ref.get("ref", "")).strip():
-                report.error("evidence.empty_ref", f"{ref_path}.ref", "evidence needs a non-empty ref")
-            page = ref.get("page")
-            if page:
-                evidence_pages_seen.add(page)
-                if page not in allowed_evidence_pages:
-                    report.error(
-                        "evidence.unknown_page",
-                        f"{ref_path}.page",
-                        f"evidence names page '{page}', which is not in this specification",
-                    )
+        _check_evidence_refs(item.get("evidence"), f"{path}.evidence", report, allowed_evidence_pages, evidence_pages_seen)
 
     # --- assets ---------------------------------------------------------
     assets = spec.get("assets") or {}
@@ -503,6 +505,208 @@ def validate_spec(spec):
 
 
 # --------------------------------------------------------------------- helpers
+def _check_evidence_refs(entries, path, report, allowed_pages, seen=None):
+    """Validate evidence references: known kind, non-empty ref, declared page."""
+    for position, ref in enumerate(entries or []):
+        ref_path = f"{path}[{position}]"
+        if not isinstance(ref, dict):
+            report.error("evidence.type", ref_path, "evidence must be an object")
+            continue
+        kind = ref.get("kind")
+        if kind not in EVIDENCE_KINDS:
+            report.error("evidence.unknown_kind", f"{ref_path}.kind", f"unknown evidence kind {kind!r}")
+        if not str(ref.get("ref", "")).strip():
+            report.error("evidence.empty_ref", f"{ref_path}.ref", "evidence needs a non-empty ref")
+        page = ref.get("page")
+        if page:
+            if seen is not None:
+                seen.add(page)
+            if page not in allowed_pages:
+                report.error(
+                    "evidence.unknown_page",
+                    f"{ref_path}.page",
+                    f"evidence names page '{page}', which is not in this specification",
+                )
+
+
+def _validate_entities(spec, report, page_ids, allowed_evidence_pages):
+    """Validate inferred entities and the provenance of every field.
+
+    Four rules matter here, and each is an error rather than a warning because a
+    specification is the artifact a later phase trusts:
+
+    * every field says how it is known, and an observed field cites evidence that
+      still resolves to a declared page -- a field with no provenance is a
+      fabricated column;
+    * field names and types are inside the project's resource contract;
+    * a write operation or a permission is never claimed, because no inspection
+      observes one (an authoring form is an affordance, not an operation);
+    * entity and field identifiers are unique.
+
+    An unsupported field *type* is reported as a warning, not an error: the plan
+    boundary is where a type becomes a column, and it rejects one there
+    (``resource.field_unknown_type``). Refusing the whole specification instead
+    would discard the page inventory this artifact exists to carry.
+
+    ``entities`` is optional so that artifacts written before this phase keep
+    validating; when present, it is judged in full.
+    """
+    entities = spec.get("entities")
+    if entities is None:
+        return
+    if not isinstance(entities, list):
+        report.error("schema.entities_type", "$.entities", "entities must be a list")
+        return
+
+    names = set()
+    identifiers = set()
+    for index, entity in enumerate(entities):
+        path = f"$.entities[{index}]"
+        if not isinstance(entity, dict):
+            report.error("entity.type", path, "an entity must be an object")
+            continue
+
+        name = str(entity.get("name", ""))
+        if not NAME_RE.match(name):
+            report.error("entity.name", f"{path}.name", f"{name!r} is not a resource-compatible name")
+        elif name in names:
+            report.error("entity.duplicate_name", f"{path}.name", f"entity {name!r} is declared twice")
+        else:
+            names.add(name)
+
+        entity_id = entity.get("id")
+        if entity_id is not None:
+            if not str(entity_id).strip():
+                report.error("entity.id", f"{path}.id", "an entity id, when declared, must not be empty")
+            elif entity_id in identifiers:
+                report.error("entity.duplicate_id", f"{path}.id", f"entity id {entity_id!r} is declared twice")
+            else:
+                identifiers.add(entity_id)
+
+        for key in ENTITY_CLAIM_KEYS:
+            if key in entity:
+                report.error(
+                    "entity.operation_claim",
+                    f"{path}.{key}",
+                    f"'{key}' is an operation or permission claim; only an approved operation "
+                    "yields a write route, and no phase has approved one",
+                )
+
+        basis = entity.get("basis")
+        if basis is not None:
+            _check_stated_basis(entity, path, report)
+
+        write_evidence = entity.get("write_evidence")
+        if isinstance(write_evidence, dict) and any(bool(value) for value in write_evidence.values()):
+            report.error(
+                "entity.write_operation_unsupported",
+                f"{path}.write_evidence",
+                "a confirmed write operation cannot be declared from inspection evidence: an "
+                "observed form is an affordance, and only an exercised, approved operation may "
+                "claim one",
+            )
+        crud = entity.get("crud_evidence")
+        if crud is not None:
+            if not isinstance(crud, dict):
+                report.error("entity.crud_evidence", f"{path}.crud_evidence", "crud_evidence must be an object")
+            else:
+                for key, value in sorted(crud.items()):
+                    if key not in CRUD_EVIDENCE_KEYS:
+                        report.error(
+                            "entity.crud_evidence",
+                            f"{path}.crud_evidence.{key}",
+                            f"unknown crud evidence key {key!r}",
+                        )
+                    elif not isinstance(value, bool):
+                        report.error(
+                            "entity.crud_evidence",
+                            f"{path}.crud_evidence.{key}",
+                            "crud evidence values must be booleans",
+                        )
+
+        page_refs = entity.get("page_ids")
+        if page_refs is not None:
+            if not isinstance(page_refs, list):
+                report.error("entity.page_ids", f"{path}.page_ids", "page_ids must be a list")
+            else:
+                for position, page_id in enumerate(page_refs):
+                    if page_id not in page_ids:
+                        report.error(
+                            "ref.entity_page_unknown",
+                            f"{path}.page_ids[{position}]",
+                            f"page '{page_id}' is not declared",
+                        )
+
+        _check_evidence_refs(
+            entity.get("evidence"), f"{path}.evidence", report, allowed_evidence_pages
+        )
+
+        fields = entity.get("fields")
+        if not isinstance(fields, list):
+            report.error("entity.fields_type", f"{path}.fields", "fields must be a list")
+            continue
+        field_names = set()
+        for position, spec_field in enumerate(fields):
+            field_path = f"{path}.fields[{position}]"
+            if not isinstance(spec_field, dict):
+                report.error("entity.field_type", field_path, "a field must be an object")
+                continue
+            field_name = str(spec_field.get("name", ""))
+            if not NAME_RE.match(field_name) or field_name in RESERVED_FIELD_NAMES:
+                report.error(
+                    "entity.field_name",
+                    f"{field_path}.name",
+                    f"{field_name!r} is not a usable resource field name",
+                )
+            elif field_name in field_names:
+                report.error(
+                    "entity.duplicate_field", f"{field_path}.name", f"field {field_name!r} is declared twice"
+                )
+            else:
+                field_names.add(field_name)
+
+            field_type = str(spec_field.get("type", ""))
+            if field_type not in SCALAR_TYPES:
+                report.warn(
+                    "entity.field_type_unsupported",
+                    f"{field_path}.type",
+                    f"type {field_type!r} is not a supported field type; it will not become a "
+                    "column and the plan records why it was dropped",
+                )
+
+            if "basis" not in spec_field:
+                report.error(
+                    "entity.field_basis",
+                    field_path,
+                    "a field must state its basis; a field with no provenance is a fabricated column",
+                )
+            else:
+                _check_stated_basis(spec_field, field_path, report)
+            _check_evidence_refs(
+                spec_field.get("evidence"), f"{field_path}.evidence", report, allowed_evidence_pages
+            )
+
+
+def _check_stated_basis(entry, path, report):
+    """A ``{basis, confidence, evidence}`` entry, checked as a fact is."""
+    basis = entry.get("basis")
+    if basis not in (BASIS_OBSERVED, BASIS_INFERRED, BASIS_UNKNOWN):
+        report.error("entity.basis", f"{path}.basis", f"unknown basis {basis!r}")
+        return
+    if basis == BASIS_OBSERVED and not entry.get("evidence"):
+        report.error(
+            "entity.observed_without_evidence",
+            f"{path}.evidence",
+            "an observed value must carry the evidence that recorded it",
+        )
+    if basis == BASIS_INFERRED:
+        confidence = entry.get("confidence")
+        if confidence is None:
+            report.error("entity.inferred_without_confidence", f"{path}.confidence", "an inferred value must state a confidence")
+        elif not isinstance(confidence, (int, float)) or not 0.0 <= float(confidence) <= 1.0:
+            report.error("entity.confidence_range", f"{path}.confidence", f"confidence {confidence!r} is outside 0..1")
+
+
 def _valid_page_id(page_id):
     if not page_id.startswith("page-"):
         return False

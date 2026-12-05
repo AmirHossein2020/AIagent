@@ -1,0 +1,974 @@
+{
+  "semantics_version": "1.0",
+  "analyzer": "site_semantics/1.0",
+  "source": {
+    "plan_id": "wplan-08d17fbbf9cc",
+    "reconstruction_id": "rec-babaab59c77e",
+    "url": "https://dukadoll.com/",
+    "origin": "https://dukadoll.com",
+    "plan_version": "1.0",
+    "spec_version": "1.0",
+    "project_name": "dukadoll com"
+  },
+  "inspection_sufficiency": {
+    "status": "partial",
+    "pages_visited": 8,
+    "pages_skipped": 98,
+    "limits_hit": [],
+    "skip_reasons": [
+      "cross_origin",
+      "depth",
+      "page_limit"
+    ],
+    "coverage_ratio": 0.075,
+    "negative_conclusion_allowed": false,
+    "reasons": [
+      "98 discovered destination(s) were not inspected (cross_origin, depth, page_limit)"
+    ]
+  },
+  "intent": {
+    "commerce": true,
+    "cart_affordance": false,
+    "booking": false,
+    "editorial": false
+  },
+  "evidence_index": {
+    "ev-0001": {
+      "kind": "page",
+      "ref": "https://dukadoll.com/products/doll-bedding",
+      "page": "https://dukadoll.com/products/doll-bedding",
+      "page_id": "page-products-doll-bedding",
+      "excerpt": "/products/doll-bedding",
+      "signal": "S_PRODUCT_DETAIL_FAMILY",
+      "group": "catalogue_family"
+    },
+    "ev-0002": {
+      "kind": "page",
+      "ref": "https://dukadoll.com/products/doll-clothes",
+      "page": "https://dukadoll.com/products/doll-clothes",
+      "page_id": "page-products-doll-clothes",
+      "excerpt": "/products/doll-clothes",
+      "signal": "S_PRODUCT_DETAIL_FAMILY",
+      "group": "catalogue_family"
+    },
+    "ev-0003": {
+      "kind": "page",
+      "ref": "https://dukadoll.com/products/dolls",
+      "page": "https://dukadoll.com/products/dolls",
+      "page_id": "page-products-dolls",
+      "excerpt": "/products/dolls",
+      "signal": "S_PRODUCT_DETAIL_FAMILY",
+      "group": "catalogue_family"
+    },
+    "ev-0004": {
+      "kind": "page",
+      "ref": "https://dukadoll.com/products/doll-bedding",
+      "page": "https://dukadoll.com/products/doll-bedding",
+      "page_id": "page-products-doll-bedding",
+      "excerpt": "/products/doll-bedding",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    },
+    "ev-0005": {
+      "kind": "page",
+      "ref": "https://dukadoll.com/products/doll-clothes",
+      "page": "https://dukadoll.com/products/doll-clothes",
+      "page_id": "page-products-doll-clothes",
+      "excerpt": "/products/doll-clothes",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    },
+    "ev-0006": {
+      "kind": "page",
+      "ref": "https://dukadoll.com/products/dolls",
+      "page": "https://dukadoll.com/products/dolls",
+      "page_id": "page-products-dolls",
+      "excerpt": "/products/dolls",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    },
+    "ev-0007": {
+      "kind": "link",
+      "ref": "/products/doll-bedding",
+      "page": "https://dukadoll.com/products/doll-bedding",
+      "page_id": "page-products-doll-bedding",
+      "excerpt": "سرویس خواب عروسک",
+      "signal": "S_PRODUCT_ROUTE",
+      "group": "catalogue_routes"
+    },
+    "ev-0008": {
+      "kind": "link",
+      "ref": "/products/doll-clothes",
+      "page": "https://dukadoll.com/products/doll-clothes",
+      "page_id": "page-products-doll-clothes",
+      "excerpt": "لباس عروسک",
+      "signal": "S_PRODUCT_ROUTE",
+      "group": "catalogue_routes"
+    },
+    "ev-0009": {
+      "kind": "link",
+      "ref": "/products/dolls",
+      "page": "https://dukadoll.com/products/dolls",
+      "page_id": "page-products-dolls",
+      "excerpt": "عروسک دست‌ساز",
+      "signal": "S_PRODUCT_ROUTE",
+      "group": "catalogue_routes"
+    },
+    "ev-0010": {
+      "kind": "page",
+      "ref": "https://dukadoll.com/products/doll-bedding",
+      "page": "https://dukadoll.com/products/doll-bedding",
+      "page_id": "page-products-doll-bedding",
+      "excerpt": "/products/doll-bedding",
+      "signal": "S_PRODUCT_ROUTE",
+      "group": "catalogue_routes"
+    },
+    "ev-0011": {
+      "kind": "page",
+      "ref": "https://dukadoll.com/products/doll-clothes",
+      "page": "https://dukadoll.com/products/doll-clothes",
+      "page_id": "page-products-doll-clothes",
+      "excerpt": "/products/doll-clothes",
+      "signal": "S_PRODUCT_ROUTE",
+      "group": "catalogue_routes"
+    },
+    "ev-0012": {
+      "kind": "page",
+      "ref": "https://dukadoll.com/products/dolls",
+      "page": "https://dukadoll.com/products/dolls",
+      "page_id": "page-products-dolls",
+      "excerpt": "/products/dolls",
+      "signal": "S_PRODUCT_ROUTE",
+      "group": "catalogue_routes"
+    },
+    "ev-0013": {
+      "kind": "selector",
+      "ref": "html > body > main > div > section > div:nth-of-type(2) > button",
+      "page": "https://dukadoll.com/",
+      "page_id": "page-root",
+      "excerpt": "بریم برای خرید 💕",
+      "signal": "S_COMMERCE_CTA",
+      "group": "commerce_intent"
+    },
+    "ev-0014": {
+      "kind": "selector",
+      "ref": "main > section > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "page": "https://dukadoll.com/ready-boxes",
+      "page_id": "page-ready-boxes",
+      "excerpt": "›",
+      "signal": "S_PAGINATION",
+      "group": "paging"
+    },
+    "ev-0015": {
+      "kind": "selector",
+      "ref": "main > section > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+      "page": "https://dukadoll.com/ready-boxes",
+      "page_id": "page-ready-boxes",
+      "excerpt": "‹",
+      "signal": "S_PAGINATION",
+      "group": "paging"
+    },
+    "ev-0016": {
+      "kind": "selector",
+      "ref": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(1)",
+      "page": "https://dukadoll.com/customize",
+      "page_id": "page-customize",
+      "excerpt": "عروسک ماهرخ زیتونی (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب",
+      "signal": "S_PRODUCT_SELECT",
+      "group": "product_selection"
+    },
+    "ev-0017": {
+      "kind": "selector",
+      "ref": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(2)",
+      "page": "https://dukadoll.com/customize",
+      "page_id": "page-customize",
+      "excerpt": "عروسک آنا (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب جزئیات",
+      "signal": "S_PRODUCT_SELECT",
+      "group": "product_selection"
+    },
+    "ev-0018": {
+      "kind": "selector",
+      "ref": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(3)",
+      "page": "https://dukadoll.com/customize",
+      "page_id": "page-customize",
+      "excerpt": "عروسک گلی (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب جزئیات",
+      "signal": "S_PRODUCT_SELECT",
+      "group": "product_selection"
+    },
+    "ev-0019": {
+      "kind": "selector",
+      "ref": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(4)",
+      "page": "https://dukadoll.com/customize",
+      "page_id": "page-customize",
+      "excerpt": "عروسک کمند (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب جزئیات",
+      "signal": "S_PRODUCT_SELECT",
+      "group": "product_selection"
+    },
+    "ev-0020": {
+      "kind": "selector",
+      "ref": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(5)",
+      "page": "https://dukadoll.com/customize",
+      "page_id": "page-customize",
+      "excerpt": "عروسک عسل (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب جزئیات",
+      "signal": "S_PRODUCT_SELECT",
+      "group": "product_selection"
+    },
+    "ev-0021": {
+      "kind": "selector",
+      "ref": "main > section > div > section:nth-of-type(2) > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(1)",
+      "page": "https://dukadoll.com/customize",
+      "page_id": "page-customize",
+      "excerpt": "عروسک ماهرخ زیتونی (بدون لباس و کفش) ۴٬۸۶۰٬۰۰۰ تومان انتخاب ",
+      "signal": "S_PRICE",
+      "group": "pricing"
+    }
+  },
+  "entities": [
+    {
+      "id": "ent.product",
+      "name": "product",
+      "kind": "entity_candidate",
+      "classification": "STRONGLY_INFERRED",
+      "basis": "inferred",
+      "confidence": 0.84,
+      "signal_groups": [
+        "catalogue_family",
+        "catalogue_routes",
+        "listing_shape"
+      ],
+      "page_ids": [
+        "page-products-doll-bedding",
+        "page-products-doll-clothes",
+        "page-products-dolls"
+      ],
+      "routes": [
+        "/products/doll-bedding",
+        "/products/doll-clothes",
+        "/products/dolls"
+      ],
+      "prefix": "products",
+      "fields": [],
+      "unmapped_fields": [],
+      "write_affordance": {
+        "observed": false,
+        "forms": [],
+        "basis": "unknown",
+        "note": "no authoring form was observed on this family",
+        "evidence": []
+      },
+      "write_evidence": {
+        "create": false,
+        "edit": false,
+        "delete": false
+      },
+      "evidence": [
+        "ev-0001",
+        "ev-0002",
+        "ev-0003",
+        "ev-0007",
+        "ev-0008",
+        "ev-0009",
+        "ev-0004",
+        "ev-0005",
+        "ev-0006"
+      ],
+      "signals": [
+        {
+          "signal": "S_PRODUCT_DETAIL_FAMILY",
+          "group": "catalogue_family",
+          "weight": 3,
+          "matches": [
+            "products",
+            "products",
+            "products"
+          ],
+          "evidence": [
+            "ev-0001",
+            "ev-0002",
+            "ev-0003"
+          ],
+          "page_ids": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "element_level": false
+        },
+        {
+          "signal": "S_PRODUCT_ROUTE",
+          "group": "catalogue_routes",
+          "weight": 3,
+          "matches": [
+            "products",
+            "products",
+            "products"
+          ],
+          "evidence": [
+            "ev-0007",
+            "ev-0008",
+            "ev-0009"
+          ],
+          "page_ids": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "element_level": false
+        },
+        {
+          "signal": "S_UNIFORM_LISTING",
+          "group": "listing_shape",
+          "weight": 3,
+          "matches": [
+            "4 items",
+            "4 items",
+            "4 items"
+          ],
+          "evidence": [
+            "ev-0004",
+            "ev-0005",
+            "ev-0006"
+          ],
+          "page_ids": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "element_level": false
+        }
+      ],
+      "explanation": "2 independent signal groups agree (routes, listing_shape)",
+      "weak_candidate": false
+    }
+  ],
+  "relationships": [],
+  "capabilities": [
+    {
+      "id": "cap.browse_listing",
+      "name": "browse_listing",
+      "label": "browse a listing",
+      "kind": "affordance",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "signal_groups": [
+        "listing_shape"
+      ],
+      "evidence": [
+        "ev-0004",
+        "ev-0005",
+        "ev-0006"
+      ],
+      "page_ids": [
+        "page-products-doll-bedding",
+        "page-products-doll-clothes",
+        "page-products-dolls"
+      ],
+      "signals": [
+        {
+          "signal": "S_UNIFORM_LISTING",
+          "group": "listing_shape",
+          "weight": 3,
+          "matches": [
+            "4 items",
+            "4 items",
+            "4 items"
+          ],
+          "evidence": [
+            "ev-0004",
+            "ev-0005",
+            "ev-0006"
+          ],
+          "page_ids": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "element_level": false
+        }
+      ],
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported",
+      "counters": []
+    },
+    {
+      "id": "cap.cart_state",
+      "name": "cart_state",
+      "label": "keep a basket between visits",
+      "kind": "requirement",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "signal_groups": [],
+      "evidence": [
+        "ev-0013",
+        "ev-0021",
+        "ev-0001",
+        "ev-0002",
+        "ev-0003",
+        "ev-0010",
+        "ev-0011",
+        "ev-0012"
+      ],
+      "page_ids": [],
+      "signals": [],
+      "explanation": "no basket state was observable: the inspection never added an item, so whether a cart survives a page load or a visit is unknown",
+      "requires_assumption": false,
+      "assumption_id": "",
+      "assumption_status": "unsupported",
+      "permitted_resources": [],
+      "counters": []
+    },
+    {
+      "id": "cap.catalog_routes",
+      "name": "catalog_routes",
+      "label": "reach catalogue routes",
+      "kind": "affordance",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "signal_groups": [
+        "catalogue_family",
+        "catalogue_routes"
+      ],
+      "evidence": [
+        "ev-0001",
+        "ev-0002",
+        "ev-0003",
+        "ev-0010",
+        "ev-0011",
+        "ev-0012"
+      ],
+      "page_ids": [
+        "page-products-doll-bedding",
+        "page-products-doll-clothes",
+        "page-products-dolls"
+      ],
+      "signals": [
+        {
+          "signal": "S_PRODUCT_DETAIL_FAMILY",
+          "group": "catalogue_family",
+          "weight": 3,
+          "matches": [
+            "products",
+            "products",
+            "products"
+          ],
+          "evidence": [
+            "ev-0001",
+            "ev-0002",
+            "ev-0003"
+          ],
+          "page_ids": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "element_level": false
+        },
+        {
+          "signal": "S_PRODUCT_ROUTE",
+          "group": "catalogue_routes",
+          "weight": 3,
+          "matches": [
+            "/products/",
+            "/products/",
+            "/products/"
+          ],
+          "evidence": [
+            "ev-0010",
+            "ev-0011",
+            "ev-0012"
+          ],
+          "page_ids": [
+            "page-products-doll-bedding",
+            "page-products-doll-clothes",
+            "page-products-dolls"
+          ],
+          "element_level": false
+        }
+      ],
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported",
+      "counters": []
+    },
+    {
+      "id": "cap.commerce_entry",
+      "name": "commerce_entry",
+      "label": "start a purchase journey",
+      "kind": "affordance",
+      "classification": "OBSERVED",
+      "basis": "observed",
+      "confidence": 1.0,
+      "signal_groups": [
+        "commerce_intent",
+        "pricing"
+      ],
+      "evidence": [
+        "ev-0013",
+        "ev-0021"
+      ],
+      "page_ids": [
+        "page-customize",
+        "page-root"
+      ],
+      "signals": [
+        {
+          "signal": "S_COMMERCE_CTA",
+          "group": "commerce_intent",
+          "weight": 3,
+          "matches": [
+            "بریم برای خرید"
+          ],
+          "evidence": [
+            "ev-0013"
+          ],
+          "page_ids": [
+            "page-root"
+          ],
+          "element_level": true
+        },
+        {
+          "signal": "S_PRICE",
+          "group": "pricing",
+          "weight": 3,
+          "matches": [
+            "۴٬۸۶۰٬۰۰۰ تومان"
+          ],
+          "evidence": [
+            "ev-0021"
+          ],
+          "page_ids": [
+            "page-customize"
+          ],
+          "element_level": true
+        }
+      ],
+      "explanation": "a control or form was recorded by the inspection; its effect was not exercised",
+      "counters": []
+    },
+    {
+      "id": "cap.order_creation",
+      "name": "order_creation",
+      "label": "record an order",
+      "kind": "requirement",
+      "classification": "ESSENTIAL_PRODUCT_REQUIREMENT",
+      "basis": "inferred",
+      "confidence": 0.5,
+      "signal_groups": [],
+      "evidence": [
+        "ev-0013",
+        "ev-0021",
+        "ev-0001",
+        "ev-0002",
+        "ev-0003",
+        "ev-0010",
+        "ev-0011",
+        "ev-0012"
+      ],
+      "page_ids": [],
+      "signals": [],
+      "explanation": "the reference exposes a purchase journey, but its basket and orders were never exercised; keeping a cart and recording an order is a product requirement; no approved assumption permits it",
+      "requires_assumption": true,
+      "assumption_id": "",
+      "assumption_status": "unapproved",
+      "permitted_resources": [],
+      "counters": []
+    },
+    {
+      "id": "cap.pagination",
+      "name": "pagination",
+      "label": "page through results",
+      "kind": "affordance",
+      "classification": "OBSERVED",
+      "basis": "observed",
+      "confidence": 1.0,
+      "signal_groups": [
+        "paging"
+      ],
+      "evidence": [
+        "ev-0014",
+        "ev-0015"
+      ],
+      "page_ids": [
+        "page-ready-boxes"
+      ],
+      "signals": [
+        {
+          "signal": "S_PAGINATION",
+          "group": "paging",
+          "weight": 1,
+          "matches": [
+            "›",
+            "‹"
+          ],
+          "evidence": [
+            "ev-0014",
+            "ev-0015"
+          ],
+          "page_ids": [
+            "page-ready-boxes"
+          ],
+          "element_level": true
+        }
+      ],
+      "explanation": "a control or form was recorded by the inspection; its effect was not exercised",
+      "counters": []
+    },
+    {
+      "id": "cap.payment_processing",
+      "name": "payment_processing",
+      "label": "process a payment",
+      "kind": "requirement",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "signal_groups": [],
+      "evidence": [
+        "ev-0013",
+        "ev-0021",
+        "ev-0001",
+        "ev-0002",
+        "ev-0003",
+        "ev-0010",
+        "ev-0011",
+        "ev-0012"
+      ],
+      "page_ids": [],
+      "signals": [],
+      "explanation": "nothing on the inspected pages shows a payment or shipping integration; authorising a cart does not authorise either; no approved assumption permits it, and it is out of scope for this product",
+      "requires_assumption": false,
+      "assumption_id": "",
+      "assumption_status": "unsupported",
+      "permitted_resources": [],
+      "counters": []
+    },
+    {
+      "id": "cap.persistent_cart",
+      "name": "persistent_cart",
+      "label": "a persistent cart",
+      "kind": "requirement",
+      "classification": "ESSENTIAL_PRODUCT_REQUIREMENT",
+      "basis": "inferred",
+      "confidence": 0.5,
+      "signal_groups": [],
+      "evidence": [
+        "ev-0013",
+        "ev-0021",
+        "ev-0001",
+        "ev-0002",
+        "ev-0003",
+        "ev-0010",
+        "ev-0011",
+        "ev-0012"
+      ],
+      "page_ids": [],
+      "signals": [],
+      "explanation": "the reference exposes a purchase journey, but its basket and orders were never exercised; keeping a cart and recording an order is a product requirement; no approved assumption permits it",
+      "requires_assumption": true,
+      "assumption_id": "",
+      "assumption_status": "unapproved",
+      "permitted_resources": [],
+      "counters": []
+    },
+    {
+      "id": "cap.product_selection",
+      "name": "product_selection",
+      "label": "choose a product",
+      "kind": "affordance",
+      "classification": "OBSERVED",
+      "basis": "observed",
+      "confidence": 1.0,
+      "signal_groups": [
+        "product_selection"
+      ],
+      "evidence": [
+        "ev-0016",
+        "ev-0017",
+        "ev-0018",
+        "ev-0019",
+        "ev-0020"
+      ],
+      "page_ids": [
+        "page-customize"
+      ],
+      "signals": [
+        {
+          "signal": "S_PRODUCT_SELECT",
+          "group": "product_selection",
+          "weight": 2,
+          "matches": [
+            "انتخاب",
+            "انتخاب",
+            "انتخاب",
+            "انتخاب",
+            "انتخاب"
+          ],
+          "evidence": [
+            "ev-0016",
+            "ev-0017",
+            "ev-0018",
+            "ev-0019",
+            "ev-0020"
+          ],
+          "page_ids": [
+            "page-customize"
+          ],
+          "element_level": true
+        }
+      ],
+      "explanation": "a control or form was recorded by the inspection; its effect was not exercised",
+      "counters": []
+    },
+    {
+      "id": "cap.shipping_integration",
+      "name": "shipping_integration",
+      "label": "arrange shipping",
+      "kind": "requirement",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "signal_groups": [],
+      "evidence": [
+        "ev-0013",
+        "ev-0021",
+        "ev-0001",
+        "ev-0002",
+        "ev-0003",
+        "ev-0010",
+        "ev-0011",
+        "ev-0012"
+      ],
+      "page_ids": [],
+      "signals": [],
+      "explanation": "nothing on the inspected pages shows a payment or shipping integration; authorising a cart does not authorise either; no approved assumption permits it, and it is out of scope for this product",
+      "requires_assumption": false,
+      "assumption_id": "",
+      "assumption_status": "unsupported",
+      "permitted_resources": [],
+      "counters": []
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf.purchase",
+      "name": "purchase an item",
+      "kind": "workflow_candidate",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "status": "partial",
+      "steps": [
+        {
+          "order": 1,
+          "kind": "product",
+          "route": "/customize",
+          "page_id": "page-customize",
+          "observed": true,
+          "classification": "OBSERVED",
+          "explanation": ""
+        },
+        {
+          "order": 2,
+          "kind": "basket",
+          "route": "",
+          "page_id": "",
+          "observed": false,
+          "classification": "UNKNOWN_UNSUPPORTED",
+          "explanation": "no basket page was inspected, so the basket step is unknown"
+        },
+        {
+          "order": 3,
+          "kind": "checkout",
+          "route": "",
+          "page_id": "",
+          "observed": false,
+          "classification": "UNKNOWN_UNSUPPORTED",
+          "explanation": "no checkout page was inspected, so completion is unknown"
+        }
+      ],
+      "evidence": [
+        "ev-0013",
+        "ev-0021"
+      ],
+      "explanation": "the reference exposes a purchase entry point; later steps depend on pages this inspection did not visit",
+      "derived_from": [
+        "cap.browse_listing",
+        "cap.cart_state",
+        "cap.catalog_routes",
+        "cap.commerce_entry",
+        "cap.order_creation",
+        "cap.pagination",
+        "cap.payment_processing",
+        "cap.persistent_cart",
+        "cap.product_selection",
+        "cap.shipping_integration"
+      ]
+    }
+  ],
+  "unknown_ledger": [
+    {
+      "scope": "affordance",
+      "capability": "cap.account_authentication",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'sign in' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.add_to_cart",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'add an item to a basket' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.availability_query",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'ask about availability' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.browse_listing",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "evidence": [
+        "ev-0004",
+        "ev-0005",
+        "ev-0006"
+      ]
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.catalog_routes",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "evidence": [
+        "ev-0001",
+        "ev-0002",
+        "ev-0003",
+        "ev-0010",
+        "ev-0011",
+        "ev-0012"
+      ]
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.cms_authoring",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'author content' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.contact_form",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'send a contact message' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.newsletter_signup",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'subscribe to a newsletter' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.search",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'search' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.user_content_write",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'submit visitor content' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "intent",
+      "capability": "cap.availability_query",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "no availability or reservation affordance was observed Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "requirement",
+      "capability": "cap.cart_state",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "no basket state was observable: the inspection never added an item, so whether a cart survives a page load or a visit is unknown Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "evidence": [
+        "ev-0013",
+        "ev-0021",
+        "ev-0001",
+        "ev-0002",
+        "ev-0003",
+        "ev-0010",
+        "ev-0011",
+        "ev-0012"
+      ]
+    },
+    {
+      "scope": "requirement",
+      "capability": "cap.payment_processing",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "nothing on the inspected pages shows a payment or shipping integration; authorising a cart does not authorise either; no approved assumption permits it, and it is out of scope for this product Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "evidence": [
+        "ev-0013",
+        "ev-0021",
+        "ev-0001",
+        "ev-0002",
+        "ev-0003",
+        "ev-0010",
+        "ev-0011",
+        "ev-0012"
+      ]
+    },
+    {
+      "scope": "requirement",
+      "capability": "cap.shipping_integration",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "nothing on the inspected pages shows a payment or shipping integration; authorising a cart does not authorise either; no approved assumption permits it, and it is out of scope for this product Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "evidence": [
+        "ev-0013",
+        "ev-0021",
+        "ev-0001",
+        "ev-0002",
+        "ev-0003",
+        "ev-0010",
+        "ev-0011",
+        "ev-0012"
+      ]
+    }
+  ],
+  "assumptions": {
+    "ledger_version": "1.0",
+    "approved": [],
+    "rejected": []
+  },
+  "counters": [],
+  "methods": {
+    "evidence": "every finding cites recorded inspection evidence; element evidence is confidence 1.0",
+    "inference": "two independent signal groups are required; one group stays unsupported",
+    "requirements": "unobserved behaviour is a product requirement and needs explicit approval",
+    "absence": "absence is concluded only when inspection sufficiency allows it",
+    "vision": "roles are deterministic; no model was consulted"
+  },
+  "provenance_summary": {
+    "findings": 12,
+    "observed": 3,
+    "strongly_inferred": 1,
+    "essential_requirements": 2,
+    "unsupported": 6,
+    "evidence_citations": 21,
+    "evidence_entries": 21,
+    "unknowns": 14,
+    "conclusive_absences": 0
+  }
+}
