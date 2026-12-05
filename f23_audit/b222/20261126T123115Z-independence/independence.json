@@ -1,0 +1,18 @@
+{
+  "fixture": "f22_audit/python.org/plan/website_plan.json",
+  "published_project": "../../../../output/Northlight Trust",
+  "copy": "frontend",
+  "method": "copied the published frontend, installed with a fresh npm cache and F19_WORK_ROOT pointing at a path that does not exist",
+  "install": {
+    "returncode": 0,
+    "tail": "added 63 packages in 32s\nnpm notice\nnpm notice New major version of npm available! 10.9.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\ninstall_rc=0"
+  },
+  "build": {
+    "returncode": 0,
+    "tail": "> generated-react-app@1.0.0 build\n> vite build\n\nvite v5.4.21 building for production...\ntransforming...\n\u2713 66 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.58 kB \u2502 gzip:  0.36 kB\ndist/assets/index-D4kQljfH.css   36.62 kB \u2502 gzip:  6.83 kB\ndist/assets/index-CBGslLHo.js   185.45 kB \u2502 gzip: 56.49 kB\n\u2713 built in 651ms\nbuild_rc=0"
+  },
+  "dist_index_after_build": true,
+  "node_modules_created_locally": true,
+  "f19_work_root_consulted_or_created": false,
+  "published_tree_has_node_modules": false
+}

@@ -348,12 +348,23 @@ def adapt(spec):
             continue
         if not _write_evidence(evidence):
             # A list surface is content, not a database: mapping it to a CRUD
-            # resource would generate an app the site never had.
+            # resource would generate an app the site never had. The fields are
+            # still projected and reported, so a reader can see what the entity
+            # supported and why it stopped here.
             unmapped[name] = {
-                "reason": "the entity declares no create/update/delete evidence, so it is treated as page content",
+                "reason": (
+                    "the entity declares no create/update/delete evidence, so it is treated as page "
+                    "content; an inferred entity stops at field evidence (rung 1) and a recorded "
+                    "authoring form is a write affordance (rung 2), never an operation"
+                ),
                 "fields": unmapped_fields,
                 "mapped_fields": mapped_fields,
                 "evidence_surfaces": evidence.get("evidence_surfaces", []),
+                "evidence_level": "field_evidence",
+                "write_affordance": dict(entity.get("write_affordance") or {}),
+                "basis": entity.get("basis", BASIS_INFERRED),
+                "confidence": entity.get("confidence"),
+                "source_pages": list(evidence.get("source_pages") or []),
             }
             continue
         resources.append(resource)

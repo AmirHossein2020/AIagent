@@ -1,0 +1,125 @@
+{
+  "contract_id": "app-2c5a20805369",
+  "note": "this file proposes approvals; it does not grant them. An approval is a separate record that binds this payload_sha256 and the section hashes it covers.",
+  "operations": [
+    "post.create",
+    "post.read",
+    "post.transition",
+    "post.update"
+  ],
+  "payload_sha256": "8ee17ed4c832fbc9db0c30335feff1cf686a7ace393733cfb6c48c7c4a0905d7",
+  "plan_sha256": "2c5a208053692a5d796369380a79b3c519bed55e060ed18a59a240902b4d9e05",
+  "requests_version": "1.0",
+  "requires_approval": [
+    {
+      "question": "build a full-stack application for this reference",
+      "subject_hashes": [],
+      "type": "architecture"
+    },
+    {
+      "question": "these resources, fields, types and constraints",
+      "resource_ids": [
+        "res.post"
+      ],
+      "subject_hashes": [
+        "schema_sha256"
+      ],
+      "type": "schema"
+    },
+    {
+      "question": "these roles and this access model",
+      "subject_hashes": [
+        "access_sha256"
+      ],
+      "type": "authentication"
+    },
+    {
+      "question": "these external services",
+      "subject_hashes": [
+        "integration_sha256"
+      ],
+      "type": "integration"
+    }
+  ],
+  "resources": [
+    {
+      "access": {
+        "create": "authenticated",
+        "delete": "none",
+        "read": "authenticated",
+        "transition": "staff",
+        "update": "owner"
+      },
+      "fields": [
+        {
+          "name": "body",
+          "required": false,
+          "type": "str"
+        },
+        {
+          "name": "owner",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "name": "slug",
+          "required": false,
+          "type": "str"
+        },
+        {
+          "name": "status",
+          "required": true,
+          "type": "str"
+        },
+        {
+          "name": "tenant",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "name": "title",
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "id": "res.post",
+      "name": "post",
+      "ownership": {
+        "field": "owner",
+        "kind": "tenant_owner",
+        "tenant_field": "tenant"
+      }
+    }
+  ],
+  "section_hashes": {
+    "access_sha256": "10c51b7049ac2eb3d92bfe431e29dfb94ad39894a08a50595f99a85a3dd3c74b",
+    "integration_sha256": "75ae47758116fb6694294a0f850c909d6301b50b9e07fa7237493e1d0c721138",
+    "schema_sha256": "febcb2a717804eb2885c5e804207c98d4c0195f873cddf93ba8fd8ace94b70fa",
+    "workflow_sha256": "6b2fdbd657b3fa6f81a8f23143becb258b9c80489eca601df14cfd6e9d439358"
+  },
+  "uncovered": {
+    "integrations": 0,
+    "operations": [],
+    "resources": [
+      "res.post"
+    ],
+    "unapproved_operations": [
+      "post.create",
+      "post.transition",
+      "post.update"
+    ],
+    "unconfirmed_operations": [
+      "post.create",
+      "post.transition",
+      "post.update"
+    ],
+    "unpinned_operations": [
+      "post.create",
+      "post.transition",
+      "post.update"
+    ],
+    "workflows": [
+      "wf.publish"
+    ]
+  }
+}

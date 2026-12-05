@@ -363,6 +363,53 @@ def structural_signals(plan):
             )
         )
 
+    # A storefront repeats individual products under a catalogue prefix. Two or
+    # more such routes are product pages, not a documentation tree, whatever
+    # language the navigation labels happen to be written in.
+    product_routes = [
+        route
+        for route in routes
+        if re.match(r"^/(?:products?|shop|store|collections?)/[^/]+/?$", route, re.IGNORECASE)
+    ]
+    if len(product_routes) >= 2:
+        out.append(
+            (
+                ECOMMERCE,
+                "individual products are nested under a catalogue prefix",
+                4,
+                f"{len(product_routes)} product routes: {product_routes[:4]}",
+            )
+        )
+    collection_sections = sum(
+        1
+        for page in pages
+        for section in page.get("sections") or []
+        if str(section.get("role") or "") == "collection"
+    )
+    if collection_sections >= 2:
+        out.append(
+            (
+                ECOMMERCE,
+                "pages present collection sections",
+                2,
+                f"{collection_sections} collection section(s)",
+            )
+        )
+    builder_routes = [
+        route
+        for route in routes
+        if re.search(r"(customi[sz]e|builder|build-your|configure|make-your|create-your)", route, re.IGNORECASE)
+    ]
+    if builder_routes:
+        out.append(
+            (
+                ECOMMERCE,
+                "a builder route lets visitors assemble a product",
+                2,
+                f"builder route(s): {builder_routes[:3]}",
+            )
+        )
+
     # Sidebar, previous/next and section navigation are documentation affordances.
     labels = " ".join(_navigation_labels(plan)).lower()
     component_labels = " ".join(
@@ -375,13 +422,6 @@ def structural_signals(plan):
         affordances.append("previous/next pager")
     if any(component.get("kind") == "sidebar" for component in plan.get("components") or []):
         affordances.append("sidebar navigation")
-    section_nav = [
-        component
-        for component in plan.get("components") or []
-        if component.get("kind") == "navigation" and len(component.get("page_ids") or []) >= 3
-    ]
-    if len(section_nav) >= 2:
-        affordances.append(f"{len(section_nav)} section-navigation blocks")
     if affordances:
         out.append(
             (
@@ -887,7 +927,12 @@ def _docs_navigation(pages):
 
 
 def _new_navigation(pages):
-    return [{"label": page["nav_label"], "route": page["route"]} for page in pages]
+    """Top-level navigation only; detail pages are reached from their listing."""
+    return [
+        {"label": page["nav_label"], "route": page["route"]}
+        for page in pages
+        if page.get("nav", True)
+    ]
 
 
 def _decisions(plan, category, design, pages, focus=None):
@@ -956,9 +1001,9 @@ def build_brief(plan, category=None, brand=None):
         raise ValueError(f"unknown category {category_value!r}")
     ident = brief_id(plan)
     seed = seed_of(ident)
-    identity = dict(brand or content.brand_for(category_value, ident))
-    design = derive_design(plan, seed, identity)
     reference = analyse(plan, classification)
+    identity = dict(brand or content.brand_for(category_value, ident, reference))
+    design = derive_design(plan, seed, identity)
     pages = content.pages_for(category_value, identity, seed, reference=reference)
     language = (reference["language"].split("-")[0] or "en")[:2]
     source = plan.get("source") or {}
@@ -1088,6 +1133,8 @@ SECTION_KINDS = {
     "topics",
     "code",
     "pager",
+    "collections",
+    "product",
     "hero",
     "stats",
     "features",

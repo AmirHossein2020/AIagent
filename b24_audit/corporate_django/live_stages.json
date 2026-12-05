@@ -1,0 +1,118 @@
+{
+  "url": "https://www.djangoproject.com/",
+  "stages": [
+    {
+      "stage": "1_url_intake",
+      "evidence": "the intake was entered with this URL",
+      "artifacts": []
+    },
+    {
+      "stage": "2_live_fetch",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "inspection/inspection.json",
+          "bytes": 790037,
+          "sha256": "1102b2ace3f3088b6066b7caa4891aa333a827813e655aabb65b03400743ec50"
+        }
+      ]
+    },
+    {
+      "stage": "3_page_inspection",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "inspection/inspection.json",
+          "bytes": 790037,
+          "sha256": "1102b2ace3f3088b6066b7caa4891aa333a827813e655aabb65b03400743ec50"
+        }
+      ]
+    },
+    {
+      "stage": "4_evidence",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "inspection/inspection.json",
+          "bytes": 790037,
+          "sha256": "1102b2ace3f3088b6066b7caa4891aa333a827813e655aabb65b03400743ec50"
+        },
+        {
+          "path": "semantics.json",
+          "bytes": 24384,
+          "sha256": "e32178ef607f86da0dcb95e716488bd850cf42da28e022a0d7a9235f7d10b46a"
+        }
+      ]
+    },
+    {
+      "stage": "5_analysis",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "semantics.json",
+          "bytes": 24384,
+          "sha256": "e32178ef607f86da0dcb95e716488bd850cf42da28e022a0d7a9235f7d10b46a"
+        }
+      ]
+    },
+    {
+      "stage": "6_architecture",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "decision.json",
+          "bytes": 1137,
+          "sha256": "b537fb32348a0eb1b639c753a351e5be2b2aeb4e9319778732ae62b8910773de"
+        }
+      ]
+    },
+    {
+      "stage": "7_contract_draft",
+      "executed": false,
+      "artifacts": []
+    },
+    {
+      "stage": "8_validation",
+      "executed": false,
+      "artifacts": []
+    },
+    {
+      "stage": "9_approval_requests",
+      "executed": false,
+      "artifacts": []
+    }
+  ],
+  "coverage": {
+    "pages_inspected": 8,
+    "pages_failed": 0,
+    "page_urls": [
+      "https://www.djangoproject.com/",
+      "https://www.djangoproject.com/start/overview/",
+      "https://www.djangoproject.com/download/",
+      "https://www.djangoproject.com/weblog/",
+      "https://www.djangoproject.com/community/",
+      "https://www.djangoproject.com/foundation/",
+      "https://www.djangoproject.com/fundraising/",
+      "https://www.djangoproject.com/sponsor/"
+    ],
+    "evidence_items": 32,
+    "capabilities": [
+      "cap.browse_listing",
+      "cap.form_submission",
+      "cap.search"
+    ]
+  },
+  "architecture": {
+    "value": "frontend_only",
+    "state": "decided",
+    "rule": "R7_READ_ONLY_PRODUCT",
+    "route": "static_reconstruction",
+    "rationale": "no storage requirement was observed and none was approved, so the reconstruction is frontend-only"
+  },
+  "contract": {
+    "written": false,
+    "contract_id": "",
+    "resources": []
+  },
+  "approval_requests_written": false
+}

@@ -360,6 +360,17 @@ def _detach_node_modules(frontend):
         shutil.rmtree(link, ignore_errors=True)
 
 
+def detach_node_modules(frontend):
+    """Remove the linked ``node_modules`` from a project, keeping the store.
+
+    The published project must not reference the shared dependency store: it is
+    installable from its own package manifest, and its built ``dist`` is already
+    inside the tree. The pipeline calls this after the build (and after browser
+    verification, which needs the link) and before publication.
+    """
+    _detach_node_modules(frontend)
+
+
 def build_frontend(project, timeout=DEFAULT_TIMEOUT):
     """``npm run build``: the project must compile, not merely exist."""
     project.build_result = _run([_npm(), "run", "build"], project.frontend, timeout)

@@ -1,0 +1,448 @@
+{
+  "semantics_version": "1.0",
+  "analyzer": "site_semantics/1.0",
+  "source": {
+    "plan_id": "wplan-505773086c6b",
+    "reconstruction_id": "rec-74ff3d711328",
+    "url": "http://127.0.0.1:59452",
+    "origin": "http://127.0.0.1:59452",
+    "plan_version": "1.0",
+    "spec_version": "1.0",
+    "project_name": "Lantern Goods"
+  },
+  "inspection_sufficiency": {
+    "status": "partial",
+    "pages_visited": 3,
+    "pages_skipped": 0,
+    "limits_hit": [],
+    "skip_reasons": [],
+    "coverage_ratio": 1.0,
+    "negative_conclusion_allowed": false,
+    "reasons": []
+  },
+  "intent": {
+    "commerce": false,
+    "cart_affordance": false,
+    "booking": false,
+    "editorial": false
+  },
+  "evidence_index": {
+    "ev-0001": {
+      "kind": "page",
+      "ref": "http://127.0.0.1:59452/orders/",
+      "page": "http://127.0.0.1:59452/orders/",
+      "page_id": "page-orders",
+      "excerpt": "/orders/",
+      "signal": "S_PRODUCT_DETAIL_FAMILY",
+      "group": "catalogue_family"
+    },
+    "ev-0002": {
+      "kind": "page",
+      "ref": "http://127.0.0.1:59452/orders/new/",
+      "page": "http://127.0.0.1:59452/orders/new/",
+      "page_id": "page-orders-new",
+      "excerpt": "/orders/new/",
+      "signal": "S_PRODUCT_DETAIL_FAMILY",
+      "group": "catalogue_family"
+    },
+    "ev-0003": {
+      "kind": "page",
+      "ref": "http://127.0.0.1:59452/orders/",
+      "page": "http://127.0.0.1:59452/orders/",
+      "page_id": "page-orders",
+      "excerpt": "/orders/",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    }
+  },
+  "entities": [
+    {
+      "id": "ent.order",
+      "name": "order",
+      "kind": "entity_candidate",
+      "classification": "STRONGLY_INFERRED",
+      "basis": "inferred",
+      "confidence": 0.78,
+      "signal_groups": [
+        "catalogue_family",
+        "listing_shape"
+      ],
+      "page_ids": [
+        "page-orders",
+        "page-orders-new"
+      ],
+      "routes": [
+        "/orders/",
+        "/orders/new/"
+      ],
+      "prefix": "orders",
+      "fields": [
+        {
+          "name": "product",
+          "type": "str",
+          "required": true,
+          "observed_on": "page-orders-new",
+          "control_type": "text"
+        },
+        {
+          "name": "quantity",
+          "type": "int",
+          "required": true,
+          "observed_on": "page-orders-new",
+          "control_type": "number"
+        }
+      ],
+      "unmapped_fields": [
+        {
+          "name": "",
+          "reason": "no usable name or label"
+        }
+      ],
+      "write_affordance": {
+        "observed": true,
+        "forms": [
+          "form-orders-new-0"
+        ],
+        "basis": "observed",
+        "note": "an authoring form was recorded; it was never submitted, so no write operation is claimed",
+        "evidence": [
+          {
+            "kind": "form",
+            "ref": "form#form-orders-new-0",
+            "page": "http://127.0.0.1:59452/orders/new/",
+            "excerpt": "Create order"
+          }
+        ]
+      },
+      "write_evidence": {
+        "create": true,
+        "edit": false,
+        "delete": false
+      },
+      "evidence": [
+        "ev-0001",
+        "ev-0002",
+        "ev-0003"
+      ],
+      "signals": [
+        {
+          "signal": "S_PRODUCT_DETAIL_FAMILY",
+          "group": "catalogue_family",
+          "weight": 3,
+          "matches": [
+            "orders",
+            "orders"
+          ],
+          "evidence": [
+            "ev-0001",
+            "ev-0002"
+          ],
+          "page_ids": [
+            "page-orders",
+            "page-orders-new"
+          ],
+          "element_level": false
+        },
+        {
+          "signal": "S_UNIFORM_LISTING",
+          "group": "listing_shape",
+          "weight": 3,
+          "matches": [
+            "8 items"
+          ],
+          "evidence": [
+            "ev-0003"
+          ],
+          "page_ids": [
+            "page-orders"
+          ],
+          "element_level": false
+        }
+      ],
+      "explanation": "2 independent signal groups agree (routes, listing_shape)",
+      "weak_candidate": false
+    }
+  ],
+  "relationships": [],
+  "capabilities": [
+    {
+      "id": "cap.browse_listing",
+      "name": "browse_listing",
+      "label": "browse a listing",
+      "kind": "affordance",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "signal_groups": [
+        "listing_shape"
+      ],
+      "evidence": [
+        "ev-0003"
+      ],
+      "page_ids": [
+        "page-orders"
+      ],
+      "signals": [
+        {
+          "signal": "S_UNIFORM_LISTING",
+          "group": "listing_shape",
+          "weight": 3,
+          "matches": [
+            "8 items"
+          ],
+          "evidence": [
+            "ev-0003"
+          ],
+          "page_ids": [
+            "page-orders"
+          ],
+          "element_level": false
+        }
+      ],
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported",
+      "counters": []
+    },
+    {
+      "id": "cap.catalog_routes",
+      "name": "catalog_routes",
+      "label": "reach catalogue routes",
+      "kind": "affordance",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "signal_groups": [
+        "catalogue_family"
+      ],
+      "evidence": [
+        "ev-0001",
+        "ev-0002"
+      ],
+      "page_ids": [
+        "page-orders",
+        "page-orders-new"
+      ],
+      "signals": [
+        {
+          "signal": "S_PRODUCT_DETAIL_FAMILY",
+          "group": "catalogue_family",
+          "weight": 3,
+          "matches": [
+            "orders",
+            "orders"
+          ],
+          "evidence": [
+            "ev-0001",
+            "ev-0002"
+          ],
+          "page_ids": [
+            "page-orders",
+            "page-orders-new"
+          ],
+          "element_level": false
+        }
+      ],
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported",
+      "counters": []
+    },
+    {
+      "id": "cap.form_submission",
+      "name": "form_submission",
+      "label": "submit a form",
+      "kind": "requirement",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "signal_groups": [],
+      "evidence": [],
+      "page_ids": [],
+      "signals": [],
+      "explanation": "forms were described from the DOM and never submitted, so validation behaviour and any server effect are unknown",
+      "requires_assumption": false,
+      "assumption_id": "",
+      "assumption_status": "unsupported",
+      "permitted_resources": [],
+      "counters": []
+    },
+    {
+      "id": "cap.inventory_management",
+      "name": "inventory_management",
+      "label": "manage stock",
+      "kind": "affordance",
+      "classification": "OBSERVED",
+      "basis": "observed",
+      "confidence": 1.0,
+      "signal_groups": [
+        "authoring"
+      ],
+      "evidence": [
+        "ev-0001",
+        "ev-0002",
+        "ev-0003"
+      ],
+      "page_ids": [
+        "page-orders",
+        "page-orders-new"
+      ],
+      "signals": [],
+      "explanation": "an authoring control was recorded on a page of this family; what it writes to was not exercised",
+      "counters": []
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf.browse_listing",
+      "name": "browse a listing",
+      "kind": "workflow_candidate",
+      "classification": "OBSERVED",
+      "basis": "observed",
+      "confidence": 1.0,
+      "status": "complete",
+      "steps": [
+        {
+          "order": 1,
+          "kind": "listing",
+          "route": "/orders/",
+          "page_id": "page-orders",
+          "observed": true,
+          "classification": "OBSERVED",
+          "explanation": ""
+        }
+      ],
+      "evidence": [
+        "ev-0003"
+      ],
+      "explanation": "a page renders a long, repeated list of items",
+      "derived_from": [
+        "cap.browse_listing",
+        "cap.catalog_routes",
+        "cap.form_submission",
+        "cap.inventory_management"
+      ]
+    }
+  ],
+  "unknown_ledger": [
+    {
+      "scope": "affordance",
+      "capability": "cap.account_authentication",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'sign in' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.add_to_cart",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'add an item to a basket' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.availability_query",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'ask about availability' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.browse_listing",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "evidence": [
+        "ev-0003"
+      ]
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.catalog_routes",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "evidence": [
+        "ev-0001",
+        "ev-0002"
+      ]
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.cms_authoring",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'author content' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.contact_form",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'send a contact message' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.newsletter_signup",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'subscribe to a newsletter' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.search",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'search' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.user_content_write",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'submit visitor content' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "intent",
+      "capability": "cap.availability_query",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "no availability or reservation affordance was observed Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "intent",
+      "capability": "cap.commerce_entry",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "no purchase journey was observed Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "requirement",
+      "capability": "cap.form_submission",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "forms were described from the DOM and never submitted, so validation behaviour and any server effect are unknown Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "evidence": []
+    }
+  ],
+  "assumptions": {
+    "ledger_version": "1.0",
+    "approved": [],
+    "rejected": []
+  },
+  "counters": [],
+  "methods": {
+    "evidence": "every finding cites recorded inspection evidence; element evidence is confidence 1.0",
+    "inference": "two independent signal groups are required; one group stays unsupported",
+    "requirements": "unobserved behaviour is a product requirement and needs explicit approval",
+    "absence": "absence is concluded only when inspection sufficiency allows it",
+    "vision": "roles are deterministic; no model was consulted"
+  },
+  "provenance_summary": {
+    "findings": 6,
+    "observed": 2,
+    "strongly_inferred": 1,
+    "essential_requirements": 0,
+    "unsupported": 3,
+    "evidence_citations": 3,
+    "evidence_entries": 3,
+    "unknowns": 13,
+    "conclusive_absences": 0
+  }
+}

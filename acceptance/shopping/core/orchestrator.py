@@ -273,7 +273,32 @@ class Orchestrator:
         print("Project generation did NOT complete successfully.")
         return False
 
+    def build_website(self, request):
+        """Delegate a reference-URL request to the B2.2 static pipeline.
+
+        The pipeline owns inspection, the plan, semantics, the gate, staged
+        generation and atomic publication; this method only projects the
+        structured result onto the historical ``bool`` return value. There is no
+        fallback to CRUD generation, and a blocked, refused or failed run
+        publishes nothing.
+        """
+        from pathlib import Path
+
+        from site_pipeline import ReconstructionConfig, reconstruct_website
+
+        slug = request.domain.replace(":", "_") or "reference"
+        config = ReconstructionConfig(output_dir=Path("f23_audit") / slug)
+        result = reconstruct_website(request, config=config, log=print)
+        for line in result.console_lines():
+            print(line)
+        return result.ok
+
     def build_project(self, project_description):
+        from core.website_request import parse_website_request
+
+        website = parse_website_request(project_description)
+        if website is not None:
+            return self.build_website(website)
         try:
             plan = self.manager.plan_project(project_description)
         except Exception as error:  # noqa: BLE001 - provider outages must not crash the CLI

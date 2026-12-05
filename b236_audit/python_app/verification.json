@@ -1,0 +1,255 @@
+{
+  "project": "Wellspring Foundation",
+  "base_url": "http://127.0.0.1:34896",
+  "ok": true,
+  "summary": "36 passed, 5 skipped",
+  "checks": [
+    {
+      "name": "route / renders home",
+      "status": "passed",
+      "detail": "h1 = 'Money, time and introductions for the people already doing the work.', <title> = 'Wellspring Foundation — Small grants, long relationships.'"
+    },
+    {
+      "name": "route /programmes/ renders programmes",
+      "status": "passed",
+      "detail": "h1 = 'Programmes', <title> = 'Programmes'"
+    },
+    {
+      "name": "route /about/ renders about",
+      "status": "passed",
+      "detail": "h1 = 'About', <title> = 'About'"
+    },
+    {
+      "name": "route /contact/ renders contact",
+      "status": "passed",
+      "detail": "h1 = 'Contact', <title> = 'Contact'"
+    },
+    {
+      "name": "all declared routes rendered",
+      "status": "passed",
+      "detail": "4/4 routes rendered: ['about', 'contact', 'home', 'programmes']"
+    },
+    {
+      "name": "shared layout renders",
+      "status": "passed",
+      "detail": "{'header': 1, 'nav': 1, 'footer': 1, 'main': 1}"
+    },
+    {
+      "name": "navigation link /programmes/",
+      "status": "passed",
+      "detail": "clicked /programmes/, hash is '/programmes/'"
+    },
+    {
+      "name": "navigation link /about/",
+      "status": "passed",
+      "detail": "clicked /about/, hash is '/about/'"
+    },
+    {
+      "name": "navigation link /contact/",
+      "status": "passed",
+      "detail": "clicked /contact/, hash is '/contact/'"
+    },
+    {
+      "name": "header navigation works",
+      "status": "passed",
+      "detail": "3 destination(s) reached by clicking: ['/programmes/', '/about/', '/contact/']"
+    },
+    {
+      "name": "unknown route",
+      "status": "passed",
+      "detail": "the app answered an unknown route with its own not-found page"
+    },
+    {
+      "name": "catalogue lists every title",
+      "status": "skipped",
+      "detail": "this site has no catalogue"
+    },
+    {
+      "name": "product cards open a detail page",
+      "status": "skipped",
+      "detail": "this site has no product detail page"
+    },
+    {
+      "name": "archive lists its own stories",
+      "status": "skipped",
+      "detail": "this site has no editorial listing"
+    },
+    {
+      "name": "questions expand",
+      "status": "passed",
+      "detail": "first question open: True, answer text present: True"
+    },
+    {
+      "name": "contact form validates before sending",
+      "status": "passed",
+      "detail": "3 field error(s) for 3 required field(s); success shown: False"
+    },
+    {
+      "name": "contact form rejects a malformed email",
+      "status": "passed",
+      "detail": "email error shown: True"
+    },
+    {
+      "name": "contact form confirms a valid message",
+      "status": "passed",
+      "detail": "confirmation panel rendered after a valid submit"
+    },
+    {
+      "name": "newsletter rejects a bad address",
+      "status": "passed",
+      "detail": "error shown: True"
+    },
+    {
+      "name": "newsletter confirms a valid address",
+      "status": "passed",
+      "detail": "confirmation shown: True"
+    },
+    {
+      "name": "story renders as an article",
+      "status": "skipped",
+      "detail": "this site is not editorial"
+    },
+    {
+      "name": "documentation sidebar navigates",
+      "status": "skipped",
+      "detail": "this site is not documentation"
+    },
+    {
+      "name": "no broken internal links",
+      "status": "passed",
+      "detail": "40 internal link(s) checked; broken: []"
+    },
+    {
+      "name": "brand is rendered",
+      "status": "passed",
+      "detail": "brand 'Wellspring Foundation' in header: True, in <title>: True"
+    },
+    {
+      "name": "logo mark is the generated monogram",
+      "status": "passed",
+      "detail": "header mark reads 'WF', brief says 'WF'"
+    },
+    {
+      "name": "design tokens are the ones the brief derived",
+      "status": "passed",
+      "detail": "brand mark background 'rgb(171, 96, 65)', brief accent 'rgb(171, 96, 65)'"
+    },
+    {
+      "name": "body type is not the reference's font",
+      "status": "passed",
+      "detail": "body font 'Inter, \"Segoe UI\", system-ui, -apple-system, Helvetica, Arial, sans-serif' vs reference first family 'SourceSansProRegular'"
+    },
+    {
+      "name": "accent hue is shifted from the reference",
+      "status": "passed",
+      "detail": "new accent rgb(171, 96, 65) is 18° from reference rgb(153, 153, 153)"
+    },
+    {
+      "name": "no reference heading is reused as text",
+      "status": "passed",
+      "detail": "; 10 reference phrases checked"
+    },
+    {
+      "name": "mobile layout has no horizontal overflow",
+      "status": "passed",
+      "detail": "document width exceeds the 390px viewport by 0px"
+    },
+    {
+      "name": "mobile menu control is visible",
+      "status": "passed",
+      "detail": "menu toggle visible at 390px: True"
+    },
+    {
+      "name": "mobile navigation is collapsed by default",
+      "status": "passed",
+      "detail": "nav list visible before opening: False"
+    },
+    {
+      "name": "mobile menu opens",
+      "status": "passed",
+      "detail": "aria-expanded=true, a nav link is visible: True"
+    },
+    {
+      "name": "mobile menu navigates and closes",
+      "status": "passed",
+      "detail": "arrived at /programmes/: True, menu closed: True"
+    },
+    {
+      "name": "desktop navigation is inline",
+      "status": "passed",
+      "detail": "nav list visible and the menu toggle hidden at 1280px"
+    },
+    {
+      "name": "tablet layout has no horizontal overflow",
+      "status": "passed",
+      "detail": "document width exceeds the 768px viewport by 0px"
+    },
+    {
+      "name": "tablet navigation uses the compact menu",
+      "status": "passed",
+      "detail": "menu toggle visible at 768px: True"
+    },
+    {
+      "name": "nothing embeds the reference",
+      "status": "passed",
+      "detail": "0 iframe(s)"
+    },
+    {
+      "name": "no runtime request reaches the reference site",
+      "status": "passed",
+      "detail": "requested hosts: ['none beyond the local server']"
+    },
+    {
+      "name": "inspiration is attributed as text",
+      "status": "passed",
+      "detail": "footer attribution element present: True"
+    },
+    {
+      "name": "no browser console errors",
+      "status": "passed",
+      "detail": "0 error(s)"
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "page_id": "home",
+      "document_title": "Wellspring Foundation — Small grants, long relationships.",
+      "heading": "Money, time and introductions for the people already doing the work.",
+      "desktop": "b236_audit/screenshots/python/home-desktop.png",
+      "mobile": "b236_audit/screenshots/python/home-mobile.png"
+    },
+    {
+      "route": "/programmes/",
+      "page_id": "programmes",
+      "document_title": "Programmes",
+      "heading": "Programmes",
+      "desktop": "b236_audit/screenshots/python/programmes-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/about/",
+      "page_id": "about",
+      "document_title": "About",
+      "heading": "About",
+      "desktop": "b236_audit/screenshots/python/about-desktop.png",
+      "mobile": ""
+    },
+    {
+      "route": "/contact/",
+      "page_id": "contact",
+      "document_title": "Contact",
+      "heading": "Contact",
+      "desktop": "b236_audit/screenshots/python/contact-desktop.png",
+      "mobile": ""
+    }
+  ],
+  "screenshots": [
+    "b236_audit/screenshots/python/home-desktop.png",
+    "b236_audit/screenshots/python/programmes-desktop.png",
+    "b236_audit/screenshots/python/about-desktop.png",
+    "b236_audit/screenshots/python/contact-desktop.png",
+    "b236_audit/screenshots/python/home-mobile.png",
+    "b236_audit/screenshots/python/home-tablet.png"
+  ]
+}

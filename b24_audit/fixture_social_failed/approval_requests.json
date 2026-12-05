@@ -1,0 +1,104 @@
+{
+  "contract_id": "app-8a1b665d680a",
+  "note": "this file proposes approvals; it does not grant them. An approval is a separate record that binds this payload_sha256 and the section hashes it covers.",
+  "operations": [
+    "post.create",
+    "post.read",
+    "post.update"
+  ],
+  "payload_sha256": "b399ba2c1b1a684d011ed76fa315f26ced8951a3fbd4d397e2591b5cf1af1821",
+  "plan_sha256": "8a1b665d680af2afc450517770ff90efcbe4c5a8aaa4e0d3854ed3666932d8ab",
+  "requests_version": "1.0",
+  "requires_approval": [
+    {
+      "question": "build a full-stack application for this reference",
+      "subject_hashes": [],
+      "type": "architecture"
+    },
+    {
+      "question": "these resources, fields, types and constraints",
+      "resource_ids": [
+        "res.post"
+      ],
+      "subject_hashes": [
+        "schema_sha256"
+      ],
+      "type": "schema"
+    },
+    {
+      "question": "these roles and this access model",
+      "subject_hashes": [
+        "access_sha256"
+      ],
+      "type": "authentication"
+    },
+    {
+      "question": "these external services",
+      "subject_hashes": [
+        "integration_sha256"
+      ],
+      "type": "integration"
+    }
+  ],
+  "resources": [
+    {
+      "access": {
+        "create": "authenticated",
+        "delete": "none",
+        "read": "public",
+        "transition": "none",
+        "update": "owner"
+      },
+      "fields": [
+        {
+          "name": "body",
+          "required": false,
+          "type": "str"
+        },
+        {
+          "name": "owner",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "name": "title",
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "id": "res.post",
+      "name": "post",
+      "ownership": {
+        "field": "owner",
+        "kind": "owner",
+        "tenant_field": ""
+      }
+    }
+  ],
+  "section_hashes": {
+    "access_sha256": "e08d2061db0ace74574813af95ac90e183b2fb7d7283d86d9af6ea537bc533c4",
+    "integration_sha256": "75ae47758116fb6694294a0f850c909d6301b50b9e07fa7237493e1d0c721138",
+    "schema_sha256": "9a4f592c754518e0ce7e8017d42c68e03cafe5bbb487e09f0e46faacf3c08044",
+    "workflow_sha256": "7302c9d7612eb6c69348b9a0f774a202b119671fa632ff018c83b36cc21695ff"
+  },
+  "uncovered": {
+    "integrations": 0,
+    "operations": [],
+    "resources": [
+      "res.post"
+    ],
+    "unapproved_operations": [
+      "post.create",
+      "post.update"
+    ],
+    "unconfirmed_operations": [
+      "post.create",
+      "post.update"
+    ],
+    "unpinned_operations": [
+      "post.create",
+      "post.update"
+    ],
+    "workflows": []
+  }
+}

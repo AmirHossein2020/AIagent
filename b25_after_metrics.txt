@@ -1,0 +1,13 @@
+=== AFTER CLEANUP METRICS ===
+HEAD: 566a6597876c956bff02a603a3a7ae2352dbb547 branch: main
+tracked_files: 29956
+staged: 0
+porcelain_total: 11778
+deleted: 11657
+modified: 49
+untracked: 72
+worktree_files: 18799
+worktree_MB: 346
+output_files: 102  output_MB: 1
+venv_files: 13734  venv_MB: 276
+root_md_reports: 27

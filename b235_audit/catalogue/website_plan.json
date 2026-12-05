@@ -1,0 +1,514 @@
+{
+  "plan_version": "1.0",
+  "adapter": "website_plan/1.0",
+  "source": {
+    "spec_version": "1.0",
+    "reconstruction_id": "rec-2ed55e8683ac",
+    "url": "https://example.test/",
+    "final_url": "https://example.test/",
+    "origin": "https://example.test",
+    "authorized_by": "user",
+    "inspection_artifacts": [],
+    "spec_provenance": {
+      "observed_fields": 11,
+      "inferred_fields": 4,
+      "unknown_fields": 2,
+      "fields_with_evidence": 11,
+      "evidence_ratio": 1.0,
+      "inferred_ratio": 0.235
+    },
+    "plan_id": "wplan-ec4acf365328"
+  },
+  "project": {
+    "name": "Card Shop",
+    "project_type": "frontend_only",
+    "type_basis": {
+      "value": "frontend_only",
+      "basis": "inferred",
+      "confidence": 0.7,
+      "note": "no data surface with write evidence was observed, so no backend is planned"
+    },
+    "title": {
+      "value": "Card Shop",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://example.test/",
+          "page": "https://example.test/",
+          "excerpt": "Card Shop"
+        }
+      ]
+    },
+    "purpose": {
+      "value": "listing_site",
+      "basis": "inferred",
+      "confidence": 0.4,
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://example.test/",
+          "page": "https://example.test/"
+        }
+      ],
+      "note": "1 of 1 pages classified as listing by structural signals"
+    },
+    "language": {
+      "value": "en",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://example.test/",
+          "page": "https://example.test/",
+          "excerpt": "<html lang>"
+        }
+      ]
+    },
+    "audience": {
+      "value": "",
+      "basis": "unknown",
+      "note": "no semantic model in Phase 3; audience inference belongs to Phase 4's analyst"
+    },
+    "scope": {
+      "pages": 1,
+      "resources": 0,
+      "forms": 0,
+      "components": 1,
+      "has_backend_evidence": false
+    }
+  },
+  "pages": [
+    {
+      "id": "page-root",
+      "route": "/",
+      "url": "https://example.test/",
+      "title": {
+        "value": "Card Shop",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "page",
+            "ref": "https://example.test/",
+            "page": "https://example.test/",
+            "excerpt": "Card Shop"
+          }
+        ]
+      },
+      "purpose": {
+        "value": "listing",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "main ul.products",
+            "page": "https://example.test/"
+          }
+        ],
+        "note": "a list of five or more linked items"
+      },
+      "parent_id": "",
+      "depth": 0,
+      "layout": {
+        "value": "hero",
+        "basis": "inferred",
+        "confidence": 0.55,
+        "evidence": [
+          {
+            "kind": "selector",
+            "ref": "main .hero",
+            "page": "https://example.test/"
+          }
+        ],
+        "note": "section order with role labels; roles are class/tag heuristics"
+      },
+      "sections": [
+        {
+          "order": 0,
+          "role": {
+            "value": "hero",
+            "basis": "inferred",
+            "confidence": 0.6,
+            "evidence": [
+              {
+                "kind": "selector",
+                "ref": "main .hero"
+              }
+            ],
+            "note": "class/tag heuristic"
+          },
+          "heading": "h1: Card Shop",
+          "component_id": "",
+          "text_length": 400,
+          "link_count": 2
+        }
+      ],
+      "components": [
+        "nav-primary-1"
+      ],
+      "forms": [],
+      "collections": [
+        {
+          "kind": "list:ul",
+          "columns": [],
+          "row_count": 40,
+          "in_nav": false
+        }
+      ],
+      "assets": {
+        "images": [],
+        "stylesheets": [
+          "/static/site.css"
+        ],
+        "icons": []
+      },
+      "interactions": {
+        "observed_counts": {
+          "buttons": 2,
+          "details": 0
+        },
+        "candidates": []
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "overflow": false
+        }
+      ],
+      "screenshot": ""
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "page_id": "page-root",
+      "url": "https://example.test/",
+      "basis": "observed",
+      "evidence": [
+        {
+          "kind": "page",
+          "ref": "https://example.test/",
+          "page": "https://example.test/"
+        }
+      ]
+    }
+  ],
+  "navigation": {
+    "primary": [
+      {
+        "label": "Home",
+        "target": "/",
+        "route": "/",
+        "page_id": "page-root",
+        "resolved": true,
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "/",
+            "page": "https://example.test/",
+            "excerpt": "Home"
+          }
+        ]
+      }
+    ],
+    "footer": [],
+    "unresolved": [],
+    "external": [],
+    "parents": {
+      "page-root": "None"
+    },
+    "route_tree": {
+      "path": "/",
+      "page_id": "page-root",
+      "children": []
+    }
+  },
+  "components": [
+    {
+      "id": "nav-primary-1",
+      "kind": "navigation",
+      "page_ids": [
+        "page-root"
+      ],
+      "labels": [
+        "Home"
+      ],
+      "link_count": 1,
+      "grouping": {
+        "value": "identical",
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "header nav",
+            "page": "https://example.test/"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "link",
+          "ref": "header nav",
+          "page": "https://example.test/"
+        }
+      ]
+    }
+  ],
+  "design": {
+    "tokens": {
+      "palette_roles": {
+        "text_primary": {
+          "value": "#222222",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "body color: rgb(34, 34, 34)",
+              "page": "https://example.test/"
+            }
+          ]
+        },
+        "surface": {
+          "value": "#ffffff",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "body background_color: rgb(255, 255, 255)",
+              "page": "https://example.test/"
+            }
+          ]
+        },
+        "accent": {
+          "value": "#3355cc",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "a color: rgb(51, 85, 204)",
+              "page": "https://example.test/"
+            }
+          ]
+        }
+      },
+      "palette_raw": [
+        {
+          "value": "#222222",
+          "uses": 91,
+          "page_count": 1,
+          "source_pages": [
+            "page-root"
+          ],
+          "measured_as": [
+            "rgb(34, 34, 34)"
+          ]
+        },
+        {
+          "value": "#3355cc",
+          "uses": 12,
+          "page_count": 1,
+          "source_pages": [
+            "page-root"
+          ],
+          "measured_as": [
+            "#3355cc"
+          ]
+        }
+      ],
+      "shared_colours": [
+        "#222222",
+        "#3355cc"
+      ],
+      "page_specific_colours": [],
+      "type_scale": [
+        {
+          "role": "body",
+          "size": "16px",
+          "weight": "400",
+          "family": "Fixture Sans, Arial, sans-serif",
+          "color": "rgb(34, 34, 34)",
+          "page_count": 1,
+          "source_pages": [
+            "page-root"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "body font-size 16px weight 400",
+              "page": "https://example.test/"
+            }
+          ]
+        },
+        {
+          "role": "h1",
+          "size": "32px",
+          "weight": "700",
+          "family": "Fixture Sans, Arial, sans-serif",
+          "color": "rgb(17, 17, 17)",
+          "page_count": 1,
+          "source_pages": [
+            "page-root"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "h1 font-size 32px weight 700",
+              "page": "https://example.test/"
+            }
+          ]
+        },
+        {
+          "role": "a",
+          "size": "16px",
+          "weight": "400",
+          "family": "Fixture Sans, Arial, sans-serif",
+          "color": "rgb(51, 85, 204)",
+          "page_count": 1,
+          "source_pages": [
+            "page-root"
+          ],
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "a font-size 16px weight 400",
+              "page": "https://example.test/"
+            }
+          ]
+        }
+      ],
+      "font_stacks": [
+        {
+          "value": "Fixture Sans, Arial, sans-serif",
+          "uses": 231,
+          "page_count": 1,
+          "source_pages": [
+            "page-root"
+          ]
+        }
+      ],
+      "radii": [
+        {
+          "value": "8px",
+          "uses": 3
+        }
+      ],
+      "breakpoints": {
+        "value": [
+          "(min-width: 40em)"
+        ],
+        "basis": "observed",
+        "evidence": [
+          {
+            "kind": "computed-style",
+            "ref": "CSSMediaRule conditionText: (min-width: 40em)",
+            "page": "https://example.test/"
+          }
+        ],
+        "note": "media conditions read from CSSOM; layout thresholds are not inferred from them"
+      },
+      "dark_mode": {
+        "value": "",
+        "basis": "unknown",
+        "note": "color-scheme preference was not measured; Phase 2 reads rendered styles only"
+      }
+    }
+  },
+  "assets": {
+    "images": [],
+    "stylesheets": [
+      {
+        "url": "/static/site.css",
+        "alt": "",
+        "source_pages": [
+          "page-root"
+        ],
+        "evidence": [
+          {
+            "kind": "asset",
+            "ref": "/static/site.css",
+            "page": "https://example.test/"
+          }
+        ]
+      }
+    ],
+    "icons": [],
+    "fonts": [],
+    "font_families": [],
+    "note": "references only: no asset was downloaded in Phase 2 or Phase 3; fonts lists font files (none were measured), font_families lists the font-family stacks observed in computed styles"
+  },
+  "resources": [],
+  "resource_evidence": {},
+  "unmapped_entities": {},
+  "unknowns": [
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "no control was activated: clicks, toggles and menus are counted, never exercised",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "no form was submitted, so validation behaviour and error surfaces are unobserved",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "client-side state transitions (tabs, modals, accordions) are unobserved",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "hover, focus and disabled visual states were not measured",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "sorting, filtering, search and pagination behaviour is unobserved",
+      "impact": "not measurable from the inspection"
+    },
+    {
+      "scope": "interaction",
+      "reason": "unobserved",
+      "detail": "authenticated and access-controlled areas were not inspected",
+      "impact": "not measurable from the inspection"
+    }
+  ],
+  "unobserved_behaviour": [
+    "form submission: no form was submitted during inspection, so validation, error surfaces and any server-side effect are unknown",
+    "control activation: clicks, toggles, menus and tabs were counted, never exercised",
+    "client-side state: tabs, modals, accordions and client routing were not measured",
+    "authentication: access-controlled areas were not inspected",
+    "data mutation: no create, update or delete was performed, so write behaviour is unknown"
+  ],
+  "capabilities": {
+    "multi_page": false,
+    "page_count": 1,
+    "resource_count": 0,
+    "requires_page_router": false,
+    "requires_data_backend": false,
+    "current_shell_support": {
+      "supported": false,
+      "basis": "inferred",
+      "confidence": 0.5,
+      "reason": "the F20 shell renders one tab per domain resource and cannot render a plan with none",
+      "limitation": "tabs are resources, not routes: declared routes are not rendered by the current shell"
+    }
+  },
+  "provenance_summary": {
+    "observed_fields": 11,
+    "inferred_fields": 4,
+    "unknown_fields": 2,
+    "fields_with_evidence": 11,
+    "evidence_ratio": 1.0,
+    "inferred_ratio": 0.235
+  }
+}

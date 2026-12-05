@@ -1,0 +1,39 @@
+{
+  "scenario": "booking",
+  "project": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\output\\b24\\B24 Harbour Rooms Booking",
+  "results": {
+    "migrate": true,
+    "seed_owner": true,
+    "seed_carol": true,
+    "api_ready": true,
+    "frontend_ready": true,
+    "login_rendered": true,
+    "create_via_ui": true,
+    "row_visible": true,
+    "desktop_screenshot": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\b24_audit\\screenshots\\booking-desktop.png",
+    "desktop_overflow": false,
+    "mobile_overflow": false,
+    "mobile_screenshot": "C:\\Users\\Lenovo\\tutorial\\Python\\Python_app\\AIagent\\b24_audit\\screenshots\\booking-mobile.png"
+  },
+  "console": [
+    {
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "page_errors": [],
+  "alerts": [],
+  "form_html": "<h3>New record</h3><label>Date<input type=\"date\" required=\"\" value=\"\"></label><label>Service<input type=\"text\" required=\"\" value=\"\"></label><button type=\"submit\">Create</button>"
+}

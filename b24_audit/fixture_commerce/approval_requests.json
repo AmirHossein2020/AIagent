@@ -1,0 +1,108 @@
+{
+  "contract_id": "app-f812bbdd509c",
+  "note": "this file proposes approvals; it does not grant them. An approval is a separate record that binds this payload_sha256 and the section hashes it covers.",
+  "operations": [
+    "order.create",
+    "order.read",
+    "order.transition",
+    "order.update"
+  ],
+  "payload_sha256": "fe3120ea02c201a772f868ee39507fcd1d316b938567912d235118eb9c1df523",
+  "plan_sha256": "f812bbdd509c3cac3fc93fa8ea6c3057def00476794889784fc035a7bac9506e",
+  "requests_version": "1.0",
+  "requires_approval": [
+    {
+      "question": "build a full-stack application for this reference",
+      "subject_hashes": [],
+      "type": "architecture"
+    },
+    {
+      "question": "these resources, fields, types and constraints",
+      "resource_ids": [
+        "res.order"
+      ],
+      "subject_hashes": [
+        "schema_sha256"
+      ],
+      "type": "schema"
+    },
+    {
+      "question": "these roles and this access model",
+      "subject_hashes": [
+        "access_sha256"
+      ],
+      "type": "authentication"
+    },
+    {
+      "question": "these external services",
+      "subject_hashes": [
+        "integration_sha256"
+      ],
+      "type": "integration"
+    }
+  ],
+  "resources": [
+    {
+      "access": {
+        "create": "authenticated",
+        "delete": "none",
+        "read": "authenticated",
+        "transition": "staff",
+        "update": "owner"
+      },
+      "fields": [
+        {
+          "name": "owner",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "name": "product",
+          "required": true,
+          "type": "str"
+        },
+        {
+          "name": "quantity",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "name": "status",
+          "required": true,
+          "type": "str"
+        },
+        {
+          "name": "tenant",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "id": "res.order",
+      "name": "order",
+      "ownership": {
+        "field": "owner",
+        "kind": "tenant_owner",
+        "tenant_field": "tenant"
+      }
+    }
+  ],
+  "section_hashes": {
+    "access_sha256": "d2a10d6436b7da3fb9cf493df7812976400e9741a2d15fba1a9c01305385ea38",
+    "integration_sha256": "75ae47758116fb6694294a0f850c909d6301b50b9e07fa7237493e1d0c721138",
+    "schema_sha256": "ab243d87a49958ad63f47e1d4fbb488ae2016c9afca1020c199ca26ea5bd88fd",
+    "workflow_sha256": "a12b05e3125febea66a5bc7ac42e0e4236ea7203c241757efe67a1482e24a680"
+  },
+  "uncovered": {
+    "integrations": 0,
+    "operations": [],
+    "resources": [],
+    "unapproved_operations": [],
+    "unconfirmed_operations": [
+      "order.create",
+      "order.transition",
+      "order.update"
+    ],
+    "unpinned_operations": [],
+    "workflows": []
+  }
+}

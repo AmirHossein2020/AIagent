@@ -1,0 +1,135 @@
+{
+  "url": "http://127.0.0.1:14285",
+  "stages": [
+    {
+      "stage": "1_url_intake",
+      "evidence": "the intake was entered with this URL",
+      "artifacts": []
+    },
+    {
+      "stage": "2_live_fetch",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "inspection/inspection.json",
+          "bytes": 86368,
+          "sha256": "5674d3711a5643d3f1b5f5ad7b9bed7adaf594c35351537862a99e4f5555638b"
+        }
+      ]
+    },
+    {
+      "stage": "3_page_inspection",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "inspection/inspection.json",
+          "bytes": 86368,
+          "sha256": "5674d3711a5643d3f1b5f5ad7b9bed7adaf594c35351537862a99e4f5555638b"
+        }
+      ]
+    },
+    {
+      "stage": "4_evidence",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "inspection/inspection.json",
+          "bytes": 86368,
+          "sha256": "5674d3711a5643d3f1b5f5ad7b9bed7adaf594c35351537862a99e4f5555638b"
+        },
+        {
+          "path": "semantics.json",
+          "bytes": 14558,
+          "sha256": "792361ca555d23a532549e2dfd7ddebf690d87136707c0d417423497335d7bbf"
+        }
+      ]
+    },
+    {
+      "stage": "5_analysis",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "semantics.json",
+          "bytes": 14558,
+          "sha256": "792361ca555d23a532549e2dfd7ddebf690d87136707c0d417423497335d7bbf"
+        }
+      ]
+    },
+    {
+      "stage": "6_architecture",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "decision.json",
+          "bytes": 1515,
+          "sha256": "0a9dc1bbd4badbeb2361950318456dbec6f7ee70072120f2f89a9543c1df4827"
+        }
+      ]
+    },
+    {
+      "stage": "7_contract_draft",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "app_contract.json",
+          "bytes": 7657,
+          "sha256": "2639a06f1fcf85bbeb0a0c42d3ec6632d15dd2067c5b8e1aceefdc476e1c8da5"
+        }
+      ]
+    },
+    {
+      "stage": "8_validation",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "app_contract.hashes.json",
+          "bytes": 531,
+          "sha256": "c1af2c535bcfb7d95f656985f355f07fa491b53ef77a24773a6cf3156414f539"
+        }
+      ]
+    },
+    {
+      "stage": "9_approval_requests",
+      "executed": true,
+      "artifacts": [
+        {
+          "path": "approval_requests.json",
+          "bytes": 2511,
+          "sha256": "517abe1e36be02ec19c5daebf29ba7804bbf0383eec7be5ef4ea0d66d9123937"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "pages_inspected": 4,
+    "pages_failed": 0,
+    "page_urls": [
+      "http://127.0.0.1:14285/",
+      "http://127.0.0.1:14285/members/",
+      "http://127.0.0.1:14285/members/new/",
+      "http://127.0.0.1:14285/dashboard/"
+    ],
+    "evidence_items": 6,
+    "capabilities": [
+      "cap.browse_listing",
+      "cap.catalog_routes",
+      "cap.form_submission",
+      "cap.inventory_management"
+    ]
+  },
+  "architecture": {
+    "value": "full_stack",
+    "state": "decided",
+    "rule": "R2_OBSERVED_WRITES",
+    "route": "full_stack_website",
+    "rationale": "an authoring control was observed, so the generated product must store what it writes: member"
+  },
+  "contract": {
+    "written": true,
+    "contract_id": "app-313bd358bace",
+    "resources": [
+      "member"
+    ]
+  },
+  "approval_requests_written": true
+}

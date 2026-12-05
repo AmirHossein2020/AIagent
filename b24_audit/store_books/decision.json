@@ -1,0 +1,54 @@
+{
+  "decision_version": "1.1",
+  "architecture": "frontend_only",
+  "decision_state": "needs_user_input",
+  "executable": false,
+  "confidence": 0.0,
+  "rule_id": "R1_COMMERCE_TRANSACTION",
+  "fired_rules": [
+    "R1_COMMERCE_TRANSACTION:blocked"
+  ],
+  "rationale": "the reference needs an operational workflow the inspection never exercised (cap.order_creation, cap.persistent_cart); an explicit product assumption is required before anything is built",
+  "blocking_reason": "the reference needs an operational workflow the inspection never exercised (cap.order_creation, cap.persistent_cart); an explicit product assumption is required before anything is built",
+  "generation_conditions": [
+    "an explicitly approved product assumption must permit the operational workflow, bound to this reference"
+  ],
+  "required_capabilities": [],
+  "unresolved_requirements": [
+    "cap.order_creation",
+    "cap.persistent_cart"
+  ],
+  "backend_scope": {
+    "bounded": true,
+    "resources": [],
+    "write_operations": [],
+    "explicitly_excluded": [],
+    "excluded_capabilities": [],
+    "note": "no backend is generated, so no resource or write operation is proposed"
+  },
+  "excluded_capabilities": [],
+  "assumptions": [],
+  "evidence": [
+    "ev-0001",
+    "ev-0002",
+    "ev-0003",
+    "ev-0004",
+    "ev-0005",
+    "ev-0006",
+    "ev-0007",
+    "ev-0008",
+    "ev-0009",
+    "ev-0010",
+    "ev-0011",
+    "ev-0012"
+  ],
+  "counters": [],
+  "reversal_conditions": [
+    "an evidence-backed write affordance is observed on re-inspection",
+    "the plan is re-inspected and the cited evidence no longer exists"
+  ],
+  "generation_route": "",
+  "demo": false,
+  "analysis_version": "1.0",
+  "plan_id": "wplan-351f2b726f7a"
+}

@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import { matches } from "../search.js";
 import Cover from "./Cover.jsx";
 import { SITE } from "../site.js";
+import { href } from "../router.js";
+import { useBag } from "./BagContext.jsx";
 
 const SORT_LABELS = {
   curated: "Curated order",
@@ -14,7 +16,7 @@ export default function Products({ section }) {
   const [query, setQuery] = useState("");
   const [shelf, setShelf] = useState("");
   const [sort, setSort] = useState("curated");
-  const [bag, setBag] = useState([]);
+  const { entries: bag, count, total, add: addToBag, step, clear: clearBag } = useBag();
   const currency = section.currency || "£";
   const shelves = section.filters || [];
 
@@ -34,29 +36,6 @@ export default function Products({ section }) {
     return copy;
   }, [section.items, query, shelf, sort]);
 
-  const count = bag.reduce((total, entry) => total + entry.count, 0);
-  const total = bag.reduce((sum, entry) => sum + entry.price * entry.count, 0);
-
-  function addToBag(item) {
-    setBag((current) => {
-      const existing = current.find((entry) => entry.id === item.id);
-      if (existing) {
-        return current.map((entry) =>
-          entry.id === item.id ? { ...entry, count: entry.count + 1 } : entry
-        );
-      }
-      return [...current, { id: item.id, name: item.name, price: item.price, count: 1 }];
-    });
-  }
-
-  function step(itemId, delta) {
-    setBag((current) =>
-      current
-        .map((entry) => (entry.id === itemId ? { ...entry, count: entry.count + delta } : entry))
-        .filter((entry) => entry.count > 0)
-    );
-  }
-
   function reset() {
     setQuery("");
     setShelf("");
@@ -65,10 +44,12 @@ export default function Products({ section }) {
 
   return (
     <section className="section section--products" data-section-kind="products">
-      <header className="section__header">
-        <h2 className="section__title">{section.title}</h2>
-        {section.intro ? <p className="section__intro">{section.intro}</p> : null}
-      </header>
+      {section.title ? (
+        <header className="section__header">
+          <h2 className="section__title">{section.title}</h2>
+          {section.intro ? <p className="section__intro">{section.intro}</p> : null}
+        </header>
+      ) : null}
 
       <div className="catalogue-tools">
         {section.search_label ? (
@@ -78,7 +59,7 @@ export default function Products({ section }) {
               type="search"
               value={query}
               data-search="products"
-              placeholder="Try a title, an author or a shelf"
+              placeholder="Try a name, a maker or a collection"
               onChange={(event) => setQuery(event.target.value)}
             />
           </label>
@@ -92,7 +73,7 @@ export default function Products({ section }) {
               data-shelf=""
               onClick={() => setShelf("")}
             >
-              All shelves
+              {section.filter_all_label || "All"}
             </button>
             {shelves.map((entry) => (
               <button
@@ -121,25 +102,27 @@ export default function Products({ section }) {
       </div>
 
       <p className="results-line" data-results-count={results.length}>
-        {results.length} of {(section.items || []).length} titles
-        {shelf ? " on " + shelf : ""}
+        {results.length} of {(section.items || []).length} {section.item_noun || "pieces"}
+        {shelf ? " in " + shelf : ""}
         {query ? " matching “" + query + "”" : ""}
       </p>
 
       {results.length === 0 ? (
         <div className="empty-state" data-empty-state="products">
-          <p>Nothing on this shelf matches that search.</p>
+          <p>Nothing here matches that search.</p>
           <button type="button" className="button button--ghost" onClick={reset}>Clear the search</button>
         </div>
       ) : (
         <div className="product-grid" data-product-count={results.length}>
           {results.map((item) => (
             <article className="product" key={item.id} data-product-id={item.id} data-product-shelf={item.category}>
-              <Cover label={item.name} seed={item.id} />
+              <a className="product__art-link" href={href(item.route)} data-product-link={item.id} aria-label={"View " + item.name}>
+                <Cover label={item.name} seed={item.id} motif={item.motif} />
+              </a>
               <div className="product__body">
                 <p className="product__shelf">{item.category}</p>
-                <h3 className="product__title">{item.name}</h3>
-                <p className="product__author">{item.author}</p>
+                <h3 className="product__title"><a href={href(item.route)} data-product-link={item.id}>{item.name}</a></h3>
+                <p className="product__author">{item.maker || item.author}</p>
                 <p className="product__blurb">{item.blurb}</p>
                 <p className="product__meta">
                   <span className="product__price" data-price={item.price}>
@@ -166,7 +149,7 @@ export default function Products({ section }) {
       )}
 
       {section.cart ? (
-        <aside className="bag" aria-label="Bag">
+        <aside className="bag" id="bag" aria-label="Bag">
           <div className="bag__header">
             <h3 className="bag__title">Your bag</h3>
             <p className="bag__summary" data-bag-count={count}>
@@ -174,7 +157,7 @@ export default function Products({ section }) {
             </p>
           </div>
           {count === 0 ? (
-            <p className="bag__empty">Titles you add appear here. Nothing is ordered and nothing is charged.</p>
+            <p className="bag__empty">Items you add appear here. Nothing is ordered and nothing is charged.</p>
           ) : (
             <>
               <ul className="bag__list">
@@ -190,7 +173,7 @@ export default function Products({ section }) {
                   </li>
                 ))}
               </ul>
-              <button type="button" className="button button--ghost button--small" data-bag-clear="true" onClick={() => setBag([])}>
+              <button type="button" className="button button--ghost button--small" data-bag-clear="true" onClick={clearBag}>
                 Empty the bag
               </button>
             </>

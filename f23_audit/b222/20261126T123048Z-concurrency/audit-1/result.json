@@ -1,0 +1,20 @@
+{
+  "status": "refused",
+  "code": "refused.output_locked",
+  "ok": false,
+  "exit_code": 3,
+  "message": "another reconstruction is publishing f23_audit\\b222\\20261126T123048Z-concurrency\\output\\Northlight Trust; this run did not start",
+  "route": "static_reconstruction",
+  "architecture": "frontend_only",
+  "decision_state": "decided",
+  "reconstruction_id": "rec-e475dc0d5c66",
+  "audit_dir": "f23_audit\\b222\\20261126T123048Z-concurrency\\audit-1",
+  "project_path": "",
+  "staging_discarded": false,
+  "details": {
+    "target": "f23_audit\\b222\\20261126T123048Z-concurrency\\output\\Northlight Trust",
+    "lock": "f23_audit\\b222\\20261126T123048Z-concurrency\\output\\.locks\\Northlight Trust.lock"
+  },
+  "checks": {},
+  "artifacts": {}
+}

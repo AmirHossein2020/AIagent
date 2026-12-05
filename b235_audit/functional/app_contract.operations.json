@@ -1,0 +1,410 @@
+{
+  "operations_version": "1.0",
+  "plan_sha256": "2c5a208053692a5d796369380a79b3c519bed55e060ed18a59a240902b4d9e05",
+  "records": [
+    {
+      "attempts": 1,
+      "confidence": 0.95,
+      "evidence": [],
+      "evidence_id": "ev.3320f40b36bfd8e9",
+      "evidence_version": "1.0",
+      "expected_effects": [],
+      "idempotency": {
+        "second_effect": "unknown",
+        "tested": false
+      },
+      "input_schema": {
+        "fields": [
+          {
+            "name": "body",
+            "required": false,
+            "type": "str"
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "type": "int"
+          },
+          {
+            "name": "slug",
+            "required": false,
+            "type": "str"
+          },
+          {
+            "name": "status",
+            "required": true,
+            "type": "str"
+          },
+          {
+            "name": "tenant",
+            "required": true,
+            "type": "int"
+          },
+          {
+            "name": "title",
+            "required": true,
+            "type": "str"
+          }
+        ],
+        "reported": []
+      },
+      "inspection_environment": {
+        "authorisation_id": "",
+        "mode": "sandbox",
+        "origin": "http://127.0.0.1:53895",
+        "started_at": "2026-11-30T12:00:00+00:00"
+      },
+      "limitations": [],
+      "observed_effects": [],
+      "operation_id": "post.read",
+      "operation_subject_sha256": "cb683595aa7555f88b7b3ec22975a83be4992d71a7f8b75dacdcf12aaaf2197c",
+      "operation_verb": "read",
+      "plan_sha256": "2c5a208053692a5d796369380a79b3c519bed55e060ed18a59a240902b4d9e05",
+      "preconditions": {
+        "authentication": "required",
+        "form_sha256": "",
+        "ownership": "tenant_owner"
+      },
+      "record_sha256": "9e4e37db5b5c2e10a5d227e37f81a4f43ed85a3a8b6c29d4f8ad3675198c7215",
+      "resource": {
+        "id": "res.post",
+        "identity_fields": [
+          "body",
+          "owner",
+          "slug",
+          "status",
+          "tenant",
+          "title"
+        ],
+        "model": "post",
+        "name": "post"
+      },
+      "reversal": {
+        "performed": false,
+        "result": "not_applicable"
+      },
+      "status": "partial",
+      "validation": {
+        "errors": [],
+        "status": 200
+      },
+      "workflow": {
+        "from": "",
+        "to": "",
+        "transition": "",
+        "workflow_id": ""
+      }
+    },
+    {
+      "attempts": 1,
+      "confidence": 0.95,
+      "evidence": [],
+      "evidence_id": "ev.adb3f6079d8e9c71",
+      "evidence_version": "1.0",
+      "expected_effects": [
+        "create_record"
+      ],
+      "idempotency": {
+        "second_effect": "unknown",
+        "tested": false
+      },
+      "input_schema": {
+        "fields": [
+          {
+            "name": "body",
+            "required": false,
+            "type": "str"
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "type": "int"
+          },
+          {
+            "name": "slug",
+            "required": false,
+            "type": "str"
+          },
+          {
+            "name": "status",
+            "required": true,
+            "type": "str"
+          },
+          {
+            "name": "tenant",
+            "required": true,
+            "type": "int"
+          },
+          {
+            "name": "title",
+            "required": true,
+            "type": "str"
+          }
+        ],
+        "reported": [
+          "title",
+          "body"
+        ]
+      },
+      "inspection_environment": {
+        "authorisation_id": "",
+        "mode": "sandbox",
+        "origin": "http://127.0.0.1:53895",
+        "started_at": "2026-11-30T12:00:00+00:00"
+      },
+      "limitations": [],
+      "observed_effects": [
+        {
+          "detail": "controlled fixture",
+          "identifier": "1",
+          "kind": "create_record",
+          "path": "/api/posts/"
+        }
+      ],
+      "operation_id": "post.create",
+      "operation_subject_sha256": "274a357bdde22c9fa381a1ffbdae0bde4c2d5834795f1f6688b62ad024de0fc5",
+      "operation_verb": "create",
+      "plan_sha256": "2c5a208053692a5d796369380a79b3c519bed55e060ed18a59a240902b4d9e05",
+      "preconditions": {
+        "authentication": "required",
+        "form_sha256": "",
+        "ownership": "tenant_owner"
+      },
+      "record_sha256": "b28807ba645cbea84d11ceaf42ca5697975dff21e684fb3d1df7c9c37bc35f25",
+      "resource": {
+        "id": "res.post",
+        "identity_fields": [
+          "body",
+          "owner",
+          "slug",
+          "status",
+          "tenant",
+          "title"
+        ],
+        "model": "post",
+        "name": "post"
+      },
+      "reversal": {
+        "performed": false,
+        "result": "not_applicable"
+      },
+      "status": "confirmed",
+      "validation": {
+        "errors": [],
+        "status": 201
+      },
+      "workflow": {
+        "from": "",
+        "to": "",
+        "transition": "",
+        "workflow_id": ""
+      }
+    },
+    {
+      "attempts": 1,
+      "confidence": 0.95,
+      "evidence": [],
+      "evidence_id": "ev.850f23ad4f303d78",
+      "evidence_version": "1.0",
+      "expected_effects": [
+        "update_status"
+      ],
+      "idempotency": {
+        "second_effect": "unknown",
+        "tested": false
+      },
+      "input_schema": {
+        "fields": [
+          {
+            "name": "body",
+            "required": false,
+            "type": "str"
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "type": "int"
+          },
+          {
+            "name": "slug",
+            "required": false,
+            "type": "str"
+          },
+          {
+            "name": "status",
+            "required": true,
+            "type": "str"
+          },
+          {
+            "name": "tenant",
+            "required": true,
+            "type": "int"
+          },
+          {
+            "name": "title",
+            "required": true,
+            "type": "str"
+          }
+        ],
+        "reported": [
+          "title"
+        ]
+      },
+      "inspection_environment": {
+        "authorisation_id": "",
+        "mode": "sandbox",
+        "origin": "http://127.0.0.1:53895",
+        "started_at": "2026-11-30T12:00:00+00:00"
+      },
+      "limitations": [],
+      "observed_effects": [
+        {
+          "detail": "controlled fixture",
+          "identifier": "1",
+          "kind": "update_status",
+          "path": "/api/posts/1/"
+        }
+      ],
+      "operation_id": "post.update",
+      "operation_subject_sha256": "0c41d3804849580a0c488ffb4042ca3b287bf4c2c50b7959acf0df6329d23580",
+      "operation_verb": "update",
+      "plan_sha256": "2c5a208053692a5d796369380a79b3c519bed55e060ed18a59a240902b4d9e05",
+      "preconditions": {
+        "authentication": "required",
+        "form_sha256": "",
+        "ownership": "tenant_owner"
+      },
+      "record_sha256": "2f042292d925b04eb8ec6f1eb20fa1bbffe1e36ea92012a7ac661fa52744ff69",
+      "resource": {
+        "id": "res.post",
+        "identity_fields": [
+          "body",
+          "owner",
+          "slug",
+          "status",
+          "tenant",
+          "title"
+        ],
+        "model": "post",
+        "name": "post"
+      },
+      "reversal": {
+        "performed": false,
+        "result": "not_applicable"
+      },
+      "status": "confirmed",
+      "validation": {
+        "errors": [],
+        "status": 200
+      },
+      "workflow": {
+        "from": "",
+        "to": "",
+        "transition": "",
+        "workflow_id": ""
+      }
+    },
+    {
+      "attempts": 1,
+      "confidence": 0.95,
+      "evidence": [],
+      "evidence_id": "ev.2217e0e068cb0aa6",
+      "evidence_version": "1.0",
+      "expected_effects": [
+        "update_status"
+      ],
+      "idempotency": {
+        "second_effect": "unknown",
+        "tested": false
+      },
+      "input_schema": {
+        "fields": [
+          {
+            "name": "body",
+            "required": false,
+            "type": "str"
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "type": "int"
+          },
+          {
+            "name": "slug",
+            "required": false,
+            "type": "str"
+          },
+          {
+            "name": "status",
+            "required": true,
+            "type": "str"
+          },
+          {
+            "name": "tenant",
+            "required": true,
+            "type": "int"
+          },
+          {
+            "name": "title",
+            "required": true,
+            "type": "str"
+          }
+        ],
+        "reported": []
+      },
+      "inspection_environment": {
+        "authorisation_id": "",
+        "mode": "sandbox",
+        "origin": "http://127.0.0.1:53895",
+        "started_at": "2026-11-30T12:00:00+00:00"
+      },
+      "limitations": [],
+      "observed_effects": [
+        {
+          "detail": "controlled fixture",
+          "identifier": "1",
+          "kind": "update_status",
+          "path": "/api/posts/1/publish"
+        }
+      ],
+      "operation_id": "post.transition",
+      "operation_subject_sha256": "34e9bb650528c0ed660c693f3eebad9f06db4325aa48115770e0a64aba5a9396",
+      "operation_verb": "transition",
+      "plan_sha256": "2c5a208053692a5d796369380a79b3c519bed55e060ed18a59a240902b4d9e05",
+      "preconditions": {
+        "authentication": "staff",
+        "form_sha256": "",
+        "ownership": "tenant_owner"
+      },
+      "record_sha256": "caf6dad6dd8cefe1870ab3f867afe0d200cd18b75777eac1805cd4dcc163aa63",
+      "resource": {
+        "id": "res.post",
+        "identity_fields": [
+          "body",
+          "owner",
+          "slug",
+          "status",
+          "tenant",
+          "title"
+        ],
+        "model": "post",
+        "name": "post"
+      },
+      "reversal": {
+        "performed": false,
+        "result": "not_applicable"
+      },
+      "status": "confirmed",
+      "validation": {
+        "errors": [],
+        "status": 200
+      },
+      "workflow": {
+        "from": "draft",
+        "to": "published",
+        "transition": "publish",
+        "workflow_id": "wf.publish"
+      }
+    }
+  ]
+}

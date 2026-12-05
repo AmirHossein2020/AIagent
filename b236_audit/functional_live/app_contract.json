@@ -1,0 +1,344 @@
+{
+  "classification": {
+    "architecture": "full_stack",
+    "basis": "inferred",
+    "class": 3,
+    "confidence": 0.85,
+    "evidence": [
+      "ev-0001",
+      "ev-0002",
+      "ev-0003",
+      "ev-0004"
+    ]
+  },
+  "contract_id": "app-5a6b0664712e",
+  "contract_version": "1.1",
+  "created_by_phase": "B2.3.3",
+  "identity": {
+    "origin": "http://127.0.0.1:35108",
+    "plan_id": "wplan-d5c37373ca8f",
+    "plan_sha256": "5a6b0664712ee389454a46a9fb0b68df93f141de5b74c290698130e7276ff17c",
+    "project_name": "Signal Desk",
+    "reconstruction_id": "rec-5b0d7888b391",
+    "source_url": "http://127.0.0.1:35108"
+  },
+  "integration": {
+    "external_services": []
+  },
+  "invariants": [],
+  "project": {
+    "apps": [
+      "core",
+      "post"
+    ],
+    "django_project": "signal_desk",
+    "settings_profile": "base"
+  },
+  "provenance": {
+    "assumption_ledger": {
+      "approved": [],
+      "ledger_version": "1.0",
+      "rejected": []
+    },
+    "evidence_index": {
+      "ev-0001": {
+        "excerpt": "/posts/",
+        "group": "catalogue_family",
+        "kind": "page",
+        "page": "http://127.0.0.1:35108/posts/",
+        "page_id": "page-posts",
+        "ref": "http://127.0.0.1:35108/posts/",
+        "signal": "S_PRODUCT_DETAIL_FAMILY"
+      },
+      "ev-0002": {
+        "excerpt": "/posts/new/",
+        "group": "catalogue_family",
+        "kind": "page",
+        "page": "http://127.0.0.1:35108/posts/new/",
+        "page_id": "page-posts-new",
+        "ref": "http://127.0.0.1:35108/posts/new/",
+        "signal": "S_PRODUCT_DETAIL_FAMILY"
+      },
+      "ev-0003": {
+        "excerpt": "Posts",
+        "group": "catalogue_routes",
+        "kind": "link",
+        "page": "http://127.0.0.1:35108/posts/",
+        "page_id": "page-posts",
+        "ref": "/posts/",
+        "signal": "S_PRODUCT_ROUTE"
+      },
+      "ev-0004": {
+        "excerpt": "New post",
+        "group": "catalogue_routes",
+        "kind": "link",
+        "page": "http://127.0.0.1:35108/posts/new/",
+        "page_id": "page-posts-new",
+        "ref": "/posts/new/",
+        "signal": "S_PRODUCT_ROUTE"
+      },
+      "ev-0005": {
+        "excerpt": "Create post",
+        "group": "authoring",
+        "kind": "selector",
+        "page": "http://127.0.0.1:35108/posts/new/",
+        "page_id": "page-posts-new",
+        "ref": "html > body > main > form > button",
+        "signal": "S_AUTHORING"
+      },
+      "ev-0006": {
+        "excerpt": "Create post",
+        "group": "authoring",
+        "kind": "form",
+        "page": "http://127.0.0.1:35108/posts/new/",
+        "page_id": "page-posts-new",
+        "ref": "http://127.0.0.1:35108/api/posts/",
+        "signal": "S_AUTHORING"
+      },
+      "ev-0007": {
+        "excerpt": "New post",
+        "group": "authoring",
+        "kind": "link",
+        "page": "http://127.0.0.1:35108/posts/new/",
+        "page_id": "page-posts-new",
+        "ref": "/posts/new/",
+        "signal": "S_AUTHORING"
+      }
+    }
+  },
+  "resources": [
+    {
+      "access": {
+        "create": "authenticated",
+        "delete": "none",
+        "read": "authenticated",
+        "transition": "staff",
+        "update": "owner"
+      },
+      "app": "post",
+      "capabilities": [
+        {
+          "assumption_id": "",
+          "classification": "observed",
+          "id": "cap.post_management",
+          "operation_ids": [
+            "post.create",
+            "post.read",
+            "post.transition",
+            "post.update"
+          ],
+          "resources": [
+            "post"
+          ]
+        }
+      ],
+      "constraints": [],
+      "fields": [
+        {
+          "name": "body",
+          "provenance": {
+            "basis": "observed",
+            "evidence": [
+              "ev-0001",
+              "ev-0002",
+              "ev-0003",
+              "ev-0004"
+            ]
+          },
+          "required": false,
+          "type": "str"
+        },
+        {
+          "name": "owner",
+          "provenance": {
+            "basis": "inferred",
+            "confidence": 0.9,
+            "note": "an essential product requirement declared by the owner; no page shows this column"
+          },
+          "required": true,
+          "type": "int"
+        },
+        {
+          "name": "status",
+          "provenance": {
+            "basis": "inferred",
+            "confidence": 0.9,
+            "note": "an essential product requirement declared by the owner; no page shows this column"
+          },
+          "required": true,
+          "type": "str"
+        },
+        {
+          "name": "tenant",
+          "provenance": {
+            "basis": "inferred",
+            "confidence": 0.9,
+            "note": "an essential product requirement declared by the owner; no page shows this column"
+          },
+          "required": true,
+          "type": "int"
+        },
+        {
+          "name": "title",
+          "provenance": {
+            "basis": "observed",
+            "evidence": [
+              "ev-0001",
+              "ev-0002",
+              "ev-0003",
+              "ev-0004"
+            ]
+          },
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "id": "res.post",
+      "identity": {
+        "label": "Post",
+        "natural_key": [
+          "tenant",
+          "title"
+        ]
+      },
+      "lifecycle": {
+        "initial": "draft",
+        "status_states": [
+          "draft",
+          "published"
+        ]
+      },
+      "model": "post",
+      "name": "post",
+      "ownership": {
+        "field": "owner",
+        "kind": "tenant_owner",
+        "tenant_field": "tenant"
+      },
+      "provenance": {
+        "assumption_ids": [],
+        "entity_state": "observed",
+        "evidence": [
+          "page-posts",
+          "page-posts-new"
+        ]
+      },
+      "relations": [],
+      "sensitivity": {}
+    }
+  ],
+  "roles": [
+    {
+      "anonymous": false,
+      "grants": [
+        {
+          "operations": [
+            "read",
+            "transition"
+          ],
+          "resource": "post",
+          "scope": "all"
+        }
+      ],
+      "id": "editor",
+      "name": "Editor",
+      "principal": "staff"
+    }
+  ],
+  "unknowns": [
+    {
+      "capability": "cap.account_authentication",
+      "conclusive": false,
+      "explanation": "the 'sign in' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "scope": "affordance"
+    },
+    {
+      "capability": "cap.add_to_cart",
+      "conclusive": false,
+      "explanation": "the 'add an item to a basket' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "scope": "affordance"
+    },
+    {
+      "capability": "cap.availability_query",
+      "conclusive": false,
+      "explanation": "the 'ask about availability' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "scope": "affordance"
+    },
+    {
+      "capability": "cap.catalog_routes",
+      "conclusive": false,
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "scope": "affordance"
+    },
+    {
+      "capability": "cap.contact_form",
+      "conclusive": false,
+      "explanation": "the 'send a contact message' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "scope": "affordance"
+    },
+    {
+      "capability": "cap.newsletter_signup",
+      "conclusive": false,
+      "explanation": "the 'subscribe to a newsletter' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "scope": "affordance"
+    },
+    {
+      "capability": "cap.search",
+      "conclusive": false,
+      "explanation": "the 'search' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "scope": "affordance"
+    },
+    {
+      "capability": "cap.user_content_write",
+      "conclusive": false,
+      "explanation": "the 'submit visitor content' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "scope": "affordance"
+    },
+    {
+      "capability": "cap.availability_query",
+      "conclusive": false,
+      "explanation": "no availability or reservation affordance was observed Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "scope": "intent"
+    },
+    {
+      "capability": "cap.commerce_entry",
+      "conclusive": false,
+      "explanation": "no purchase journey was observed Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "scope": "intent"
+    },
+    {
+      "capability": "cap.form_submission",
+      "conclusive": false,
+      "explanation": "forms were described from the DOM and never submitted, so validation behaviour and any server effect are unknown Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "scope": "requirement"
+    }
+  ],
+  "workflows": [
+    {
+      "actor": "editor",
+      "id": "wf.publish",
+      "invariants": [],
+      "name": "Publish a post",
+      "preconditions": [],
+      "required_approval_types": [
+        "workflow"
+      ],
+      "resource": "post",
+      "transitions": [
+        {
+          "defaulted": false,
+          "effects": [
+            "update_status"
+          ],
+          "from": "draft",
+          "guard": "",
+          "idempotency": false,
+          "irreversible": true,
+          "name": "publish",
+          "to": "published"
+        }
+      ],
+      "trigger": "manual"
+    }
+  ]
+}

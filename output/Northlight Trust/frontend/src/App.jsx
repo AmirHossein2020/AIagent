@@ -4,6 +4,7 @@ import { SITE, pageForRoute } from "./site.js";
 import { currentRoute } from "./router.js";
 import SiteHeader from "./components/SiteHeader.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
+import { BagProvider } from "./components/BagContext.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import PageHome from "./pages/PageHome.jsx";
 import PageProgrammes from "./pages/PageProgrammes.jsx";
@@ -39,6 +40,7 @@ export default function App() {
   }, [route]);
 
   return (
+    <BagProvider>
     <div className="site" data-brief-id={SITE.briefId} data-category={SITE.category}>
       <a className="skip-link" href="#content" onClick={(event) => {
         event.preventDefault();
@@ -56,5 +58,6 @@ export default function App() {
       </main>
       <SiteFooter />
     </div>
+    </BagProvider>
   );
 }

@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "error_count": 0,
+  "warning_count": 2,
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "nav.unresolved_internal_target",
+      "path": "$.information_architecture.footer_nav[11].target",
+      "message": "internal target '/rss/weblog/' is neither a page nor recorded in gaps"
+    },
+    {
+      "severity": "warning",
+      "code": "coverage.limited",
+      "path": "$.limits.limits_hit",
+      "message": "the inspection stopped at its limits: pages"
+    }
+  ],
+  "spec_version": "1.0",
+  "reconstruction_id": "rec-543bc46e18a1"
+}

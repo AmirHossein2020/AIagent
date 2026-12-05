@@ -7,6 +7,7 @@ export const SITE = {
   "briefId": "79d02a7efe54bcf9",
   "category": "marketing",
   "categoryLabel": "organisation website",
+  "commerce": false,
   "language": "en",
   "brand": {
     "name": "Northlight Trust",
@@ -22,10 +23,10 @@ export const SITE = {
       "surface": "#fcf9f8",
       "raised": "#fefcfc",
       "sunken": "#f8efec",
-      "accent": "#bc6f4e",
-      "accent_text": "#a05a3c",
-      "accent_soft": "rgba(188, 111, 78, 0.12)",
-      "on_accent": "#111418",
+      "accent": "#ab6041",
+      "accent_text": "#a05a3d",
+      "accent_soft": "rgba(171, 96, 65, 0.12)",
+      "on_accent": "#ffffff",
       "border": "rgba(106, 97, 96, 0.28)",
       "success": "#157347",
       "danger": "#a02828",
@@ -95,7 +96,7 @@ export const SITE = {
     "contrast": {
       "ink_on_surface": 13.97,
       "muted_on_surface": 4.7,
-      "on_accent_on_accent": 4.86,
+      "on_accent_on_accent": 4.69,
       "accent_text_on_surface": 4.98,
       "accent_fill_is_decorative": true
     }
@@ -108,6 +109,7 @@ export const SITE = {
       "id": "home",
       "route": "/",
       "navLabel": "Home",
+      "layout": "",
       "title": "Northlight Trust — Practical help, delivered close to home.",
       "summary": "A community organisation funding local advice, learning and care programmes.",
       "sections": [
@@ -128,7 +130,8 @@ export const SITE = {
             "Decisions in three weeks",
             "No attachments",
             "A named contact"
-          ]
+          ],
+          "lookbook": []
         },
         {
           "kind": "stats",
@@ -204,6 +207,7 @@ export const SITE = {
       "id": "programmes",
       "route": "/programmes/",
       "navLabel": "Programmes",
+      "layout": "",
       "title": "Programmes",
       "summary": "What we fund, who it is for and how to apply.",
       "sections": [
@@ -281,6 +285,7 @@ export const SITE = {
       "id": "about",
       "route": "/about/",
       "navLabel": "About",
+      "layout": "",
       "title": "About",
       "summary": "Why the foundation exists and how it decides.",
       "sections": [
@@ -344,6 +349,7 @@ export const SITE = {
       "id": "contact",
       "route": "/contact/",
       "navLabel": "Contact",
+      "layout": "",
       "title": "Contact",
       "summary": "Talk to a person about a programme or an application.",
       "sections": [
@@ -410,6 +416,7 @@ export const SITE = {
       "route": "/contact/"
     }
   ],
+  "docsNav": [],
   "inspiredBy": {
     "url": "https://www.python.org/",
     "category": "marketing",

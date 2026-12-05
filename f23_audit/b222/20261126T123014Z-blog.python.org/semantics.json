@@ -1,0 +1,505 @@
+{
+  "semantics_version": "1.0",
+  "analyzer": "site_semantics/1.0",
+  "source": {
+    "plan_id": "wplan-120b863b4e5f",
+    "reconstruction_id": "rec-77331b04e433",
+    "url": "https://blog.python.org/",
+    "origin": "https://blog.python.org",
+    "plan_version": "1.0",
+    "spec_version": "1.0",
+    "project_name": "Python Insider"
+  },
+  "inspection_sufficiency": {
+    "status": "partial",
+    "pages_visited": 8,
+    "pages_skipped": 143,
+    "limits_hit": [],
+    "skip_reasons": [
+      "binary",
+      "cross_origin",
+      "depth",
+      "page_limit"
+    ],
+    "coverage_ratio": 0.053,
+    "negative_conclusion_allowed": false,
+    "reasons": [
+      "143 discovered destination(s) were not inspected (binary, cross_origin, depth, page_limit)"
+    ]
+  },
+  "intent": {
+    "commerce": false,
+    "cart_affordance": false,
+    "booking": false,
+    "editorial": true
+  },
+  "evidence_index": {
+    "ev-0001": {
+      "kind": "page",
+      "ref": "https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118/",
+      "page": "https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118/",
+      "page_id": "page-2026-10-python-3152-31410-31318-31216-31118",
+      "excerpt": "listing",
+      "signal": "S_LISTING_PURPOSE",
+      "group": "listing_shape"
+    },
+    "ev-0002": {
+      "kind": "page",
+      "ref": "https://blog.python.org/2026/11/python-3160-alpha-2-is-now-available/",
+      "page": "https://blog.python.org/2026/11/python-3160-alpha-2-is-now-available/",
+      "page_id": "page-2026-11-python-3160-alpha-2-is-now-available",
+      "excerpt": "listing",
+      "signal": "S_LISTING_PURPOSE",
+      "group": "listing_shape"
+    },
+    "ev-0003": {
+      "kind": "selector",
+      "ref": "html > body > header > nav > div > button:nth-of-type(1)",
+      "page": "https://blog.python.org/2026/10/python-3151-3149-31317/",
+      "page_id": "page-2026-10-python-3151-3149-31317",
+      "excerpt": "Search ⌘K",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0004": {
+      "kind": "selector",
+      "ref": "html > body > header > nav > div > button:nth-of-type(1)",
+      "page": "https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118/",
+      "page_id": "page-2026-10-python-3152-31410-31318-31216-31118",
+      "excerpt": "Search ⌘K",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0005": {
+      "kind": "selector",
+      "ref": "html > body > header > nav > div > button:nth-of-type(1)",
+      "page": "https://blog.python.org/2026/10/python-3160-alpha-1-is-now-available/",
+      "page_id": "page-2026-10-python-3160-alpha-1-is-now-available",
+      "excerpt": "Search ⌘K",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0006": {
+      "kind": "selector",
+      "ref": "html > body > header > nav > div > button:nth-of-type(1)",
+      "page": "https://blog.python.org/2026/11/python-3160-alpha-2-is-now-available/",
+      "page_id": "page-2026-11-python-3160-alpha-2-is-now-available",
+      "excerpt": "Search ⌘K",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0007": {
+      "kind": "selector",
+      "ref": "html > body > header > nav > div > button:nth-of-type(1)",
+      "page": "https://blog.python.org/2026/11/transifex-sponsors-python-docs/",
+      "page_id": "page-2026-11-transifex-sponsors-python-docs",
+      "excerpt": "Search ⌘K",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0008": {
+      "kind": "selector",
+      "ref": "html > body > header > nav > div > button:nth-of-type(1)",
+      "page": "https://blog.python.org/blog/",
+      "page_id": "page-blog",
+      "excerpt": "Search ⌘K",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0009": {
+      "kind": "selector",
+      "ref": "html > body > header > nav > div > button:nth-of-type(1)",
+      "page": "https://blog.python.org/",
+      "page_id": "page-root",
+      "excerpt": "Search ⌘K",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0010": {
+      "kind": "selector",
+      "ref": "html > body > header > nav > div > button:nth-of-type(1)",
+      "page": "https://blog.python.org/tags/docs/",
+      "page_id": "page-tags-docs",
+      "excerpt": "Search ⌘K",
+      "signal": "S_SEARCH_CONTROL",
+      "group": "search"
+    },
+    "ev-0011": {
+      "kind": "page",
+      "ref": "https://blog.python.org/2026/10/python-3151-3149-31317/",
+      "page": "https://blog.python.org/2026/10/python-3151-3149-31317/",
+      "page_id": "page-2026-10-python-3151-3149-31317",
+      "excerpt": "/2026/10/python-3151-3149-31317/",
+      "signal": "S_DATED_ROUTES",
+      "group": "editorial_routes"
+    },
+    "ev-0012": {
+      "kind": "page",
+      "ref": "https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118/",
+      "page": "https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118/",
+      "page_id": "page-2026-10-python-3152-31410-31318-31216-31118",
+      "excerpt": "/2026/10/python-3152-31410-31318-31216-31118/",
+      "signal": "S_DATED_ROUTES",
+      "group": "editorial_routes"
+    },
+    "ev-0013": {
+      "kind": "page",
+      "ref": "https://blog.python.org/2026/10/python-3160-alpha-1-is-now-available/",
+      "page": "https://blog.python.org/2026/10/python-3160-alpha-1-is-now-available/",
+      "page_id": "page-2026-10-python-3160-alpha-1-is-now-available",
+      "excerpt": "/2026/10/python-3160-alpha-1-is-now-available/",
+      "signal": "S_DATED_ROUTES",
+      "group": "editorial_routes"
+    },
+    "ev-0014": {
+      "kind": "page",
+      "ref": "https://blog.python.org/2026/11/python-3160-alpha-2-is-now-available/",
+      "page": "https://blog.python.org/2026/11/python-3160-alpha-2-is-now-available/",
+      "page_id": "page-2026-11-python-3160-alpha-2-is-now-available",
+      "excerpt": "/2026/11/python-3160-alpha-2-is-now-available/",
+      "signal": "S_DATED_ROUTES",
+      "group": "editorial_routes"
+    },
+    "ev-0015": {
+      "kind": "page",
+      "ref": "https://blog.python.org/2026/11/transifex-sponsors-python-docs/",
+      "page": "https://blog.python.org/2026/11/transifex-sponsors-python-docs/",
+      "page_id": "page-2026-11-transifex-sponsors-python-docs",
+      "excerpt": "/2026/11/transifex-sponsors-python-docs/",
+      "signal": "S_DATED_ROUTES",
+      "group": "editorial_routes"
+    },
+    "ev-0016": {
+      "kind": "page",
+      "ref": "https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118/",
+      "page": "https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118/",
+      "page_id": "page-2026-10-python-3152-31410-31318-31216-31118",
+      "excerpt": "/2026/10/python-3152-31410-31318-31216-31118/",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    },
+    "ev-0017": {
+      "kind": "page",
+      "ref": "https://blog.python.org/2026/11/python-3160-alpha-2-is-now-available/",
+      "page": "https://blog.python.org/2026/11/python-3160-alpha-2-is-now-available/",
+      "page_id": "page-2026-11-python-3160-alpha-2-is-now-available",
+      "excerpt": "/2026/11/python-3160-alpha-2-is-now-available/",
+      "signal": "S_UNIFORM_LISTING",
+      "group": "listing_shape"
+    }
+  },
+  "entities": [],
+  "relationships": [],
+  "capabilities": [
+    {
+      "id": "cap.browse_listing",
+      "name": "browse_listing",
+      "label": "browse a listing",
+      "kind": "affordance",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "signal_groups": [
+        "listing_shape"
+      ],
+      "evidence": [
+        "ev-0001",
+        "ev-0002",
+        "ev-0016",
+        "ev-0017"
+      ],
+      "page_ids": [
+        "page-2026-10-python-3152-31410-31318-31216-31118",
+        "page-2026-11-python-3160-alpha-2-is-now-available"
+      ],
+      "signals": [
+        {
+          "signal": "S_LISTING_PURPOSE",
+          "group": "listing_shape",
+          "weight": 2,
+          "matches": [
+            "listing",
+            "listing"
+          ],
+          "evidence": [
+            "ev-0001",
+            "ev-0002"
+          ],
+          "page_ids": [
+            "page-2026-10-python-3152-31410-31318-31216-31118",
+            "page-2026-11-python-3160-alpha-2-is-now-available"
+          ],
+          "element_level": false
+        },
+        {
+          "signal": "S_UNIFORM_LISTING",
+          "group": "listing_shape",
+          "weight": 3,
+          "matches": [
+            "6 items",
+            "6 items"
+          ],
+          "evidence": [
+            "ev-0016",
+            "ev-0017"
+          ],
+          "page_ids": [
+            "page-2026-10-python-3152-31410-31318-31216-31118",
+            "page-2026-11-python-3160-alpha-2-is-now-available"
+          ],
+          "element_level": false
+        }
+      ],
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported",
+      "counters": []
+    },
+    {
+      "id": "cap.search",
+      "name": "search",
+      "label": "search",
+      "kind": "affordance",
+      "classification": "OBSERVED",
+      "basis": "observed",
+      "confidence": 1.0,
+      "signal_groups": [
+        "search"
+      ],
+      "evidence": [
+        "ev-0003",
+        "ev-0004",
+        "ev-0005",
+        "ev-0006",
+        "ev-0007",
+        "ev-0008",
+        "ev-0009",
+        "ev-0010"
+      ],
+      "page_ids": [
+        "page-2026-10-python-3151-3149-31317",
+        "page-2026-10-python-3152-31410-31318-31216-31118",
+        "page-2026-10-python-3160-alpha-1-is-now-available",
+        "page-2026-11-python-3160-alpha-2-is-now-available",
+        "page-2026-11-transifex-sponsors-python-docs",
+        "page-blog",
+        "page-root",
+        "page-tags-docs"
+      ],
+      "signals": [
+        {
+          "signal": "S_SEARCH_CONTROL",
+          "group": "search",
+          "weight": 3,
+          "matches": [
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search",
+            "Search"
+          ],
+          "evidence": [
+            "ev-0003",
+            "ev-0004",
+            "ev-0005",
+            "ev-0006",
+            "ev-0007",
+            "ev-0008",
+            "ev-0009",
+            "ev-0010"
+          ],
+          "page_ids": [
+            "page-2026-10-python-3151-3149-31317",
+            "page-2026-10-python-3152-31410-31318-31216-31118",
+            "page-2026-10-python-3160-alpha-1-is-now-available",
+            "page-2026-11-python-3160-alpha-2-is-now-available",
+            "page-2026-11-transifex-sponsors-python-docs",
+            "page-blog",
+            "page-root",
+            "page-tags-docs"
+          ],
+          "element_level": true
+        }
+      ],
+      "explanation": "a control or form was recorded by the inspection; its effect was not exercised",
+      "counters": []
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf.browse_listing",
+      "name": "browse a listing",
+      "kind": "workflow_candidate",
+      "classification": "OBSERVED",
+      "basis": "observed",
+      "confidence": 1.0,
+      "status": "complete",
+      "steps": [
+        {
+          "order": 1,
+          "kind": "listing",
+          "route": "/2026/10/python-3152-31410-31318-31216-31118/",
+          "page_id": "page-2026-10-python-3152-31410-31318-31216-31118",
+          "observed": true,
+          "classification": "OBSERVED",
+          "explanation": ""
+        }
+      ],
+      "evidence": [
+        "ev-0016"
+      ],
+      "explanation": "a page renders a long, repeated list of items",
+      "derived_from": [
+        "cap.browse_listing",
+        "cap.search"
+      ]
+    },
+    {
+      "id": "wf.search",
+      "name": "search the site",
+      "kind": "workflow_candidate",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "basis": "unknown",
+      "confidence": 0.0,
+      "status": "partial",
+      "steps": [
+        {
+          "order": 1,
+          "kind": "search",
+          "route": "/search",
+          "page_id": "",
+          "observed": false,
+          "classification": "UNKNOWN_UNSUPPORTED",
+          "explanation": "a search control was observed"
+        },
+        {
+          "order": 2,
+          "kind": "results",
+          "route": "",
+          "page_id": "",
+          "observed": false,
+          "classification": "UNKNOWN_UNSUPPORTED",
+          "explanation": "no search results page was inspected"
+        }
+      ],
+      "evidence": [
+        "ev-0003",
+        "ev-0004",
+        "ev-0005",
+        "ev-0006",
+        "ev-0007",
+        "ev-0008",
+        "ev-0009",
+        "ev-0010"
+      ],
+      "explanation": "a search affordance is present",
+      "derived_from": [
+        "cap.browse_listing",
+        "cap.search"
+      ]
+    }
+  ],
+  "unknown_ledger": [
+    {
+      "scope": "affordance",
+      "capability": "cap.account_authentication",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'sign in' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.add_to_cart",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'add an item to a basket' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.availability_query",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'ask about availability' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.browse_listing",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "only one signal group matched and it is not a specific element, so this stays unsupported Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area.",
+      "evidence": [
+        "ev-0001",
+        "ev-0002",
+        "ev-0016",
+        "ev-0017"
+      ]
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.cms_authoring",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'author content' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.contact_form",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'send a contact message' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.newsletter_signup",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'subscribe to a newsletter' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "affordance",
+      "capability": "cap.user_content_write",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "the 'submit visitor content' affordance was not found in the inspected pages Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "intent",
+      "capability": "cap.availability_query",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "no availability or reservation affordance was observed Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    },
+    {
+      "scope": "intent",
+      "capability": "cap.commerce_entry",
+      "classification": "UNKNOWN_UNSUPPORTED",
+      "conclusive": false,
+      "explanation": "no purchase journey was observed Absence is not concluded: the inspection did not cover the whole site, so the feature may exist in an unvisited area."
+    }
+  ],
+  "assumptions": {
+    "ledger_version": "1.0",
+    "approved": [],
+    "rejected": []
+  },
+  "counters": [],
+  "methods": {
+    "evidence": "every finding cites recorded inspection evidence; element evidence is confidence 1.0",
+    "inference": "two independent signal groups are required; one group stays unsupported",
+    "requirements": "unobserved behaviour is a product requirement and needs explicit approval",
+    "absence": "absence is concluded only when inspection sufficiency allows it",
+    "vision": "roles are deterministic; no model was consulted"
+  },
+  "provenance_summary": {
+    "findings": 4,
+    "observed": 2,
+    "strongly_inferred": 0,
+    "essential_requirements": 0,
+    "unsupported": 2,
+    "evidence_citations": 12,
+    "evidence_entries": 17,
+    "unknowns": 10,
+    "conclusive_absences": 0
+  }
+}

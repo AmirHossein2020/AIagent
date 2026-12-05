@@ -392,6 +392,10 @@ def load_plan(source, artifacts_dir=None, max_pages=8, max_depth=1, timeout=120.
     if not spec_report.ok:
         first = spec_report.errors[0]
         raise GenerationError(f"the specification does not validate ({first.code} at {first.path}: {first.message})")
+    if artifacts_dir and text.startswith(("http://", "https://")):
+        from site_spec.report import write_artifacts as write_spec_artifacts
+
+        write_spec_artifacts(spec, spec_report, Path(artifacts_dir) / "spec", str(Path(artifacts_dir) / "inspection" / "inspection.json"))
     plan = adapt(spec)
     report = validate_plan(plan, spec)
     if not report.ok:

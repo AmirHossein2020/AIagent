@@ -1,0 +1,1991 @@
+{
+  "inspection_version": "1.0",
+  "requested_url": "http://127.0.0.1:1282",
+  "entry_url": "http://127.0.0.1:1282/",
+  "origin": "http://127.0.0.1:1282",
+  "started_at": "2026-12-01T11:45:18+00:00",
+  "finished_at": "2026-12-01T11:45:25+00:00",
+  "duration_seconds": 7.89,
+  "limits": {
+    "max_pages": 4,
+    "max_depth": 1,
+    "include_subdomains": false,
+    "extra_origins": [],
+    "navigation_timeout_ms": 20000,
+    "extraction_timeout_ms": 10000,
+    "deadline_seconds": 120.0,
+    "politeness_delay_seconds": 1.0,
+    "settle_timeout_ms": 2000,
+    "max_document_bytes": 4194304,
+    "max_redirects": 5,
+    "max_url_length": 2048,
+    "headless": true,
+    "viewport": [
+      1280,
+      900
+    ],
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "measure_mobile": false,
+    "intercept_subresources": true,
+    "max_concurrency": 1,
+    "capture_screenshots": false,
+    "user_agent": "AIDeveloper-SiteInspection/1.0 (+phase-2 inspection core; obeys robots.txt; bounded crawl)"
+  },
+  "limits_hit": [],
+  "notes": [],
+  "robots": {
+    "origin": "http://127.0.0.1:1282",
+    "url": "http://127.0.0.1:1282/robots.txt",
+    "status": 404,
+    "allow_all": true,
+    "disallow_all": false,
+    "crawl_delay": 0.0,
+    "sitemaps": [],
+    "rules": [],
+    "matched_groups": 0,
+    "user_agent_token": "AIDeveloper-SiteInspection",
+    "error": ""
+  },
+  "summary": {
+    "requested_url": "http://127.0.0.1:1282",
+    "entry_url": "http://127.0.0.1:1282/",
+    "origin": "http://127.0.0.1:1282",
+    "duration_seconds": 7.89,
+    "pages_inspected": 3,
+    "pages_failed": 0,
+    "pages_skipped": 0,
+    "blocked_requests": 0,
+    "commands": 1,
+    "forms": 1,
+    "tables": 1,
+    "images": 0,
+    "stylesheets": 0,
+    "internal_links": 6,
+    "evidence": {
+      "facts": 49,
+      "observed": 30,
+      "inferred": 10,
+      "unknown": 9,
+      "with_evidence": 30,
+      "evidence_ratio": 1.0,
+      "inferred_ratio": 0.204
+    },
+    "limits_hit": []
+  },
+  "pages": [
+    {
+      "requested_url": "http://127.0.0.1:1282/",
+      "url": "http://127.0.0.1:1282/",
+      "status": 200,
+      "depth": 0,
+      "discovered_on": "",
+      "elapsed_seconds": 1.05,
+      "identity": {
+        "title": {
+          "value": "Signal Desk",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/",
+              "page": "http://127.0.0.1:1282/",
+              "excerpt": "Signal Desk"
+            }
+          ]
+        },
+        "lang": {
+          "value": "",
+          "basis": "unknown",
+          "note": "<html> has no lang attribute"
+        },
+        "meta_description": {
+          "value": "",
+          "basis": "unknown",
+          "note": "no meta description"
+        },
+        "canonical_url": {
+          "value": "",
+          "basis": "unknown",
+          "note": "no canonical link element"
+        },
+        "requested_url": {
+          "value": "http://127.0.0.1:1282/",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/",
+              "page": "http://127.0.0.1:1282/"
+            }
+          ]
+        },
+        "final_url": {
+          "value": "http://127.0.0.1:1282/",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/",
+              "page": "http://127.0.0.1:1282/"
+            }
+          ]
+        },
+        "status": {
+          "value": 200,
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/",
+              "page": "http://127.0.0.1:1282/",
+              "excerpt": "HTTP 200"
+            }
+          ]
+        },
+        "content_type": {
+          "value": "text/html",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "header",
+              "ref": "content-type: text/html",
+              "page": "http://127.0.0.1:1282/"
+            }
+          ]
+        },
+        "viewport": {
+          "value": {
+            "width": 1280,
+            "height": 900
+          },
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "window.innerWidth/innerHeight",
+              "page": "http://127.0.0.1:1282/"
+            }
+          ]
+        }
+      },
+      "structure": {
+        "landmarks": {
+          "value": {
+            "header": 0,
+            "nav": 1,
+            "main": 1,
+            "footer": 0,
+            "aside": 0,
+            "section": 0,
+            "article": 0,
+            "form": 0
+          },
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "selector",
+              "ref": "html > body > nav",
+              "page": "http://127.0.0.1:1282/"
+            }
+          ]
+        },
+        "heading_outline": {
+          "count": 1,
+          "sampled": true,
+          "sample_cap": 40,
+          "h1_count": 1,
+          "levels": [
+            1
+          ],
+          "items": [
+            {
+              "level": 1,
+              "text": "Signal Desk",
+              "css": "html > body > main > h1",
+              "in_nav": false
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "selector",
+              "ref": "html > body > main > h1",
+              "page": "http://127.0.0.1:1282/",
+              "excerpt": "Signal Desk"
+            }
+          ]
+        },
+        "sections": [
+          {
+            "index": 0,
+            "tag": "h1",
+            "css": "html > body > main > h1",
+            "heading": "",
+            "text_length": 11,
+            "link_count": 0,
+            "child_kinds": [],
+            "has_form": false,
+            "has_table": false,
+            "has_image": false,
+            "visible": true,
+            "role": {
+              "value": "content",
+              "basis": "inferred",
+              "confidence": 0.5,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > main > h1",
+                  "page": "http://127.0.0.1:1282/"
+                }
+              ],
+              "note": "class/id/tag heuristic; not a semantic observation"
+            }
+          },
+          {
+            "index": 1,
+            "tag": "p",
+            "css": "html > body > main > p",
+            "heading": "",
+            "text_length": 41,
+            "link_count": 0,
+            "child_kinds": [],
+            "has_form": false,
+            "has_table": false,
+            "has_image": false,
+            "visible": true,
+            "role": {
+              "value": "content",
+              "basis": "inferred",
+              "confidence": 0.5,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > main > p",
+                  "page": "http://127.0.0.1:1282/"
+                }
+              ],
+              "note": "class/id/tag heuristic; not a semantic observation"
+            }
+          }
+        ],
+        "section_container": {
+          "value": {
+            "css": "html > body > main",
+            "wrapper_descents": 0
+          },
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "selector",
+              "ref": "html > body > main",
+              "page": "http://127.0.0.1:1282/"
+            }
+          ],
+          "note": "the element whose direct children were treated as page sections"
+        },
+        "nav_regions": [
+          {
+            "css": "html > body > nav",
+            "region": "nav",
+            "links": [
+              {
+                "text": "Posts",
+                "href": "http://127.0.0.1:1282/posts/",
+                "rel": "",
+                "aria_label": "",
+                "css": "html > body > nav > a:nth-of-type(1)",
+                "in_nav": true,
+                "visible": true
+              },
+              {
+                "text": "New post",
+                "href": "http://127.0.0.1:1282/posts/new/",
+                "rel": "",
+                "aria_label": "",
+                "css": "html > body > nav > a:nth-of-type(2)",
+                "in_nav": true,
+                "visible": true
+              }
+            ]
+          }
+        ],
+        "dom": {
+          "element_count": 10,
+          "script_count": 0,
+          "body_text_length": 68,
+          "main_present": true,
+          "mount_point": "",
+          "noscript_text": "",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/",
+              "page": "http://127.0.0.1:1282/",
+              "excerpt": "68 characters of rendered body text"
+            }
+          ]
+        },
+        "rendering": {
+          "value": "server_rendered",
+          "basis": "inferred",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/",
+              "page": "http://127.0.0.1:1282/",
+              "excerpt": "68 characters of rendered body text"
+            }
+          ],
+          "note": "classification from rendered text volume only"
+        }
+      },
+      "forms": [],
+      "controls": {
+        "buttons": 0,
+        "inputs": 0,
+        "selects": 0,
+        "textareas": 0,
+        "details": 0,
+        "aria_expanded": 0,
+        "aria_controls": 0,
+        "contenteditable": 0,
+        "hash_anchors": 0,
+        "dialog_like": 0
+      },
+      "tables": [],
+      "lists": [],
+      "assets": {
+        "image_count": 0,
+        "images": [],
+        "images_without_alt": 0,
+        "stylesheets": [],
+        "icons": [],
+        "background_images": [],
+        "font_faces": [],
+        "svg_count": 0,
+        "mirrored": false,
+        "note": "references only: Phase 2 discovers assets and never downloads them"
+      },
+      "styles": {
+        "palette": [
+          {
+            "value": "rgb(0, 0, 0)",
+            "uses": 5
+          },
+          {
+            "value": "rgb(0, 0, 238)",
+            "uses": 2
+          }
+        ],
+        "typography": [
+          {
+            "value": "\"Times New Roman\"",
+            "uses": 7
+          }
+        ],
+        "font_sizes": [
+          {
+            "value": "16px",
+            "uses": 6
+          },
+          {
+            "value": "32px",
+            "uses": 1
+          }
+        ],
+        "radii": [],
+        "media_queries": [],
+        "samples": {
+          "body": {
+            "css": "html > body",
+            "text": "Posts New post Signal Desk An editorial desk with a tenant b",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "8px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 116
+          },
+          "h1": {
+            "css": "html > body > main > h1",
+            "text": "Signal Desk",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "32px",
+            "font_weight": "700",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "21.44px 0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 37
+          },
+          "p": {
+            "css": "html > body > main > p",
+            "text": "An editorial desk with a tenant boundary.",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "16px 0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 18
+          },
+          "a": {
+            "css": "html > body > nav > a:nth-of-type(1)",
+            "text": "Posts",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "inline",
+            "padding": "0px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 34,
+            "height": 17
+          },
+          "nav": {
+            "css": "html > body > nav",
+            "text": "Posts New post",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 18
+          },
+          "main": {
+            "css": "html > body > main",
+            "text": "Signal Desk An editorial desk with a tenant boundary.",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 76
+          }
+        },
+        "palette_fact": {
+          "value": [
+            "rgb(0, 0, 0)",
+            "rgb(0, 0, 238)"
+          ],
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "color/background-color used 5 times: rgb(0, 0, 0)",
+              "page": "http://127.0.0.1:1282/"
+            },
+            {
+              "kind": "computed-style",
+              "ref": "color/background-color used 2 times: rgb(0, 0, 238)",
+              "page": "http://127.0.0.1:1282/"
+            }
+          ]
+        },
+        "typography_fact": {
+          "value": [
+            "\"Times New Roman\""
+          ],
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "font-family used 7 times: \"Times New Roman\"",
+              "page": "http://127.0.0.1:1282/"
+            }
+          ]
+        }
+      },
+      "interactions": {
+        "counts": {
+          "buttons": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 0,
+          "aria_controls": 0,
+          "contenteditable": 0,
+          "hash_anchors": 0,
+          "dialog_like": 0
+        },
+        "candidates": [],
+        "note": "controls are counted, not exercised: Phase 2 never clicks, submits or navigates"
+      },
+      "links": {
+        "total": 2,
+        "internal": 2,
+        "external_hosts": [],
+        "samples": [
+          {
+            "text": "Posts",
+            "href": "http://127.0.0.1:1282/posts/",
+            "rel": "",
+            "aria_label": "",
+            "css": "html > body > nav > a:nth-of-type(1)",
+            "in_nav": true,
+            "visible": true
+          },
+          {
+            "text": "New post",
+            "href": "http://127.0.0.1:1282/posts/new/",
+            "rel": "",
+            "aria_label": "",
+            "css": "html > body > nav > a:nth-of-type(2)",
+            "in_nav": true,
+            "visible": true
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "http://127.0.0.1:1282/posts/",
+            "page": "http://127.0.0.1:1282/"
+          },
+          {
+            "kind": "link",
+            "ref": "http://127.0.0.1:1282/posts/new/",
+            "page": "http://127.0.0.1:1282/"
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "",
+      "content_type": "text/html",
+      "body_bytes": 237,
+      "redirects": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "unavailable": [
+        {
+          "field": "identity.lang",
+          "reason": "absent",
+          "detail": "no lang attribute"
+        },
+        {
+          "field": "identity.meta_description",
+          "reason": "absent",
+          "detail": "no meta description"
+        },
+        {
+          "field": "identity.canonical_url",
+          "reason": "absent",
+          "detail": "no link[rel=\"canonical\"]"
+        },
+        {
+          "field": "styles.media_queries",
+          "reason": "inaccessible",
+          "detail": "no same-origin stylesheet rules are readable (CSSOM may be blocked)"
+        }
+      ]
+    },
+    {
+      "requested_url": "http://127.0.0.1:1282/posts/",
+      "url": "http://127.0.0.1:1282/posts/",
+      "status": 200,
+      "depth": 1,
+      "discovered_on": "http://127.0.0.1:1282/",
+      "elapsed_seconds": 0.88,
+      "identity": {
+        "title": {
+          "value": "Posts | Signal Desk",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/posts/",
+              "page": "http://127.0.0.1:1282/posts/",
+              "excerpt": "Posts | Signal Desk"
+            }
+          ]
+        },
+        "lang": {
+          "value": "",
+          "basis": "unknown",
+          "note": "<html> has no lang attribute"
+        },
+        "meta_description": {
+          "value": "",
+          "basis": "unknown",
+          "note": "no meta description"
+        },
+        "canonical_url": {
+          "value": "",
+          "basis": "unknown",
+          "note": "no canonical link element"
+        },
+        "requested_url": {
+          "value": "http://127.0.0.1:1282/posts/",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/posts/",
+              "page": "http://127.0.0.1:1282/posts/"
+            }
+          ]
+        },
+        "final_url": {
+          "value": "http://127.0.0.1:1282/posts/",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/posts/",
+              "page": "http://127.0.0.1:1282/posts/"
+            }
+          ]
+        },
+        "status": {
+          "value": 200,
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/posts/",
+              "page": "http://127.0.0.1:1282/posts/",
+              "excerpt": "HTTP 200"
+            }
+          ]
+        },
+        "content_type": {
+          "value": "text/html",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "header",
+              "ref": "content-type: text/html",
+              "page": "http://127.0.0.1:1282/posts/"
+            }
+          ]
+        },
+        "viewport": {
+          "value": {
+            "width": 1280,
+            "height": 900
+          },
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "window.innerWidth/innerHeight",
+              "page": "http://127.0.0.1:1282/posts/"
+            }
+          ]
+        }
+      },
+      "structure": {
+        "landmarks": {
+          "value": {
+            "header": 0,
+            "nav": 1,
+            "main": 1,
+            "footer": 0,
+            "aside": 0,
+            "section": 0,
+            "article": 0,
+            "form": 0
+          },
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "selector",
+              "ref": "html > body > nav",
+              "page": "http://127.0.0.1:1282/posts/"
+            }
+          ]
+        },
+        "heading_outline": {
+          "count": 1,
+          "sampled": true,
+          "sample_cap": 40,
+          "h1_count": 1,
+          "levels": [
+            1
+          ],
+          "items": [
+            {
+              "level": 1,
+              "text": "Posts",
+              "css": "html > body > main > h1",
+              "in_nav": false
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "selector",
+              "ref": "html > body > main > h1",
+              "page": "http://127.0.0.1:1282/posts/",
+              "excerpt": "Posts"
+            }
+          ]
+        },
+        "sections": [
+          {
+            "index": 0,
+            "tag": "h1",
+            "css": "html > body > main > h1",
+            "heading": "",
+            "text_length": 5,
+            "link_count": 0,
+            "child_kinds": [],
+            "has_form": false,
+            "has_table": false,
+            "has_image": false,
+            "visible": true,
+            "role": {
+              "value": "content",
+              "basis": "inferred",
+              "confidence": 0.5,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > main > h1",
+                  "page": "http://127.0.0.1:1282/posts/"
+                }
+              ],
+              "note": "class/id/tag heuristic; not a semantic observation"
+            }
+          },
+          {
+            "index": 1,
+            "tag": "table",
+            "css": "html > body > main > table",
+            "heading": "",
+            "text_length": 41,
+            "link_count": 0,
+            "child_kinds": [
+              "thead",
+              "tbody"
+            ],
+            "has_form": false,
+            "has_table": false,
+            "has_image": false,
+            "visible": true,
+            "role": {
+              "value": "collection",
+              "basis": "inferred",
+              "confidence": 0.5,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > main > table",
+                  "page": "http://127.0.0.1:1282/posts/"
+                }
+              ],
+              "note": "class/id/tag heuristic; not a semantic observation"
+            }
+          }
+        ],
+        "section_container": {
+          "value": {
+            "css": "html > body > main",
+            "wrapper_descents": 0
+          },
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "selector",
+              "ref": "html > body > main",
+              "page": "http://127.0.0.1:1282/posts/"
+            }
+          ],
+          "note": "the element whose direct children were treated as page sections"
+        },
+        "nav_regions": [
+          {
+            "css": "html > body > nav",
+            "region": "nav",
+            "links": [
+              {
+                "text": "Posts",
+                "href": "http://127.0.0.1:1282/posts/",
+                "rel": "",
+                "aria_label": "",
+                "css": "html > body > nav > a:nth-of-type(1)",
+                "in_nav": true,
+                "visible": true
+              },
+              {
+                "text": "New post",
+                "href": "http://127.0.0.1:1282/posts/new/",
+                "rel": "",
+                "aria_label": "",
+                "css": "html > body > nav > a:nth-of-type(2)",
+                "in_nav": true,
+                "visible": true
+              }
+            ]
+          }
+        ],
+        "dom": {
+          "element_count": 18,
+          "script_count": 0,
+          "body_text_length": 62,
+          "main_present": true,
+          "mount_point": "",
+          "noscript_text": "",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/posts/",
+              "page": "http://127.0.0.1:1282/posts/",
+              "excerpt": "62 characters of rendered body text"
+            }
+          ]
+        },
+        "rendering": {
+          "value": "server_rendered",
+          "basis": "inferred",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/posts/",
+              "page": "http://127.0.0.1:1282/posts/",
+              "excerpt": "62 characters of rendered body text"
+            }
+          ],
+          "note": "classification from rendered text volume only"
+        }
+      },
+      "forms": [],
+      "controls": {
+        "buttons": 0,
+        "inputs": 0,
+        "selects": 0,
+        "textareas": 0,
+        "details": 0,
+        "aria_expanded": 0,
+        "aria_controls": 0,
+        "contenteditable": 0,
+        "hash_anchors": 0,
+        "dialog_like": 0
+      },
+      "tables": [
+        {
+          "index": 0,
+          "css": "html > body > main > table",
+          "caption": "",
+          "columns": [
+            "Title",
+            "Status"
+          ],
+          "row_count": 2,
+          "has_thead": true,
+          "sample_row": [
+            "Ship the release notes",
+            "draft"
+          ],
+          "has_links": false,
+          "evidence": [
+            {
+              "kind": "selector",
+              "ref": "html > body > main > table",
+              "page": "http://127.0.0.1:1282/posts/"
+            }
+          ]
+        }
+      ],
+      "lists": [],
+      "assets": {
+        "image_count": 0,
+        "images": [],
+        "images_without_alt": 0,
+        "stylesheets": [],
+        "icons": [],
+        "background_images": [],
+        "font_faces": [],
+        "svg_count": 0,
+        "mirrored": false,
+        "note": "references only: Phase 2 discovers assets and never downloads them"
+      },
+      "styles": {
+        "palette": [
+          {
+            "value": "rgb(0, 0, 0)",
+            "uses": 9
+          },
+          {
+            "value": "rgb(0, 0, 238)",
+            "uses": 2
+          }
+        ],
+        "typography": [
+          {
+            "value": "\"Times New Roman\"",
+            "uses": 11
+          }
+        ],
+        "font_sizes": [
+          {
+            "value": "16px",
+            "uses": 10
+          },
+          {
+            "value": "32px",
+            "uses": 1
+          }
+        ],
+        "radii": [],
+        "media_queries": [],
+        "samples": {
+          "body": {
+            "css": "html > body",
+            "text": "Posts New post Posts Title Status Ship the release notes dra",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "8px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 144
+          },
+          "h1": {
+            "css": "html > body > main > h1",
+            "text": "Posts",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "32px",
+            "font_weight": "700",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "21.44px 0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 37
+          },
+          "a": {
+            "css": "html > body > nav > a:nth-of-type(1)",
+            "text": "Posts",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "inline",
+            "padding": "0px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 34,
+            "height": 17
+          },
+          "nav": {
+            "css": "html > body > nav",
+            "text": "Posts New post",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 18
+          },
+          "main": {
+            "css": "html > body > main",
+            "text": "Posts Title Status Ship the release notes draft",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 104
+          },
+          "table": {
+            "css": "html > body > main > table",
+            "text": "Title Status Ship the release notes draft",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "table",
+            "padding": "0px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 192,
+            "height": 46
+          },
+          "th": {
+            "css": "html > body > main > table > thead > tr > th:nth-of-type(1)",
+            "text": "Title",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "700",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "table-cell",
+            "padding": "1px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "center",
+            "width": 141,
+            "height": 20
+          }
+        },
+        "palette_fact": {
+          "value": [
+            "rgb(0, 0, 0)",
+            "rgb(0, 0, 238)"
+          ],
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "color/background-color used 9 times: rgb(0, 0, 0)",
+              "page": "http://127.0.0.1:1282/posts/"
+            },
+            {
+              "kind": "computed-style",
+              "ref": "color/background-color used 2 times: rgb(0, 0, 238)",
+              "page": "http://127.0.0.1:1282/posts/"
+            }
+          ]
+        },
+        "typography_fact": {
+          "value": [
+            "\"Times New Roman\""
+          ],
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "font-family used 11 times: \"Times New Roman\"",
+              "page": "http://127.0.0.1:1282/posts/"
+            }
+          ]
+        }
+      },
+      "interactions": {
+        "counts": {
+          "buttons": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 0,
+          "aria_controls": 0,
+          "contenteditable": 0,
+          "hash_anchors": 0,
+          "dialog_like": 0
+        },
+        "candidates": [],
+        "note": "controls are counted, not exercised: Phase 2 never clicks, submits or navigates"
+      },
+      "links": {
+        "total": 2,
+        "internal": 2,
+        "external_hosts": [],
+        "samples": [
+          {
+            "text": "Posts",
+            "href": "http://127.0.0.1:1282/posts/",
+            "rel": "",
+            "aria_label": "",
+            "css": "html > body > nav > a:nth-of-type(1)",
+            "in_nav": true,
+            "visible": true
+          },
+          {
+            "text": "New post",
+            "href": "http://127.0.0.1:1282/posts/new/",
+            "rel": "",
+            "aria_label": "",
+            "css": "html > body > nav > a:nth-of-type(2)",
+            "in_nav": true,
+            "visible": true
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "http://127.0.0.1:1282/posts/",
+            "page": "http://127.0.0.1:1282/posts/"
+          },
+          {
+            "kind": "link",
+            "ref": "http://127.0.0.1:1282/posts/new/",
+            "page": "http://127.0.0.1:1282/posts/"
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "",
+      "content_type": "text/html",
+      "body_bytes": 343,
+      "redirects": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "unavailable": [
+        {
+          "field": "identity.lang",
+          "reason": "absent",
+          "detail": "no lang attribute"
+        },
+        {
+          "field": "identity.meta_description",
+          "reason": "absent",
+          "detail": "no meta description"
+        },
+        {
+          "field": "identity.canonical_url",
+          "reason": "absent",
+          "detail": "no link[rel=\"canonical\"]"
+        },
+        {
+          "field": "styles.media_queries",
+          "reason": "inaccessible",
+          "detail": "no same-origin stylesheet rules are readable (CSSOM may be blocked)"
+        }
+      ]
+    },
+    {
+      "requested_url": "http://127.0.0.1:1282/posts/new/",
+      "url": "http://127.0.0.1:1282/posts/new/",
+      "status": 200,
+      "depth": 1,
+      "discovered_on": "http://127.0.0.1:1282/",
+      "elapsed_seconds": 0.91,
+      "identity": {
+        "title": {
+          "value": "New post | Signal Desk",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/posts/new/",
+              "page": "http://127.0.0.1:1282/posts/new/",
+              "excerpt": "New post | Signal Desk"
+            }
+          ]
+        },
+        "lang": {
+          "value": "",
+          "basis": "unknown",
+          "note": "<html> has no lang attribute"
+        },
+        "meta_description": {
+          "value": "",
+          "basis": "unknown",
+          "note": "no meta description"
+        },
+        "canonical_url": {
+          "value": "",
+          "basis": "unknown",
+          "note": "no canonical link element"
+        },
+        "requested_url": {
+          "value": "http://127.0.0.1:1282/posts/new/",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/posts/new/",
+              "page": "http://127.0.0.1:1282/posts/new/"
+            }
+          ]
+        },
+        "final_url": {
+          "value": "http://127.0.0.1:1282/posts/new/",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/posts/new/",
+              "page": "http://127.0.0.1:1282/posts/new/"
+            }
+          ]
+        },
+        "status": {
+          "value": 200,
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/posts/new/",
+              "page": "http://127.0.0.1:1282/posts/new/",
+              "excerpt": "HTTP 200"
+            }
+          ]
+        },
+        "content_type": {
+          "value": "text/html",
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "header",
+              "ref": "content-type: text/html",
+              "page": "http://127.0.0.1:1282/posts/new/"
+            }
+          ]
+        },
+        "viewport": {
+          "value": {
+            "width": 1280,
+            "height": 900
+          },
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "window.innerWidth/innerHeight",
+              "page": "http://127.0.0.1:1282/posts/new/"
+            }
+          ]
+        }
+      },
+      "structure": {
+        "landmarks": {
+          "value": {
+            "header": 0,
+            "nav": 1,
+            "main": 1,
+            "footer": 0,
+            "aside": 0,
+            "section": 0,
+            "article": 0,
+            "form": 1
+          },
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "selector",
+              "ref": "html > body > nav",
+              "page": "http://127.0.0.1:1282/posts/new/"
+            }
+          ]
+        },
+        "heading_outline": {
+          "count": 1,
+          "sampled": true,
+          "sample_cap": 40,
+          "h1_count": 1,
+          "levels": [
+            1
+          ],
+          "items": [
+            {
+              "level": 1,
+              "text": "New post",
+              "css": "html > body > main > h1",
+              "in_nav": false
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "selector",
+              "ref": "html > body > main > h1",
+              "page": "http://127.0.0.1:1282/posts/new/",
+              "excerpt": "New post"
+            }
+          ]
+        },
+        "sections": [
+          {
+            "index": 0,
+            "tag": "h1",
+            "css": "html > body > main > h1",
+            "heading": "",
+            "text_length": 8,
+            "link_count": 0,
+            "child_kinds": [],
+            "has_form": false,
+            "has_table": false,
+            "has_image": false,
+            "visible": true,
+            "role": {
+              "value": "content",
+              "basis": "inferred",
+              "confidence": 0.5,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > main > h1",
+                  "page": "http://127.0.0.1:1282/posts/new/"
+                }
+              ],
+              "note": "class/id/tag heuristic; not a semantic observation"
+            }
+          },
+          {
+            "index": 1,
+            "tag": "form",
+            "css": "html > body > main > form",
+            "heading": "",
+            "text_length": 11,
+            "link_count": 0,
+            "child_kinds": [
+              "input",
+              "button"
+            ],
+            "has_form": false,
+            "has_table": false,
+            "has_image": false,
+            "visible": true,
+            "role": {
+              "value": "form",
+              "basis": "inferred",
+              "confidence": 0.5,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > main > form",
+                  "page": "http://127.0.0.1:1282/posts/new/"
+                }
+              ],
+              "note": "class/id/tag heuristic; not a semantic observation"
+            }
+          }
+        ],
+        "section_container": {
+          "value": {
+            "css": "html > body > main",
+            "wrapper_descents": 0
+          },
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "selector",
+              "ref": "html > body > main",
+              "page": "http://127.0.0.1:1282/posts/new/"
+            }
+          ],
+          "note": "the element whose direct children were treated as page sections"
+        },
+        "nav_regions": [
+          {
+            "css": "html > body > nav",
+            "region": "nav",
+            "links": [
+              {
+                "text": "Posts",
+                "href": "http://127.0.0.1:1282/posts/",
+                "rel": "",
+                "aria_label": "",
+                "css": "html > body > nav > a:nth-of-type(1)",
+                "in_nav": true,
+                "visible": true
+              },
+              {
+                "text": "New post",
+                "href": "http://127.0.0.1:1282/posts/new/",
+                "rel": "",
+                "aria_label": "",
+                "css": "html > body > nav > a:nth-of-type(2)",
+                "in_nav": true,
+                "visible": true
+              }
+            ]
+          }
+        ],
+        "dom": {
+          "element_count": 13,
+          "script_count": 0,
+          "body_text_length": 35,
+          "main_present": true,
+          "mount_point": "",
+          "noscript_text": "",
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/posts/new/",
+              "page": "http://127.0.0.1:1282/posts/new/",
+              "excerpt": "35 characters of rendered body text"
+            }
+          ]
+        },
+        "rendering": {
+          "value": "server_rendered",
+          "basis": "inferred",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "kind": "page",
+              "ref": "http://127.0.0.1:1282/posts/new/",
+              "page": "http://127.0.0.1:1282/posts/new/",
+              "excerpt": "35 characters of rendered body text"
+            }
+          ],
+          "note": "classification from rendered text volume only"
+        }
+      },
+      "forms": [
+        {
+          "index": 0,
+          "css": "html > body > main > form",
+          "id": "",
+          "name": "",
+          "action": "http://127.0.0.1:1282/api/posts/",
+          "action_raw": "/api/posts/",
+          "method": "POST",
+          "enctype": "",
+          "controls": [
+            {
+              "tag": "input",
+              "type": "text",
+              "name": "title",
+              "id": "",
+              "label": "",
+              "required": true,
+              "disabled": false,
+              "readonly": false,
+              "placeholder": "",
+              "autocomplete": "",
+              "pattern": "",
+              "min": "",
+              "max": "",
+              "minlength": "",
+              "maxlength": "",
+              "multiple": false,
+              "checked": false,
+              "css": "html > body > main > form > input:nth-of-type(1)"
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "name": "body",
+              "id": "",
+              "label": "",
+              "required": false,
+              "disabled": false,
+              "readonly": false,
+              "placeholder": "",
+              "autocomplete": "",
+              "pattern": "",
+              "min": "",
+              "max": "",
+              "minlength": "",
+              "maxlength": "",
+              "multiple": false,
+              "checked": false,
+              "css": "html > body > main > form > input:nth-of-type(2)"
+            },
+            {
+              "tag": "button",
+              "type": "submit",
+              "name": "",
+              "id": "",
+              "label": "",
+              "required": false,
+              "disabled": false,
+              "readonly": false,
+              "placeholder": "",
+              "autocomplete": "",
+              "pattern": "",
+              "min": "",
+              "max": "",
+              "minlength": "",
+              "maxlength": "",
+              "multiple": false,
+              "checked": false,
+              "css": "html > body > main > form > button",
+              "button_label": "Create post"
+            }
+          ],
+          "control_count": 3,
+          "required_count": 1,
+          "labelled_count": 0,
+          "submit_label": "Create post",
+          "evidence": [
+            {
+              "kind": "form",
+              "ref": "html > body > main > form",
+              "page": "http://127.0.0.1:1282/posts/new/",
+              "excerpt": "http://127.0.0.1:1282/api/posts/"
+            }
+          ]
+        }
+      ],
+      "controls": {
+        "buttons": 1,
+        "inputs": 2,
+        "selects": 0,
+        "textareas": 0,
+        "details": 0,
+        "aria_expanded": 0,
+        "aria_controls": 0,
+        "contenteditable": 0,
+        "hash_anchors": 0,
+        "dialog_like": 0
+      },
+      "tables": [],
+      "lists": [],
+      "assets": {
+        "image_count": 0,
+        "images": [],
+        "images_without_alt": 0,
+        "stylesheets": [],
+        "icons": [],
+        "background_images": [],
+        "font_faces": [],
+        "svg_count": 0,
+        "mirrored": false,
+        "note": "references only: Phase 2 discovers assets and never downloads them"
+      },
+      "styles": {
+        "palette": [
+          {
+            "value": "rgb(0, 0, 0)",
+            "uses": 8
+          },
+          {
+            "value": "rgb(0, 0, 238)",
+            "uses": 2
+          },
+          {
+            "value": "rgb(255, 255, 255)",
+            "uses": 2
+          },
+          {
+            "value": "rgb(240, 240, 240)",
+            "uses": 1
+          }
+        ],
+        "typography": [
+          {
+            "value": "\"Times New Roman\"",
+            "uses": 7
+          },
+          {
+            "value": "Arial",
+            "uses": 3
+          }
+        ],
+        "font_sizes": [
+          {
+            "value": "16px",
+            "uses": 6
+          },
+          {
+            "value": "13.3333px",
+            "uses": 3
+          },
+          {
+            "value": "32px",
+            "uses": 1
+          }
+        ],
+        "radii": [],
+        "media_queries": [],
+        "samples": {
+          "body": {
+            "css": "html > body",
+            "text": "Posts New post New post Create post",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "8px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 119
+          },
+          "h1": {
+            "css": "html > body > main > h1",
+            "text": "New post",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "32px",
+            "font_weight": "700",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "21.44px 0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 37
+          },
+          "a": {
+            "css": "html > body > nav > a:nth-of-type(1)",
+            "text": "Posts",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "inline",
+            "padding": "0px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 34,
+            "height": 17
+          },
+          "button": {
+            "css": "html > body > main > form > button",
+            "text": "Create post",
+            "font_family": "Arial",
+            "font_size": "13.3333px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgb(240, 240, 240)",
+            "border_radius": "0px",
+            "display": "inline-block",
+            "padding": "1px 6px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "center",
+            "width": 85,
+            "height": 21
+          },
+          "input": {
+            "css": "html > body > main > form > input:nth-of-type(1)",
+            "text": "",
+            "font_family": "Arial",
+            "font_size": "13.3333px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgb(255, 255, 255)",
+            "border_radius": "0px",
+            "display": "inline-block",
+            "padding": "1px 2px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 177,
+            "height": 21
+          },
+          "nav": {
+            "css": "html > body > nav",
+            "text": "Posts New post",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 18
+          },
+          "main": {
+            "css": "html > body > main",
+            "text": "New post Create post",
+            "font_family": "\"Times New Roman\"",
+            "font_size": "16px",
+            "font_weight": "400",
+            "line_height": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background_color": "rgba(0, 0, 0, 0)",
+            "border_radius": "0px",
+            "display": "block",
+            "padding": "0px",
+            "margin": "0px",
+            "max_width": "none",
+            "letter_spacing": "normal",
+            "text_align": "start",
+            "width": 1264,
+            "height": 79
+          }
+        },
+        "palette_fact": {
+          "value": [
+            "rgb(0, 0, 0)",
+            "rgb(0, 0, 238)",
+            "rgb(255, 255, 255)",
+            "rgb(240, 240, 240)"
+          ],
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "color/background-color used 8 times: rgb(0, 0, 0)",
+              "page": "http://127.0.0.1:1282/posts/new/"
+            },
+            {
+              "kind": "computed-style",
+              "ref": "color/background-color used 2 times: rgb(0, 0, 238)",
+              "page": "http://127.0.0.1:1282/posts/new/"
+            },
+            {
+              "kind": "computed-style",
+              "ref": "color/background-color used 2 times: rgb(255, 255, 255)",
+              "page": "http://127.0.0.1:1282/posts/new/"
+            },
+            {
+              "kind": "computed-style",
+              "ref": "color/background-color used 1 times: rgb(240, 240, 240)",
+              "page": "http://127.0.0.1:1282/posts/new/"
+            }
+          ]
+        },
+        "typography_fact": {
+          "value": [
+            "\"Times New Roman\"",
+            "Arial"
+          ],
+          "basis": "observed",
+          "evidence": [
+            {
+              "kind": "computed-style",
+              "ref": "font-family used 7 times: \"Times New Roman\"",
+              "page": "http://127.0.0.1:1282/posts/new/"
+            },
+            {
+              "kind": "computed-style",
+              "ref": "font-family used 3 times: Arial",
+              "page": "http://127.0.0.1:1282/posts/new/"
+            }
+          ]
+        }
+      },
+      "interactions": {
+        "counts": {
+          "buttons": 1,
+          "inputs": 2,
+          "selects": 0,
+          "textareas": 0,
+          "details": 0,
+          "aria_expanded": 0,
+          "aria_controls": 0,
+          "contenteditable": 0,
+          "hash_anchors": 0,
+          "dialog_like": 0
+        },
+        "candidates": [
+          {
+            "kind": "button",
+            "label": "Create post",
+            "css": "html > body > main > form > button",
+            "visible": true,
+            "effect": {
+              "value": "unknown",
+              "basis": "inferred",
+              "confidence": 0.4,
+              "evidence": [
+                {
+                  "kind": "selector",
+                  "ref": "html > body > main > form > button",
+                  "page": "http://127.0.0.1:1282/posts/new/",
+                  "excerpt": "Create post"
+                }
+              ],
+              "note": "inferred from label/attributes; the control was not activated"
+            }
+          }
+        ],
+        "note": "controls are counted, not exercised: Phase 2 never clicks, submits or navigates"
+      },
+      "links": {
+        "total": 2,
+        "internal": 2,
+        "external_hosts": [],
+        "samples": [
+          {
+            "text": "Posts",
+            "href": "http://127.0.0.1:1282/posts/",
+            "rel": "",
+            "aria_label": "",
+            "css": "html > body > nav > a:nth-of-type(1)",
+            "in_nav": true,
+            "visible": true
+          },
+          {
+            "text": "New post",
+            "href": "http://127.0.0.1:1282/posts/new/",
+            "rel": "",
+            "aria_label": "",
+            "css": "html > body > nav > a:nth-of-type(2)",
+            "in_nav": true,
+            "visible": true
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "link",
+            "ref": "http://127.0.0.1:1282/posts/",
+            "page": "http://127.0.0.1:1282/posts/new/"
+          },
+          {
+            "kind": "link",
+            "ref": "http://127.0.0.1:1282/posts/new/",
+            "page": "http://127.0.0.1:1282/posts/new/"
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "scroll_width": 1280,
+          "client_width": 1280,
+          "overflow": false,
+          "basis": "observed"
+        }
+      ],
+      "screenshot": "",
+      "content_type": "text/html",
+      "body_bytes": 353,
+      "redirects": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "unavailable": [
+        {
+          "field": "identity.lang",
+          "reason": "absent",
+          "detail": "no lang attribute"
+        },
+        {
+          "field": "identity.meta_description",
+          "reason": "absent",
+          "detail": "no meta description"
+        },
+        {
+          "field": "identity.canonical_url",
+          "reason": "absent",
+          "detail": "no link[rel=\"canonical\"]"
+        },
+        {
+          "field": "styles.media_queries",
+          "reason": "inaccessible",
+          "detail": "no same-origin stylesheet rules are readable (CSSOM may be blocked)"
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "blocked_requests": [],
+  "rebinds": [],
+  "errors": []
+}

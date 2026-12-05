@@ -1,0 +1,1470 @@
+{
+  "brief_version": "website-inspired/1.0",
+  "brief_id": "22650b00ece61a0c",
+  "seed": 119606229012088,
+  "source": {
+    "plan_id": "wplan-ec4acf365328",
+    "plan_version": "1.0",
+    "reconstruction_id": "rec-2ed55e8683ac",
+    "url": "https://example.test/"
+  },
+  "category": {
+    "value": "ecommerce",
+    "label": "storefront",
+    "basis": "inferred",
+    "confidence": 0.82,
+    "explanation": "Pages list uniform items and the interface offers a basket, a category refinement or a price, so the reference behaves like a storefront.",
+    "signals": [
+      {
+        "signal": "storefront routes",
+        "weight": 2,
+        "matched": "Shop",
+        "basis": "observed"
+      },
+      {
+        "signal": "most pages carry a long uniform listing",
+        "weight": 2,
+        "matched": "row counts [40]",
+        "basis": "observed"
+      }
+    ],
+    "scores": {
+      "documentation": 0,
+      "ecommerce": 4,
+      "editorial": 0,
+      "marketing": 0
+    },
+    "alternatives": [],
+    "note": ""
+  },
+  "brand": {
+    "name": "The Lantern Shelf",
+    "tagline": "A small shop with a long reading list.",
+    "voice": "friendly, literary",
+    "description": "A curated bookshop run by two readers and a very opinionated shelving system.",
+    "monogram": "LS",
+    "basis": "new",
+    "monogram_source": "generated from the new brand's initials"
+  },
+  "design": {
+    "palette": {
+      "ink": "#1e1b3c",
+      "muted": "#716f85",
+      "surface": "#f8f7fd",
+      "raised": "#fcfbfe",
+      "sunken": "#ece9fa",
+      "accent": "#5333cc",
+      "accent_text": "#5333cc",
+      "accent_soft": "rgba(83, 51, 204, 0.12)",
+      "on_accent": "#ffffff",
+      "border": "rgba(91, 89, 114, 0.28)",
+      "success": "#157347",
+      "danger": "#a02828",
+      "warning": "#8c5c0a"
+    },
+    "radii": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "14px",
+      "pill": "999px"
+    },
+    "typography": {
+      "body": "Inter, \"Segoe UI\", system-ui, -apple-system, Helvetica, Arial, sans-serif",
+      "display": "Inter, \"Segoe UI\", system-ui, -apple-system, Helvetica, Arial, sans-serif",
+      "sizes": {
+        "xs": "11px",
+        "sm": "12.8px",
+        "md": "16px",
+        "lg": "20px",
+        "xl": "25px",
+        "2xl": "31.2px",
+        "3xl": "39.1px"
+      }
+    },
+    "space": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "40px",
+      "2xl": "64px"
+    },
+    "layout": {
+      "measure": "76rem",
+      "reading": "68ch",
+      "breakpoints": {
+        "mobile": 640,
+        "tablet": 960
+      }
+    },
+    "decisions": [
+      {
+        "area": "colour",
+        "decision": "New brand accent at hue 253° (#5333cc), shifted 26° from the reference's emphasis colour.",
+        "inspired_by": "reference accent colour",
+        "why": "Keeps the reference's colour temperature while giving the new site its own identity."
+      },
+      {
+        "area": "colour",
+        "decision": "Neutral surfaces and ink are re-derived from the new accent, not copied from the reference.",
+        "inspired_by": "reference surface colour",
+        "why": "The reference's measured pairs included white-on-white text; every pair used here is contrast checked."
+      },
+      {
+        "area": "typography",
+        "decision": "Modular type scale from a 16px body size at a 1.25 ratio, with a variable display size.",
+        "inspired_by": "reference type scale",
+        "why": "Reproduces the reference's reading comfort without reusing its font stack or sizes verbatim."
+      },
+      {
+        "area": "shape",
+        "decision": "8px corner radius, derived from the reference's corner samples.",
+        "inspired_by": "1 measured radius value(s)",
+        "why": "Keeps the reference's softness while standardising it to a usable scale."
+      }
+    ],
+    "contrast": {
+      "ink_on_surface": 15.43,
+      "muted_on_surface": 4.57,
+      "on_accent_on_accent": 7.74,
+      "accent_text_on_surface": 7.27,
+      "accent_fill_is_decorative": true
+    }
+  },
+  "site": {
+    "title": "The Lantern Shelf — A small shop with a long reading list.",
+    "language": "en",
+    "home_route": "/",
+    "nav": [
+      {
+        "label": "Home",
+        "route": "/"
+      },
+      {
+        "label": "Catalogue",
+        "route": "/catalogue/"
+      },
+      {
+        "label": "About",
+        "route": "/about/"
+      },
+      {
+        "label": "Contact",
+        "route": "/contact/"
+      }
+    ],
+    "docs_nav": [],
+    "pages": [
+      {
+        "id": "home",
+        "route": "/",
+        "nav_label": "Home",
+        "title": "The Lantern Shelf — A small shop with a long reading list.",
+        "summary": "A curated bookshop run by two readers and a very opinionated shelving system.",
+        "sections": [
+          {
+            "kind": "hero",
+            "eyebrow": "A small shop with a long reading list.",
+            "headline": "Nine books on the shelf. Each one read by us.",
+            "body": "The Lantern Shelf is a small bookshop with a deliberately short catalogue, hand-written notes and same-day posting from a room above the shop.",
+            "primary": {
+              "label": "Browse the shelves",
+              "route": "/catalogue/"
+            },
+            "secondary": {
+              "label": "How the shop works",
+              "route": "/about/"
+            },
+            "highlights": [
+              "Short catalogue",
+              "Hand-written notes",
+              "Posted same day"
+            ],
+            "lookbook": [
+              {
+                "id": "book-1",
+                "name": "Salt Roads of the North",
+                "motif": "book",
+                "route": "/catalogue/salt-roads-of-the-north/"
+              },
+              {
+                "id": "book-2",
+                "name": "A Quiet Kind of Evidence",
+                "motif": "book",
+                "route": "/catalogue/a-quiet-kind-of-evidence/"
+              },
+              {
+                "id": "book-3",
+                "name": "Bread, Salt, Patience",
+                "motif": "book",
+                "route": "/catalogue/bread-salt-patience/"
+              }
+            ]
+          },
+          {
+            "kind": "products",
+            "variant": "featured",
+            "title": "On the counter this week",
+            "intro": "Three titles we keep pressing on people.",
+            "search_label": "",
+            "filters": [],
+            "sort": false,
+            "cart": false,
+            "currency": "£",
+            "items": [
+              {
+                "id": "book-1",
+                "name": "Salt Roads of the North",
+                "author": "Peter Aldridge",
+                "maker": "Peter Aldridge",
+                "category": "Travel",
+                "price": 18.5,
+                "rating": 5,
+                "blurb": "Four hundred miles of coastline, walked slowly and reported honestly.",
+                "motif": "book",
+                "route": "/catalogue/salt-roads-of-the-north/"
+              },
+              {
+                "id": "book-2",
+                "name": "A Quiet Kind of Evidence",
+                "author": "Rosa Lindqvist",
+                "maker": "Rosa Lindqvist",
+                "category": "Mystery",
+                "price": 12.99,
+                "rating": 4,
+                "blurb": "A coroner's clerk notices a pattern nobody asked her to look for.",
+                "motif": "book",
+                "route": "/catalogue/a-quiet-kind-of-evidence/"
+              },
+              {
+                "id": "book-3",
+                "name": "Bread, Salt, Patience",
+                "author": "Nadia Haddad",
+                "maker": "Nadia Haddad",
+                "category": "Cooking",
+                "price": 26.0,
+                "rating": 5,
+                "blurb": "Ninety recipes built on three ingredients and a long afternoon.",
+                "motif": "book",
+                "route": "/catalogue/bread-salt-patience/"
+              }
+            ]
+          },
+          {
+            "kind": "steps",
+            "title": "How ordering works",
+            "items": [
+              {
+                "title": "Read, then tell us",
+                "body": "A postcard arrives with every order. Send it back with what you thought."
+              },
+              {
+                "title": "Pick a shelf",
+                "body": "Browse by mood or by category; every title has a note from the shop."
+              },
+              {
+                "title": "Order in two clicks",
+                "body": "No account required. Add to the bag and check out as a guest."
+              }
+            ]
+          },
+          {
+            "kind": "quotes",
+            "title": "What people say",
+            "disclaimer": "Sample content written for this demo site. Not real customer statements.",
+            "items": [
+              {
+                "quote": "I ordered on a Tuesday and it arrived with a note about the ending. Correct note.",
+                "attribution": "A regular customer"
+              },
+              {
+                "quote": "The shortlist is the whole point. I stop browsing and start reading.",
+                "attribution": "A reader in Leeds"
+              }
+            ]
+          },
+          {
+            "kind": "cta",
+            "headline": "Not sure what to read next?",
+            "body": "Tell us the last book you loved and we will send one suggestion, no list.",
+            "cta": {
+              "label": "Ask for a recommendation",
+              "route": "/contact/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "catalogue",
+        "route": "/catalogue/",
+        "nav_label": "Catalogue",
+        "title": "The shelves",
+        "summary": "Nine titles at a time, each chosen by somebody who read it.",
+        "sections": [
+          {
+            "kind": "products",
+            "variant": "catalogue",
+            "title": "Browse the shelf",
+            "intro": "Search, filter by shelf or sort by price. The bag keeps your place.",
+            "search_label": "Search titles and authors",
+            "filters": [
+              "Cooking",
+              "Design",
+              "Fiction",
+              "History",
+              "Mystery",
+              "Travel"
+            ],
+            "filter_label": "Shelf",
+            "sort": true,
+            "cart": true,
+            "currency": "£",
+            "item_noun": "titles",
+            "filter_all_label": "All shelves",
+            "items": [
+              {
+                "id": "book-1",
+                "name": "Salt Roads of the North",
+                "author": "Peter Aldridge",
+                "maker": "Peter Aldridge",
+                "category": "Travel",
+                "price": 18.5,
+                "rating": 5,
+                "blurb": "Four hundred miles of coastline, walked slowly and reported honestly.",
+                "motif": "book",
+                "route": "/catalogue/salt-roads-of-the-north/"
+              },
+              {
+                "id": "book-2",
+                "name": "A Quiet Kind of Evidence",
+                "author": "Rosa Lindqvist",
+                "maker": "Rosa Lindqvist",
+                "category": "Mystery",
+                "price": 12.99,
+                "rating": 4,
+                "blurb": "A coroner's clerk notices a pattern nobody asked her to look for.",
+                "motif": "book",
+                "route": "/catalogue/a-quiet-kind-of-evidence/"
+              },
+              {
+                "id": "book-3",
+                "name": "Bread, Salt, Patience",
+                "author": "Nadia Haddad",
+                "maker": "Nadia Haddad",
+                "category": "Cooking",
+                "price": 26.0,
+                "rating": 5,
+                "blurb": "Ninety recipes built on three ingredients and a long afternoon.",
+                "motif": "book",
+                "route": "/catalogue/bread-salt-patience/"
+              },
+              {
+                "id": "book-4",
+                "name": "Small Rooms, Good Light",
+                "author": "Ellis Moreau",
+                "maker": "Ellis Moreau",
+                "category": "Design",
+                "price": 32.0,
+                "rating": 4,
+                "blurb": "Twelve homes that prove square metres are not the point.",
+                "motif": "book",
+                "route": "/catalogue/small-rooms-good-light/"
+              },
+              {
+                "id": "book-5",
+                "name": "The Lighthouse Keeper's Almanac",
+                "author": "Callum Reeve",
+                "maker": "Callum Reeve",
+                "category": "History",
+                "price": 21.0,
+                "rating": 3,
+                "blurb": "A century of weather, ships and stubbornness, kept in one logbook.",
+                "motif": "book",
+                "route": "/catalogue/the-lighthouse-keeper-s-almanac/"
+              },
+              {
+                "id": "book-6",
+                "name": "Everything We Told the River",
+                "author": "June Park",
+                "maker": "June Park",
+                "category": "Fiction",
+                "price": 15.5,
+                "rating": 5,
+                "blurb": "Three siblings, one flooded valley and the letters they never sent.",
+                "motif": "book",
+                "route": "/catalogue/everything-we-told-the-river/"
+              },
+              {
+                "id": "book-7",
+                "name": "Field Notes on Walking",
+                "author": "Marta Ibarra",
+                "maker": "Marta Ibarra",
+                "category": "Travel",
+                "price": 13.5,
+                "rating": 4,
+                "blurb": "Essays on moving at three miles an hour.",
+                "motif": "book",
+                "route": "/catalogue/field-notes-on-walking/"
+              },
+              {
+                "id": "book-8",
+                "name": "The Understudy's Alibi",
+                "author": "Dominic Shaw",
+                "maker": "Dominic Shaw",
+                "category": "Mystery",
+                "price": 11.99,
+                "rating": 4,
+                "blurb": "Opening night, a missing lead and a stage manager who saw everything.",
+                "motif": "book",
+                "route": "/catalogue/the-understudy-s-alibi/"
+              },
+              {
+                "id": "book-9",
+                "name": "The Cartographer's Ledger",
+                "author": "Imogen Vale",
+                "maker": "Imogen Vale",
+                "category": "Fiction",
+                "price": 14.0,
+                "rating": 4,
+                "blurb": "A mapmaker records the roads that no longer exist, and one that should not.",
+                "motif": "book",
+                "route": "/catalogue/the-cartographer-s-ledger/"
+              }
+            ]
+          },
+          {
+            "kind": "faq",
+            "title": "Questions people actually ask",
+            "items": [
+              {
+                "question": "Can I return a book?",
+                "answer": "Yes, within thirty days, no form required. Tell us it was not for you and post it back."
+              },
+              {
+                "question": "Do you take orders by phone?",
+                "answer": "Yes, during shop hours. The number is on the contact page."
+              },
+              {
+                "question": "How long does delivery take?",
+                "answer": "Two to four working days in the country, five to nine elsewhere. Everything is posted by the shop."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "about",
+        "route": "/about/",
+        "nav_label": "About",
+        "title": "About the shop",
+        "summary": "Two readers, one room, a very long list.",
+        "sections": [
+          {
+            "kind": "split",
+            "title": "A shop with a short shelf and a long memory",
+            "body": "The Lantern Shelf opened with forty titles and a rule: nothing goes on the shelf unless one of us has read it. That rule has kept the catalogue small and the notes honest.",
+            "bullets": [
+              "Every title is read before it is listed.",
+              "Notes are written by the person who read it, and signed.",
+              "Orders are packed in paper and card, by us, the same day.",
+              "Returns take thirty days and no form."
+            ],
+            "aside": {
+              "title": "The shop today",
+              "body": "One room, two readers, a kettle and a shelf that gets rearranged most weeks."
+            }
+          },
+          {
+            "kind": "stats",
+            "items": [
+              {
+                "value": "9",
+                "label": "titles on the shelf"
+              },
+              {
+                "value": "2",
+                "label": "readers writing notes"
+              },
+              {
+                "value": "1",
+                "label": "room above the shop"
+              },
+              {
+                "value": "30",
+                "label": "days to return a book"
+              }
+            ]
+          },
+          {
+            "kind": "features",
+            "title": "What we do differently",
+            "intro": "Four habits that survive a busy week.",
+            "items": [
+              {
+                "title": "A shortlist, not an aisle",
+                "body": "Nine titles on the shelf at a time, each one read by somebody here."
+              },
+              {
+                "title": "Notes, not marketing copy",
+                "body": "Every book carries a hand-written line about who should read it."
+              },
+              {
+                "title": "Wrapped and posted by us",
+                "body": "Orders leave the shop the same day, in paper and card."
+              },
+              {
+                "title": "Returns without a form",
+                "body": "Tell us it was not for you and post it back within thirty days."
+              }
+            ]
+          },
+          {
+            "kind": "cta",
+            "headline": "Come and see the shelf",
+            "body": "We are open Tuesday to Saturday, and we answer the phone during shop hours.",
+            "cta": {
+              "label": "Find us",
+              "route": "/contact/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "contact",
+        "route": "/contact/",
+        "nav_label": "Contact",
+        "title": "Contact",
+        "summary": "Questions about an order, a title or a recommendation.",
+        "sections": [
+          {
+            "kind": "contact",
+            "title": "Send a message",
+            "body": "A person reads every message. We answer within two working days.",
+            "subjects": [
+              "An order",
+              "A title",
+              "A recommendation"
+            ],
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email address",
+                "type": "email",
+                "required": true
+              },
+              {
+                "name": "message",
+                "label": "Message",
+                "type": "textarea",
+                "required": true,
+                "min_length": 20
+              }
+            ],
+            "submit_label": "Send message",
+            "note": "This form validates in the browser and keeps your message on the page. No server is connected.",
+            "brand": "The Lantern Shelf"
+          },
+          {
+            "kind": "faq",
+            "title": "Questions people actually ask",
+            "items": [
+              {
+                "question": "How long does delivery take?",
+                "answer": "Two to four working days in the country, five to nine elsewhere. Everything is posted by the shop."
+              },
+              {
+                "question": "Can I return a book?",
+                "answer": "Yes, within thirty days, no form required. Tell us it was not for you and post it back."
+              },
+              {
+                "question": "Do you take orders by phone?",
+                "answer": "Yes, during shop hours. The number is on the contact page."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-salt-roads-of-the-north",
+        "route": "/catalogue/salt-roads-of-the-north/",
+        "nav": false,
+        "nav_label": "Salt Roads of the North",
+        "title": "Salt Roads of the North",
+        "summary": "Four hundred miles of coastline, walked slowly and reported honestly.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "book-1",
+              "name": "Salt Roads of the North",
+              "author": "Peter Aldridge",
+              "maker": "Peter Aldridge",
+              "category": "Travel",
+              "price": 18.5,
+              "rating": 5,
+              "blurb": "Four hundred miles of coastline, walked slowly and reported honestly.",
+              "motif": "book",
+              "route": "/catalogue/salt-roads-of-the-north/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "book-2",
+                "name": "A Quiet Kind of Evidence",
+                "author": "Rosa Lindqvist",
+                "maker": "Rosa Lindqvist",
+                "category": "Mystery",
+                "price": 12.99,
+                "rating": 4,
+                "blurb": "A coroner's clerk notices a pattern nobody asked her to look for.",
+                "motif": "book",
+                "route": "/catalogue/a-quiet-kind-of-evidence/"
+              },
+              {
+                "id": "book-3",
+                "name": "Bread, Salt, Patience",
+                "author": "Nadia Haddad",
+                "maker": "Nadia Haddad",
+                "category": "Cooking",
+                "price": 26.0,
+                "rating": 5,
+                "blurb": "Ninety recipes built on three ingredients and a long afternoon.",
+                "motif": "book",
+                "route": "/catalogue/bread-salt-patience/"
+              },
+              {
+                "id": "book-4",
+                "name": "Small Rooms, Good Light",
+                "author": "Ellis Moreau",
+                "maker": "Ellis Moreau",
+                "category": "Design",
+                "price": 32.0,
+                "rating": 4,
+                "blurb": "Twelve homes that prove square metres are not the point.",
+                "motif": "book",
+                "route": "/catalogue/small-rooms-good-light/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-a-quiet-kind-of-evidence",
+        "route": "/catalogue/a-quiet-kind-of-evidence/",
+        "nav": false,
+        "nav_label": "A Quiet Kind of Evidence",
+        "title": "A Quiet Kind of Evidence",
+        "summary": "A coroner's clerk notices a pattern nobody asked her to look for.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "book-2",
+              "name": "A Quiet Kind of Evidence",
+              "author": "Rosa Lindqvist",
+              "maker": "Rosa Lindqvist",
+              "category": "Mystery",
+              "price": 12.99,
+              "rating": 4,
+              "blurb": "A coroner's clerk notices a pattern nobody asked her to look for.",
+              "motif": "book",
+              "route": "/catalogue/a-quiet-kind-of-evidence/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "book-1",
+                "name": "Salt Roads of the North",
+                "author": "Peter Aldridge",
+                "maker": "Peter Aldridge",
+                "category": "Travel",
+                "price": 18.5,
+                "rating": 5,
+                "blurb": "Four hundred miles of coastline, walked slowly and reported honestly.",
+                "motif": "book",
+                "route": "/catalogue/salt-roads-of-the-north/"
+              },
+              {
+                "id": "book-3",
+                "name": "Bread, Salt, Patience",
+                "author": "Nadia Haddad",
+                "maker": "Nadia Haddad",
+                "category": "Cooking",
+                "price": 26.0,
+                "rating": 5,
+                "blurb": "Ninety recipes built on three ingredients and a long afternoon.",
+                "motif": "book",
+                "route": "/catalogue/bread-salt-patience/"
+              },
+              {
+                "id": "book-4",
+                "name": "Small Rooms, Good Light",
+                "author": "Ellis Moreau",
+                "maker": "Ellis Moreau",
+                "category": "Design",
+                "price": 32.0,
+                "rating": 4,
+                "blurb": "Twelve homes that prove square metres are not the point.",
+                "motif": "book",
+                "route": "/catalogue/small-rooms-good-light/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-bread-salt-patience",
+        "route": "/catalogue/bread-salt-patience/",
+        "nav": false,
+        "nav_label": "Bread, Salt, Patience",
+        "title": "Bread, Salt, Patience",
+        "summary": "Ninety recipes built on three ingredients and a long afternoon.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "book-3",
+              "name": "Bread, Salt, Patience",
+              "author": "Nadia Haddad",
+              "maker": "Nadia Haddad",
+              "category": "Cooking",
+              "price": 26.0,
+              "rating": 5,
+              "blurb": "Ninety recipes built on three ingredients and a long afternoon.",
+              "motif": "book",
+              "route": "/catalogue/bread-salt-patience/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "book-1",
+                "name": "Salt Roads of the North",
+                "author": "Peter Aldridge",
+                "maker": "Peter Aldridge",
+                "category": "Travel",
+                "price": 18.5,
+                "rating": 5,
+                "blurb": "Four hundred miles of coastline, walked slowly and reported honestly.",
+                "motif": "book",
+                "route": "/catalogue/salt-roads-of-the-north/"
+              },
+              {
+                "id": "book-2",
+                "name": "A Quiet Kind of Evidence",
+                "author": "Rosa Lindqvist",
+                "maker": "Rosa Lindqvist",
+                "category": "Mystery",
+                "price": 12.99,
+                "rating": 4,
+                "blurb": "A coroner's clerk notices a pattern nobody asked her to look for.",
+                "motif": "book",
+                "route": "/catalogue/a-quiet-kind-of-evidence/"
+              },
+              {
+                "id": "book-4",
+                "name": "Small Rooms, Good Light",
+                "author": "Ellis Moreau",
+                "maker": "Ellis Moreau",
+                "category": "Design",
+                "price": 32.0,
+                "rating": 4,
+                "blurb": "Twelve homes that prove square metres are not the point.",
+                "motif": "book",
+                "route": "/catalogue/small-rooms-good-light/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-small-rooms-good-light",
+        "route": "/catalogue/small-rooms-good-light/",
+        "nav": false,
+        "nav_label": "Small Rooms, Good Light",
+        "title": "Small Rooms, Good Light",
+        "summary": "Twelve homes that prove square metres are not the point.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "book-4",
+              "name": "Small Rooms, Good Light",
+              "author": "Ellis Moreau",
+              "maker": "Ellis Moreau",
+              "category": "Design",
+              "price": 32.0,
+              "rating": 4,
+              "blurb": "Twelve homes that prove square metres are not the point.",
+              "motif": "book",
+              "route": "/catalogue/small-rooms-good-light/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "book-1",
+                "name": "Salt Roads of the North",
+                "author": "Peter Aldridge",
+                "maker": "Peter Aldridge",
+                "category": "Travel",
+                "price": 18.5,
+                "rating": 5,
+                "blurb": "Four hundred miles of coastline, walked slowly and reported honestly.",
+                "motif": "book",
+                "route": "/catalogue/salt-roads-of-the-north/"
+              },
+              {
+                "id": "book-2",
+                "name": "A Quiet Kind of Evidence",
+                "author": "Rosa Lindqvist",
+                "maker": "Rosa Lindqvist",
+                "category": "Mystery",
+                "price": 12.99,
+                "rating": 4,
+                "blurb": "A coroner's clerk notices a pattern nobody asked her to look for.",
+                "motif": "book",
+                "route": "/catalogue/a-quiet-kind-of-evidence/"
+              },
+              {
+                "id": "book-3",
+                "name": "Bread, Salt, Patience",
+                "author": "Nadia Haddad",
+                "maker": "Nadia Haddad",
+                "category": "Cooking",
+                "price": 26.0,
+                "rating": 5,
+                "blurb": "Ninety recipes built on three ingredients and a long afternoon.",
+                "motif": "book",
+                "route": "/catalogue/bread-salt-patience/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-the-lighthouse-keeper-s-almanac",
+        "route": "/catalogue/the-lighthouse-keeper-s-almanac/",
+        "nav": false,
+        "nav_label": "The Lighthouse Keeper's Almanac",
+        "title": "The Lighthouse Keeper's Almanac",
+        "summary": "A century of weather, ships and stubbornness, kept in one logbook.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "book-5",
+              "name": "The Lighthouse Keeper's Almanac",
+              "author": "Callum Reeve",
+              "maker": "Callum Reeve",
+              "category": "History",
+              "price": 21.0,
+              "rating": 3,
+              "blurb": "A century of weather, ships and stubbornness, kept in one logbook.",
+              "motif": "book",
+              "route": "/catalogue/the-lighthouse-keeper-s-almanac/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "book-1",
+                "name": "Salt Roads of the North",
+                "author": "Peter Aldridge",
+                "maker": "Peter Aldridge",
+                "category": "Travel",
+                "price": 18.5,
+                "rating": 5,
+                "blurb": "Four hundred miles of coastline, walked slowly and reported honestly.",
+                "motif": "book",
+                "route": "/catalogue/salt-roads-of-the-north/"
+              },
+              {
+                "id": "book-2",
+                "name": "A Quiet Kind of Evidence",
+                "author": "Rosa Lindqvist",
+                "maker": "Rosa Lindqvist",
+                "category": "Mystery",
+                "price": 12.99,
+                "rating": 4,
+                "blurb": "A coroner's clerk notices a pattern nobody asked her to look for.",
+                "motif": "book",
+                "route": "/catalogue/a-quiet-kind-of-evidence/"
+              },
+              {
+                "id": "book-3",
+                "name": "Bread, Salt, Patience",
+                "author": "Nadia Haddad",
+                "maker": "Nadia Haddad",
+                "category": "Cooking",
+                "price": 26.0,
+                "rating": 5,
+                "blurb": "Ninety recipes built on three ingredients and a long afternoon.",
+                "motif": "book",
+                "route": "/catalogue/bread-salt-patience/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-everything-we-told-the-river",
+        "route": "/catalogue/everything-we-told-the-river/",
+        "nav": false,
+        "nav_label": "Everything We Told the River",
+        "title": "Everything We Told the River",
+        "summary": "Three siblings, one flooded valley and the letters they never sent.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "book-6",
+              "name": "Everything We Told the River",
+              "author": "June Park",
+              "maker": "June Park",
+              "category": "Fiction",
+              "price": 15.5,
+              "rating": 5,
+              "blurb": "Three siblings, one flooded valley and the letters they never sent.",
+              "motif": "book",
+              "route": "/catalogue/everything-we-told-the-river/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "book-1",
+                "name": "Salt Roads of the North",
+                "author": "Peter Aldridge",
+                "maker": "Peter Aldridge",
+                "category": "Travel",
+                "price": 18.5,
+                "rating": 5,
+                "blurb": "Four hundred miles of coastline, walked slowly and reported honestly.",
+                "motif": "book",
+                "route": "/catalogue/salt-roads-of-the-north/"
+              },
+              {
+                "id": "book-2",
+                "name": "A Quiet Kind of Evidence",
+                "author": "Rosa Lindqvist",
+                "maker": "Rosa Lindqvist",
+                "category": "Mystery",
+                "price": 12.99,
+                "rating": 4,
+                "blurb": "A coroner's clerk notices a pattern nobody asked her to look for.",
+                "motif": "book",
+                "route": "/catalogue/a-quiet-kind-of-evidence/"
+              },
+              {
+                "id": "book-3",
+                "name": "Bread, Salt, Patience",
+                "author": "Nadia Haddad",
+                "maker": "Nadia Haddad",
+                "category": "Cooking",
+                "price": 26.0,
+                "rating": 5,
+                "blurb": "Ninety recipes built on three ingredients and a long afternoon.",
+                "motif": "book",
+                "route": "/catalogue/bread-salt-patience/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-field-notes-on-walking",
+        "route": "/catalogue/field-notes-on-walking/",
+        "nav": false,
+        "nav_label": "Field Notes on Walking",
+        "title": "Field Notes on Walking",
+        "summary": "Essays on moving at three miles an hour.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "book-7",
+              "name": "Field Notes on Walking",
+              "author": "Marta Ibarra",
+              "maker": "Marta Ibarra",
+              "category": "Travel",
+              "price": 13.5,
+              "rating": 4,
+              "blurb": "Essays on moving at three miles an hour.",
+              "motif": "book",
+              "route": "/catalogue/field-notes-on-walking/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "book-1",
+                "name": "Salt Roads of the North",
+                "author": "Peter Aldridge",
+                "maker": "Peter Aldridge",
+                "category": "Travel",
+                "price": 18.5,
+                "rating": 5,
+                "blurb": "Four hundred miles of coastline, walked slowly and reported honestly.",
+                "motif": "book",
+                "route": "/catalogue/salt-roads-of-the-north/"
+              },
+              {
+                "id": "book-2",
+                "name": "A Quiet Kind of Evidence",
+                "author": "Rosa Lindqvist",
+                "maker": "Rosa Lindqvist",
+                "category": "Mystery",
+                "price": 12.99,
+                "rating": 4,
+                "blurb": "A coroner's clerk notices a pattern nobody asked her to look for.",
+                "motif": "book",
+                "route": "/catalogue/a-quiet-kind-of-evidence/"
+              },
+              {
+                "id": "book-3",
+                "name": "Bread, Salt, Patience",
+                "author": "Nadia Haddad",
+                "maker": "Nadia Haddad",
+                "category": "Cooking",
+                "price": 26.0,
+                "rating": 5,
+                "blurb": "Ninety recipes built on three ingredients and a long afternoon.",
+                "motif": "book",
+                "route": "/catalogue/bread-salt-patience/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-the-understudy-s-alibi",
+        "route": "/catalogue/the-understudy-s-alibi/",
+        "nav": false,
+        "nav_label": "The Understudy's Alibi",
+        "title": "The Understudy's Alibi",
+        "summary": "Opening night, a missing lead and a stage manager who saw everything.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "book-8",
+              "name": "The Understudy's Alibi",
+              "author": "Dominic Shaw",
+              "maker": "Dominic Shaw",
+              "category": "Mystery",
+              "price": 11.99,
+              "rating": 4,
+              "blurb": "Opening night, a missing lead and a stage manager who saw everything.",
+              "motif": "book",
+              "route": "/catalogue/the-understudy-s-alibi/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "book-1",
+                "name": "Salt Roads of the North",
+                "author": "Peter Aldridge",
+                "maker": "Peter Aldridge",
+                "category": "Travel",
+                "price": 18.5,
+                "rating": 5,
+                "blurb": "Four hundred miles of coastline, walked slowly and reported honestly.",
+                "motif": "book",
+                "route": "/catalogue/salt-roads-of-the-north/"
+              },
+              {
+                "id": "book-2",
+                "name": "A Quiet Kind of Evidence",
+                "author": "Rosa Lindqvist",
+                "maker": "Rosa Lindqvist",
+                "category": "Mystery",
+                "price": 12.99,
+                "rating": 4,
+                "blurb": "A coroner's clerk notices a pattern nobody asked her to look for.",
+                "motif": "book",
+                "route": "/catalogue/a-quiet-kind-of-evidence/"
+              },
+              {
+                "id": "book-3",
+                "name": "Bread, Salt, Patience",
+                "author": "Nadia Haddad",
+                "maker": "Nadia Haddad",
+                "category": "Cooking",
+                "price": 26.0,
+                "rating": 5,
+                "blurb": "Ninety recipes built on three ingredients and a long afternoon.",
+                "motif": "book",
+                "route": "/catalogue/bread-salt-patience/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product-the-cartographer-s-ledger",
+        "route": "/catalogue/the-cartographer-s-ledger/",
+        "nav": false,
+        "nav_label": "The Cartographer's Ledger",
+        "title": "The Cartographer's Ledger",
+        "summary": "A mapmaker records the roads that no longer exist, and one that should not.",
+        "sections": [
+          {
+            "kind": "product",
+            "product": {
+              "id": "book-9",
+              "name": "The Cartographer's Ledger",
+              "author": "Imogen Vale",
+              "maker": "Imogen Vale",
+              "category": "Fiction",
+              "price": 14.0,
+              "rating": 4,
+              "blurb": "A mapmaker records the roads that no longer exist, and one that should not.",
+              "motif": "book",
+              "route": "/catalogue/the-cartographer-s-ledger/"
+            },
+            "currency": "£",
+            "details": [
+              "Hand-finished in small batches; each piece varies slightly.",
+              "Designed to be handled, dressed and played with.",
+              "Packed in a reusable box with a care card."
+            ],
+            "related": [
+              {
+                "id": "book-1",
+                "name": "Salt Roads of the North",
+                "author": "Peter Aldridge",
+                "maker": "Peter Aldridge",
+                "category": "Travel",
+                "price": 18.5,
+                "rating": 5,
+                "blurb": "Four hundred miles of coastline, walked slowly and reported honestly.",
+                "motif": "book",
+                "route": "/catalogue/salt-roads-of-the-north/"
+              },
+              {
+                "id": "book-2",
+                "name": "A Quiet Kind of Evidence",
+                "author": "Rosa Lindqvist",
+                "maker": "Rosa Lindqvist",
+                "category": "Mystery",
+                "price": 12.99,
+                "rating": 4,
+                "blurb": "A coroner's clerk notices a pattern nobody asked her to look for.",
+                "motif": "book",
+                "route": "/catalogue/a-quiet-kind-of-evidence/"
+              },
+              {
+                "id": "book-3",
+                "name": "Bread, Salt, Patience",
+                "author": "Nadia Haddad",
+                "maker": "Nadia Haddad",
+                "category": "Cooking",
+                "price": 26.0,
+                "rating": 5,
+                "blurb": "Ninety recipes built on three ingredients and a long afternoon.",
+                "motif": "book",
+                "route": "/catalogue/bread-salt-patience/"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "category": "ecommerce",
+    "category_label": "storefront",
+    "inspired_by": {
+      "url": "https://example.test/",
+      "category": "ecommerce",
+      "category_confidence": 0.82,
+      "statement": "An independent demo site inspired by the structure of this reference. Not affiliated with it, and it shares no content, branding or assets with it."
+    },
+    "disclaimers": {
+      "sample": "Catalogue entries, prices and reader quotes are sample content for a demonstration site.",
+      "bag": "The bag is kept in this browser tab; no order is placed and no payment is taken.",
+      "form": "Forms validate in the browser and keep their input on the page; no server is connected."
+    }
+  },
+  "reference": {
+    "url": "https://example.test/",
+    "title": "Card Shop",
+    "language": "en",
+    "page_count": 1,
+    "category": {
+      "value": "ecommerce",
+      "label": "storefront",
+      "basis": "inferred",
+      "confidence": 0.82,
+      "explanation": "Pages list uniform items and the interface offers a basket, a category refinement or a price, so the reference behaves like a storefront.",
+      "signals": [
+        {
+          "signal": "storefront routes",
+          "weight": 2,
+          "matched": "Shop",
+          "basis": "observed"
+        },
+        {
+          "signal": "most pages carry a long uniform listing",
+          "weight": 2,
+          "matched": "row counts [40]",
+          "basis": "observed"
+        }
+      ],
+      "scores": {
+        "documentation": 0,
+        "ecommerce": 4,
+        "editorial": 0,
+        "marketing": 0
+      },
+      "alternatives": [],
+      "note": ""
+    },
+    "purpose": {
+      "value": "storefront",
+      "basis": "inferred",
+      "confidence": 0.82,
+      "evidence": [
+        "project purpose recorded as 'listing_site'",
+        "Pages list uniform items and the interface offers a basket, a category refinement or a price, so the reference behaves like a storefront."
+      ]
+    },
+    "audience": {
+      "value": "people shopping a small curated catalogue",
+      "basis": "inferred",
+      "confidence": 0.5,
+      "evidence": [
+        "a short, hand-written catalogue and same-day posting suit readers who want a recommendation rather than an endless aisle"
+      ],
+      "note": "inferred from the site category and its page roles; the reference never states its audience"
+    },
+    "focus": null,
+    "pages": [
+      {
+        "page_id": "page-root",
+        "route": "/",
+        "title": "Card Shop",
+        "role": "listing",
+        "role_basis": "inferred",
+        "role_confidence": 0.45,
+        "sections": [
+          {
+            "order": 0,
+            "role": "hero",
+            "heading": "Card Shop",
+            "text_length": 400,
+            "links": 2
+          }
+        ],
+        "form_count": 0,
+        "largest_list": 40
+      }
+    ],
+    "navigation": {
+      "model": "flat primary navigation in a shared header, pages reached by link",
+      "basis": "inferred",
+      "confidence": 0.75,
+      "item_count": 1,
+      "resolved_pages": 1,
+      "unresolved_count": 0,
+      "external_count": 0,
+      "items": [
+        {
+          "label": "Home",
+          "target": "/",
+          "resolved": true
+        }
+      ],
+      "evidence": [
+        "1 item(s) in the primary menu, 1 resolved to inspected pages",
+        "0 destination(s) were never inspected, so they are not modelled"
+      ]
+    },
+    "design_language": {
+      "accent": {
+        "value": "#3355cc",
+        "basis": "observed"
+      },
+      "surface": {
+        "value": "#ffffff",
+        "basis": "observed"
+      },
+      "ink": {
+        "value": "#222222",
+        "basis": "observed"
+      },
+      "font_character": "serif",
+      "font_basis": "observed",
+      "font_evidence": [
+        "Fixture Sans, Arial, sans-serif"
+      ],
+      "body_size_px": null,
+      "largest_size_px": null,
+      "radii_px": [
+        8.0
+      ],
+      "breakpoints": [
+        "(min-width: 40em)"
+      ],
+      "dark_mode": {
+        "value": "",
+        "basis": "unknown",
+        "note": "color-scheme preference was not measured; Phase 2 reads rendered styles only"
+      },
+      "most_used_colours": [
+        {
+          "value": "#222222",
+          "uses": 91
+        },
+        {
+          "value": "#3355cc",
+          "uses": 12
+        }
+      ],
+      "note": "measured computed styles from the inspected pages; the new site derives its own palette from them and re-checks contrast"
+    },
+    "workflows": [
+      {
+        "name": "browse_listing",
+        "kind": "workflow",
+        "evidence": "1 page(s) render a long list: ['/']",
+        "status": "implemented",
+        "implemented_as": "a searchable, filterable catalogue of the shop's own titles",
+        "note": ""
+      }
+    ],
+    "unknowns": {
+      "recorded_in_plan": 6,
+      "unobserved_behaviour": [
+        "form submission: no form was submitted during inspection, so validation, error surfaces and any server-side effect are unknown",
+        "control activation: clicks, toggles, menus and tabs were counted, never exercised",
+        "client-side state: tabs, modals, accordions and client routing were not measured",
+        "authentication: access-controlled areas were not inspected",
+        "data mutation: no create, update or delete was performed, so write behaviour is unknown"
+      ],
+      "summary": [
+        "form submissions were described from the DOM and never exercised, so no response shape is known",
+        "control effects (what a button does) were recorded as unknown, so no server behaviour is assumed",
+        "destinations that were never inspected are not modelled as pages"
+      ]
+    },
+    "not_reproduced": {
+      "text": "no body copy is copied; the new site is written from scratch",
+      "brand": "names, logos and monograms are invented for the new product",
+      "assets": "no reference image, font file or stylesheet is fetched at build or runtime",
+      "code": "no generated component, class name or markup is derived from the reference"
+    }
+  },
+  "structure_map": [
+    {
+      "reference": "the reference's landing page",
+      "reference_routes": [
+        "/"
+      ],
+      "new_page": "/",
+      "rationale": "the new site opens on its own landing page in the same role"
+    },
+    {
+      "reference": "the reference's listing pages",
+      "reference_routes": [
+        "/"
+      ],
+      "new_page": "/catalogue/",
+      "rationale": "one catalogue-style page with search and filters replaces N near-identical listing routes"
+    }
+  ],
+  "decisions": [
+    {
+      "area": "colour",
+      "decision": "New brand accent at hue 253° (#5333cc), shifted 26° from the reference's emphasis colour.",
+      "inspired_by": "reference accent colour",
+      "why": "Keeps the reference's colour temperature while giving the new site its own identity."
+    },
+    {
+      "area": "colour",
+      "decision": "Neutral surfaces and ink are re-derived from the new accent, not copied from the reference.",
+      "inspired_by": "reference surface colour",
+      "why": "The reference's measured pairs included white-on-white text; every pair used here is contrast checked."
+    },
+    {
+      "area": "typography",
+      "decision": "Modular type scale from a 16px body size at a 1.25 ratio, with a variable display size.",
+      "inspired_by": "reference type scale",
+      "why": "Reproduces the reference's reading comfort without reusing its font stack or sizes verbatim."
+    },
+    {
+      "area": "shape",
+      "decision": "8px corner radius, derived from the reference's corner samples.",
+      "inspired_by": "1 measured radius value(s)",
+      "why": "Keeps the reference's softness while standardising it to a usable scale."
+    },
+    {
+      "area": "information architecture",
+      "decision": "13 pages with flat top-level navigation and a single shared header/footer.",
+      "inspired_by": "reference primary menu with 1 item(s) and 0 unresolved destination(s)",
+      "why": "keeps the reference's flat navigation logic without reproducing its page names or its un-inspected destinations."
+    },
+    {
+      "area": "content",
+      "decision": "Original storefront copy written for a new brand in this category.",
+      "inspired_by": "reference page roles and section order (not its text)",
+      "why": "the reference's words and product claims are its own; the new site has to be able to stand alone."
+    },
+    {
+      "area": "interaction",
+      "decision": "Search, filters, sorting, a local bag, a reading list, expandable questions and validated forms are implemented in the client against the new site's own data.",
+      "inspired_by": "observed controls and listings",
+      "why": "a generated site whose controls do nothing would not be a working website; no server is invented."
+    }
+  ],
+  "assumptions": [
+    "The reference's category, page roles and design tokens are inferred from measured structure, not from a claim the reference makes about itself.",
+    "Where the reference's backend behaviour was unobservable, the new site implements the client-side half only and says so in the interface.",
+    "All storefront catalogue data, prices, quotes and names are sample content written for this site; they describe no real product, person or transaction."
+  ],
+  "unknowns": [
+    "The reference's server behaviour, data model and analytics are outside what an inspection can observe.",
+    "Language switching, personalisation and A/B variants of the reference are not reproduced.",
+    "The new site is a demonstration: it has no database, no accounts and no payment integration."
+  ]
+}

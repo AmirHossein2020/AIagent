@@ -35,6 +35,7 @@ from website_plan.generate import GenerationError, serve_build, serve_frontend
 
 PASSED, FAILED, SKIPPED = "passed", "failed", "skipped"
 DESKTOP = {"width": 1280, "height": 900}
+TABLET = {"width": 768, "height": 1024}
 MOBILE = {"width": 390, "height": 844}
 
 
@@ -667,6 +668,54 @@ def check_products(page, base, brief, report):
         )
 
 
+def check_product_detail(page, base, brief, report):
+    """A product card opens a real detail page and its bag is shared."""
+    product_page = next(
+        (
+            page_record
+            for page_record in brief["site"]["pages"]
+            for section in page_record.get("sections") or []
+            if section.get("kind") == "product"
+        ),
+        None,
+    )
+    if not product_page:
+        report.add("product cards open a detail page", SKIPPED, "this site has no product detail page")
+        return
+    item = next(section["product"] for section in product_page["sections"] if section.get("kind") == "product")
+    listing = next(
+        page_record
+        for page_record in brief["site"]["pages"]
+        if any(section.get("kind") == "products" and section.get("cart") for section in page_record.get("sections") or [])
+    )
+    _go(page, base, listing["route"], listing["id"])
+    page.click(f'[data-product-link="{item["id"]}"]')
+    page.wait_for_timeout(180)
+    opened = page.query_selector(f'[data-product-detail="{item["id"]}"]') is not None
+    on_route = item["route"].rstrip("/") in page.url.rstrip("/")
+    report.add(
+        "product cards open a detail page",
+        PASSED if opened and on_route else FAILED,
+        f"detail rendered: {opened}, route {item['route']!r}, url {page.url!r}",
+    )
+    page.click('[data-quantity="up"]')
+    page.click(f'[data-add-id="{item["id"]}"]')
+    page.wait_for_timeout(150)
+    header_count = page.get_attribute("[data-bag-header-count]", "data-bag-header-count")
+    status = page.query_selector(f'[data-added-status="{item["id"]}"]') is not None
+    report.add(
+        "product detail adds to the shared bag",
+        PASSED if header_count == "2" and status else FAILED,
+        f"header bag count {header_count!r}, confirmation shown: {status}",
+    )
+    related = page.query_selector_all("[data-related-id]")
+    report.add(
+        "product detail links to related pieces",
+        PASSED if len(related) >= 2 else FAILED,
+        f"{len(related)} related product card(s)",
+    )
+
+
 def check_articles(page, base, brief, report):
     target, section = _page_and_section(brief, "articles")
     if not target or not section:
@@ -840,6 +889,10 @@ def check_mobile(page, base, brief, report, screenshots):
     home = brief["site"]["pages"][0]
     page.set_viewport_size(MOBILE)
     _go(page, base, home["route"], home["id"])
+    # A full reload clears any bag/search state left by earlier checks, so the
+    # mobile screenshot shows the site as a first-time visitor sees it.
+    page.reload()
+    page.wait_for_timeout(200)
     overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
     report.add(
         "mobile layout has no horizontal overflow",
@@ -858,16 +911,17 @@ def check_mobile(page, base, brief, report, screenshots):
         PASSED if nav_hidden else FAILED,
         f"nav list visible before opening: {not nav_hidden}",
     )
-    page.click("[data-menu-toggle]")
-    page.wait_for_timeout(150)
-    expanded = page.get_attribute("[data-menu-toggle]", "aria-expanded")
-    links_visible = page.is_visible(".site-nav__list .nav-link")
     shot = _shot(page, screenshots, f"{home['id']}-mobile", full_page=False)
     if shot:
         report.screenshots.append(shot)
         for entry in report.pages:
             if entry["page_id"] == home["id"]:
                 entry["mobile"] = shot
+    page.click("[data-menu-toggle]")
+    page.wait_for_timeout(150)
+    expanded = page.get_attribute("[data-menu-toggle]", "aria-expanded")
+    links_visible = page.is_visible(".site-nav__list .nav-link")
+    _shot(page, screenshots, f"{home['id']}-mobile-menu", full_page=False)
     report.add(
         "mobile menu opens",
         PASSED if expanded == "true" and links_visible else FAILED,
@@ -891,6 +945,30 @@ def check_mobile(page, base, brief, report, screenshots):
         PASSED if page.is_visible(".site-nav__list") and not page.is_visible("[data-menu-toggle]") else FAILED,
         "nav list visible and the menu toggle hidden at 1280px",
     )
+
+
+def check_tablet(page, base, brief, report, screenshots):
+    home = brief["site"]["pages"][0]
+    page.set_viewport_size(TABLET)
+    _go(page, base, home["route"], home["id"])
+    page.reload()
+    page.wait_for_timeout(200)
+    overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+    report.add(
+        "tablet layout has no horizontal overflow",
+        PASSED if overflow <= 1 else FAILED,
+        f"document width exceeds the 768px viewport by {overflow}px",
+    )
+    compact = page.is_visible("[data-menu-toggle]")
+    report.add(
+        "tablet navigation uses the compact menu",
+        PASSED if compact else FAILED,
+        f"menu toggle visible at 768px: {compact}",
+    )
+    shot = _shot(page, screenshots, f"{home['id']}-tablet", full_page=False)
+    if shot:
+        report.screenshots.append(shot)
+    page.set_viewport_size(DESKTOP)
 
 
 def check_identity(page, base, brief, reference_texts, report):
@@ -1033,6 +1111,7 @@ def verify_project(project, plan=None, screenshots_dir=None, headless=True, use_
             check_routes(page, base, brief, report, screenshots)
             check_layout(page, base, brief, report)
             check_products(page, base, brief, report)
+            check_product_detail(page, base, brief, report)
             check_articles(page, base, brief, report)
             check_modules(page, base, brief, report)
             check_faq(page, base, brief, report)
@@ -1043,6 +1122,7 @@ def verify_project(project, plan=None, screenshots_dir=None, headless=True, use_
             check_internal_links(page, base, brief, report)
             check_identity(page, base, brief, reference_phrases(plan), report)
             check_mobile(page, base, brief, report, screenshots)
+            check_tablet(page, base, brief, report, screenshots)
             check_independence(page, base, brief, report, requests)
             reached = [url for url in requests if source_host and source_host in url]
             report.add(
