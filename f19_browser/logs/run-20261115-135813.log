@@ -1,7 +1,0 @@
-[13:58:13] staged D:\f19_work\staged\llm-learning
-[13:58:13] linked dependencies 4392866d7826267b from D:\f19_work\_deps\4392866d7826267b
-[13:58:18] server passed: backend migrate (isolated db) (temporary sqlite database)
-[13:58:18] server passed: backend startup (http://127.0.0.1:3104)
-[13:58:18] server passed: frontend startup (http://127.0.0.1:3107)
-[13:58:18] api http://127.0.0.1:3104 / web http://127.0.0.1:3107
-[13:58:43] llm:learning: FAIL (pass 55, fail 3, skip 4, error 0) -> C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f19_browser\results\llm-learning.json

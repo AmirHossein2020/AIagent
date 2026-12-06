@@ -60,3 +60,11 @@ desktop.ini
 # Tooling metadata (Freebuff project marker; per-tool instruction file)
 # ---------------------------------------------------------------------------
 .freebuff/
+
+# ---------------------------------------------------------------------------
+# Inspection and browser-harness artifacts
+# A single small inspection fixture is kept under site_inspection_artifacts/site
+# ---------------------------------------------------------------------------
+site_inspection_artifacts/*
+!site_inspection_artifacts/site/
+f19_browser/logs/

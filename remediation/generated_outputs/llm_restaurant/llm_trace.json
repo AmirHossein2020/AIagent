@@ -1,7 +1,0 @@
-{
-  "scenario": "restaurant",
-  "request": "Build a Django REST API and React frontend for a restaurant. Menu items belong to categories. Customers place orders, and each order contains order items with a quantity and a unit price. An order's status is one of pending, preparing, ready, completed or cancelled.",
-  "started": 1794403232.5963347,
-  "pipeline_success": false,
-  "seconds": 5.4
-}
