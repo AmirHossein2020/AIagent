@@ -1,7 +1,0 @@
-[21:46:37] staged D:\f19_work\staged\library
-[21:46:37] linked dependencies 999f591b04a1c131 from D:\f19_work\_deps\999f591b04a1c131
-[21:46:41] server passed: backend migrate (isolated db) (temporary sqlite database)
-[21:46:41] server passed: backend startup (http://127.0.0.1:32716)
-[21:46:41] server passed: frontend startup (http://127.0.0.1:32719)
-[21:46:41] api http://127.0.0.1:32716 / web http://127.0.0.1:32719
-[21:47:03] library: PASS (with skips) (pass 73, fail 0, skip 1, error 0) -> C:\Users\Lenovo\tutorial\Python\Python_app\AIagent\f19_browser\results\library.json
