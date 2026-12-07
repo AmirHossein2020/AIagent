@@ -225,6 +225,28 @@ class WorkflowTests(unittest.TestCase):
                 self.assertTrue(validator.validate_frontend(root))
             self.assertEqual(calls, [["npm", "run", "build"]])
 
+    def test_partial_node_modules_triggers_a_reinstall_before_the_build(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            frontend = root / "frontend"
+            (frontend / "node_modules").mkdir(parents=True)
+            (frontend / "src").mkdir()
+            (frontend / "src" / "App.jsx").write_text("export default function App() { return null; }", encoding="utf-8")
+            (frontend / "package.json").write_text('{"scripts": {"build": "vite build"}}', encoding="utf-8")
+            validator = ProjectValidatorAgent()
+            calls = []
+            validator._command = lambda command, cwd, **kwargs: (calls.append(command) or SimpleNamespace(returncode=0, stdout="", stderr=""))
+
+            # `vite` is missing from the leftover node_modules, so the install
+            # must run again before the build is trusted.
+            def which(name, path=None):
+                return None if name == "vite" else "npm"
+
+            with patch("agents.validator.shutil.which", side_effect=which):
+                self.assertTrue(validator.validate_frontend(root))
+            self.assertEqual(calls[0][:2], ["npm", "install"])
+            self.assertEqual(calls[-1], ["npm", "run", "build"])
+
     def test_frontend_build_failure_returns_false_with_command_details(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -169,8 +169,12 @@ class ProjectValidatorAgent:
         if not npm:
             return self._fail("frontend", "npm is not available; cannot run frontend build")
         print(f"Frontend directory: {frontend}")
-        # Install only when dependencies are absent; then always run the real build.
-        if not (frontend / "node_modules").exists():
+        # Install only when dependencies are present and usable; then always run
+        # the real build. A partial or interrupted install leaves node_modules
+        # behind without the build tool, which surfaced as a repeated build
+        # exit 2 on later runs. The build tool is the cheapest proof the
+        # install completed.
+        if not self._dependencies_installed(frontend):
             print("Checking frontend dependencies: npm install")
             # --prefer-offline keeps repeated runs fast while still resolving
             # anything the local cache does not have.
@@ -188,6 +192,13 @@ class ProjectValidatorAgent:
             return self._fail("frontend/build", self._failure_details([npm, "run", "build"], build))
         print("Frontend validation passed.")
         return True
+
+    @staticmethod
+    def _dependencies_installed(frontend: Path):
+        modules = frontend / "node_modules"
+        if not modules.is_dir():
+            return False
+        return shutil.which("vite", path=str(modules / ".bin")) is not None
 
     def check_frontend_imports(self, frontend: Path):
         """Every relative import must resolve, so a broken import fails fast."""

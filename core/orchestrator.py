@@ -75,19 +75,23 @@ class Orchestrator:
     MAX_REPAIRS_PER_STAGE = 3
     MAX_SMOKE_REPAIRS = 1
 
-    def __init__(self):
+    def __init__(self, ai=None):
+        # The AI client is injected down the agent chain so a test or an
+        # offline run can supply deterministic providers. With no argument each
+        # agent builds the normal router, which constructs no provider until a
+        # key (or explicit offline mode) is configured.
         self.validator = ProjectValidatorAgent()
-        self.manager = ManagerAgent()
+        self.manager = ManagerAgent(ai=ai)
         self.planner = PlannerAgent()
-        self.architecture = ArchitectureAgent()
+        self.architecture = ArchitectureAgent(ai=ai)
         self.template_generator = TemplateGeneratorAgent()
         self.domain_template = DomainTemplateGeneratorAgent()
         self._contract = None
-        self.backend_generator = BackendGeneratorAgent()
-        self.frontend_generator = FrontendGeneratorAgent()
+        self.backend_generator = BackendGeneratorAgent(ai=ai)
+        self.frontend_generator = FrontendGeneratorAgent(ai=ai)
         self.writer = FileWriterAgent()
         self.memory = ProjectMemory()
-        self.fixer = FixerAgent()
+        self.fixer = FixerAgent(ai=ai)
         self.smoke_tester = SmokeTester()
 
     @staticmethod

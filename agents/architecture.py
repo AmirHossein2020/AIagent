@@ -3,8 +3,8 @@ from core.project_contract import ArchitectureContractError, validate_architectu
 
 
 class ArchitectureAgent:
-    def __init__(self):
-        self.ai = AIClient()
+    def __init__(self, ai=None):
+        self.ai = ai if ai is not None else AIClient()
 
     def _prompt(self, plan, validation_error=""):
         resources = [item.get("name") for item in plan.get("resources", [])]

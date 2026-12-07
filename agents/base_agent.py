@@ -8,9 +8,9 @@ class BaseAgent(ABC):
     name = None
 
 
-    def __init__(self):
+    def __init__(self, ai=None):
 
-        self.ai = AIClient()
+        self.ai = ai if ai is not None else AIClient()
 
 
 

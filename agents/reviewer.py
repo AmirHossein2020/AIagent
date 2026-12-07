@@ -6,8 +6,8 @@ from core.ai_client import AIClient
 class ReviewerAgent:
 
     name = "reviewer"
-    def __init__(self):
-        self.ai = AIClient()
+    def __init__(self, ai=None):
+        self.ai = ai if ai is not None else AIClient()
 
     def review(
         self,

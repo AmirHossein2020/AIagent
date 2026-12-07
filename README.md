@@ -73,10 +73,40 @@ python -m unittest test_domain test_reliability test_scaffold test_smoke \
 ```
 
 Some suites generate and run real projects, so they are slower and require
-Node.js. The live-network suite is opt-in:
+Node.js.
+
+### Offline testing (no API keys)
+
+Unit, integration and generated-project tests run without Groq or Gemini
+credentials. Providers are constructed only when their key exists, and
+`AIRouter`/`AIClient` accept an injected provider chain:
+
+```python
+from core.ai_client import AIClient
+from core.providers.fake_provider import FakeProvider
+from core.providers.router import AIRouter
+
+router = AIRouter(providers={"planner": [FakeProvider(default='{...}')]})
+client = AIClient(router=router)
+```
+
+`AIAGENT_OFFLINE=1` enables the deterministic `FakeProvider` for an explicit
+offline run. It is never selected implicitly: without keys and without that
+switch, an AI request fails with a reported `not_configured` error instead of
+inventing an answer. The fake provider answers only the prompts it was given;
+an unmatched prompt raises rather than fabricating model output.
+
+```bash
+python -m unittest test_offline_mode
+```
+
+That module also drives the real pipeline with the fake provider, builds the
+generated React frontend and migrates/tests the generated Django backend. Live
+network and live-provider suites stay separate and are opt-in:
 
 ```bash
 B236_LIVE=1 python -m unittest test_b236_live
+# live AI checks are skipped unless the relevant API key is configured
 ```
 
 ## Repository layout
@@ -104,11 +134,12 @@ output directory) and are ignored by Git.
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `GROQ_API_KEY` | yes | Groq provider used by the generic agent path |
+| `GROQ_API_KEY` | for live AI | Groq provider used by the generic agent path |
 | `GEMINI_API_KEY` | no | Gemini provider |
 | `GROQ_MODEL` | no | Model override |
 | `GEMINI_MODEL` | no | Model override |
 | `OPENROUTER_API_KEY` | no | OpenRouter provider |
+| `AIAGENT_OFFLINE` | no | `1` enables the deterministic `FakeProvider` for offline runs and tests |
 
 ## Limitations
 

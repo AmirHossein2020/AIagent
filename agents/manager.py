@@ -7,8 +7,8 @@ from core.project_contract import validate_plan
 class ManagerAgent:
 
     name = "planner"
-    def __init__(self):
-        self.ai = AIClient()
+    def __init__(self, ai=None):
+        self.ai = ai if ai is not None else AIClient()
 
     def plan_project(self, project_description: str):
         system_prompt = """

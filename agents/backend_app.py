@@ -5,8 +5,8 @@ import re
 
 class BackendAppAgent:
 
-    def __init__(self):
-        self.ai = AIClient()
+    def __init__(self, ai=None):
+        self.ai = ai if ai is not None else AIClient()
 
     def generate(self, project_description, app_task, memory):
 

@@ -86,15 +86,20 @@ class OrchestratorRoutingTests(unittest.TestCase):
 
     def test_reconstruction_failure_does_not_fall_back_to_crud(self):
         orchestrator = Orchestrator()
-        from website_inspired.generate import GenerationError
-
-        with mock.patch("website_inspired.generate.load_plan", side_effect=GenerationError("inspection blocked by robots.txt")):
+        blocked = mock.Mock(
+            ok=False,
+            console_lines=lambda: [
+                "Reconstruction: BLOCKED (blocked.needs_user_input)",
+                "Project generation did NOT complete successfully.",
+            ],
+        )
+        with mock.patch("site_pipeline.reconstruct_website", return_value=blocked):
             with mock.patch.object(orchestrator.manager, "plan_project") as planner:
                 with mock.patch("builtins.print") as output:
                     self.assertFalse(orchestrator.build_project("dukadoll.com"))
                     planner.assert_not_called()
                     printed = " ".join(str(call.args[0]) for call in output.call_args_list if call.args)
-                    self.assertIn("blocked by robots.txt", printed)
+                    self.assertIn("BLOCKED", printed)
                     self.assertIn("did NOT complete successfully", printed)
 
 

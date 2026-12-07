@@ -2,10 +2,12 @@ import json
 
 
 class AIClient:
-    def __init__(self):
-        from core.providers.router import AIRouter
+    def __init__(self, router=None):
+        if router is None:
+            from core.providers.router import AIRouter
 
-        self.router = AIRouter()
+            router = AIRouter()
+        self.router = router
 
     def chat(self, system_prompt, user_prompt, agent):
         return self.router.chat(agent, system_prompt, user_prompt)

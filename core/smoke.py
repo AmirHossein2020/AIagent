@@ -601,9 +601,10 @@ class SmokeTester:
             status, body, _ = self._request("GET", url, timeout=2)
             if status and status < 500:
                 return True, ""
-            if status:
-                return True, ""
-            last = body[:200]
+            # A 5xx is not readiness: POSTing into a server that still answers
+            # 500 produced intermittent "api create -> 500" smoke failures.
+            # Keep polling and report the last body if the timeout is reached.
+            last = f"HTTP {status}: {body[:200]}" if status else body[:200]
             time.sleep(0.3)
         return False, f"timed out after {timeout}s waiting for {url} ({last})\n{server.log_tail(800)}"
 

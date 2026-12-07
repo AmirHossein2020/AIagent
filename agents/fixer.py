@@ -6,8 +6,8 @@ from core.ai_client import AIClient
 class FixerAgent:
     name = "fixer"
 
-    def __init__(self):
-        self.ai = AIClient()
+    def __init__(self, ai=None):
+        self.ai = ai if ai is not None else AIClient()
 
     def fix(self, error, project_description, project_context, target_path=None):
         if not target_path or target_path.endswith("requirements.txt"):

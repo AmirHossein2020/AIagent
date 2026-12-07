@@ -7,8 +7,8 @@ from core.ai_client import AIClient
 class APIGeneratorAgent:
 
 
-    def __init__(self):
-        self.ai = AIClient()
+    def __init__(self, ai=None):
+        self.ai = ai if ai is not None else AIClient()
 
 
 
